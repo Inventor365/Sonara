@@ -68,6 +68,47 @@ object DeviceGoogleAccounts {
             "&continue=$home&login_hint=$e&Email=$e"
     }
 
+    /**
+     * Google's sign-in for adding [email] beside the accounts the in-app browser is already
+     * signed in to. [prefilledLoginUrl] is not enough there: with another account signed in,
+     * Google's ServiceLogin goes straight back to YouTube Music as that other account, and it was
+     * taken in place of the one picked.
+     */
+    fun addSessionUrl(email: String): String {
+        val e = java.net.URLEncoder.encode(email, Charsets.UTF_8.name())
+        val home = java.net.URLEncoder.encode("https://music.youtube.com/?authuser=$email", Charsets.UTF_8.name())
+        return "https://accounts.google.com/AddSession?ltmpl=music&service=youtube" +
+            "&continue=$home&login_hint=$e&Email=$e"
+    }
+
+    /** Where Google lists the browser's signed-in accounts, in session (`authuser`) order. */
+    const val LIST_ACCOUNTS_URL = "https://accounts.google.com/ListAccounts?gpsia=1&source=ChromiumBrowser&json=standard"
+
+    /**
+     * The signed-in accounts' addresses from a ListAccounts answer, indexed by their session
+     * (`authuser`) number:
+     * `["gaia.l.a.r",[["gaia.l.a",1,"Name","a@gmail.com","photo",1,1,0,null,1,"id",…],…]]`.
+     * Null when the answer can't be read.
+     */
+    fun parseListAccounts(body: String): Map<Int, String>? = runCatching {
+        val root = kotlinx.serialization.json.Json.parseToJsonElement(body) as kotlinx.serialization.json.JsonArray
+        val rows = root.getOrNull(1) as? kotlinx.serialization.json.JsonArray ?: return null
+        buildMap {
+            rows.forEachIndexed { position, row ->
+                val fields = row as? kotlinx.serialization.json.JsonArray ?: return@forEachIndexed
+                val email = (fields.getOrNull(3) as? kotlinx.serialization.json.JsonPrimitive)?.content
+                    ?.takeIf { '@' in it } ?: return@forEachIndexed
+                val index = (fields.getOrNull(7) as? kotlinx.serialization.json.JsonPrimitive)?.content?.toIntOrNull()
+                    ?: position
+                put(index, email)
+            }
+        }
+    }.getOrNull()
+
+    /** The session number [email] holds in [sessions], or null when that account isn't signed in. */
+    fun sessionIndexOf(sessions: Map<Int, String>, email: String): Int? =
+        sessions.entries.firstOrNull { it.value.equals(email.trim(), ignoreCase = true) }?.key
+
     /** The address a captured session must belong to, from a login URL built here; null for the plain login. */
     fun hintedEmail(url: String?): String? =
         url?.let { Regex("[?&]login_hint=([^&]+)").find(it)?.groupValues?.get(1) }

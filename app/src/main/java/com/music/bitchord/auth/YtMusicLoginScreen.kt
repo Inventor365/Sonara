@@ -90,6 +90,8 @@ fun YtMusicLoginScreen(
     // Once a probe has given a real answer, the page is the listener's to confirm from then on.
     var autoAnswered by remember { mutableStateOf(false) }
     var probing by remember { mutableStateOf(false) }
+    // Page loads spent steering the browser onto the chosen account; see [chosenSessionStep].
+    var steering by remember { mutableStateOf(0) }
     val context = androidx.compose.ui.platform.LocalContext.current
     // Where the sign-in WebView starts. In SIGN_IN mode with device accounts it waits for the
     // chooser: a one-time sign-in link for the chosen account, the web login with that address
@@ -176,8 +178,32 @@ fun YtMusicLoginScreen(
                             probing = true
                             scope.launch {
                                 val count = channelCount(view)
+                                if (count == null) { // not signed in yet: try on the next page
+                                    probing = false
+                                    return@launch
+                                }
+                                // The page must be signed in as the account picked on the phone. With
+                                // several accounts in the browser it opens as the first of them, and
+                                // YouTube's own account menu names an account only by its @handle, so
+                                // Google is asked which addresses the browser holds.
+                                val chosen = DeviceGoogleAccounts.hintedEmail(startUrl)
+                                val step = if (chosen == null) ChosenSession.Here else chosenSessionStep(view, chosen)
                                 probing = false
-                                if (count == null) return@launch // not signed in yet: try on the next page
+                                when (step) {
+                                    ChosenSession.Here -> Unit
+                                    is ChosenSession.Load -> {
+                                        if (steering < MAX_STEERING) {
+                                            steering++
+                                            Log.i(TAG, "sign-in: page is not the chosen account yet; ${step.why}")
+                                            view.loadUrl(step.url)
+                                        } else {
+                                            // Never take another account's session: leave the page to the listener.
+                                            Log.w(TAG, "sign-in: could not reach the chosen account; waiting for the listener")
+                                            autoAnswered = true
+                                        }
+                                        return@launch
+                                    }
+                                }
                                 autoAnswered = true
                                 currentOnAutoConfirming()
                                 captureFrom(view, DeviceGoogleAccounts.hintedEmail(startUrl), currentOnCaptured, currentOnUnavailable)
@@ -297,6 +323,42 @@ private const val AUTO_CONTINUE = """
   }, 400);
 })()
 """
+
+private const val MAX_STEERING = 3
+
+private sealed interface ChosenSession {
+    /** The page is the chosen account (or Google couldn't say): take it. */
+    data object Here : ChosenSession
+    /** Load [url] first: the chosen account's own session, or Google's sign-in to add it. */
+    data class Load(val url: String, val why: String) : ChosenSession
+}
+
+/**
+ * Which of the browser's Google sessions [chosen] is, against the one the page shows.
+ * Google's ListAccounts is read with the browser's own google.com cookies.
+ */
+private suspend fun chosenSessionStep(view: WebView, chosen: String): ChosenSession {
+    val sessions = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching {
+            val cookie = CookieManager.getInstance().getCookie("https://accounts.google.com") ?: return@runCatching null
+            val request = okhttp3.Request.Builder()
+                .url(DeviceGoogleAccounts.LIST_ACCOUNTS_URL)
+                .header("Cookie", cookie)
+                .build()
+            com.music.bitchord.data.Http.client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) null else response.body?.string()
+            }
+        }.getOrNull()
+    }?.let(DeviceGoogleAccounts::parseListAccounts)
+    if (sessions.isNullOrEmpty()) return ChosenSession.Here
+    val index = DeviceGoogleAccounts.sessionIndexOf(sessions, chosen)
+        ?: return ChosenSession.Load(DeviceGoogleAccounts.addSessionUrl(chosen), "adding its session")
+    val shown = view.evaluate("(function(){try{return String(ytcfg.get('SESSION_INDEX'))}catch(e){return ''}})()")
+        ?.let { runCatching { json.decodeFromString<String>(it) }.getOrNull() }
+        ?.toIntOrNull()
+    return if (shown == null || shown == index) ChosenSession.Here
+    else ChosenSession.Load("$MUSIC_ORIGIN/?authuser=$index", "switching from session $shown to $index")
+}
 
 /**
  * How many channels the signed-in page's account can act as: its own plus any brand channels,
