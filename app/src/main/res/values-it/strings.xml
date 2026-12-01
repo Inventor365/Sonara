@@ -1854,4 +1854,6 @@
     <string name="data_usage_last_30_days">Ultimi 30 giorni</string>
     <string name="data_usage_stream_download">Streaming %1$s · Download %2$s</string>
     <string name="data_usage_wifi_mobile">Wi-Fi %1$s · Dati mobili %2$s</string>
+    <string name="hide_player_handle">Nascondi maniglia del lettore</string>
+    <string name="hide_player_handle_subtitle">Nasconde la barra di trascinamento in alto nel lettore principale</string>
 </resources>

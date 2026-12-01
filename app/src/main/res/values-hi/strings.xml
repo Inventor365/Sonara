@@ -1915,4 +1915,6 @@
     <string name="data_usage_last_30_days">पिछले 30 दिन</string>
     <string name="data_usage_stream_download">स्ट्रीमिंग %1$s · डाउनलोड %2$s</string>
     <string name="data_usage_wifi_mobile">वाई-फ़ाई %1$s · मोबाइल डेटा %2$s</string>
+    <string name="hide_player_handle">प्लेयर ड्रैग हैंडल छिपाएं</string>
+    <string name="hide_player_handle_subtitle">मुख्य प्लेयर के शीर्ष पर पुल-डाउन बार छुपाता है</string>
 </resources>

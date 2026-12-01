@@ -329,6 +329,8 @@ interface PlayerSettingsSource {
     val extendAnimatedArtwork: StateFlow<Boolean>
     val showTotalDuration: StateFlow<Boolean>
     val hideSongStatus: StateFlow<Boolean>
+    /** Hides the pull-down drag handle bar at the top of the main player. */
+    val hidePlayerHandle: StateFlow<Boolean>
     /** Hides the lyrics preview strip on the main and mini player screens. */
     val hideLyricsPreview: StateFlow<Boolean>
     val showQueueHistory: StateFlow<Boolean>

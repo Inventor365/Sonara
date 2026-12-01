@@ -1967,4 +1967,6 @@
     <string name="data_usage_last_30_days">Ostatnie 30 dni</string>
     <string name="data_usage_stream_download">Streaming %1$s · Pobieranie %2$s</string>
     <string name="data_usage_wifi_mobile">Wi-Fi %1$s · Dane komórkowe %2$s</string>
+    <string name="hide_player_handle">Ukryj uchwyt odtwarzacza</string>
+    <string name="hide_player_handle_subtitle">Ukrywa górny pasek przesuwania w głównym odtwarzaczu</string>
 </resources>

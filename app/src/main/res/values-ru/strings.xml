@@ -1959,4 +1959,6 @@
     <string name="data_usage_last_30_days">Последние 30 дней</string>
     <string name="data_usage_stream_download">Стриминг %1$s · Загрузки %2$s</string>
     <string name="data_usage_wifi_mobile">Wi-Fi %1$s · Мобильные данные %2$s</string>
+    <string name="hide_player_handle">Скрыть ручку плеера</string>
+    <string name="hide_player_handle_subtitle">Скрывает полосу свайпа в верхней части главного плеера</string>
 </resources>

@@ -1896,4 +1896,6 @@
     <string name="data_usage_last_30_days">30 วันที่ผ่านมา</string>
     <string name="data_usage_stream_download">สตรีม %1$s · ดาวน์โหลด %2$s</string>
     <string name="data_usage_wifi_mobile">Wi-Fi %1$s · อินเทอร์เน็ตมือถือ %2$s</string>
+    <string name="hide_player_handle">ซ่อนแถบจับของเครื่องเล่น</string>
+    <string name="hide_player_handle_subtitle">ซ่อนแถบดึงลงที่ด้านบนของเครื่องเล่นหลัก</string>
 </resources>

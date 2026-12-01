@@ -1804,4 +1804,6 @@
     <string name="data_usage_last_30_days">Last 30 days</string>
     <string name="data_usage_stream_download">Streaming %1$s · Downloads %2$s</string>
     <string name="data_usage_wifi_mobile">Wi-Fi %1$s · Mobile data %2$s</string>
+    <string name="hide_player_handle">Hide player drag handle</string>
+    <string name="hide_player_handle_subtitle">Hides the pull-down bar at the top of the main player</string>
 </resources>

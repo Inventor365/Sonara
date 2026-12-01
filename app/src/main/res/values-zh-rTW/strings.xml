@@ -1903,4 +1903,6 @@
     <string name="data_usage_last_30_days">過去 30 天</string>
     <string name="data_usage_stream_download">串流 %1$s · 下載 %2$s</string>
     <string name="data_usage_wifi_mobile">Wi-Fi %1$s · 行動數據 %2$s</string>
+    <string name="hide_player_handle">隱藏播放器拖動條</string>
+    <string name="hide_player_handle_subtitle">隱藏主播放器頂部的下拉拖動條</string>
 </resources>

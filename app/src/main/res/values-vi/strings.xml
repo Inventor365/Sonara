@@ -1828,4 +1828,6 @@
     <string name="data_usage_last_30_days">30 ngày qua</string>
     <string name="data_usage_stream_download">Phát trực tuyến %1$s · Tải xuống %2$s</string>
     <string name="data_usage_wifi_mobile">Wi-Fi %1$s · Dữ liệu di động %2$s</string>
+    <string name="hide_player_handle">Ẩn thanh kéo trình phát</string>
+    <string name="hide_player_handle_subtitle">Ẩn thanh kéo xuống ở đầu trình phát chính</string>
 </resources>

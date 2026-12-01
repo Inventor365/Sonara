@@ -1923,4 +1923,6 @@
     <string name="data_usage_last_30_days">过去 30 天</string>
     <string name="data_usage_stream_download">流媒体 %1$s · 下载 %2$s</string>
     <string name="data_usage_wifi_mobile">WLAN %1$s · 移动数据 %2$s</string>
+    <string name="hide_player_handle">隐藏播放器拖动条</string>
+    <string name="hide_player_handle_subtitle">隐藏主播放器顶部的下拉拖动条</string>
 </resources>

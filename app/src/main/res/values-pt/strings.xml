@@ -1923,4 +1923,6 @@
     <string name="data_usage_last_30_days">Últimos 30 dias</string>
     <string name="data_usage_stream_download">Streaming %1$s · Downloads %2$s</string>
     <string name="data_usage_wifi_mobile">Wi-Fi %1$s · Dados móveis %2$s</string>
+    <string name="hide_player_handle">Ocultar alça do reprodutor</string>
+    <string name="hide_player_handle_subtitle">Oculta a barra suspensa na parte superior do reprodutor principal</string>
 </resources>
