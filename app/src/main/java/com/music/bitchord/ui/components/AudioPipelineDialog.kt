@@ -130,7 +130,7 @@ internal fun bitExactVerdict(
     loudnessActive: Boolean,
     eqActive: Boolean,
     spatialActive: Boolean,
-    karaokeActive: Boolean,
+    karaokeActive: Boolean = false,
     bluetooth: Boolean = false,
     bluetoothCodec: String? = null,
 ): String = when {

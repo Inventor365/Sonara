@@ -21,6 +21,9 @@ class QueueHandoffPruneTest {
             "getMediaItemCount" -> items.size
             "getMediaItemAt" -> items[args[0] as Int]
             "getCurrentMediaItem" -> items.getOrNull(index)
+            // Sonara prunes only under repeat-all; elsewhere played rows stay as history.
+            "getRepeatMode" -> Player.REPEAT_MODE_ALL
+            "getShuffleModeEnabled" -> false
             "removeMediaItems" -> {
                 val from = args[0] as Int
                 val to = args[1] as Int
