@@ -190,12 +190,13 @@ class DesktopPlaybackEngine(
     }
 
     private sealed interface Command {
-        class Start(val track: Track, val playWhenReady: Boolean) : Command
+        // Each carries the generation it was opened for; see [loadGeneration].
+        class Start(val track: Track, val playWhenReady: Boolean, val generation: Long) : Command
         /** Replaces only the playing deck; a quality upgrade must not discard the prepared next deck. */
-        class ReplaceCurrent(val track: Track, val playWhenReady: Boolean) : Command
-        class Upcoming(val track: Track) : Command
+        class ReplaceCurrent(val track: Track, val playWhenReady: Boolean, val generation: Long) : Command
+        class Upcoming(val track: Track, val generation: Long) : Command
         /** A better copy of the incoming track, found after it was opened; see [upgradeIncoming]. */
-        class ReplaceUpcoming(val track: Track) : Command
+        class ReplaceUpcoming(val track: Track, val generation: Long) : Command
         class SeekTo(val millis: Long) : Command
         /** Blend into the already-prepared next track right now, over [fadeSeconds]. */
         class MixNow(val fadeSeconds: Int) : Command
@@ -230,6 +231,19 @@ class DesktopPlaybackEngine(
      */
     private val refusedSources = ConcurrentHashMap<String, String>()
 
+    /**
+     * Bumped by every load, and [nextGeneration] by every load and every [prepareNext].
+     *
+     * A track is resolved and opened off the audio thread, and the command that starts it is queued
+     * when that finishes. One that finished just as the listener moved on — a cancelled resolve
+     * past its last suspension point, or a better stream for the song before — landed after the new
+     * load's flush, so the old song played on while the player showed the new one and its lyrics,
+     * which never matched the clock and so never appeared. If the new song then failed to load,
+     * that stayed so. The audio thread now drops any command opened for an earlier generation.
+     */
+    @Volatile private var loadGeneration = 0L
+    @Volatile private var nextGeneration = 0L
+
     private fun loadInternal(
         song: Song,
         playWhenReady: Boolean,
@@ -241,6 +255,8 @@ class DesktopPlaybackEngine(
         resolveJob?.cancel()
         nextResolveJob?.cancel()
         upgradeJob?.cancel()
+        val generation = ++loadGeneration
+        nextGeneration++
         commands += Command.Flush
         searchingBetterFor = null
         incomingSearchingFor = null
@@ -262,7 +278,7 @@ class DesktopPlaybackEngine(
                     opened.fold(
                         onSuccess = { track ->
                             searchingBetterFor = song.videoId.takeIf { live.pendingSubstitute != null }
-                            commands += Command.Start(track, playWhenReady)
+                            commands += Command.Start(track, playWhenReady, generation)
                             live.pendingSubstitute?.let { watchForUpgrade(song, it) }
                         },
                         onFailure = { failure -> retryAfterFailure(song, playWhenReady, live.stream, failure) },
@@ -379,6 +395,7 @@ class DesktopPlaybackEngine(
 
     /** Re-opens the current track on a different stream, carrying the playhead over. */
     private fun swapStream(song: Song, stream: DesktopStream, positionMs: Long) {
+        val generation = loadGeneration
         scope.launch {
             openTrack(song, stream, positionMs).fold(
                 onSuccess = { track ->
@@ -394,7 +411,7 @@ class DesktopPlaybackEngine(
                         track.decoder.seek(latest.positionMs * 1_000)
                         track.startUs = latest.positionMs * 1_000
                     }
-                    commands += Command.ReplaceCurrent(track, playWhenReady = latest.isPlaying)
+                    commands += Command.ReplaceCurrent(track, playWhenReady = latest.isPlaying, generation = generation)
                 },
                 onFailure = { failure ->
                     DesktopTrackLog.log(
@@ -527,6 +544,7 @@ class DesktopPlaybackEngine(
             }
         }
         nextResolveJob?.cancel()
+        nextGeneration++
         clearUpcoming()
         if (song == null || transitionSecondsFor(song) == 0) return
         nextSong = song
@@ -560,6 +578,7 @@ class DesktopPlaybackEngine(
      * on is swapped in when it answers; see [upgradeIncoming].
      */
     private fun resolveUpcoming(song: Song, local: DesktopStream? = null, race: Boolean = false) {
+        val generation = nextGeneration
         nextResolveJob = scope.launch {
             val askedAt = System.nanoTime()
             val resolved: Result<DesktopLiveResolution> = when {
@@ -582,7 +601,7 @@ class DesktopPlaybackEngine(
                                 "incoming '${song.title}' ready from ${DesktopMusicSources.sourceNameFor(live.stream)}" +
                                     " in ${(System.nanoTime() - askedAt) / 1_000_000}ms",
                             )
-                            commands += Command.Upcoming(track)
+                            commands += Command.Upcoming(track, generation)
                             live.pendingSubstitute?.let { upgradeIncoming(song, track.stream, it) }
                         },
                         onFailure = { failure ->
@@ -609,6 +628,7 @@ class DesktopPlaybackEngine(
     private fun upgradeIncoming(song: Song, opened: DesktopStream, pending: Deferred<DesktopStream?>) {
         // The player says "upgrading" for this track from the moment it is shown, mid-blend.
         incomingSearchingFor = song.videoId
+        val generation = nextGeneration
         scope.launch {
             val better = runCatching { pending.await() }.getOrNull()
                 ?.takeIf { DesktopMusicSources.worthSwapping(it.format, opened.format) }
@@ -619,7 +639,7 @@ class DesktopPlaybackEngine(
             // Not heard yet: the incoming deck itself is replaced, with nothing to interrupt.
             if (upcoming?.song?.videoId == song.videoId && fadeRemaining <= 0 && !displaySwitched) {
                 openTrack(song, better, startAtMs = 0).fold(
-                    onSuccess = { commands += Command.ReplaceUpcoming(it) },
+                    onSuccess = { commands += Command.ReplaceUpcoming(it, generation) },
                     onFailure = { settleIncomingSearch(song) },
                 )
                 return@launch
@@ -1268,19 +1288,39 @@ class DesktopPlaybackEngine(
         return minOf(offset, beatNanos - offset) <= ANCHOR_TOLERANCE_NANOS
     }
 
+    /** A track opened for a load or a next-track request that has since been replaced. */
+    private fun discardStale(what: String, track: Track) {
+        DesktopTrackLog.log("dropped a stale $what for '${track.song.title}': the listener has moved on")
+        track.decoder.close()
+    }
+
     private fun drainCommands() {
         while (true) {
             when (val command = commands.poll() ?: return) {
-                is Command.Start -> startTrack(command.track, command.playWhenReady)
-                is Command.ReplaceCurrent -> replaceCurrent(command.track, command.playWhenReady)
-                is Command.Upcoming -> {
+                is Command.Start -> if (command.generation != loadGeneration) {
+                    discardStale("start", command.track)
+                } else {
+                    startTrack(command.track, command.playWhenReady)
+                }
+                is Command.ReplaceCurrent -> if (
+                    command.generation != loadGeneration || current?.song?.videoId != command.track.song.videoId
+                ) {
+                    discardStale("upgrade", command.track)
+                } else {
+                    replaceCurrent(command.track, command.playWhenReady)
+                }
+                is Command.Upcoming -> if (command.generation != nextGeneration) {
+                    discardStale("incoming", command.track)
+                } else {
                     upcoming?.decoder?.close()
                     upcoming = command.track
                     nextDeckOpenId = command.track.song.videoId
                 }
                 is Command.ReplaceUpcoming -> {
                     val track = command.track
-                    if (upcoming?.song?.videoId == track.song.videoId && fadeRemaining <= 0 && !displaySwitched) {
+                    if (command.generation != nextGeneration) {
+                        discardStale("incoming upgrade", track)
+                    } else if (upcoming?.song?.videoId == track.song.videoId && fadeRemaining <= 0 && !displaySwitched) {
                         DesktopTrackLog.log(
                             "incoming '${track.song.title}' upgraded to " +
                                 "${track.stream.format.summary.ifBlank { "another rendition" }} before its transition",

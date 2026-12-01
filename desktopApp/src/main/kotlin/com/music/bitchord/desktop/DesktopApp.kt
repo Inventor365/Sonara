@@ -1866,6 +1866,23 @@ fun BitChordDesktopApp() {
     }
     val playback by playbackEngine.state.collectAsState()
 
+    // The player, the bars and the lyrics lookup all follow [selectedSong]; the speakers follow the
+    // engine. Every track change moves both, but should they ever part — a handoff the app never
+    // heard about — the screen showed one song over another's audio, and the lyrics, fetched for
+    // the shown song and only drawn against the heard one's clock, never appeared at all. The
+    // audio is the truth: after a moment for a handoff's own callback to land, the screen follows it.
+    LaunchedEffect(playback.song?.videoId, playback.isLoading, playback.error) {
+        val heard = playback.song ?: return@LaunchedEffect
+        if (playback.isLoading || playback.error != null || heard.videoId == selectedSong?.videoId) return@LaunchedEffect
+        delay(SHOWN_SONG_SETTLE_MS)
+        val now = playbackEngine.state.value
+        if (now.song?.videoId != heard.videoId || now.isLoading || now.error != null) return@LaunchedEffect
+        if (selectedSong?.videoId == heard.videoId) return@LaunchedEffect
+        DesktopTrackLog.log("player showed '${selectedSong?.title}' over '${heard.title}'; following the audio")
+        liveQueue = liveQueue.afterHandoffTo(heard.videoId)
+        selectedSong = liveQueue.current?.takeIf { it.videoId == heard.videoId } ?: heard
+    }
+
     // The shared player reads the playhead off this one object, and only where it
     // draws it — see PlaybackPosition — so a tick never recomposes the player.
     val playerPosition = remember { PlaybackPosition() }
@@ -8420,6 +8437,8 @@ private fun formatSleepTimer(ms: Long): String = formatTime(ms)
 
 /** How long a lyrics lookup waits for the engine's real track length before using the catalogue's. */
 private const val LYRICS_LENGTH_WAIT_MS = 2_500L
+/** How long the screen waits for a track change's own callback before following the audio. */
+private const val SHOWN_SONG_SETTLE_MS = 1_500L
 
 /** Library's Listen Together tile: opens the party dialog rather than a page. */
 private const val LISTEN_TOGETHER_LINK_ID = "app:listen_together"

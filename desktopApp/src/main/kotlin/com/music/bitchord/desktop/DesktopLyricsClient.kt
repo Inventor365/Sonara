@@ -29,6 +29,13 @@ data class DesktopLyrics(val source: String, val lines: List<LyricLine>, val vid
 object DesktopLyricsClient {
     private const val CACHE_TTL_MS = 12L * 60L * 60L * 1_000L
 
+    /**
+     * How long "nothing found" is believed. A miss is also what every provider timing out looks
+     * like — a network change, the laptop waking from sleep — and held for [CACHE_TTL_MS] it left
+     * that song without lyrics for the rest of the day, however often it was played again.
+     */
+    private const val MISS_TTL_MS = 2L * 60L * 1_000L
+
     /** Keys the settings screen writes and this reads. */
     internal const val KEY_SYNCED_LYRICS = "synced_lyrics"
     internal const val KEY_PRIORITIZE_SYLLABLES = "prioritize_syllable_lyrics"
@@ -89,7 +96,9 @@ object DesktopLyricsClient {
         // query, and a cache keyed only on the id would hand back the earlier
         // automatic answer and look as though the search had done nothing.
         val cacheKey = "${song.videoId}|$durationMs|${song.title}|${song.artist}|${only.orEmpty()}"
-        cache[cacheKey]?.takeIf { System.currentTimeMillis() - it.createdAt < CACHE_TTL_MS }?.let { return it.result }
+        cache[cacheKey]
+            ?.takeIf { System.currentTimeMillis() - it.createdAt < if (it.result.isSuccess) CACHE_TTL_MS else MISS_TTL_MS }
+            ?.let { return it.result }
 
         // A downloaded or local file carries its own words; asking servers for a string already
         // on disk is a round trip, and it is why a download showed nothing offline.
