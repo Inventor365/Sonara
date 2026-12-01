@@ -8,6 +8,23 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 
 ---
 
+## [2.1.8] — 2026-12-01 (`versionCode = 57`) — Sign-in works again, Replay says Sonara, the desktop player follows the song you hear
+
+### Fixed
+- **Google sign-in (2.1.7 regression).** The web sign-in refused every session whose YouTube Music account menu named the account by its `@handle` instead of an email address, which is most accounts: "Use this profile" did nothing, and no account could be added or switched to. Only two different email addresses count as a mismatch now (`isSameChosenAccount`, `ChosenAccountTest`). Saved accounts and their data were never touched; an update signs straight back in.
+- **Replay** year stories, saved Replay images (`Pictures/Sonara`), lyric videos (`Movies/Sonara`), the ListenBrainz `submission_client`, the DLNA fallback title and the addon rate-limit message say Sonara.
+- **Desktop: the player showing one song over another's audio, and lyrics that never appeared.** A track opened off the audio thread could start after the listener had moved on (a cancelled resolve, or a better stream for the song before), so the old song kept playing under the new one's banner, and the lyrics — fetched for the shown song, drawn only against the heard one's clock — never showed. Loads and next-track requests now carry a generation and stale commands are dropped; the screen follows the engine if the two ever part. A lyrics miss is retried after two minutes instead of being cached for twelve hours.
+
+### Added
+- **From kushagrasinghx/BitChord** — the 142 commits on its `main` since 2.1.7 are merged: downloads that survive the app being killed (persisted jobs recovered through WorkManager), storage checks before writing, collision-proof file names and orphan clean-up; a durable scrobble queue that keeps listens until the service accepts them; app updates checked against the release's published SHA-256 and package name; addon credentials never replayed across a cross-origin redirect, cleartext addon sources refused, module code HTTPS-only and its JavaScript time- and size-bounded; crossfade, Android Auto resumption, sleep-timer and widget fixes; the USB DAC's volume remembered per device; the download record parsed off the main thread at start-up. Musixmatch and PaxSenix are removed, as upstream did.
+- **Open pull requests adopted** (each keeps its author): a configurable HTTP/SOCKS5 **proxy** with per-source routing (#2027); **custom lyrics** — add, import an `.lrc` file, or edit any provider's lyrics per song (#2073); scrobbling to a self-hosted **Resonance** server (#2112); tapping a Home song plays its shelf in order, and song shelves get **Play all** (#2051); **hide the player's drag handle** (#2083); the Android Auto queue no longer jumps to the top while music plays (#2074); the watch shows play and pause the right way round (#2096); a lossless stream's decoded bitrate on the stats line (#2108); libusb fetched from SourceForge when GitHub refuses (#2099); and on the web player a sleep timer (#2060), a 7-band equalizer with 16 presets (#2095) and YouTube's own video type for thumbnail shape (#2093).
+
+### Changed
+- The car-connection state comes from the platform's car-connection provider (as in #2074) rather than from connected session controllers, so lyrics stay off the car screen even after Android Auto's controller idles out.
+- Upstream's update-integrity checks are layered over Sonara's OTA manifest and resumable download: a finished download is hashed and refused if it doesn't match.
+
+---
+
 ## [2.1.7] — 2026-11-28 (`versionCode = 56`) — Karaoke, DLNA, a better Google sign-in, and 50 community changes
 
 ### Added

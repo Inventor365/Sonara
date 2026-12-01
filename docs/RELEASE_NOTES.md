@@ -1,4 +1,42 @@
-# Sonara `v2.1.7` (`versionCode = 56`)
+# Sonara `v2.1.8` (`versionCode = 57`)
+
+**Google sign-in works again, Replay says Sonara, and the desktop player shows the song you're hearing.**
+
+![Sonara 2.1.8: Play all on Home, Replay in Sonara, and proxy settings](https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.1.8/strip.jpg)
+
+## What's fixed in 2.1.8
+
+- **Signing in, adding an account and switching accounts work again.** In 2.1.7, tapping *Use this profile* did nothing for most accounts, so nobody could sign in, add a second account or switch. Update and sign in as usual: your saved accounts, library, stats and settings are all still there.
+- **Replay says Sonara.** The year story and the images and videos you save from it no longer say BitChord.
+- **Desktop:** the player no longer shows one song's banner while another one plays, and lyrics no longer go missing for a song after a hiccup in the connection.
+
+## What's new
+
+- **Play all** on Home's song shelves, and tapping a song there now plays the rest of the shelf after it.
+- **Custom lyrics:** add your own, import an `.lrc` file, or fix a provider's lyrics, per song, from the lyrics source sheet.
+- **Proxy:** send Sonara through an HTTP or SOCKS5 proxy (*Settings → Network → Proxy*), with per-source overrides for addons and modules.
+- **Resonance scrobbling** to your own server, beside Last.fm and ListenBrainz.
+- **Hide the player's drag handle** for a cleaner full-screen player.
+- **Android Auto:** the queue stays where you scrolled it while music plays.
+- **Wear OS:** play and pause show the right way round.
+- Under the hood, everything merged into BitChord since 2.1.7: downloads that resume after the app is closed, scrobbles that wait until the service takes them, updates checked against their published checksum, safer addons and modules, and many playback and audio fixes. Musixmatch and PaxSenix are no longer lyrics sources, as in BitChord.
+- On the web player: a sleep timer and a 7-band equalizer.
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.1.8/play-all.jpg" alt="Play all on Home's Recents shelf" width="100%" /><br/><sub>Play all</sub></td>
+    <td width="33%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.1.8/replay-sonara.jpg" alt="The Replay year story, now in Sonara" width="100%" /><br/><sub>Replay, in Sonara</sub></td>
+    <td width="33%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.1.8/proxy.jpg" alt="Proxy settings" width="100%" /><br/><sub>Proxy</sub></td>
+  </tr>
+</table>
+
+Thanks to everyone contributing to [kushagrasinghx/BitChord](https://github.com/kushagrasinghx/BitChord); each change keeps its author in Sonara's history.
+
+Installs over 2.1.7 and every earlier Sonara or BitChord PlusPC build in place: same app, same signature, same data.
+
+---
+
+## Sonara `v2.1.7` (`versionCode = 56`)
 
 **Karaoke, DLNA speakers, a better Google sign-in, and 50 improvements from the BitChord community.**
 
