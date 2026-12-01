@@ -97,6 +97,7 @@ object Backup {
                 PrefValue.of(value)?.let { key to it }
             }.toMap(),
             listening = buckets,
+            localPlaylists = com.music.bitchord.data.spotify.LocalPlaylistStore.exportRaw(),
         )
         (if (pretty) json else compactJson).encodeToStream(BackupFile.serializer(), file, out)
         out.flush()
@@ -139,6 +140,10 @@ object Backup {
         // overwritten by the line above — it just doesn't know yet.
         SearchHistory.reload()
         LocalHistoryRepository.reload()
+        file.localPlaylists?.let { raw ->
+            runCatching { com.music.bitchord.data.spotify.LocalPlaylistStore.importRaw(raw) }
+        }
+        com.music.bitchord.data.listentogether.ListenTogether.adoptRestoredNickname()
         Summary(
             months = file.listening.size,
             settings = file.settings.size,
@@ -173,6 +178,11 @@ object Backup {
         val exportedAt: String = "",
         val settings: Map<String, PrefValue> = emptyMap(),
         val listening: List<StoredBucket> = emptyList(),
+        /**
+         * Playlists kept in Sonara rather than in YouTube Music (a Spotify import, a saved
+         * queue), as stored. Playlists in the YouTube Music account come back with the account.
+         */
+        val localPlaylists: String? = null,
     )
 
     /** One preference, with the type it has to be restored as. */

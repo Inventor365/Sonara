@@ -1077,9 +1077,7 @@
 
 
 
-    <string name="auto_quick_picks">为你精选</string>
 
-    <string name="auto_recents">最近播放</string>
 
     <string name="auto_liked">我喜欢的歌曲</string>
 
@@ -1091,9 +1089,7 @@
 
     <string name="auto_empty_recents_subtitle">你播放的歌曲会显示在这里</string>
 
-    <string name="auto_empty_quick_picks_title">暂无推荐内容</string>
 
-    <string name="auto_empty_quick_picks_subtitle">请检查网络连接后重试</string>
 
     <string name="auto_empty_playlists_title">暂无可用播放列表</string>
 

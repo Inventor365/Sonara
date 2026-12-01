@@ -1104,9 +1104,7 @@
 
 
 
-    <string name="auto_quick_picks">Escolhas rápidas</string>
 
-    <string name="auto_recents">Recentes</string>
 
     <string name="auto_liked">Músicas curtidas</string>
 
@@ -1118,9 +1116,7 @@
 
     <string name="auto_empty_recents_subtitle">As músicas que você tocar aparecerão aqui</string>
 
-    <string name="auto_empty_quick_picks_title">Sem sugestões</string>
 
-    <string name="auto_empty_quick_picks_subtitle">Verifique sua conexão e tente novamente</string>
 
     <string name="auto_empty_playlists_title">Nenhuma playlist disponível</string>
 

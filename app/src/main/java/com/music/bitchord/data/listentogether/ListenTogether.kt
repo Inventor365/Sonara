@@ -698,6 +698,11 @@ object ListenTogether {
     fun init(context: Context) {
         appContext = context.applicationContext
         prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        // A name set before the copy existed is copied over once, so the next backup has it.
+        prefs.getString(KEY_NICKNAME, null)?.takeIf { it.isNotBlank() }?.let { name ->
+            settingsPrefs()?.takeIf { it.getString(KEY_PASS_NAME, null).isNullOrBlank() }
+                ?.edit()?.putString(KEY_PASS_NAME, name)?.apply()
+        }
         _nicknameState.value = nickname()
         val rawSaved = prefs.getString(KEY_SERVER, null)?.trim().orEmpty()
         val normalizedSaved = when (val res = parseAndNormalizeServerUrl(rawSaved)) {
@@ -804,7 +809,25 @@ object ListenTogether {
     /** Whether this device has an account it can jam as. */
     fun canJoin(): Boolean = identity() != null
 
-    fun nickname(): String = prefs.getString(KEY_NICKNAME, null).orEmpty()
+    fun nickname(): String = prefs.getString(KEY_NICKNAME, null)?.takeIf { it.isNotBlank() }
+        ?: settingsPrefs()?.getString(KEY_PASS_NAME, null).orEmpty()
+
+    /**
+     * The main settings file, where the name is mirrored. This file is left out of the phone's
+     * Google backup (it holds the party's secrets), so without the copy a reinstall lost the
+     * name on the Sonara Pass; the settings file comes back, and goes into an exported backup.
+     */
+    private fun settingsPrefs(): android.content.SharedPreferences? =
+        if (this::appContext.isInitialized) appContext.getSharedPreferences("bitchord_settings", Context.MODE_PRIVATE) else null
+
+    /** After a backup is imported: the Pass takes the name it carried. */
+    fun adoptRestoredNickname() {
+        val restored = settingsPrefs()?.getString(KEY_PASS_NAME, null)?.trim().orEmpty()
+        if (restored.isNotEmpty()) {
+            prefs.edit().putString(KEY_NICKNAME, restored).apply()
+            _nicknameState.value = restored
+        }
+    }
 
     private val _nicknameState = MutableStateFlow("")
 
@@ -814,6 +837,7 @@ object ListenTogether {
     fun setNickname(value: String) {
         val clean = value.trim().take(80)
         prefs.edit().putString(KEY_NICKNAME, clean).apply()
+        settingsPrefs()?.edit()?.putString(KEY_PASS_NAME, clean)?.apply()
         _nicknameState.value = clean
     }
 
@@ -1831,6 +1855,8 @@ object ListenTogether {
     private const val KEY_PSEUDONYM_SECRET = "pseudonym_secret"
     private const val SECRET_PREFS = "bitchord_party_secret"
     private const val KEY_NICKNAME = "party_nickname"
+    /** The Sonara Pass name's copy in the main settings file; see [settingsPrefs]. */
+    private const val KEY_PASS_NAME = "sonara_pass_name"
     private const val KEY_KICKED = "party_kicked_until"
 
     /** How long a removal keeps this device out of that party. */

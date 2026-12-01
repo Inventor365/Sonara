@@ -30,6 +30,17 @@ object LocalPlaylistStore {
         load()
     }
 
+    /** The saved playlists exactly as stored, for a backup file; null when there are none. */
+    fun exportRaw(): String? = if (this::prefs.isInitialized) prefs.getString(KEY_PLAYLISTS, null) else null
+
+    /** Replaces the saved playlists with a backup's [raw] copy and shows them at once. */
+    fun importRaw(raw: String) {
+        if (!this::prefs.isInitialized) return
+        org.json.JSONArray(raw) // refuse anything that isn't a playlist list before writing
+        prefs.edit().putString(KEY_PLAYLISTS, raw).commit()
+        load()
+    }
+
     private fun load() {
         if (!this::prefs.isInitialized) return
         val raw = prefs.getString(KEY_PLAYLISTS, null) ?: return
