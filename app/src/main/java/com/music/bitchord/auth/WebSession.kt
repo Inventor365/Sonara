@@ -176,3 +176,18 @@ object BrowserSession {
         "https://youtube.com",
     )
 }
+
+/**
+ * Whether a captured session belongs to the account the listener picked on the phone.
+ *
+ * Only an email address can be compared. YouTube Music's account menu often answers with the
+ * channel's @handle instead (see InnertubeParser.parseAccount), and a handle says nothing about
+ * which Google account it is: refusing on it refused every sign-in. So anything that isn't an
+ * address, or no pick at all, is accepted; only two different addresses are a mismatch.
+ */
+internal fun isSameChosenAccount(accountEmail: String, chosenEmail: String?): Boolean {
+    if (chosenEmail.isNullOrBlank()) return true
+    val looksLikeAddress = accountEmail.indexOf('@') > 0 && '.' in accountEmail.substringAfter('@')
+    if (!looksLikeAddress) return true
+    return accountEmail.trim().equals(chosenEmail.trim(), ignoreCase = true)
+}

@@ -3964,9 +3964,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
             // The listener picked an account on the phone; a session for any other one (a login
             // the browser was already holding) is not saved in its place.
-            val expected = session.expectedEmail
-            if (mode == WebSessionMode.SIGN_IN && !expected.isNullOrBlank() && account.email.isNotBlank() &&
-                !account.email.equals(expected, ignoreCase = true)
+            if (mode == WebSessionMode.SIGN_IN &&
+                !com.music.bitchord.auth.isSameChosenAccount(account.email, session.expectedEmail)
             ) {
                 Log.w("BitChord", "sign-in landed on another account than the one chosen; not saved")
                 restoreActiveSession(oldAccountId, oldProfileId)
