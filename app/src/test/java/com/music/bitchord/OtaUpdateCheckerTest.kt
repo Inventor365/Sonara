@@ -24,9 +24,9 @@ class OtaUpdateCheckerTest {
             fetchExternalText = { "Build date: 30/10/2026\n- Verified OTA" },
         )
         assertNotNull(phoneInfo)
-        assertEquals("2.1.8", phoneInfo!!.version)
-        assertEquals("https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-v2.1.8.apk", phoneInfo.apkUrl)
-        assertTrue(phoneInfo.notes.orEmpty().contains("Sonara v2.1.8"))
+        assertEquals("2.1.9", phoneInfo!!.version)
+        assertEquals("https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-v2.1.9.apk", phoneInfo.apkUrl)
+        assertTrue(phoneInfo.notes.orEmpty().contains("Sonara v2.1.9"))
         assertTrue(phoneInfo.notes.orEmpty().contains("Verified OTA"))
 
         val tvInfo = AppUpdateChecker.parseOtaPayload(
@@ -35,8 +35,8 @@ class OtaUpdateCheckerTest {
             supportedAbis = listOf("armeabi-v7a"),
         )
         assertNotNull(tvInfo)
-        assertEquals("2.1.8", tvInfo!!.version)
-        assertEquals("https://github.com/Inventor365/Sonara/releases/download/v2.1.8/SonaraTV-v2.1.8.apk", tvInfo.apkUrl)
+        assertEquals("2.1.9", tvInfo!!.version)
+        assertEquals("https://github.com/Inventor365/Sonara/releases/download/v2.1.9/SonaraTV-v2.1.9.apk", tvInfo.apkUrl)
     }
 
     @Test

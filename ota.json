@@ -1,47 +1,45 @@
 {
-  "version": "2.1.8",
-  "versionCode": 57,
-  "tvVersionCode": 57,
-  "releaseUrl": "https://github.com/Inventor365/Sonara/releases/tag/v2.1.8",
+  "version": "2.1.9",
+  "versionCode": 58,
+  "tvVersionCode": 58,
+  "releaseUrl": "https://github.com/Inventor365/Sonara/releases/tag/v2.1.9",
   "changelogUrl": "https://raw.githubusercontent.com/Inventor365/Bitchord-OTA/refs/heads/main/changelogs.txt",
   "changelog": [
-    "## Sonara v2.1.8",
-    "![Play all on Home, Replay in Sonara, and proxy settings](https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.1.8/strip.jpg)",
-    "- **Signing in works again**: Use this profile, adding an account and switching accounts. Your saved accounts and data are untouched.",
-    "- **Replay says Sonara** in the year story and in what you save from it.",
-    "- **Play all** on Home's song shelves; tapping a song plays the rest of the shelf.",
-    "- **Custom lyrics** per song, a **proxy** setting, **Resonance** scrobbling, and an option to hide the player's drag handle.",
-    "- Android Auto's queue stays where you scroll it; the watch shows play and pause the right way round.",
-    "- Everything new in BitChord: downloads that resume after the app is closed, verified updates, and many playback fixes."
+    "## Sonara v2.1.9",
+    "![Library with the Sonara Pass, Home in Winter, the player and word-synced lyrics](https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.1.9/strip.jpg)",
+    "- **Add account picks the account you chose**, even with several Google accounts on the phone.",
+    "- **Android Auto, rebuilt:** icon tabs with Lyrics, cover grids, Shuffle, Explore and Listen Together in the car.",
+    "- **Your Sonara Pass comes back after a reinstall**, with your stats, Replay, settings and last song.",
+    "- **Backups carry your Sonara playlists** too, and Google Drive backup is registered with Google."
   ],
-  "downloadUrl": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-v2.1.8.apk",
+  "downloadUrl": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-v2.1.9.apk",
   "downloads": {
     "android": {
-      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-v2.1.8.apk",
-      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-v2.1.8_arm64-v8a.apk",
-      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-v2.1.8_armeabi-v7a.apk",
-      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-v2.1.8_x86_64.apk"
+      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-v2.1.9.apk",
+      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-v2.1.9_arm64-v8a.apk",
+      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-v2.1.9_armeabi-v7a.apk",
+      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-v2.1.9_x86_64.apk"
     },
     "tv": {
-      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/SonaraTV-v2.1.8.apk",
-      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/SonaraTV-v2.1.8_arm64-v8a.apk",
-      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/SonaraTV-v2.1.8_armeabi-v7a.apk",
-      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/SonaraTV-v2.1.8_x86_64.apk"
+      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/SonaraTV-v2.1.9.apk",
+      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/SonaraTV-v2.1.9_arm64-v8a.apk",
+      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/SonaraTV-v2.1.9_armeabi-v7a.apk",
+      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/SonaraTV-v2.1.9_x86_64.apk"
     },
-    "wear": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/SonaraWear-v2.1.8.apk",
+    "wear": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/SonaraWear-v2.1.9.apk",
     "windows": {
-      "exe": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-2.1.8-windows-x64-setup.exe",
-      "msi": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-2.1.8-windows-x64.msi",
-      "portable": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-2.1.8-windows-x64-portable.zip"
+      "exe": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-2.1.9-windows-x64-setup.exe",
+      "msi": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-2.1.9-windows-x64.msi",
+      "portable": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-2.1.9-windows-x64-portable.zip"
     },
     "macos": {
-      "arm64": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-2.1.8-macos-x64.dmg",
-      "x64": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-2.1.8-macos-x64.dmg"
+      "arm64": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-2.1.9-macos-x64.dmg",
+      "x64": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-2.1.9-macos-x64.dmg"
     },
     "linux": {
-      "appimage": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-2.1.8-linux-x86_64.AppImage",
-      "deb": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-2.1.8-linux-amd64.deb",
-      "rpm": "https://github.com/Inventor365/Sonara/releases/download/v2.1.8/Sonara-2.1.8-linux-x86_64.rpm"
+      "appimage": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-2.1.9-linux-x86_64.AppImage",
+      "deb": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-2.1.9-linux-amd64.deb",
+      "rpm": "https://github.com/Inventor365/Sonara/releases/download/v2.1.9/Sonara-2.1.9-linux-x86_64.rpm"
     }
   }
 }
