@@ -13,6 +13,7 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import com.music.bitchord.ui.components.explicitGatedClick
 import com.music.bitchord.ui.components.isExplicitBlocked
@@ -58,6 +59,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -80,6 +82,7 @@ import com.music.bitchord.data.model.TopPickMood
 import com.music.bitchord.data.model.UiState
 import java.util.Locale
 import com.music.bitchord.data.model.artworkAt
+import com.music.bitchord.playback.canPlayAll
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.RowMoreButton
@@ -174,6 +177,8 @@ fun HomeScreen(
     artworkMotion: Boolean = true,
     /** The Replay year story's button beside the wordmark, or null for none. See [ReplayYearButton]. */
     replayYear: ReplayYearBadge? = null,
+    /** Plays a song shelf as a queue, starting at the tapped track or at the first track when null. */
+    onPlayShelf: ((HomeShelf, ShelfItem?) -> Unit)? = null,
 ) {
     // Top Picks' pictures and motion wait for the feed — see LocalArtworkImages.
     val feedReady = state !is UiState.Loading
@@ -262,6 +267,7 @@ fun HomeScreen(
                         onMoodsShowAll = onMoodsShowAll,
                         onShelfShowAll = onShelfShowAll,
                         onItemClick = onItemClick,
+                        onPlayShelf = onPlayShelf,
                         onItemLongPress = onItemLongPress,
                         currentSong = currentSong,
                         isPlaying = isPlaying,
@@ -299,6 +305,7 @@ fun HomeScreen(
 private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
     shelves: List<HomeShelf>,
     onItemClick: (ShelfItem, String) -> Unit,
+    onPlayShelf: ((HomeShelf, ShelfItem?) -> Unit)?,
     onItemLongPress: ((ShelfItem) -> Unit)?,
     currentSong: Song?,
     isPlaying: Boolean,
@@ -314,7 +321,18 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
             item(key = "find-your-mood") { FindYourMoodShelf(onMoodClick, onMoodsShowAll) }
         }
         item(key = shelf.title + index) {
-            val openItem: (ShelfItem) -> Unit = { item -> onItemClick(item, shelf.title) }
+            val openItem: (ShelfItem) -> Unit = { item ->
+                if (item.videoId != null && onPlayShelf != null) {
+                    onPlayShelf(shelf, item)
+                } else {
+                    onItemClick(item, shelf.title)
+                }
+            }
+            val onPlayAll: (() -> Unit)? = if (onPlayShelf != null && shelf.canPlayAll()) {
+                { onPlayShelf(shelf, null) }
+            } else {
+                null
+            }
             // Listen again and Quick picks are lists on the web player, as
             // Recents is here: one pager for all three.
             if (shelf.layout == ShelfLayout.LIST ||
@@ -323,6 +341,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
                 RecentShelf(
                     shelf = shelf,
                     onItemClick = openItem,
+                    onPlayAll = onPlayAll,
                     onItemLongPress = onItemLongPress,
                     currentSong = currentSong,
                     isPlaying = isPlaying,
@@ -331,6 +350,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
                 Shelf(
                     shelf = shelf,
                     onItemClick = openItem,
+                    onPlayAll = onPlayAll,
                     onItemLongPress = onItemLongPress,
                     currentSong = currentSong,
                     isPlaying = isPlaying,
@@ -350,12 +370,17 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
 private fun RecentShelf(
     shelf: HomeShelf,
     onItemClick: (ShelfItem) -> Unit,
+    onPlayAll: (() -> Unit)? = null,
     onItemLongPress: ((ShelfItem) -> Unit)?,
     currentSong: Song?,
     isPlaying: Boolean,
 ) {
     Column(Modifier.padding(bottom = 26.dp)) {
-        RecentSectionHeader(title = localizeShelfTitle(shelf.title), subtitle = localizeShelfSubtitle(shelf.subtitle))
+        RecentSectionHeader(
+            title = localizeShelfTitle(shelf.title),
+            subtitle = localizeShelfSubtitle(shelf.subtitle),
+            onPlayAll = onPlayAll,
+        )
         val isCurrentItem = shelf.items.playingItemMatcher(currentSong)
         BoxWithConstraints {
             val columnWidth = trackColumnWidth(maxWidth)
@@ -382,27 +407,38 @@ private fun RecentShelf(
 }
 
 @Composable
-private fun RecentSectionHeader(title: String, subtitle: String) {
-    Column(
+private fun RecentSectionHeader(
+    title: String,
+    subtitle: String,
+    onPlayAll: (() -> Unit)? = null,
+) {
+    Row(
         modifier = Modifier
             .padding(horizontal = PAGE_GUTTER, vertical = 10.dp)
             .fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onBackground,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-        if (subtitle.isNotBlank()) {
+        Column(Modifier.weight(1f)) {
             Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+            if (subtitle.isNotBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        if (onPlayAll != null) {
+            Spacer(Modifier.width(12.dp))
+            PlayAllPill(onClick = onPlayAll)
         }
     }
 }
@@ -625,7 +661,12 @@ private const val LOGO_ASPECT = 730f / 484f
  * Home and Explore never pass it, so their heading is unchanged.
  */
 @Composable
-internal fun SectionHeader(title: String, subtitle: String = "", onShowAll: (() -> Unit)? = null) {
+internal fun SectionHeader(
+    title: String,
+    subtitle: String = "",
+    onShowAll: (() -> Unit)? = null,
+    onPlayAll: (() -> Unit)? = null,
+) {
     val displayTitle = localizeShelfTitle(title)
     val displaySubtitle = localizeShelfSubtitle(subtitle)
     Row(
@@ -678,7 +719,40 @@ internal fun SectionHeader(title: String, subtitle: String = "", onShowAll: (() 
                     modifier = Modifier.size(18.dp),
                 )
             }
+        } else if (onPlayAll != null) {
+            Spacer(Modifier.width(12.dp))
+            PlayAllPill(onClick = onPlayAll)
         }
+    }
+}
+
+@Composable
+private fun PlayAllPill(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        Icon(
+            imageVector = BitChordIcons.Play,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(11.dp),
+        )
+        Text(
+            text = stringResource(Res.string.play_all),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+        )
     }
 }
 @Composable
@@ -869,9 +943,10 @@ internal fun Shelf(
     isPlaying: Boolean = false,
     /** Show all, beside the title, for a row with a page of its own. */
     onShowAll: (() -> Unit)? = null,
+    onPlayAll: (() -> Unit)? = null,
 ) {
     Column(Modifier.padding(bottom = 26.dp)) {
-        SectionHeader(shelf.title, shelf.subtitle, onShowAll = onShowAll)
+        SectionHeader(shelf.title, shelf.subtitle, onShowAll = onShowAll, onPlayAll = onPlayAll)
         val isCurrentItem = shelf.items.playingItemMatcher(currentSong)
         ShelfRow(
             contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
