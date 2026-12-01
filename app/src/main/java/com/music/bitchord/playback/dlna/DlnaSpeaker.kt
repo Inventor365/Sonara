@@ -553,7 +553,7 @@ internal class DlnaSpeaker(
             append("<DIDL-Lite xmlns=\"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/\" ")
             append("xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\">")
             append("<item id=\"${e(item.mediaId)}\" parentID=\"0\" restricted=\"1\">")
-            append("<dc:title>${e(meta.title?.toString() ?: "BitChord")}</dc:title>")
+            append("<dc:title>${e(meta.title?.toString() ?: "Sonara")}</dc:title>")
             meta.artist?.toString()?.let { append("<upnp:artist>${e(it)}</upnp:artist><dc:creator>${e(it)}</dc:creator>") }
             meta.albumTitle?.toString()?.let { append("<upnp:album>${e(it)}</upnp:album>") }
             meta.artworkUri?.takeIf { it.scheme == "http" || it.scheme == "https" }
