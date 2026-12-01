@@ -65,6 +65,14 @@ class QueueOrderTimelineTest {
         assertEquals(0, ordered.getNextWindowIndex(2, Player.REPEAT_MODE_ALL, true))
     }
 
+    @Test
+    fun `controllers see each window's metadata as the session shows it`() {
+        val shown = QueueOrderTimeline(ShuffledTimeline(), artwork = { it.buildUpon().setTitle("shown").build() })
+        val window = shown.getWindow(1, Timeline.Window())
+        assertEquals("w1", window.mediaItem.mediaId)
+        assertEquals("shown", window.mediaItem.mediaMetadata.title)
+    }
+
     /** Three tracks; [prepared] holds those whose streams ExoPlayer has loaded (real duration). */
     private class LoadingTimeline(
         private val prepared: Set<Int>,

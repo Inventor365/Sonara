@@ -39,6 +39,8 @@ import com.google.common.util.concurrent.ListenableFuture
 internal class StableSessionPlayer(
     initial: Player,
     looper: Looper = Looper.getMainLooper(),
+    /** What controllers are shown of each item's metadata; the delegate keeps its own. */
+    private val artwork: (MediaMetadata) -> MediaMetadata = { it },
     /** What controllers are shown of the delegate's playback speed; see PlaybackService. */
     private val shownParameters: (PlaybackParameters) -> PlaybackParameters = { it },
     /**
@@ -52,6 +54,9 @@ internal class StableSessionPlayer(
 ) : SimpleBasePlayer(looper) {
 
     @Volatile private var delegate: Player = initial
+
+    /** The player this facade currently forwards to (the active deck's session wrapper). */
+    val current: Player get() = delegate
 
     companion object {
         /**
@@ -148,9 +153,9 @@ internal class StableSessionPlayer(
             .setDeviceVolume(p.deviceVolume)
             .setIsDeviceMuted(p.isDeviceMuted)
             .setPlaylist(
-                if (timeline.isEmpty) timeline else QueueOrderTimeline(timeline, p.currentMediaItemIndex),
+                if (timeline.isEmpty) timeline else QueueOrderTimeline(timeline, artwork, p.currentMediaItemIndex),
                 p.currentTracks,
-                p.mediaMetadata,
+                artwork(p.mediaMetadata),
             )
             .setPlaylistMetadata(p.playlistMetadata)
             .setCurrentMediaItemIndex(p.currentMediaItemIndex)
@@ -355,6 +360,7 @@ internal class StableSessionPlayer(
 @OptIn(UnstableApi::class)
 internal class QueueOrderTimeline(
     timeline: Timeline,
+    private val artwork: (MediaMetadata) -> MediaMetadata = { it },
     /**
      * The playing track. Every track after it, and any still loading, is shown as one
      * fixed placeholder, whatever ExoPlayer has loaded of it. Loading a track changes its
@@ -371,6 +377,8 @@ internal class QueueOrderTimeline(
 
     override fun getWindow(windowIndex: Int, window: Window, defaultPositionProjectionUs: Long): Window {
         timeline.getWindow(windowIndex, window, defaultPositionProjectionUs)
+        val shown = artwork(window.mediaItem.mediaMetadata)
+        if (shown !== window.mediaItem.mediaMetadata) window.mediaItem = window.mediaItem.buildUpon().setMediaMetadata(shown).build()
         if (hidden(windowIndex, window.isPlaceholder)) {
             window.durationUs = C.TIME_UNSET
             window.defaultPositionUs = 0L
