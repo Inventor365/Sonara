@@ -86,6 +86,11 @@
         </intent>
     </queries>
 
+    <!-- Android Auto's car-connection provider: whether the phone is in a car. See PlaybackService.inCar. -->
+    <queries>
+        <provider android:authorities="androidx.car.app.connection" />
+    </queries>
+
     <application
         android:name=".BitChordApplication"
         android:allowBackup="true"
