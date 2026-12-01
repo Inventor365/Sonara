@@ -11,28 +11,23 @@ interface LyricsSettings {
   disabled: LyricsSourceId[];
   /** Keep looking past a line-timed answer for a word-timed one (LyricsRepository.prioritizeSyllableSync). */
   preferSyllables: boolean;
-  /** PaxSenix's Spotify and Musixmatch routes need the user's own key. */
-  paxsenixKey: string;
   showTranslation: boolean;
   showRomanization: boolean;
   setEnabled: (id: LyricsSourceId, on: boolean) => void;
   move: (id: LyricsSourceId, by: -1 | 1) => void;
   setPreferSyllables: (on: boolean) => void;
-  setPaxsenixKey: (key: string) => void;
   setShowTranslation: (on: boolean) => void;
   setShowRomanization: (on: boolean) => void;
   reset: () => void;
 }
 
 const KEY = 'bitchord:lyrics';
-type Saved = Pick<LyricsSettings, 'order' | 'disabled' | 'preferSyllables' | 'paxsenixKey' | 'showTranslation' | 'showRomanization'>;
+type Saved = Pick<LyricsSettings, 'order' | 'disabled' | 'preferSyllables' | 'showTranslation' | 'showRomanization'>;
 
 const DEFAULTS: Saved = {
   order: LYRICS_SOURCES.map((s) => s.id),
-  // The keyed routes do nothing without a key; off until one is entered.
-  disabled: ['paxsenix-spotify', 'paxsenix-musixmatch'],
+  disabled: [],
   preferSyllables: false,
-  paxsenixKey: '',
   showTranslation: false,
   showRomanization: false,
 };
@@ -49,8 +44,8 @@ function load(): Saved {
 export const useLyricsSettings = create<LyricsSettings>()((set, get) => {
   const save = (change: Partial<Saved>) => {
     set(change);
-    const { order, disabled, preferSyllables, paxsenixKey, showTranslation, showRomanization } = get();
-    localStorage.setItem(KEY, JSON.stringify({ order, disabled, preferSyllables, paxsenixKey, showTranslation, showRomanization }));
+    const { order, disabled, preferSyllables, showTranslation, showRomanization } = get();
+    localStorage.setItem(KEY, JSON.stringify({ order, disabled, preferSyllables, showTranslation, showRomanization }));
   };
   return {
     ...load(),
@@ -64,7 +59,6 @@ export const useLyricsSettings = create<LyricsSettings>()((set, get) => {
       save({ order });
     },
     setPreferSyllables: (preferSyllables) => save({ preferSyllables }),
-    setPaxsenixKey: (paxsenixKey) => save({ paxsenixKey: paxsenixKey.trim() }),
     setShowTranslation: (showTranslation) => save({ showTranslation }),
     setShowRomanization: (showRomanization) => save({ showRomanization }),
     reset: () => save(DEFAULTS),

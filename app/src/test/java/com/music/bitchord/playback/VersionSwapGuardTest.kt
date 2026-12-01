@@ -35,4 +35,14 @@ class VersionSwapGuardTest {
         assertFalse(optimisticVersionApplies(playingId = null, optimisticId = "keaneAudio", optimisticFor = "keaneVideo"))
         assertFalse(optimisticVersionApplies(playingId = "rasputin", optimisticId = "keaneAudio", optimisticFor = null))
     }
+
+    @Test
+    fun `local playback may swap a version`() {
+        assertFalse(shouldDeferVersionSwap(remoteSpeakerActive = false))
+    }
+
+    @Test
+    fun `a Cast or watch speaker keeps its current cut`() {
+        assertTrue(shouldDeferVersionSwap(remoteSpeakerActive = true))
+    }
 }

@@ -97,10 +97,17 @@ class DspChain(
         spatial.process(block)
         equalizer.process(block)
         transition.process(block)
-        // The vocal, equaliser and spatial widener stages leave their overs in
-        // place for the stages after them to see; the loudness stage's limiter
-        // is what catches whatever survives.
-        loudness.holdLimiter = vocal.isShaping || equalizer.isShaping || spatial.enabled
+        // The vocal and equaliser stages leave their overs in place for the
+        // stages after them to see; the loudness stage's limiter is what
+        // catches whatever survives. Spatial width, transition filtering and
+        // echo can all push the mix past full scale; keep the end-of-chain
+        // limiter engaged for them too.
+        loudness.holdLimiter = vocal.isShaping || dspNeedsLimiter(
+            equalizerShaping = equalizer.isShaping,
+            spatialEnabled = spatial.enabled,
+            transitionFiltering = transition.isFiltering,
+            echoEngaged = transition.isEchoing,
+        )
         loudness.process(block)
     }
 
@@ -126,3 +133,11 @@ class DspChain(
         private const val TAG = "DspChain"
     }
 }
+
+/** Whether any stage can lift the mix past full scale and needs the limiter. */
+internal fun dspNeedsLimiter(
+    equalizerShaping: Boolean,
+    spatialEnabled: Boolean,
+    transitionFiltering: Boolean,
+    echoEngaged: Boolean,
+): Boolean = equalizerShaping || spatialEnabled || transitionFiltering || echoEngaged

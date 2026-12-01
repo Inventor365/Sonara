@@ -20,6 +20,7 @@ import okhttp3.Request
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.security.MessageDigest
 
 /**
  * BitChord ships as a sideloaded APK off GitHub Releases rather than through
@@ -38,8 +39,18 @@ object AppUpdateChecker {
         val version: String,
         val releaseUrl: String,
         val apkUrl: String?,
+        /** SHA-256 GitHub published for the asset, without the `sha256:` prefix. */
+        val apkSha256: String? = null,
+        val apkSize: Long? = null,
         /** The release's own Markdown body, shown as this update's "what's new". */
         val notes: String?,
+    )
+
+    internal data class UpdateAsset(
+        val name: String,
+        val url: String,
+        val sha256: String?,
+        val size: Long?,
     )
 
     private const val CACHE_SUBDIR = "updates"
@@ -129,7 +140,7 @@ object AppUpdateChecker {
             ?: payload.string("url")
             ?: DEFAULT_RELEASE_PAGE
 
-        val apkUrl = resolveApkUrl(payload, isTv, supportedAbis)
+        val apk = resolveApk(payload, isTv, supportedAbis)
 
         val inlineNotes = extractChangelogText(payload)
         val externalNotes = payload.string("changelogUrl")?.takeIf { it.startsWith("http") }?.let(fetchExternalText)
@@ -144,7 +155,9 @@ object AppUpdateChecker {
         return UpdateInfo(
             version = version,
             releaseUrl = normalizeRepoUrl(releaseUrl),
-            apkUrl = apkUrl?.let(::normalizeRepoUrl),
+            apkUrl = apk?.url?.let(::normalizeRepoUrl),
+            apkSha256 = apk?.sha256,
+            apkSize = apk?.size,
             notes = notes,
         )
     }
@@ -173,7 +186,19 @@ object AppUpdateChecker {
         return null
     }
 
-    private fun resolveApkUrl(
+    /** The manifest's own link for this device, or else the release asset with its published digest. */
+    private fun resolveApk(
+        obj: JsonObject,
+        isTv: Boolean,
+        supportedAbis: List<String>,
+    ): UpdateAsset? {
+        resolveManifestApkUrl(obj, isTv, supportedAbis)?.let { return UpdateAsset(name = "", url = it, sha256 = null, size = null) }
+        return selectUpdateApk(obj, supportedAbis, if (isTv) "SonaraTV-" else "Sonara-")
+            // A release from before the rename.
+            ?: selectUpdateApk(obj, supportedAbis, if (isTv) "BitChordTV-" else "BitChord-")
+    }
+
+    private fun resolveManifestApkUrl(
         obj: JsonObject,
         isTv: Boolean,
         supportedAbis: List<String>,
@@ -204,9 +229,7 @@ object AppUpdateChecker {
             ?.takeIf { !isTv || it.contains("TV", ignoreCase = true) }
             ?.let { return it }
 
-        return apkAssetUrl(obj, if (isTv) "SonaraTV-" else "Sonara-", supportedAbis)
-            // A release from before the rename.
-            ?: apkAssetUrl(obj, if (isTv) "BitChordTV-" else "BitChord-", supportedAbis)
+        return null
     }
 
     private fun JsonObject.string(key: String): String? =
@@ -236,26 +259,53 @@ object AppUpdateChecker {
      * with neither leaves [UpdateInfo.apkUrl] null and the UI falls back to
      * the releases page.
      */
-    private fun apkAssetUrl(
+    internal fun selectUpdateApk(
         release: JsonObject,
-        prefix: String = BuildConfig.UPDATE_APK_PREFIX,
-        supportedAbis: List<String> = runCatching { Build.SUPPORTED_ABIS?.toList() }.getOrNull().orEmpty(),
-    ): String? = runCatching {
-        val apks = release["assets"]?.jsonArray
-            ?.mapNotNull { it as? JsonObject }
-            ?.mapNotNull { asset ->
-                val name = asset["name"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
-                val url = asset["browser_download_url"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
-                val ours = name.startsWith(prefix, ignoreCase = true) &&
-                    name.endsWith(".apk", ignoreCase = true) &&
-                    asset["state"]?.jsonPrimitive?.contentOrNull == "uploaded"
-                if (ours) name.removeSuffix(".apk").removeSuffix(".APK") to url else null
+        supportedAbis: List<String>,
+        prefix: String,
+    ): UpdateAsset? {
+        val apks = runCatching {
+            release["assets"]?.jsonArray
+                ?.mapNotNull { it as? JsonObject }
+                ?.mapNotNull { asset ->
+                    val name = asset["name"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+                    val url = asset["browser_download_url"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+                    val ours = name.startsWith(prefix, ignoreCase = true) &&
+                        name.endsWith(".apk", ignoreCase = true) &&
+                        asset["state"]?.jsonPrimitive?.contentOrNull == "uploaded"
+                    if (!ours) return@mapNotNull null
+                    val digest = asset["digest"]?.jsonPrimitive?.contentOrNull
+                        ?.removePrefix("sha256:")
+                        ?.takeIf { it.length == 64 }
+                    val size = asset["size"]?.jsonPrimitive?.contentOrNull?.toLongOrNull()
+                    UpdateAsset(name, url, digest, size)
+                }
+        }.getOrNull().orEmpty()
+        supportedAbis.forEach { abi ->
+            apks.firstOrNull { it.name.substringBeforeLast('.').endsWith("_$abi", ignoreCase = true) }
+                ?.let { return it }
+        }
+        return apks.firstOrNull { asset ->
+            asset.name.substringBeforeLast('.').drop(prefix.length).none { it == '_' }
+        }
+    }
+
+    /** Whether a finished download is the file the release published; unknown digests and sizes pass. */
+    private fun matchesPublished(file: File, info: UpdateInfo): Boolean {
+        info.apkSize?.let { if (file.length() != it) return false }
+        val expected = info.apkSha256 ?: return true
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val read = input.read(buffer)
+                if (read == -1) break
+                digest.update(buffer, 0, read)
             }
-            .orEmpty()
-        supportedAbis.firstNotNullOfOrNull { abi ->
-            apks.firstOrNull { (name, _) -> name.endsWith("_$abi", ignoreCase = true) }?.second
-        } ?: apks.firstOrNull { (name, _) -> '_' !in name }?.second
-    }.getOrNull()
+        }
+        val actual = digest.digest().joinToString("") { "%02x".format(java.util.Locale.ROOT, it) }
+        return actual.equals(expected, ignoreCase = true)
+    }
 
     /**
      * Streams the current update's APK into the app cache, reporting progress
@@ -277,7 +327,7 @@ object AppUpdateChecker {
             dir.listFiles()?.forEach { file ->
                 if (file != target && file != partial) file.delete()
             }
-            if (target.exists() && target.length() > 0L) {
+            if (target.exists() && target.length() > 0L && matchesPublished(target, info)) {
                 _download.value = DownloadState.Ready(target)
                 return@withContext
             }
@@ -347,6 +397,10 @@ object AppUpdateChecker {
                 }
             }
 
+            if (!matchesPublished(partial, info)) {
+                partial.delete()
+                error("The download did not match the published update; try again")
+            }
             target.delete()
             check(partial.renameTo(target)) { "Could not finalize downloaded update" }
             _download.value = DownloadState.Ready(target)
@@ -391,6 +445,20 @@ object AppUpdateChecker {
             }.isSuccess
             if (opened) return
         }
+        // Digest and size are checked before this point; also refuse an APK
+        // that is a different package, which would otherwise hand the user a
+        // silent failed install after a 100 MB download.
+        //
+        // Reported through the download state, never thrown: both the phone
+        // and TV dialogs call this straight from a click handler, so an
+        // exception here would crash the app (e.g. a dev build offered the
+        // release package).
+        val archive = runCatching { context.packageManager.getPackageArchiveInfo(file.absolutePath, 0) }.getOrNull()
+        if (!isExpectedPackage(archive?.packageName, context.packageName)) {
+            file.delete()
+            _download.value = DownloadState.Failed("Downloaded APK is not ${context.packageName}")
+            return
+        }
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         context.startActivity(
             Intent(Intent.ACTION_INSTALL_PACKAGE)
@@ -403,6 +471,10 @@ object AppUpdateChecker {
                 ),
         )
     }
+
+    /** Whether a downloaded APK's package is the one installed; an unreadable archive is not. */
+    internal fun isExpectedPackage(archivePackage: String?, ownPackage: String): Boolean =
+        archivePackage != null && archivePackage == ownPackage
 
     /** A version split into its numeric dotted parts and whether it carries a "-suffix" (e.g. "-beta2"). */
     private data class ParsedVersion(val parts: List<Int>, val isPreRelease: Boolean)
