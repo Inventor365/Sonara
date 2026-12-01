@@ -1,4 +1,33 @@
-# Sonara `v2.1.8` (`versionCode = 57`)
+# Sonara `v2.1.9` (`versionCode = 58`)
+
+**Adding a second Google account picks the right one, Android Auto is rebuilt, and your Pass comes back after a reinstall.**
+
+![Sonara 2.1.9: Library with the Sonara Pass, Home in Winter, the player and word-synced lyrics](https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.1.9/strip.jpg)
+
+## What's new in 2.1.9
+
+- **Add account picks the account you chose.** With two Google accounts on the phone, *Add account* signed in as the first one every time. Sonara now checks with Google which account the page is signed in as, switches to the one you picked, or asks Google to add it. It never takes another account's session.
+- **Android Auto, rebuilt.** Icon tabs (Quick picks, Recents, Lyrics, Library), cover grids, Shuffle on any list, Explore's moods and genres, and Listen Together from the car with the invite QR on screen. The queue stays where you scroll it, and the "For you" card on the dashboard works after a restart. Thanks to @ciaranwhiteside.
+- **Your Sonara Pass comes back after a reinstall,** along with your listening stats, Replay, settings, history and the last song, from the phone's Google backup.
+- **Backups carry your Sonara playlists** too (Settings → Backup and Restore → Export data).
+- **Google Drive backup** is now registered with Google and opens Google's own account sheet. It's open to everyone once Google finishes reviewing Sonara.
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/site/library.jpg" alt="Library with the Sonara Pass" width="100%" /><br/><sub>Your Pass, kept</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/site/home-winter.jpg" alt="Home in the Winter theme" width="100%" /><br/><sub>Home in Winter</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/site/player.jpg" alt="The player" width="100%" /><br/><sub>Now Playing</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/site/lyrics.jpg" alt="Word-synced lyrics" width="100%" /><br/><sub>Word-synced lyrics</sub></td>
+  </tr>
+</table>
+
+See every screen in every theme at **[inventor365.github.io/Sonara](https://inventor365.github.io/Sonara/)**.
+
+Installs over 2.1.8 and every earlier Sonara or BitChord PlusPC build in place: same app, same signature, same data.
+
+---
+
+## Sonara `v2.1.8` (`versionCode = 57`)
 
 **Google sign-in works again, Replay says Sonara, and the desktop player shows the song you're hearing.**
 

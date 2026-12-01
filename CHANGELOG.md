@@ -8,6 +8,23 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 
 ---
 
+## [2.1.9] — 2026-12-02 (`versionCode = 58`) — Add account picks the right one, an Android Auto overhaul, and your data after a reinstall
+
+### Fixed
+- **Add account with several Google accounts in the in-app browser.** YouTube Music opened as the browser's first account whichever was picked, and its session was taken at once, so "Add account" re-added the first one. Before taking a session, Google's `ListAccounts` now says which session the picked address is; the page is moved onto it (`authuser`), or to Google's `AddSession` sign-in when the browser isn't signed in to it yet. Another account's session is never taken (`ListAccountsTest`).
+- Translations of strings the Android Auto overhaul removed are dropped (lint `ExtraTranslation`).
+
+### Added
+- **Android Auto overhaul** (kushagrasinghx/BitChord#2050 by @ciaranwhiteside): icon tabs, cover grids with sharp covers, Shuffle on any list, Explore with moods and genres, Listen Together from the car (invite QR, who's listening), real Now Playing buttons, clear messages for signed-out, offline and empty states, and the dashboard's "For you" card working after a restart. Sonara keeps its synced **Lyrics** tab: the car's tabs are Quick picks, Recents, Lyrics and Library, with Liked songs, Playlists, Albums, Artists, Explore, Downloads and Local music in Library. Recents falls back to the device's own history.
+- **The Sonara Pass name comes back after a reinstall.** It lived only in the Listen Together preferences, which the phone's Google backup leaves out (they hold party secrets); it is now mirrored into the main settings, which the Google backup and an exported backup both carry. Checked with `bmgr backupnow`, uninstall and reinstall: listening stats, Replay, settings, history, the Pass name and the last song came back.
+- **Exported backups carry Sonara's own playlists** (Spotify imports, saved queues) beside settings and listening.
+- **Google Drive backup** is registered with Google (OAuth client for `com.music.bitchord`); it works for the project's test users now and for everyone once Google's review completes.
+
+### Site and docs
+- New home page at inventor365.github.io/Sonara in Sonara's own looks (Sonara, Vice, Doom, Winter, Space, Daylight), fresh screenshots, a privacy policy and terms of service; a new README banner and screenshots.
+
+---
+
 ## [2.1.8] — 2026-12-01 (`versionCode = 57`) — Sign-in works again, Replay says Sonara, the desktop player follows the song you hear
 
 ### Fixed

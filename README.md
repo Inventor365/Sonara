@@ -2,7 +2,7 @@
 
 <br/>
 
-<img src="Logo.png" alt="Sonara" width="180" />
+<img src="docs/assets/banner.jpg" alt="Sonara on phones: Home in Vice, word-synced lyrics, Home, Now Playing and Home in Winter" width="100%" />
 
 # Sonara
 
@@ -36,26 +36,25 @@
 
 <table>
   <tr>
-    <td width="16%" align="center"><img src="docs/screenshots/app/home-sonara.jpg" alt="Home in the Sonara theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-sonara.png" alt="Sonara app icon" width="56" /><br/><sub><b>Sonara</b><br/>the original</sub></td>
-    <td width="16%" align="center"><img src="docs/screenshots/app/home-vice.jpg" alt="Home in the Vice theme: a synthwave sunset and palms behind the page" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-vice.png" alt="Vice app icon" width="56" /><br/><sub><b>Vice</b><br/>neon dusk</sub></td>
-    <td width="16%" align="center"><img src="docs/screenshots/app/home-doom.jpg" alt="Home in the Doom theme: forged steel, an engraved dial and an emerald glow" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-doom.png" alt="Doom app icon" width="56" /><br/><sub><b>Doom</b><br/>cold steel</sub></td>
-    <td width="16%" align="center"><img src="docs/screenshots/app/home-winter-night.jpg" alt="Home in the Winter theme at night: a live aurora over glaciers" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-winter-night.png" alt="Winter night app icon" width="56" /><br/><sub><b>Winter</b><br/>polar night, live aurora</sub></td>
-    <td width="16%" align="center"><img src="docs/screenshots/app/home-winter-day.jpg" alt="Home in the Winter theme by day: an arctic sky over glaciers" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-winter-day.png" alt="Winter day app icon" width="56" /><br/><sub><b>Winter</b><br/>arctic day</sub></td>
-    <td width="16%" align="center"><img src="docs/screenshots/app/home-space.jpg" alt="Home in the Space theme: a ray-traced black hole with its lensed accretion disk" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-space.png" alt="Space app icon" width="56" /><br/><sub><b>Space</b><br/>a ray-traced black hole</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/site/home-sonara.jpg" alt="Home in the Sonara theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-sonara.png" alt="Sonara app icon" width="56" /><br/><sub><b>Sonara</b><br/>the original</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/site/home-vice.jpg" alt="Home in the Vice theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-vice.png" alt="Vice app icon" width="56" /><br/><sub><b>Vice</b><br/>neon dusk</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/site/home-doom.jpg" alt="Home in the Doom theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-doom.png" alt="Doom app icon" width="56" /><br/><sub><b>Doom</b><br/>cold steel</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/site/home-winter.jpg" alt="Home in the Winter theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-winter-night.png" alt="Winter app icon" width="56" /><br/><sub><b>Winter</b><br/>a live aurora</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/site/home-space.jpg" alt="Home in the Space theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-space.png" alt="Space app icon" width="56" /><br/><sub><b>Space</b><br/>a ray-traced black hole</sub></td>
   </tr>
 </table>
 
-<sub>Real screenshots from a Poco F3. Every theme is a full look: its own sky, type, colours, glass and app icon, which switches the moment you pick the theme.</sub>
+<sub>Real screenshots from a Redmi Note 11 Pro+. Every theme is a full look: its own sky, type, colours, glass and app icon, which switches the moment you pick the theme.</sub>
 
 <br/><br/>
 
 <table>
   <tr>
-    <td width="20%" align="center"><img src="docs/screenshots/app/explore-space.jpg" alt="Explore in the Space theme, under a nebula field" width="100%" /><br/><sub><b>Explore</b><br/>featured card, moods and genres</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/app/library-space.jpg" alt="Library in the Space theme: a spiral galaxy rising over a planet, the Sonara Pass and listening time" width="100%" /><br/><sub><b>Library</b><br/>your Sonara Pass and listening time</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/app/search-space.jpg" alt="Search in the Space theme over the Hubble Ultra Deep Field" width="100%" /><br/><sub><b>Search</b><br/>recent searches and categories</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/app/player-space.jpg" alt="Now Playing in the Space theme: the cover floating in front of a black hole" width="100%" /><br/><sub><b>Now Playing</b><br/>with the optional black hole behind the cover</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/app/settings-space.jpg" alt="Space effects settings: switches and sliders for every effect" width="100%" /><br/><sub><b>Space effects</b><br/>every effect a live switch</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/site/player.jpg" alt="Now Playing" width="100%" /><br/><sub><b>Now Playing</b><br/>the cover edge to edge</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/site/lyrics.jpg" alt="Lyrics" width="100%" /><br/><sub><b>Lyrics</b><br/>lit word by word</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/site/queue.jpg" alt="Queue" width="100%" /><br/><sub><b>Queue</b><br/>AutoPlay picks what's next</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/site/explore.jpg" alt="Explore" width="100%" /><br/><sub><b>Explore</b><br/>50 moods and genres</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/site/library.jpg" alt="Library" width="100%" /><br/><sub><b>Library</b><br/>your Sonara Pass and listening time</sub></td>
   </tr>
 </table>
 
@@ -63,25 +62,16 @@
 
 <table>
   <tr>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.5/queue.jpg" alt="The new queue: Save as playlist, Select, AutoPlay and drag handles" width="100%" /><br/><sub><b>The new queue</b><br/>swipe, select, save, undo</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.5/library-links.jpg" alt="Library with Downloads, Liked songs, Local Music, Listen together and Import Spotify" width="100%" /><br/><sub><b>Library</b><br/>Liked songs and Import Spotify, one tap away</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.5/player-plain.jpg" alt="Now Playing under Space with the cover edge to edge and no black hole" width="100%" /><br/><sub><b>Now Playing</b><br/>the clean player, in every theme</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.5/settings-player-hole.jpg" alt="The Black hole behind the player switch in Space effects" width="100%" /><br/><sub><b>Your call</b><br/>the black hole behind the player is a switch</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/site/search.jpg" alt="Search" width="100%" /><br/><sub><b>Search</b><br/>songs, videos, albums, artists</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/site/radio.jpg" alt="Radio" width="100%" /><br/><sub><b>Radio</b><br/>your mixes, endless</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/site/replay.jpg" alt="Replay" width="100%" /><br/><sub><b>Replay</b><br/>your year, as a story</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/site/home-sonara.jpg" alt="Play all" width="100%" /><br/><sub><b>Play all</b><br/>a whole shelf in one tap</sub></td>
   </tr>
 </table>
 
-<sub><b>New in 2.1.5.</b> Everything new in BitChord merged in, 17 community features and fixes, and your listening back after a reinstall. <a href="docs/RELEASE_NOTES.md">Full release notes</a>.</sub>
+<sub>What changed in each version: <a href="docs/RELEASE_NOTES.md">release notes</a>. Every screen, in every theme: <a href="https://inventor365.github.io/Sonara/">inventor365.github.io/Sonara</a>.</sub>
 
 <br/><br/>
-
-<table>
-  <tr>
-    <td width="33%" align="center"><img src="docs/screenshots/app/explore-winter.jpg" alt="Explore in the Winter theme under the aurora" width="100%" /><br/><sub><b>Explore</b> in Winter</sub></td>
-    <td width="33%" align="center"><img src="docs/screenshots/app/library-winter.jpg" alt="Library and the Sonara Pass in the Winter theme" width="100%" /><br/><sub><b>Library</b> in Winter</sub></td>
-    <td width="33%" align="center"><img src="docs/screenshots/app/player-winter.jpg" alt="Now Playing in the Winter theme with the cover edge to edge" width="100%" /><br/><sub><b>Now Playing</b>, cover edge to edge</sub></td>
-  </tr>
-</table>
-
 <br/>
 
 <table>
@@ -145,14 +135,14 @@ What that means in practice:
 
 ## 3. Supported Platforms
 
-| Platform | Architectures | Artifacts on [GitHub Releases (latest: `v2.1.8`)](https://github.com/Inventor365/Sonara/releases/latest) |
+| Platform | Architectures | Artifacts on [GitHub Releases (latest: `v2.1.9`)](https://github.com/Inventor365/Sonara/releases/latest) |
 | :--- | :--- | :--- |
-| **Android Phone, Tablet & Auto** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `Sonara-v2.1.8.apk`, `Sonara-v2.1.8_<abi>.apk` |
-| **Android TV / Fire TV** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `SonaraTV-v2.1.8.apk`, `SonaraTV-v2.1.8_<abi>.apk` |
-| **Wear OS 3+** | Universal (`arm64-v8a`, `armeabi-v7a`) | `SonaraWear-v2.1.8.apk` *(also embedded inside the Phone APK)* |
-| **macOS 12+** | Apple Silicon (`arm64`) & Intel (`x64`) | `Sonara-2.1.8-macos-{arm64,x64}.{dmg,pkg,zip}` |
-| **Windows 10 / 11** | `x64` | `Sonara-2.1.8-windows-x64-setup.exe`, `.msi`, `-portable.zip` |
-| **Linux** | `x86_64` / `amd64` | `Sonara-2.1.8-linux-x86_64.AppImage`, `-linux-amd64.deb`, `-linux-x86_64.rpm` |
+| **Android Phone, Tablet & Auto** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `Sonara-v2.1.9.apk`, `Sonara-v2.1.9_<abi>.apk` |
+| **Android TV / Fire TV** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `SonaraTV-v2.1.9.apk`, `SonaraTV-v2.1.9_<abi>.apk` |
+| **Wear OS 3+** | Universal (`arm64-v8a`, `armeabi-v7a`) | `SonaraWear-v2.1.9.apk` *(also embedded inside the Phone APK)* |
+| **macOS 12+** | Apple Silicon (`arm64`) & Intel (`x64`) | `Sonara-2.1.9-macos-{arm64,x64}.{dmg,pkg,zip}` |
+| **Windows 10 / 11** | `x64` | `Sonara-2.1.9-windows-x64-setup.exe`, `.msi`, `-portable.zip` |
+| **Linux** | `x86_64` / `amd64` | `Sonara-2.1.9-linux-x86_64.AppImage`, `-linux-amd64.deb`, `-linux-x86_64.rpm` |
 | **Web & Extension** | Chrome / Chromium (MV3) & Firefox | `web/app/` SPA + `web/extension/` companion extension |
 | **Backend Server** | Go 1.27+ (`linux/amd64`, `linux/arm64`, Docker) | `backend/` (Listen Together + Presence + Collaborative Playlists) |
 
@@ -161,33 +151,33 @@ What that means in practice:
 ## 4. Installation Instructions
 
 ### Android (Phone, Android Auto, Android TV & Wear OS)
-1. Download `Sonara-v2.1.8.apk` (universal) or the matching ABI split (`arm64-v8a` for modern phones) from [Releases](https://github.com/Inventor365/Sonara/releases/latest).
+1. Download `Sonara-v2.1.9.apk` (universal) or the matching ABI split (`arm64-v8a` for modern phones) from [Releases](https://github.com/Inventor365/Sonara/releases/latest).
 2. Open the APK and allow installation from your browser/file manager if prompted.
-3. **Android TV**: Install `SonaraTV-v2.1.8.apk` via Downloader, LocalSend, or `adb install -r SonaraTV-v2.1.8.apk`.
-4. **Wear OS**: Open **Settings → Wear OS** in the Sonara phone app to push the bundled watch app over Wi-Fi debugging, or run `adb -s <watch-ip>:<port> install -r SonaraWear-v2.1.8.apk`.
+3. **Android TV**: Install `SonaraTV-v2.1.9.apk` via Downloader, LocalSend, or `adb install -r SonaraTV-v2.1.9.apk`.
+4. **Wear OS**: Open **Settings → Wear OS** in the Sonara phone app to push the bundled watch app over Wi-Fi debugging, or run `adb -s <watch-ip>:<port> install -r SonaraWear-v2.1.9.apk`.
 
 ### macOS (`.dmg`, `.pkg`, and `.zip`)
 1. Pick **`arm64`** for Apple Silicon (`M1`/`M2`/`M3`/`M4`) or **`x64`** for Intel Macs:
-   - **`.dmg` (Recommended)**: Open `Sonara-2.1.8-macos-<arch>.dmg` and drag **Sonara** to **Applications**.
-   - **`.pkg` (Installer)**: Open `Sonara-2.1.8-macos-<arch>.pkg` and follow the macOS Installer wizard to install `/Applications/Sonara.app`.
-   - **`.zip` (Portable)**: Extract `Sonara-2.1.8-macos-<arch>.zip` and move `Sonara.app` to `/Applications`.
+   - **`.dmg` (Recommended)**: Open `Sonara-2.1.9-macos-<arch>.dmg` and drag **Sonara** to **Applications**.
+   - **`.pkg` (Installer)**: Open `Sonara-2.1.9-macos-<arch>.pkg` and follow the macOS Installer wizard to install `/Applications/Sonara.app`.
+   - **`.zip` (Portable)**: Extract `Sonara-2.1.9-macos-<arch>.zip` and move `Sonara.app` to `/Applications`.
 2. **First Launch (Unsigned Build Note)**: Community builds are ad-hoc Mach-O signed (`LC_CODE_SIGNATURE`) and not Apple-notarized. If macOS Gatekeeper blocks the first launch, right-click `Sonara.app` → **Open**, or run:
    ```bash
    xattr -cr /Applications/Sonara.app
    ```
 
 ### Windows
-- **Installer (`.exe` / `.msi`)**: Run `Sonara-2.1.8-windows-x64-setup.exe` or `Sonara-2.1.8-windows-x64.msi`.
-- **Portable (`.zip`)**: Extract `Sonara-2.1.8-windows-x64-portable.zip` anywhere and launch `Sonara\Sonara.exe`.
+- **Installer (`.exe` / `.msi`)**: Run `Sonara-2.1.9-windows-x64-setup.exe` or `Sonara-2.1.9-windows-x64.msi`.
+- **Portable (`.zip`)**: Extract `Sonara-2.1.9-windows-x64-portable.zip` anywhere and launch `Sonara\Sonara.exe`.
 
 ### Linux
 - **AppImage (Universal)**:
   ```bash
-  chmod +x Sonara-2.1.8-linux-x86_64.AppImage
-  ./Sonara-2.1.8-linux-x86_64.AppImage
+  chmod +x Sonara-2.1.9-linux-x86_64.AppImage
+  ./Sonara-2.1.9-linux-x86_64.AppImage
   ```
-- **Debian / Ubuntu (`.deb`)**: `sudo apt install ./Sonara-2.1.8-linux-amd64.deb`
-- **Fedora / RHEL / openSUSE (`.rpm`)**: `sudo dnf install ./Sonara-2.1.8-linux-x86_64.rpm`
+- **Debian / Ubuntu (`.deb`)**: `sudo apt install ./Sonara-2.1.9-linux-amd64.deb`
+- **Fedora / RHEL / openSUSE (`.rpm`)**: `sudo dnf install ./Sonara-2.1.9-linux-x86_64.rpm`
 
 ### Web App & Companion Browser Extension
 ```bash

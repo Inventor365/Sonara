@@ -77,16 +77,18 @@ h1,h2,h3,.ct,.btn{font-family:var(--display)}
 @media (max-width:520px){.hide-s{display:none}}
 
 /* look switcher */
-.looksw{display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
-.looksw button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;background:var(--sw);transition:transform .15s}
+.looksw{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.looksw button{position:relative;width:22px;height:22px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--sw);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -3px 6px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}
 .looksw button:hover{transform:scale(1.12)}
-.looksw button[aria-pressed=true]{border-color:var(--text)}
-.sw-sonara{--sw:linear-gradient(135deg,#7b4ac8 0 45%,#f0285a 55%)}
-.sw-vice{--sw:linear-gradient(135deg,#7a3cff 0 40%,#ff2d95 50%,#ff7a3d)}
-.sw-doom{--sw:linear-gradient(135deg,#1c2a24 0 45%,#39e88f 55%)}
-.sw-winter{--sw:linear-gradient(135deg,#2de0a0 0 40%,#2f8cff 60%)}
-.sw-space{--sw:radial-gradient(circle at 60% 45%,#ffd27a 0 22%,#ff9a2e 30%,#050506 46%)}
-.sw-daylight{--sw:linear-gradient(135deg,#ffffff 0 50%,#ff5a6a 50%)}
+.looksw button[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 2px var(--bg),0 0 0 4px var(--text)}
+.sw-sonara{--sw:linear-gradient(135deg,#8a55d8,#f0285a)}
+.sw-vice{--sw:linear-gradient(135deg,#7a3cff,#ff2d95 55%,#ff8a3d)}
+.sw-doom{--sw:linear-gradient(135deg,#16302a,#39e88f)}
+.sw-winter{--sw:linear-gradient(135deg,#2de0a0,#2f8cff)}
+.sw-space{--sw:radial-gradient(circle at 40% 38%,#ffe2a3,#ff9a2e 32%,#3a2408 66%,#0a0806)}
+.sw-daylight{--sw:linear-gradient(135deg,#ffffff,#ffc6cf)}
+@media (max-width:420px){.looksw{gap:6px;padding:5px 6px}.looksw button{width:20px;height:20px}}
 
 /* hero */
 .hero{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:1fr;align-items:center;margin-bottom:clamp(56px,8vw,96px)}
@@ -159,11 +161,11 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.03em;margin:
 @media (max-width:560px){.bento{grid-template-columns:1fr}.tile,.tile.hero2,.tile.shot,.tile.wide,.tile.fill2{grid-column:auto;grid-row:auto}.tile.shot img{aspect-ratio:1/1.15;height:auto}}
 
 /* earlier releases */
-.timeline{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.timeline{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
 .rel{border-left:2px solid color-mix(in srgb,var(--a1) 60%,transparent);padding:4px 0 4px 16px}
 .rel b{font-family:var(--display);font-size:16px}
 .rel p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
-@media (max-width:760px){.timeline{grid-template-columns:1fr}}
+@media (max-width:980px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.timeline{grid-template-columns:1fr}}
 
 /* tour */
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(190px,22vw,250px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;margin:0 -4px;scrollbar-width:thin}
@@ -276,9 +278,9 @@ details[open] summary::after{content:"–"}
   </section>
 
   <section id="new" aria-labelledby="nh">
-    <span class="kicker" id="newkick">New in 2.1.8</span>
+    <span class="kicker" id="newkick">New in 2.1.8 and 2.1.9</span>
     <h2 id="nh">Sign-in works again, and more of your music comes with you.</h2>
-    <p class="h2sub">2.1.8 fixes signing in and switching accounts, brings 142 changes from BitChord and twelve community features, and makes the desktop player show the song you're actually hearing.</p>
+    <p class="h2sub">2.1.9 makes Add account pick the account you chose, rebuilds Android Auto and brings your Sonara Pass back after a reinstall. 2.1.8 fixed signing in and switching accounts, brought 142 changes from BitChord and twelve community features, and made the desktop player show the song you're actually hearing.</p>
     <div class="bento">
       <div class="tile hero2">
         <h3>Sign in, switch, add accounts</h3>
@@ -300,6 +302,7 @@ details[open] summary::after{content:"–"}
       <div class="tile wide"><h3>Steadier everywhere</h3><p>Downloads resume after the app closes, updates are checked against their checksum, and the watch shows play and pause the right way round.</p></div>
     </div>
     <div class="timeline">
+      <div class="rel"><b>2.1.9</b><p>Add account picks the right account, an Android Auto overhaul with Lyrics, Shuffle, Explore and Listen Together in the car, and your Pass back after a reinstall.</p></div>
       <div class="rel"><b>2.1.7</b><p>Karaoke with sing-along lyrics, DLNA speakers, Hide from Home, Export as CSV, automatic cache cleanup.</p></div>
       <div class="rel"><b>2.1.6</b><p>Rename your Sonara Pass, Reset Sonara, and every theme in view in Appearance.</p></div>
       <div class="rel"><b>2.1.5</b><p>Artwork that mixes with AutoMix, a new queue, a Radio tab, and stats that survive a reinstall.</p></div>
@@ -308,7 +311,7 @@ details[open] summary::after{content:"–"}
 
   <section id="tour" aria-labelledby="th">
     <h2 id="th">A look around</h2>
-    <p class="h2sub">Real screens from a phone running Sonara 2.1.8. Swipe for more.</p>
+    <p class="h2sub">Real screens from a phone running Sonara. Swipe for more.</p>
     <div class="strip">
       <figure><div class="phone"><img src="screenshots/site/player.jpg" alt="Now Playing" loading="lazy" width="720" height="1359"></div><figcaption>Now Playing<span>The cover runs edge to edge</span></figcaption></figure>
       <figure><div class="phone"><img src="screenshots/site/lyrics.jpg" alt="Word-synced lyrics" loading="lazy" width="720" height="1439"></div><figcaption>Lyrics<span>Lit word by word as it's sung</span></figcaption></figure>
