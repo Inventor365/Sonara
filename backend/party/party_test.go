@@ -526,10 +526,10 @@ func TestUpcomingEditsSkipThePlayedCopy(t *testing.T) {
 
 func TestHostPassesToTheLongestConnectedMember(t *testing.T) {
 	p := NewParty("TEST16")
-	host, _ := p.Join("u1", "d1", "Host", nil)
-	early, _ := p.Join("u2", "d2", "Early", nil)
-	mid, _ := p.Join("u3", "d3", "Mid", nil)
-	late, _ := p.Join("u4", "d4", "Late", nil)
+	host, _ := p.Join("u1", "d1", "Host", nil, "")
+	early, _ := p.Join("u2", "d2", "Early", nil, "")
+	mid, _ := p.Join("u3", "d3", "Mid", nil, "")
+	late, _ := p.Join("u4", "d4", "Late", nil, "")
 	early.JoinedAtMs, mid.JoinedAtMs, late.JoinedAtMs = 1, 2, 3
 	p.MarkConnected(mid, true)
 	p.MarkConnected(late, true)
