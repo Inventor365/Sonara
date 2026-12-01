@@ -1,102 +1,199 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="sonara">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Download Sonara — Android, TV, Wear OS, Windows, macOS, Linux</title>
-<meta name="description" content="One tap to download Sonara for your device. Multiplatform, open-source music client with native desktop apps, collaborative playlists and lossless audio.">
+<title>Sonara — music for your phone, TV, watch and desktop</title>
+<meta name="description" content="Sonara is a free, open-source music player with word-synced lyrics, Replay, lossless audio and six themes. One tap downloads the right build for Android, TV, Wear OS, Windows, macOS or Linux.">
 <meta name="theme-color" content="#0b0910">
 <meta name="google-site-verification" content="Wd0Vwhuw1C6ASHFPH3cVqYHvedALVCL1lch5xm6VUdY" />
 <link rel="canonical" href="https://inventor365.github.io/Sonara/">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Download Sonara">
-<meta property="og:description" content="One tap. Pick your OS. It downloads. Android · TV · Wear OS · Windows · macOS · Linux.">
+<meta property="og:title" content="Sonara">
+<meta property="og:description" content="Free, open-source music for phone, TV, watch and desktop. Word-synced lyrics, Replay, lossless audio and six themes.">
 <meta property="og:url" content="https://inventor365.github.io/Sonara/">
 <meta property="og:image" content="https://inventor365.github.io/Sonara/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Set the saved look before the first paint, so the page never flashes another theme. */
+(function () { var l = (/[?&]look=([a-z]+)/.exec(location.search) || [])[1]; try { l = l || localStorage.getItem("sonara-site-look"); } catch (e) {} if (l) document.documentElement.setAttribute("data-look", l); })();
+</script>
 <style>
-:root{
-  --bg:#0b0910; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075); --line:rgba(255,255,255,.10);
-  --text:#f6f1fa; --mute:#b4a9c6; --dim:#8b809d; --coral:#ff5a6a; --crim:#f0285a; --violet:#7b4ac8;
-  --r:20px; --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{color-scheme:dark;scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);
-  background-image:radial-gradient(900px 600px at 0% -5%,rgba(123,74,200,.38),transparent 60%),radial-gradient(900px 640px at 100% 105%,rgba(255,61,99,.28),transparent 60%);
-  background-attachment:fixed}
+/* VOICE  product landing for a music app: confident, like the app itself
+   IDEA   the page wears Sonara's own themes; switching a look restyles the site and the phone in the hero
+   PICTURE a fan of three phones (lyrics, Home in the chosen look, player) with real, cropped screenshots
+   COLOUR per look: deep ground, one accent gradient, one support glow; Daylight is the light version
+   TYPE   Sora for display, Inter for text
+   LAYOUT laptop: copy + download left, phones right; phone: title, download, then the phones */
+
+:root,[data-look=sonara]{--bg:#0b0910;--text:#f7f2fa;--mute:#b9aec9;--dim:#8d82a0;--a1:#ff6a78;--a2:#f0285a;--onA:#fff;--tint:#ffd2d8;
+  --glow1:rgba(123,74,200,.40);--glow2:rgba(255,61,99,.30);--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.08);--line:rgba(255,255,255,.11);--frame:#16121c}
+[data-look=vice]{--bg:#140920;--text:#fff3fb;--mute:#d4b5d9;--dim:#a586ad;--a1:#ff7a3d;--a2:#ff2d95;--onA:#fff;--tint:#ffd0e8;
+  --glow1:rgba(122,60,255,.45);--glow2:rgba(255,120,60,.32);--panel:rgba(255,255,255,.05);--panel2:rgba(255,255,255,.09);--line:rgba(255,190,240,.14);--frame:#1f0f2e}
+[data-look=doom]{--bg:#080d0b;--text:#eef7f1;--mute:#a9bdb2;--dim:#7d9187;--a1:#39e88f;--a2:#12a861;--onA:#04130b;--tint:#c4f5d9;
+  --glow1:rgba(30,200,120,.26);--glow2:rgba(120,140,150,.22);--panel:rgba(255,255,255,.04);--panel2:rgba(255,255,255,.075);--line:rgba(190,255,220,.12);--frame:#0f1714}
+[data-look=winter]{--bg:#06101b;--text:#eef8ff;--mute:#a9c3d6;--dim:#7c97ab;--a1:#6ee6ff;--a2:#2f8cff;--onA:#03111d;--tint:#cdf3ff;
+  --glow1:rgba(45,224,160,.30);--glow2:rgba(47,140,255,.34);--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.085);--line:rgba(180,230,255,.13);--frame:#0c1a28}
+[data-look=space]{--bg:#050506;--text:#f8f4ec;--mute:#c2b9a8;--dim:#91897a;--a1:#ffd27a;--a2:#ff9a2e;--onA:#1a1002;--tint:#ffe9bf;
+  --glow1:rgba(255,170,60,.22);--glow2:rgba(140,120,255,.16);--panel:rgba(255,255,255,.04);--panel2:rgba(255,255,255,.08);--line:rgba(255,230,190,.12);--frame:#121110}
+[data-look=daylight]{--bg:#f5f3f8;--text:#17121f;--mute:#4f4760;--dim:#6f6680;--a1:#ff5a6a;--a2:#e0205a;--onA:#fff;--tint:#a8173f;
+  --glow1:rgba(150,120,255,.20);--glow2:rgba(255,90,110,.18);--panel:rgba(20,10,40,.04);--panel2:rgba(20,10,40,.075);--line:rgba(20,10,40,.11);--frame:#1b1622}
+:root{color-scheme:dark;--r:20px;--display:"Sora",ui-sans-serif,system-ui,sans-serif;--font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-look=daylight]{color-scheme:light}
+
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);overflow-x:clip;
+  background-image:radial-gradient(900px 640px at 0% -8%,var(--glow1),transparent 62%),radial-gradient(1000px 720px at 105% 30%,var(--glow2),transparent 60%);
+  background-attachment:fixed;transition:background-color .35s}
 a{color:inherit}
-.wrap{max-width:980px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
-:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom)) max(5vw,16px,env(safe-area-inset-left,0px))}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px;border-radius:10px}
 svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 svg.i.fill{fill:currentColor;stroke:none}
+h1,h2,h3,.ct,.btn{font-family:var(--display)}
 
 /* top bar */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:44px;height:44px;border-radius:12px;display:block}
-.brand b{font-size:20px;letter-spacing:-.02em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(24px,5vw,48px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:12px;display:block}
+.brand b{font-family:var(--display);font-size:21px;letter-spacing:-.02em}
+.links{display:flex;gap:4px}
+.links a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--mute);font-size:14.5px;font-weight:600}
+.links a:hover{color:var(--text);background:var(--panel)}
 .top nav{display:flex;gap:8px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
   color:var(--text);text-decoration:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .pill:hover{background:var(--panel2)}
-.pill.star{background:linear-gradient(135deg,#ff6a78,#f0285a);border-color:transparent}
+.pill.star{background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--onA);border-color:transparent}
 .pill.star:hover{filter:brightness(1.06)}
 .pill .n{opacity:.9;font-variant-numeric:tabular-nums}
+@media (max-width:860px){.links{display:none}}
 @media (max-width:520px){.hide-s{display:none}}
 
-/* hero */
-.hero{display:grid;gap:28px;grid-template-columns:1fr;align-items:center;margin-bottom:34px}
-@media (min-width:880px){.hero{grid-template-columns:1.25fr .75fr;gap:44px}}
-h1{margin:0 0 10px;font-size:clamp(34px,7vw,56px);line-height:1.03;letter-spacing:-.035em}
-h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#ffb3bd);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{margin:0 0 22px;color:var(--mute);font-size:clamp(16px,2.4vw,19px);max-width:36em}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-.tag{font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:rgba(255,255,255,.03)}
-.tag.live{color:#ffd7dc;border-color:rgba(255,90,106,.45);background:rgba(255,90,106,.10)}
+/* look switcher */
+.looksw{display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.looksw button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;background:var(--sw);transition:transform .15s}
+.looksw button:hover{transform:scale(1.12)}
+.looksw button[aria-pressed=true]{border-color:var(--text)}
+.sw-sonara{--sw:linear-gradient(135deg,#7b4ac8 0 45%,#f0285a 55%)}
+.sw-vice{--sw:linear-gradient(135deg,#7a3cff 0 40%,#ff2d95 50%,#ff7a3d)}
+.sw-doom{--sw:linear-gradient(135deg,#1c2a24 0 45%,#39e88f 55%)}
+.sw-winter{--sw:linear-gradient(135deg,#2de0a0 0 40%,#2f8cff 60%)}
+.sw-space{--sw:radial-gradient(circle at 60% 45%,#ffd27a 0 22%,#ff9a2e 30%,#050506 46%)}
+.sw-daylight{--sw:linear-gradient(135deg,#ffffff 0 50%,#ff5a6a 50%)}
 
-/* cta */
-.cta{padding:20px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));box-shadow:0 24px 60px -30px rgba(240,40,90,.55)}
+/* hero */
+.hero{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:1fr;align-items:center;margin-bottom:clamp(56px,8vw,96px)}
+@media (min-width:940px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+h1{margin:0 0 14px;font-size:clamp(38px,6.4vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.lede{margin:0 0 20px;color:var(--mute);font-size:clamp(16.5px,2vw,19px);max-width:34em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tag{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--panel)}
+.tag.live{color:var(--tint);border-color:color-mix(in srgb,var(--a1) 50%,transparent);background:color-mix(in srgb,var(--a1) 12%,transparent)}
+
+/* phone fan */
+.fan{position:relative;height:clamp(420px,62vw,620px);max-width:660px;margin:0 auto;width:100%}
+.phone{position:absolute;aspect-ratio:1/2.03;border-radius:clamp(26px,3.4vw,40px);padding:clamp(5px,.7vw,8px);background:var(--frame);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.4) inset}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:clamp(21px,2.8vw,32px)}
+.fan .p1{height:80%;left:0;top:12%;transform:rotate(-8deg)}
+.fan .p3{height:80%;right:0;top:12%;transform:rotate(8deg)}
+.fan .p2{height:100%;left:50%;top:0;transform:translateX(-50%);z-index:2;box-shadow:0 50px 100px -30px color-mix(in srgb,var(--a2) 55%,rgba(0,0,0,.7))}
+.fan .p2 img{transition:opacity .25s}
+@media (max-width:520px){.fan{height:min(118vw,520px)}.fan .p1{left:-4%}.fan .p3{right:-4%}}
+
+/* cta (filled by the script) */
+.cta{padding:20px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:0 24px 60px -32px color-mix(in srgb,var(--a2) 70%,transparent)}
 .cta .det{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:12px}
 .cta .det i{width:8px;height:8px;border-radius:50%;background:#46e08a;box-shadow:0 0 0 4px rgba(70,224,138,.18)}
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:17px 20px;border-radius:16px;text-decoration:none;font-weight:700;font-size:18px;
-  color:#fff;background:linear-gradient(135deg,#ff6a78,#f0285a);border:0;cursor:pointer;font-family:inherit;transition:transform .12s,filter .12s}
+  color:var(--onA);background:linear-gradient(135deg,var(--a1),var(--a2));border:0;cursor:pointer;transition:transform .12s,filter .12s}
 .btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.985)}
-.btn.ghost{background:var(--panel2);border:1px solid var(--line);font-size:16px;padding:14px 18px;font-weight:650}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-size:16px;padding:14px 18px;font-weight:650}
 .btn + .btn{margin-top:10px}
 .btnrow{display:grid;gap:10px;grid-template-columns:1fr 1fr;align-items:stretch}
 .btnrow > .btn + .btn{margin-top:0}
 .card .btnrow{grid-template-columns:1fr}
 .btnrow .btn{flex-direction:column;gap:2px;font-size:16px;text-align:center}
-.btnrow .btn small{font-weight:500;opacity:.85;font-size:12.5px}
+.btnrow .btn small{font-weight:500;opacity:.85;font-size:12.5px;font-family:var(--font)}
 .meta{margin:12px 2px 0;color:var(--dim);font-size:13px;word-break:break-all}
 .meta button{all:unset;cursor:pointer;color:var(--mute);text-decoration:underline dotted;font-family:var(--mono);font-size:12px}
 .sub{display:block;margin:12px 2px 0;font-size:14px;color:var(--mute);text-decoration:none}
 a.sub:hover{color:var(--text);text-decoration:underline}
 .note{margin:0;color:var(--mute);font-size:15px}
-.skel{height:56px;border-radius:16px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:sh 1.2s infinite linear}
+.skel{height:56px;border-radius:16px;background:linear-gradient(90deg,var(--panel),var(--panel2),var(--panel));background-size:200% 100%;animation:sh 1.2s infinite linear}
 @keyframes sh{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.skel{animation:none}html{scroll-behavior:auto}}
 
-/* qr aside */
-.qrbox{display:none;text-align:center}
-@media (min-width:880px){.qrbox{display:block}}
-.qrbox img{width:100%;max-width:260px;border-radius:26px;box-shadow:0 30px 70px -28px rgba(240,40,90,.7)}
-.qrbox p{margin:14px 0 0;color:var(--mute);font-size:14px}
+/* sections */
+section{margin-bottom:clamp(56px,8vw,104px);scroll-margin-top:20px}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.03em;margin:0 0 8px;font-weight:800}
+.h2sub{margin:0 0 24px;color:var(--mute);font-size:16.5px;max-width:40em}
+.kicker{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;color:var(--tint);background:color-mix(in srgb,var(--a1) 14%,transparent)}
 
-/* platforms */
-h2{font-size:22px;letter-spacing:-.02em;margin:0 0 4px}
-.h2sub{margin:0 0 18px;color:var(--dim);font-size:14.5px}
+/* what's new: bento */
+.bento{display:grid;gap:14px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tile{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:var(--panel);padding:22px;grid-column:span 2;display:flex;flex-direction:column;gap:6px}
+.tile h3{margin:0;font-size:19px;letter-spacing:-.02em;line-height:1.2}
+.tile p{margin:0;color:var(--mute);font-size:15px}
+.tile.hero2{grid-column:span 4;grid-row:span 2;background:linear-gradient(150deg,color-mix(in srgb,var(--a2) 26%,transparent),var(--panel) 60%)}
+.tile.hero2 h3{font-size:clamp(24px,3vw,32px)}
+.tile.shot{grid-column:span 2;grid-row:span 2;padding:10px 10px 0;margin:0;gap:0}
+.tile.shot img{flex:1;min-height:0;max-height:440px;width:100%;object-fit:cover;object-position:top;display:block;border-radius:16px}
+.tile.shot figcaption{padding:12px 6px 14px;font-weight:600;font-size:15px}
+.tile.wide{grid-column:span 4}
+.acct{display:grid;gap:8px;margin:18px 0 6px;max-width:440px}
+.ar{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.ar i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--c);flex:none}
+.ar b{display:block;font-size:15px}
+.ar small{display:block;color:var(--dim);font-size:13px}
+.ar .ok{margin-left:auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--onA);font-size:13px;font-weight:800}
+.ar.on{border-color:color-mix(in srgb,var(--a1) 55%,transparent);background:color-mix(in srgb,var(--a1) 10%,transparent)}
+.tile .big{font-family:var(--display);font-weight:800;font-size:clamp(42px,6vw,64px);line-height:1;letter-spacing:-.04em;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:auto}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{grid-column:span 1}.tile.hero2{grid-column:span 2;grid-row:auto}.tile.shot,.tile.wide,.tile.fill2{grid-column:span 2}.tile.shot{grid-row:auto}.tile.shot img{aspect-ratio:16/11;flex:none;height:auto;max-height:none}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.tile,.tile.hero2,.tile.shot,.tile.wide,.tile.fill2{grid-column:auto;grid-row:auto}.tile.shot img{aspect-ratio:1/1.15;height:auto}}
+
+/* earlier releases */
+.timeline{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.rel{border-left:2px solid color-mix(in srgb,var(--a1) 60%,transparent);padding:4px 0 4px 16px}
+.rel b{font-family:var(--display);font-size:16px}
+.rel p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+@media (max-width:760px){.timeline{grid-template-columns:1fr}}
+
+/* tour */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(190px,22vw,250px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;margin:0 -4px;scrollbar-width:thin}
+.strip figure{margin:0;scroll-snap-align:start}
+.strip .phone{position:relative;width:100%}
+.strip figcaption{margin-top:12px;font-weight:600;font-size:15px}
+.strip figcaption span{display:block;color:var(--dim);font-weight:400;font-size:13.5px}
+
+/* looks */
+.lookgrid{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.lk{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px;border-radius:24px;padding:10px 10px 14px;border:1px solid var(--line);background:var(--panel);transition:transform .15s,border-color .15s}
+.lk:hover{transform:translateY(-3px)}
+.lk[aria-pressed=true]{border-color:var(--a1);box-shadow:0 0 0 1px var(--a1)}
+.lk .phone{position:relative;width:100%;border-radius:22px;padding:5px}
+.lk .phone img{border-radius:18px}
+.lk .cap{display:flex;gap:10px;align-items:center;padding:0 4px}
+.lk .cap img{width:34px;height:34px;border-radius:9px}
+.lk .cap b{display:block;font-family:var(--display);font-size:15.5px}
+.lk .cap span{display:block;color:var(--dim);font-size:12.5px;line-height:1.3}
+@media (max-width:1000px){.lookgrid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(170px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.lk{scroll-snap-align:start}}
+
+/* platforms (cards built by the script) */
 .grid{display:grid;gap:14px;grid-template-columns:1fr}
 @media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-@media (min-width:940px){.grid{grid-template-columns:1fr 1fr 1fr}}
+@media (min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
 .card{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
-.card.me{border-color:rgba(255,90,106,.55);background:linear-gradient(180deg,rgba(255,90,106,.11),rgba(255,255,255,.03))}
-.card .tagme{position:absolute;top:14px;right:14px;font-size:11.5px;font-weight:700;color:#ffd7dc;background:rgba(255,90,106,.18);padding:3px 9px;border-radius:999px}
+.card.me{border-color:color-mix(in srgb,var(--a1) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--a1) 12%,transparent),var(--panel))}
+.card .tagme{position:absolute;top:14px;right:14px;font-size:11.5px;font-weight:700;color:var(--tint);background:color-mix(in srgb,var(--a1) 18%,transparent);padding:3px 9px;border-radius:999px}
 .ch{display:flex;gap:12px;align-items:center}
-.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:#ffb3bd}
+.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--panel2);color:var(--a1)}
 .ic svg.i{width:24px;height:24px}
 .ct{font-weight:700;font-size:17px;line-height:1.2}
 .cs{color:var(--dim);font-size:13px;line-height:1.3;margin-top:2px}
@@ -107,140 +204,141 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:18px;color:var(--dim)}
 details[open] summary::after{content:"–"}
 .more{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);text-decoration:none;font-size:14px}
-.row:hover{background:rgba(255,255,255,.09)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--panel);text-decoration:none;font-size:14px}
+.row:hover{background:var(--panel2)}
 .row span:last-child{color:var(--dim);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ios{margin-top:14px;padding:14px 16px;border-radius:var(--r);border:1px dashed var(--line);color:var(--mute);font-size:14.5px}
+.qr{display:none;align-items:center;gap:18px;margin-top:22px;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
+.qr img{width:112px;height:112px;border-radius:16px;background:#fff}
+.qr p{margin:0;color:var(--mute)}
+@media (min-width:940px){.qr{display:flex}}
 
 /* footer */
-.foot{margin-top:38px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;color:var(--dim);font-size:13.5px}
+.foot{padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:space-between;color:var(--dim);font-size:14px}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px}
 .foot p{margin:0;max-width:44em}
 .foot a.u{color:var(--mute)}
 
-/* after-download sheet */
+/* after-download sheet and toast (shown by the script) */
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:0 12px calc(12px + env(safe-area-inset-bottom))}
 .sheet.on{transform:none}
-.sheet .in{max-width:640px;margin:0 auto;border-radius:24px;border:1px solid var(--line);background:rgba(20,15,28,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  padding:18px 18px 16px;box-shadow:0 -20px 60px rgba(0,0,0,.55)}
+.sheet .in{position:relative;max-width:640px;margin:0 auto;border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  padding:18px 18px 16px;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
 .sheet h3{margin:0 0 2px;font-size:17px;display:flex;align-items:center;gap:10px}
 .sheet h3 i{width:9px;height:9px;border-radius:50%;background:#46e08a;box-shadow:0 0 0 4px rgba(70,224,138,.2);flex:none}
 .sheet .fn{margin:0 0 10px;color:var(--dim);font:12.5px var(--mono);word-break:break-all}
 .sheet ol{margin:0 0 10px;padding-left:20px;color:var(--mute);font-size:14.5px}
 .sheet li{margin:4px 0}
 .cmd{display:flex;gap:8px;align-items:stretch;margin:8px 0 0}
-.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:10px 12px;border-radius:12px;background:#07050b;border:1px solid var(--line);font:13px var(--mono);color:#ffd7dc}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font:13px var(--mono);color:var(--tint)}
 .cmd button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:0 14px;font-weight:600;cursor:pointer;font-family:inherit}
-.sheet .in{position:relative}
 .sheet .x{position:absolute;right:14px;top:8px;border:0;background:none;color:var(--dim);font-size:26px;cursor:pointer;line-height:1}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#1c1426;border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;transition:.25s}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--frame);color:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;transition:.25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-
-/* themes */
-#themes{margin:0 0 40px}
-.looks{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -2px;scrollbar-width:thin}
-.look{flex:0 0 auto;width:min(46vw,188px);scroll-snap-align:start;margin:0}
-.look img.shot{display:block;width:100%;height:auto;aspect-ratio:540/1200;object-fit:cover;border-radius:22px;border:1px solid var(--line);background:#111;box-shadow:0 18px 40px -24px rgba(0,0,0,.8)}
-.look figcaption{display:flex;align-items:center;gap:10px;margin-top:10px}
-.look figcaption img{width:38px;height:38px;flex:none}
-.look figcaption div{min-width:0}
-.look b{display:block;font-size:15px;letter-spacing:-.01em}
-.look span{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
-.look.new b::after{content:"New";margin-left:7px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#ffd7dc;background:rgba(255,90,106,.16);border:1px solid rgba(255,90,106,.42);padding:1px 7px;border-radius:999px;vertical-align:2px}
-.tour{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:8px}
-@media (min-width:700px){.tour{grid-template-columns:repeat(4,1fr)}}
-.tour figure{margin:0}
-.tour img{display:block;width:100%;height:auto;aspect-ratio:540/1200;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:#111}
-.tour figcaption{font-size:12.5px;color:var(--mute);margin-top:6px;text-align:center}
-
-/* new in this release */
-#new{margin:0 0 40px}
-.feats{display:grid;gap:12px;grid-template-columns:1fr;margin:0 0 16px}
-@media (min-width:640px){.feats{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:900px){.feats{grid-template-columns:repeat(3,1fr)}}
-.feat{padding:16px 16px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
-.feat b{display:block;font-size:15.5px;letter-spacing:-.01em;margin-bottom:4px}
-.feat p{margin:0;font-size:14px;line-height:1.45;color:var(--mute)}
-#new .more{margin:14px 0 0;font-size:14px;color:var(--mute)}
-#new .more a{color:var(--text)}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="top">
-    <a class="brand" href="./" aria-label="Sonara home"><img src="assets/logo.png" alt="" width="44" height="44"><b>Sonara</b></a>
+    <a class="brand" href="./" aria-label="Sonara home"><img src="assets/logo.png" alt="" width="42" height="42"><b>Sonara</b></a>
+    <div class="links"><a href="#new">What's new</a><a href="#tour">Tour</a><a href="#looks">Looks</a><a href="#platforms">Download</a></div>
     <nav>
+      <div class="looksw" role="group" aria-label="Page look">
+        <button class="sw-sonara" data-pick="sonara" title="Sonara" aria-label="Sonara look"></button>
+        <button class="sw-vice" data-pick="vice" title="Vice" aria-label="Vice look"></button>
+        <button class="sw-doom" data-pick="doom" title="Doom" aria-label="Doom look"></button>
+        <button class="sw-winter" data-pick="winter" title="Winter" aria-label="Winter look"></button>
+        <button class="sw-space" data-pick="space" title="Space" aria-label="Space look"></button>
+        <button class="sw-daylight" data-pick="daylight" title="Daylight" aria-label="Daylight look"></button>
+      </div>
       <button class="pill hide-s" id="share" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7.5h14V12"/></svg>Share</button>
-      <a class="pill star" id="starbtn" href="https://github.com/Inventor365/Sonara" rel="noopener"><svg class="i fill" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Star<span class="n" id="starn"></span></a>
+      <a class="pill star hide-s" id="starbtn" href="https://github.com/Inventor365/Sonara" rel="noopener"><svg class="i fill" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Star<span class="n" id="starn"></span></a>
     </nav>
   </header>
 
-  <section class="hero">
+  <section class="hero" aria-labelledby="hh">
     <div>
-      <h1>Your music on <em>phone, TV, watch &amp; desktop.</em></h1>
-      <p class="lede">Sonara is an open-source music client with native desktop apps, word-synced lyrics, collaborative playlists and lossless audio. Tap once — the right build for your device starts downloading.</p>
-      <div class="tags" id="tags"><span class="tag live" id="tagver">Finding latest release…</span><span class="tag">Open source · GPL-3.0</span><span class="tag">Signed Android builds</span></div>
-
+      <h1 id="hh">Your music, on every screen you own.</h1>
+      <p class="lede">Sonara is a free, open-source music player for phone, TV, watch and desktop. Word-synced lyrics, your year in Replay, lossless audio and six themes. Tap once and the right build for your device starts downloading.</p>
+      <div class="tags" id="tags"><span class="tag live" id="tagver">Finding latest release…</span><span class="tag">Open source, GPL-3.0</span><span class="tag">No ads, no tracking</span></div>
       <div class="cta" id="cta" aria-live="polite">
         <div class="skel"></div>
         <noscript><p class="note">JavaScript is off. <a href="https://github.com/Inventor365/Sonara/releases/latest">Open the latest release</a> and pick your file.</p></noscript>
       </div>
     </div>
-    <aside class="qrbox" aria-label="QR code">
-      <img src="assets/sonara-qr.png" alt="QR code that opens this page" width="260" height="260">
-      <p>On a computer? Scan with your phone to get the Android app.</p>
-    </aside>
-  </section>
-
-  <section id="themes" aria-labelledby="th">
-    <h2 id="th">Pick your look</h2>
-    <p class="h2sub">Six looks, each with its own sky, type, glass and app icon, which changes the moment you pick it. Settings → Appearance → Theme. Real screenshots from a phone.</p>
-    <div class="looks">
-      <figure class="look"><img class="shot" src="screenshots/app/home-sonara.jpg" alt="Sonara Home in the Sonara theme" loading="lazy" width="540" height="1200"><figcaption><img src="screenshots/app/icons/icon-sonara.png" alt="Sonara app icon" loading="lazy" width="38" height="38"><div><b>Sonara</b><span>The original: clean, red on black</span></div></figcaption></figure>
-      <figure class="look"><img class="shot" src="screenshots/app/home-vice.jpg" alt="Sonara Home in the Vice theme" loading="lazy" width="540" height="1200"><figcaption><img src="screenshots/app/icons/icon-vice.png" alt="Vice app icon" loading="lazy" width="38" height="38"><div><b>Vice</b><span>Neon dusk: a synthwave sun over palms</span></div></figcaption></figure>
-      <figure class="look"><img class="shot" src="screenshots/app/home-doom.jpg" alt="Sonara Home in the Doom theme" loading="lazy" width="540" height="1200"><figcaption><img src="screenshots/app/icons/icon-doom.png" alt="Doom app icon" loading="lazy" width="38" height="38"><div><b>Doom</b><span>Cold steel and an emerald glow</span></div></figcaption></figure>
-      <figure class="look new"><img class="shot" src="screenshots/app/home-winter-night.jpg" alt="Sonara Home in the Winter theme" loading="lazy" width="540" height="1200"><figcaption><img src="screenshots/app/icons/icon-winter-night.png" alt="Winter app icon" loading="lazy" width="38" height="38"><div><b>Winter</b><span>Polar night: a live aurora over glaciers</span></div></figcaption></figure>
-      <figure class="look new"><img class="shot" src="screenshots/app/home-winter-day.jpg" alt="Sonara Home in the Winter day theme" loading="lazy" width="540" height="1200"><figcaption><img src="screenshots/app/icons/icon-winter-day.png" alt="Winter day app icon" loading="lazy" width="38" height="38"><div><b>Winter day</b><span>An arctic sky; the sun follows the clock</span></div></figcaption></figure>
-      <figure class="look new"><img class="shot" src="screenshots/app/home-space.jpg" alt="Sonara Home in the Space theme" loading="lazy" width="540" height="1200"><figcaption><img src="screenshots/app/icons/icon-space.png" alt="Space app icon" loading="lazy" width="38" height="38"><div><b>Space</b><span>A ray-traced black hole, live</span></div></figcaption></figure>
-    </div>
-    <div class="tour">
-      <figure><img src="screenshots/app/explore-space.jpg" alt="Explore · Space" loading="lazy" width="540" height="1200"><figcaption>Explore · Space</figcaption></figure>
-      <figure><img src="screenshots/app/library-space.jpg" alt="Library · Space" loading="lazy" width="540" height="1200"><figcaption>Library · Space</figcaption></figure>
-      <figure><img src="screenshots/app/search-space.jpg" alt="Search · Space" loading="lazy" width="540" height="1200"><figcaption>Search · Space</figcaption></figure>
-      <figure><img src="screenshots/app/player-space.jpg" alt="Now Playing in Space with the optional black hole" loading="lazy" width="540" height="1200"><figcaption>Black hole behind the player (optional)</figcaption></figure>
-      <figure><img src="screenshots/app/explore-winter.jpg" alt="Explore · Winter" loading="lazy" width="540" height="1200"><figcaption>Explore · Winter</figcaption></figure>
-      <figure><img src="screenshots/app/library-winter.jpg" alt="Library · Winter" loading="lazy" width="540" height="1200"><figcaption>Library · Winter</figcaption></figure>
-      <figure><img src="screenshots/app/player-winter.jpg" alt="Now Playing · Winter" loading="lazy" width="540" height="1200"><figcaption>Now Playing · Winter</figcaption></figure>
-      <figure><img src="screenshots/app/settings-space.jpg" alt="Every effect is a switch" loading="lazy" width="540" height="1200"><figcaption>Every effect is a switch</figcaption></figure>
+    <div class="fan" aria-label="Sonara on a phone">
+      <div class="phone p1"><img src="screenshots/site/lyrics.jpg" alt="Word-synced lyrics for Blinding Lights" width="720" height="1439"></div>
+      <div class="phone p2"><img id="heroHome" src="screenshots/site/home-sonara.jpg" alt="Sonara Home" width="720" height="1439"></div>
+      <div class="phone p3"><img src="screenshots/site/player.jpg" alt="The player with Blinding Lights by The Weeknd" width="720" height="1359"></div>
     </div>
   </section>
 
   <section id="new" aria-labelledby="nh">
-    <h2 id="nh">New in 2.1.5</h2>
-    <p class="h2sub">Everything new in BitChord, merged in, plus 17 community features and fixes.</p>
-    <div class="feats">
-      <div class="feat"><b>Artwork that mixes</b><p>With AutoMix, covers and Spotify Canvas clips dissolve into the next song, in the player and the mini players, and the seek bar glows through the mix.</p></div>
-      <div class="feat"><b>A new queue</b><p>Swipe a song away or to play next. Select for bulk actions, save the queue as a playlist, and undo any removal.</p></div>
-      <div class="feat"><b>Radio</b><p>Its own tab, right next to Explore.</p></div>
-      <div class="feat"><b>Survives a reinstall</b><p>Listening time, plays, top artists, Replay, settings and your last song come back from the phone's Google backup.</p></div>
-      <div class="feat"><b>Library shortcuts</b><p>Liked songs and Import Spotify sit beside Downloads and Local Music.</p></div>
-      <div class="feat"><b>Make it yours</b><p>Keep the screen on in the player, hide the status bar everywhere, plain album pages, and a choice of total or remaining time.</p></div>
+    <span class="kicker" id="newkick">New in 2.1.8</span>
+    <h2 id="nh">Sign-in works again, and more of your music comes with you.</h2>
+    <p class="h2sub">2.1.8 fixes signing in and switching accounts, brings 142 changes from BitChord and twelve community features, and makes the desktop player show the song you're actually hearing.</p>
+    <div class="bento">
+      <div class="tile hero2">
+        <h3>Sign in, switch, add accounts</h3>
+        <p>Picking your Google account signs straight in. "Use this profile" works again, a second account can be added, and switching between them keeps each one's library. Your saved accounts and data were never touched.</p>
+        <div class="acct" aria-hidden="true">
+          <div class="ar on"><i style="--c:#7b4ac8">A</i><div><b>Alex</b><small>alex@example.com</small></div><span class="ok">✓</span></div>
+          <div class="ar"><i style="--c:#1f8a70">S</i><div><b>Sam</b><small>sam@example.com</small></div></div>
+          <div class="ar"><i style="--c:#c0392b">A</i><div><b>Alex Plays</b><small>Brand channel</small></div></div>
+        </div>
+        <div class="big">One tap</div>
+      </div>
+      <figure class="tile shot"><img src="screenshots/site/home-sonara.jpg" alt="Play all on a Home shelf" loading="lazy" width="720" height="1439"><figcaption>Play all on Home</figcaption></figure>
+      <div class="tile"><h3>Custom lyrics</h3><p>Add your own, import an .lrc file, or fix a provider's timing, per song.</p></div>
+      <div class="tile"><h3>Replay says Sonara</h3><p>The year story, and the images and videos you share from it, carry the Sonara name.</p></div>
+      <div class="tile fill2"><h3>Desktop, in sync</h3><p>The player no longer shows one song's banner over another's audio, and lyrics come back after a hiccup.</p></div>
+      <figure class="tile shot"><img src="screenshots/site/replay.jpg" alt="Replay's song of the year" loading="lazy" width="720" height="1277"><figcaption>Your year in Replay</figcaption></figure>
+      <div class="tile"><h3>Proxy</h3><p>Route Sonara through an HTTP or SOCKS5 proxy, with per-source overrides.</p></div>
+      <div class="tile"><h3>Resonance scrobbling</h3><p>Send your listens to your own server, beside Last.fm and ListenBrainz.</p></div>
+      <div class="tile wide"><h3>Steadier everywhere</h3><p>Downloads resume after the app closes, updates are checked against their checksum, and the watch shows play and pause the right way round.</p></div>
     </div>
-    <div class="tour">
-      <figure><img src="screenshots/2.1.5/queue.jpg" alt="The new queue" loading="lazy" width="540" height="1200"><figcaption>The new queue</figcaption></figure>
-      <figure><img src="screenshots/2.1.5/library-links.jpg" alt="Library shortcuts" loading="lazy" width="540" height="1200"><figcaption>Library shortcuts</figcaption></figure>
-      <figure><img src="screenshots/2.1.5/player-plain.jpg" alt="The clean player under Space" loading="lazy" width="540" height="1200"><figcaption>The clean player, in any theme</figcaption></figure>
-      <figure><img src="screenshots/2.1.5/settings-player-hole.jpg" alt="The black hole behind the player is a switch" loading="lazy" width="540" height="1200"><figcaption>The black hole is a switch</figcaption></figure>
+    <div class="timeline">
+      <div class="rel"><b>2.1.7</b><p>Karaoke with sing-along lyrics, DLNA speakers, Hide from Home, Export as CSV, automatic cache cleanup.</p></div>
+      <div class="rel"><b>2.1.6</b><p>Rename your Sonara Pass, Reset Sonara, and every theme in view in Appearance.</p></div>
+      <div class="rel"><b>2.1.5</b><p>Artwork that mixes with AutoMix, a new queue, a Radio tab, and stats that survive a reinstall.</p></div>
     </div>
-    <p class="more">Also: YouTube Music's timed lyrics, animated lyric videos to share, a sleep timer that fades out, a Quick Settings tile, and a smaller APK. <a class="u" href="https://github.com/Inventor365/Sonara/releases/tag/v2.1.5" rel="noopener">Full release notes</a>.</p>
+  </section>
+
+  <section id="tour" aria-labelledby="th">
+    <h2 id="th">A look around</h2>
+    <p class="h2sub">Real screens from a phone running Sonara 2.1.8. Swipe for more.</p>
+    <div class="strip">
+      <figure><div class="phone"><img src="screenshots/site/player.jpg" alt="Now Playing" loading="lazy" width="720" height="1359"></div><figcaption>Now Playing<span>The cover runs edge to edge</span></figcaption></figure>
+      <figure><div class="phone"><img src="screenshots/site/lyrics.jpg" alt="Word-synced lyrics" loading="lazy" width="720" height="1439"></div><figcaption>Lyrics<span>Lit word by word as it's sung</span></figcaption></figure>
+      <figure><div class="phone"><img src="screenshots/site/queue.jpg" alt="The queue" loading="lazy" width="720" height="1359"></div><figcaption>Queue<span>AutoPlay picks what's next</span></figcaption></figure>
+      <figure><div class="phone"><img src="screenshots/site/search.jpg" alt="Search results" loading="lazy" width="720" height="1439"></div><figcaption>Search<span>Songs, videos, albums, artists</span></figcaption></figure>
+      <figure><div class="phone"><img src="screenshots/site/explore.jpg" alt="Explore moods and genres" loading="lazy" width="720" height="1439"></div><figcaption>Explore<span>50 moods and genres</span></figcaption></figure>
+      <figure><div class="phone"><img src="screenshots/site/radio.jpg" alt="Radio mixes" loading="lazy" width="720" height="1439"></div><figcaption>Radio<span>Your mixes, endless</span></figcaption></figure>
+      <figure><div class="phone"><img src="screenshots/site/library.jpg" alt="Library with the Sonara Pass" loading="lazy" width="720" height="1439"></div><figcaption>Library<span>Your Pass and listening stats</span></figcaption></figure>
+      <figure><div class="phone"><img src="screenshots/site/replay.jpg" alt="Replay year story" loading="lazy" width="720" height="1277"></div><figcaption>Replay<span>Your year, as a story</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="looks" aria-labelledby="lh">
+    <h2 id="lh">Pick your look</h2>
+    <p class="h2sub">Five themes in the app, each with its own sky, type and home-screen icon (Settings → Appearance → Theme). Tap one to dress this page in it too.</p>
+    <div class="lookgrid">
+      <button class="lk" data-pick="sonara"><div class="phone"><img src="screenshots/site/home-sonara.jpg" alt="Home in the Sonara theme" loading="lazy" width="720" height="1439"></div><div class="cap"><img src="screenshots/app/icons/icon-sonara.png" alt="" width="34" height="34"><div><b>Sonara</b><span>Red on black, the original</span></div></div></button>
+      <button class="lk" data-pick="vice"><div class="phone"><img src="screenshots/site/home-vice.jpg" alt="Home in the Vice theme" loading="lazy" width="720" height="1439"></div><div class="cap"><img src="screenshots/app/icons/icon-vice.png" alt="" width="34" height="34"><div><b>Vice</b><span>A synthwave sun over palms</span></div></div></button>
+      <button class="lk" data-pick="doom"><div class="phone"><img src="screenshots/site/home-doom.jpg" alt="Home in the Doom theme" loading="lazy" width="720" height="1439"></div><div class="cap"><img src="screenshots/app/icons/icon-doom.png" alt="" width="34" height="34"><div><b>Doom</b><span>Cold steel, emerald glow</span></div></div></button>
+      <button class="lk" data-pick="winter"><div class="phone"><img src="screenshots/site/home-winter.jpg" alt="Home in the Winter theme" loading="lazy" width="720" height="1439"></div><div class="cap"><img src="screenshots/app/icons/icon-winter-night.png" alt="" width="34" height="34"><div><b>Winter</b><span>A live aurora over glaciers</span></div></div></button>
+      <button class="lk" data-pick="space"><div class="phone"><img src="screenshots/site/home-space.jpg" alt="Home in the Space theme" loading="lazy" width="720" height="1439"></div><div class="cap"><img src="screenshots/app/icons/icon-space.png" alt="" width="34" height="34"><div><b>Space</b><span>A ray-traced black hole</span></div></div></button>
+    </div>
   </section>
 
   <section id="platforms" aria-labelledby="ph">
-    <h2 id="ph">Choose your platform</h2>
-    <p class="h2sub">Tap a button and the download starts straight away.</p>
+    <h2 id="ph">Get Sonara</h2>
+    <p class="h2sub">Tap a button and the download starts straight away. Android builds install over any earlier Sonara or BitChord PlusPC, keeping your data.</p>
     <div class="grid" id="grid"></div>
-    <div class="ios" id="ios" hidden>Sonara doesn't have an iPhone or iPad app yet. The Android, desktop and web builds are all here — grab one for another device.</div>
+    <div class="ios" id="ios" hidden>Sonara doesn't have an iPhone or iPad app yet. The Android, desktop and web builds are all here; grab one for another device.</div>
+    <div class="qr"><img src="assets/sonara-qr.png" alt="QR code that opens this page" width="112" height="112"><p>On a computer? Scan this with your phone to get the Android app.</p></div>
   </section>
 
   <footer class="foot">
@@ -248,12 +346,43 @@ details[open] summary::after{content:"–"}
     <nav>
       <a class="pill" href="start.html">How to run it</a>
       <a class="pill" id="notes" href="https://github.com/Inventor365/Sonara/releases" rel="noopener">Release notes</a>
-      <a class="pill" href="https://github.com/Inventor365" rel="noopener">Follow @Inventor365</a>
       <a class="pill" href="privacy.html">Privacy</a>
       <a class="pill" href="terms.html">Terms</a>
+      <a class="pill" href="https://github.com/Inventor365" rel="noopener">@Inventor365</a>
     </nav>
   </footer>
 </div>
+
+<script>
+/* Page looks: the site wears the app's themes. Stored per visitor; the page works without storage. */
+(function () {
+  var KEY = "sonara-site-look";
+  var HOME = { sonara: "home-sonara", vice: "home-vice", doom: "home-doom", winter: "home-winter", space: "home-space", daylight: "home-sonara" };
+  var BAR = { sonara: "#0b0910", vice: "#140920", doom: "#080d0b", winter: "#06101b", space: "#050506", daylight: "#f5f3f8" };
+  function apply(look, save) {
+    if (!HOME[look]) look = "sonara";
+    document.documentElement.setAttribute("data-look", look);
+    var img = document.getElementById("heroHome");
+    var src = "screenshots/site/" + HOME[look] + ".jpg";
+    if (img && img.getAttribute("src") !== src) img.setAttribute("src", src);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", BAR[look]);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === look));
+    });
+    if (save) { try { localStorage.setItem(KEY, look); } catch (e) {} }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  // A shared link can carry a look (?look=winter); it shows without becoming the visitor's choice.
+  var linked = (/[?&]look=([a-z]+)/.exec(location.search) || [])[1];
+  apply((linked && HOME[linked]) ? linked : (saved || document.documentElement.getAttribute("data-look") || "sonara"), false);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-pick]");
+    if (b) apply(b.getAttribute("data-pick"), true);
+  });
+})();
+</script>
 
 <div class="sheet" id="sheet" role="dialog" aria-labelledby="sheetT" aria-hidden="true">
   <div class="in">
