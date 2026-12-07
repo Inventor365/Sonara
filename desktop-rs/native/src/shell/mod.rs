@@ -130,6 +130,9 @@ pub struct Shell {
     pub(crate) modules: settings_modules::ModulesUi,
     // the lyrics source people picked for this song (none is automatic), and which sources have lyrics for it
     pub(crate) lyrics_source: Option<LyricsProvider>,
+    // the song and language the shown lyrics were last sent off to be translated into
+    lyrics_translated_for: Option<(String, String)>,
+    lyrics_translation_pending: bool,
     pub(crate) lyrics_found: Option<(String, Vec<(LyricsProvider, i32)>)>,
     lyrics_scanning: bool,
     // the lyrics source picker, the button it opened from, and that button kept while the picker fades out
@@ -343,6 +346,8 @@ impl Shell {
                 p
             },
             lyrics_source: None,
+            lyrics_translated_for: None,
+            lyrics_translation_pending: false,
             lyrics_found: None,
             lyrics_scanning: false,
             lyrics_menu: None,
@@ -461,7 +466,22 @@ impl Shell {
         }
     }
 
+    // sends the shown lyrics off to be translated, once per song and language, when translation is on
+    pub(crate) fn translate_lyrics_if_wanted(&mut self) {
+        let Some(target) = settings_prefs::lyrics_translation(&self.settings) else { return };
+        let (Some(song), LyricsState::Found(found)) = (self.current.as_ref(), &self.lyrics) else { return };
+        let key = (song.id.clone(), target.clone());
+        if self.lyrics_translated_for.as_ref() == Some(&key) {
+            return;
+        }
+        let lines = found.lines.iter().map(|l| l.text.clone()).collect();
+        self.backend.translate_lyrics(song.id.clone(), lines, target);
+        self.lyrics_translated_for = Some(key);
+        self.lyrics_translation_pending = true;
+    }
+
     pub(crate) fn apply_settings(&mut self) {
+        self.translate_lyrics_if_wanted();
         self.player.set_eq(settings_prefs::build_eq_settings(&self.settings));
         self.player.set_crossfade(settings_prefs::crossfade_secs(&self.settings));
         self.player.set_speed(settings_prefs::playback_speed(&self.settings));
@@ -696,6 +716,25 @@ impl Shell {
                 if self.current.as_ref().is_some_and(|s| s.id == song_id) {
                     self.lyrics = lyrics.map_or(LyricsState::Missing, LyricsState::Found);
                     self.lyrics_source = picked;
+                    self.lyrics_translated_for = None;
+                    self.translate_lyrics_if_wanted();
+                }
+            }
+            Reply::LyricsTranslated { song_id, target, result } => {
+                let wanted = self.lyrics_translated_for.as_ref().is_some_and(|(id, t)| *id == song_id && *t == target);
+                if wanted {
+                    self.lyrics_translation_pending = false;
+                }
+                if let (true, LyricsState::Found(found)) = (wanted, &mut self.lyrics) {
+                    use sonara_core::lyrics::translate::Translation;
+                    let lines = match result {
+                        Translation::Translated { lines, .. } => lines,
+                        // already in that language, or google couldn't: the lines stay as they are
+                        _ => vec![None; found.lines.len()],
+                    };
+                    for (line, t) in found.lines.iter_mut().zip(lines) {
+                        line.translation = t;
+                    }
                 }
             }
             Reply::LyricsScan { song_id, found } => {
@@ -1070,7 +1109,7 @@ impl Shell {
 
     // true while something the screen needs is still on its way, like the feed or covers it asked for
     pub fn waiting(&self) -> bool {
-        matches!(self.home.feed, Feed::Loading) || self.images.loading() > 0 || !self.pending_images.is_empty() || matches!(self.lyrics, LyricsState::Finding)
+        matches!(self.home.feed, Feed::Loading) || self.images.loading() > 0 || !self.pending_images.is_empty() || matches!(self.lyrics, LyricsState::Finding) || self.lyrics_translation_pending
     }
 
     pub fn open_menu_for_current(&mut self) {

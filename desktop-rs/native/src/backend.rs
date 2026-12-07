@@ -108,6 +108,8 @@ pub enum Reply {
     Image { key: String, pixels: Option<Pixels> },
     // the lyrics found, and every source that answered, for the source picker
     Lyrics { song_id: String, lyrics: Option<Lyrics>, picked: Option<LyricsProvider> },
+    // a song's lyrics in the listener's language, one per line
+    LyricsTranslated { song_id: String, target: String, result: sonara_core::lyrics::translate::Translation },
     // which sources have lyrics for a song and how well timed they are (3 word, 2 line, 1 plain)
     LyricsScan { song_id: String, found: Vec<(LyricsProvider, i32)> },
     Canvas { song_id: String, clip: Option<PathBuf> },
@@ -302,6 +304,7 @@ enum Request {
     // sign in to youtube music with these cookies, or sign out with none
     YouTubeSession(Option<sonara_core::youtube::account::Session>),
     YouTubeAccount,
+    TranslateLyrics { song_id: String, lines: Vec<String>, target: String },
     // what was listened to in a period, for the library's replay
     Replay(sonara_core::library::replay::Period),
     ListenbrainzCheck(String),
@@ -580,6 +583,11 @@ impl Backend {
                                         index: None,
                                     };
                                     Some(Reply::More { result: innertube.next(endpoint, continuation).await, seed })
+                                }
+                                Request::TranslateLyrics { song_id, lines, target } => {
+                                    let cache = Some(library.data_dir().join("cache"));
+                                    let result = sonara_core::lyrics::translate::translate(&innertube.http, cache, &song_id, &lines, &target).await;
+                                    Some(Reply::LyricsTranslated { song_id, target, result })
                                 }
                                 Request::Replay(period) => {
                                     if lib_outgoing.send(LibraryReply::Replay(library.replay(period).await)).is_ok() {
@@ -1258,6 +1266,10 @@ impl Backend {
 
     pub fn library(&self) {
         let _ = self.requests.send(Request::Library);
+    }
+
+    pub fn translate_lyrics(&self, song_id: String, lines: Vec<String>, target: String) {
+        let _ = self.requests.send(Request::TranslateLyrics { song_id, lines, target });
     }
 
     pub fn replay(&self, period: sonara_core::library::replay::Period) {

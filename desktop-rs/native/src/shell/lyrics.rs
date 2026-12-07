@@ -38,6 +38,8 @@ pub(crate) struct LyricsLook {
     pub blur_enabled: bool,
     pub high_bloom: bool,
     pub romanize: bool,
+    // shows each line's translation under it, when there is one
+    pub translate: bool,
     pub animations: bool,
     pub bloom_shader: Option<Rc<RuntimeShader>>,
 }
@@ -192,8 +194,18 @@ pub(crate) fn view<'a>(ui: &mut Ui, state: &'a LyricsState, sung: Option<usize>,
     let r_size = (size * 0.44).clamp(12.0, 22.0);
     let roman_style = || font(r_size, Color::WHITE).line_height(1.28).tracking(-0.01);
     // japanese and chinese readings sit under their own words, so they never also come as a line underneath
+    let translation_of = |line: &'a LyricLine| -> Option<&'a str> {
+        if !look.translate {
+            return None;
+        }
+        line.translation.as_deref().map(str::trim).filter(|t| !t.is_empty() && *t != line.text.trim())
+    };
     let roman_text = |line: &'a LyricLine| -> Option<&'a str> {
         if !look.romanize || !line.ruby.is_empty() {
+            return None;
+        }
+        // under a latin-script line the provider's sub-line can only be its own translation, which ours replaces
+        if translation_of(line).is_some() && line.text.chars().all(|c| !c.is_alphabetic() || (c as u32) < 0x250) {
             return None;
         }
         line.sub_line.as_deref().map(str::trim).filter(|s| !s.is_empty())
@@ -213,8 +225,10 @@ pub(crate) fn view<'a>(ui: &mut Ui, state: &'a LyricsState, sung: Option<usize>,
             return read_line(shown, roomy(words(), &rd).align(side), rd);
         }
         let base = text(shown, words().align(side));
+        let translated = translation_of(line).map(|t| text(t, translation_style(r_size).align(side)).margin(5.0, 0.0, 0.0, 0.0));
         match roman_text(line) {
-            Some(r) => col().w_full().child(base).child(text(r, font(r_size, Color::WHITE.with_alpha(0.56)).line_height(1.28).tracking(-0.01).align(side)).margin(5.0, 0.0, 0.0, 0.0)),
+            Some(r) => col().w_full().child(base).child(text(r, font(r_size, Color::WHITE.with_alpha(0.56)).line_height(1.28).tracking(-0.01).align(side)).margin(5.0, 0.0, 0.0, 0.0)).child_opt(translated),
+            None if translated.is_some() => col().w_full().child(base).child_opt(translated),
             None => base,
         }
     };
@@ -353,7 +367,8 @@ pub(crate) fn view<'a>(ui: &mut Ui, state: &'a LyricsState, sung: Option<usize>,
             }
         });
         // every line fills the column, so a long line wraps at its edge and a side alignment has room to work
-        let content = col().w_full().child(main_body).child_opt(sub_reading).child_opt(backing_el);
+        let translated = translation_of(line).map(|t| text(t, translation_style(r_size).align(side)).margin(6.0, 0.0, 0.0, 0.0));
+        let content = col().w_full().child(main_body).child_opt(sub_reading).child_opt(translated).child_opt(backing_el);
         let mut row = div().id(me).w_full().scale(scale).pivot(pivot_x, 0.5).offset(0.0, y_shift).opacity(alpha).child(content);
         if blur > 0.05 {
             row = row.layer(Layer::new(Rect::default()).blur(blur));
@@ -365,6 +380,11 @@ pub(crate) fn view<'a>(ui: &mut Ui, state: &'a LyricsState, sung: Option<usize>,
     }
     let intro = intro_dots(ui, look, &lines, now);
     list.child_opt(intro).child_if(any_before, || before).children(near).child_if(any_after, || after).child(credit(found.provider_name.as_str()))
+}
+
+// a translation reads as a quieter line than the reading above it
+fn translation_style(size: f32) -> crate::gfx::TextStyle {
+    font(size, Color::WHITE.with_alpha(0.5)).line_height(1.28).tracking(-0.01)
 }
 
 // each line split once per set of lyrics rather than every frame, and whether the song reads right to left

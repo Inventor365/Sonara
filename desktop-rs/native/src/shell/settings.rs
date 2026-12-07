@@ -916,6 +916,33 @@ fn render_now_playing<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> E
     };
     let (r_offset, offset_changed) = slider_row(ui, id("np-ly-offset"), "Lyrics timing offset", offset_label, offset_s, -5.0, 5.0, 0.05);
     let (r_rom, f_rom) = toggle_row(ui, id("np-ly-rom"), Some("lyrics"), "Romanise lyrics", romanize);
+    let translate_on = pref_bool(&shell.settings, &["nowPlaying", "translateLyrics"], false);
+    let translate_to = pref_str(&shell.settings, &["nowPlaying", "translateTo"], "en").to_string();
+    let (r_tr, f_tr) = toggle_row(ui, id("np-ly-tr"), Some("lyrics"), "Translate lyrics", translate_on);
+    if f_tr {
+        set_pref(&mut shell.settings, &["nowPlaying", "translateLyrics"], json!(!translate_on));
+        *dirty = true;
+    }
+    let mut languages = row().w_full().px(14.0).pad(4.0, 14.0, 14.0, 14.0).gap(8.0).wrap();
+    for (i, (code, name)) in sonara_core::lyrics::translate::LANGUAGES.iter().enumerate() {
+        let me = crate::ui::id_at("np-ly-lang", i);
+        if ui.clicked(me) && translate_to != *code {
+            set_pref(&mut shell.settings, &["nowPlaying", "translateTo"], json!(code));
+            *dirty = true;
+        }
+        let on = translate_to == *code;
+        let lit = crate::widgets::hover(ui, me);
+        languages = languages.child(
+            row()
+                .id(me)
+                .h(30.0)
+                .px(12.0)
+                .radius(15.0)
+                .center()
+                .bg(if on { TEXT } else { Color::WHITE.with_alpha(0.07 + 0.05 * lit) })
+                .child(text(*name, bold(12.5, if on { Color::BLACK } else { TEXT }))),
+        );
+    }
     let (r_blur, f_blur) = toggle_row(ui, id("np-ly-blur"), Some("expand"), "Distance blur", shell.settings.lyrics_blur);
     let (r_bloom, f_bloom) = toggle_row(ui, id("np-ly-bloom"), Some("sparkles"), "High quality bloom", high_bloom);
     let (r_cov, f_cov) = toggle_row(ui, id("np-anim-cov"), Some("album"), "Apple Music animated covers", anim_covers);
@@ -995,6 +1022,9 @@ fn render_now_playing<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> E
                 .child(r_offset)
                 .child(row_divider())
                 .child(r_rom)
+                .child(row_divider())
+                .child(r_tr)
+                .child_if(translate_on, || languages)
                 .child(row_divider())
                 .child(r_blur)
                 .child(row_divider())

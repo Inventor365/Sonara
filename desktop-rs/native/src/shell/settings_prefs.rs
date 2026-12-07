@@ -290,6 +290,11 @@ pub(crate) fn high_bloom_enabled(s: &AppSettings) -> bool {
     pref_bool(s, &["nowPlaying", "lyricsHighBloom"], s.lyrics_glow)
 }
 
+// the language lyrics are translated into, none when translation is off
+pub(crate) fn lyrics_translation(s: &AppSettings) -> Option<String> {
+    pref_bool(s, &["nowPlaying", "translateLyrics"], false).then(|| pref_str(s, &["nowPlaying", "translateTo"], "en").to_string())
+}
+
 pub(crate) fn romanize_enabled(s: &AppSettings) -> bool {
     pref_bool(s, &["nowPlaying", "romanizeLyrics"], true)
 }

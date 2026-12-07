@@ -26,6 +26,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - **YouTube Music sign-in** (`core/src/youtube/account.rs`): reads the cookies of a Firefox or Chromium profile already signed in on the computer (Linux keyring or Chromium's fixed key, macOS Keychain, Windows DPAPI with AES-GCM), or a pasted Cookie, cURL, fetch, PowerShell, cookies.txt, DevTools table or Cookie-Editor export: the same formats the Compose app accepts. music.youtube.com requests are signed with SAPISIDHASH and `X-Goog-AuthUser`. A session is kept only after `account/account_menu` answers for an account; it is saved per profile, owner-only. Settings → Integrations → YouTube Music.
 - **System media controls on Windows and macOS** (`native/src/media_controls.rs`, souvlaki): SMTC (volume flyout, lock screen, media keys) and Now Playing, fed by the same snapshots and commands as Linux's MPRIS.
 - **Replay** (`core/src/library/replay.rs`): listening time in monthly buckets (per song, hour of day, per day) inside the library file; Library → Replay (or tap the stats card) for this month, this year or all time: time, plays, when in the day, busiest day, top songs, artists and albums. Listening from before Replay counts once, for all time.
+- **Lyrics translation** (`core/src/lyrics/translate.rs`): Sonara's LyricsTranslation ported (batched with numbered markers, split back including the Chinese and Arabic marker quirks, native-script retry for Latin-script Hindi/Urdu, 2 MB cache). Settings → Now playing → Translate lyrics, 16 languages; each line's translation shows under it.
 - **Playback speed** (`native/src/audio/speed.rs`): the Compose app's WSOLA stretcher ported; 0.25×–3× in Settings → Playback, pitch unchanged; Discord shows wall-clock times and listening time counts song time.
 
 ### Parity: Compose desktop → Rust desktop
@@ -46,7 +47,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | Sonara addons, JioSaavn | to do |
 | Spotify import and canvas | to do |
 | AutoMix transitions | to do |
-| Lyrics translation | to do |
+| Lyrics translation | **ported** |
 
 ## Test results
 | Suite | Result |
@@ -55,7 +56,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | `:desktopApp:test` DesktopLyricsRematchTest | 5/5 |
 | `:app:compileDevDebugKotlin`, `:desktopApp:compileKotlin` | pass |
 | `:app:assembleProdRelease` (release lint) | pass |
-| `desktop-rs/core` cargo test | 60 passed |
+| `desktop-rs/core` cargo test | 65 passed (+1 live, by hand) |
 | `desktop-rs/native` cargo test | 120 passed |
 
 ## Outstanding

@@ -247,6 +247,7 @@ fn lyrics_view(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_system: &
         blur_enabled: shell.settings.lyrics_blur && element_blur_enabled(&shell.settings),
         high_bloom: high_bloom_enabled(&shell.settings),
         romanize: romanize_enabled(&shell.settings),
+        translate: crate::shell::settings_prefs::lyrics_translation(&shell.settings).is_some(),
         animations: animations_enabled(&shell.settings),
         bloom_shader: shell.lyrics_bloom.clone(),
     };

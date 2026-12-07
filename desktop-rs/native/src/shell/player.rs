@@ -388,6 +388,7 @@ fn content(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_system: &mut 
             blur_enabled: shell.settings.lyrics_blur && element_blur_enabled(&shell.settings),
             high_bloom: high_bloom_enabled(&shell.settings),
             romanize: romanize_enabled(&shell.settings),
+            translate: crate::shell::settings_prefs::lyrics_translation(&shell.settings).is_some(),
             animations: anim,
             bloom_shader: shell.lyrics_bloom.clone(),
             };
