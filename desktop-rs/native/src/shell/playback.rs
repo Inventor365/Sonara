@@ -1,7 +1,7 @@
 // what's playing and what's next, picking a song, youtube's radio behind it, endless autoplay, the next song fetched early for gapless and crossfade, and what to do when a song won't play
 
 use super::alert::{Alert, AlertAction};
-use super::settings_prefs::{animated_covers_enabled, autoplay_enabled, canvas_high_quality, crossfade_secs, high_quality_stream, pref_bool, pref_f32, yt_video_enabled};
+use super::settings_prefs::{animated_covers_enabled, autoplay_enabled, canvas_high_quality, crossfade_secs, high_quality_stream, pref_bool, pref_f32, skip_mix_enabled, yt_video_enabled};
 use super::{LyricsState, Shell};
 use crate::backend::Playable;
 use sonara_core::link::RemoteView;
@@ -13,6 +13,9 @@ const RESTART_AFTER: f64 = 3.0;
 
 // the next song's stream is asked for this long before the current one ends (plus the crossfade)
 const PREFETCH_LEAD: f64 = 30.0;
+
+// how long a skip blends for, with automix on skip, as on the kotlin desktop
+const SKIP_MIX_SECONDS: f64 = 15.0;
 
 // with automix the next song is fetched this much earlier still, so it's measured before a mix that may start 30s out
 const AUTOMIX_LEAD: f64 = 45.0;
@@ -410,6 +413,11 @@ impl Shell {
         if self.steered().is_some() {
             return self.backend.link_remote_command("next", None);
         }
+        // automix on skip: the next song, already fetched, blends in over a few seconds and the switch moves the queue
+        let ready = self.queue.get(self.index + 1).is_some_and(|s| self.play.queued_id.as_deref() == Some(s.id.as_str()));
+        if ready && skip_mix_enabled(&self.settings) && !self.repeat && !self.in_party() && self.player.mix_now(SKIP_MIX_SECONDS) {
+            return;
+        }
         if self.index + 1 < self.queue.len() {
             self.play_index(self.index + 1);
         } else if autoplay_enabled(&self.settings) && self.current.is_some() {
@@ -713,7 +721,15 @@ impl Shell {
         }
         let (position, duration) = (self.player.position(), self.player.duration());
         // automix may start mixing up to half a minute before the end, and needs the next song whole to measure it first
-        let lead = if self.automix_active() { PREFETCH_LEAD + AUTOMIX_LEAD } else { PREFETCH_LEAD + self.player.crossfade() as f64 };
+        // and a skip can only blend into a song that's already here, so with automix on skip it's fetched straight away
+        // (data saver keeps the usual lead, and a skip then cuts until the next song is in)
+        let lead = if skip_mix_enabled(&self.settings) && !self.in_party() && !pref_bool(&self.settings, &["behavior", "dataSaver"], false) {
+            f64::INFINITY
+        } else if self.automix_active() {
+            PREFETCH_LEAD + AUTOMIX_LEAD
+        } else {
+            PREFETCH_LEAD + self.player.crossfade() as f64
+        };
         if duration <= 0.0 || duration - position > lead {
             return;
         }

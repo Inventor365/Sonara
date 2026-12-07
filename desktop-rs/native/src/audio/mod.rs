@@ -68,6 +68,8 @@ pub(crate) struct Shared {
     // where in the next song the position starts counting from at the switch, past the planned cue and the overlap
     pub switch_ms: AtomicU64,
     pub switched: AtomicBool,
+    // two songs are being mixed right now
+    pub mixing: AtomicBool,
     // a frame where the position is set again to rebase_ms (none is the u64 max), for a song played faster to beatmatch
     pub rebase_at: AtomicU64,
     pub rebase_ms: AtomicU64,
@@ -96,6 +98,7 @@ impl Default for Shared {
             switch_at: AtomicU64::new(u64::MAX),
             switch_ms: AtomicU64::new(0),
             switched: AtomicBool::new(false),
+            mixing: AtomicBool::new(false),
             rebase_at: AtomicU64::new(u64::MAX),
             rebase_ms: AtomicU64::new(0),
             crossfade_ms: AtomicU32::new(0),
@@ -242,6 +245,17 @@ impl Player {
         }
         self.plan = plan.clone();
         self.send(Command::Plan(plan.map(Box::new)));
+    }
+
+    /// blends into the queued song over `seconds` from now instead of cutting to it; false when there's nothing ready to
+    /// blend into or a mix is already running, and the caller skips the ordinary way
+    pub fn mix_now(&mut self, seconds: f64) -> bool {
+        let ready = self.queued.as_ref().is_some_and(|q| q.source.has_enough(decode::NEXT_READY_BYTES));
+        if !ready || self.current.is_none() || self.paused() || self.shared.mixing.load(Ordering::Acquire) {
+            return false;
+        }
+        self.send(Command::MixNow(seconds));
+        true
     }
 
     pub fn plan(&self) -> Option<&sonara_core::automix::planner::TransitionPlan> {

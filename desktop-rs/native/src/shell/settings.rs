@@ -901,10 +901,17 @@ fn transition_section<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> E
         }
         block = block.child(card_group().child(r_len));
     }
+    let mut group = card_group();
     if mode == "automix" {
-        block = block.child(card_group().child(automix_phrase_row(shell, ui, dirty)));
+        group = group.child(automix_phrase_row(shell, ui, dirty)).child(row_divider());
     }
-    block
+    let skip_on = pref_bool(&shell.settings, &["playback", "automixOnSkip"], false);
+    let (r_skip, flip_skip) = toggle_row(ui, id("pb-skipmix"), Some("next"), "Blend into the next song when you skip", skip_on);
+    if flip_skip {
+        set_pref(&mut shell.settings, &["playback", "automixOnSkip"], json!(!skip_on));
+        *dirty = true;
+    }
+    block.child(group.child(r_skip))
 }
 
 // automix picks how long each blend runs, unless it's told a fixed number of bars

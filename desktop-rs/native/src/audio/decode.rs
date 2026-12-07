@@ -25,7 +25,7 @@ use symphonia::core::units::Time;
 const CHUNK: usize = 1024;
 
 // the next song only opens once this much of it has arrived, so opening it never stalls the one still playing
-const NEXT_READY_BYTES: usize = 192 * 1024;
+pub(crate) const NEXT_READY_BYTES: usize = 192 * 1024;
 
 pub(crate) enum Command {
     Load { buffer: Arc<StreamBuffer>, gain: f32, duration: f64 },
@@ -34,6 +34,8 @@ pub(crate) enum Command {
     Unqueue,
     // how to mix into the queued song, from automix; none goes back to the plain crossfade
     Plan(Option<Box<TransitionPlan>>),
+    // a skip that mixes: blend into the queued song over this many seconds starting now, instead of cutting
+    MixNow(f64),
     Seek(f64),
     Stop,
 }
@@ -154,8 +156,10 @@ pub(crate) fn run(commands: Receiver<Command>, mut ring: Producer<f32>, shared: 
         };
         if let Some(command) = command {
             d.obey(command);
+            d.shared.mixing.store(d.fade.is_some(), Ordering::Release);
             continue;
         }
+        d.shared.mixing.store(d.fade.is_some(), Ordering::Release);
 
         // samples go into the ring in whole frames, as many as fit, and the rest waits for the speaker to make room
         if !d.ready.is_empty() {
@@ -220,6 +224,7 @@ impl Decoder {
                     self.plan = plan.map(|p| *p);
                 }
             }
+            Command::MixNow(seconds) => self.mix_now(seconds),
             Command::Seek(seconds) => {
                 // a switch the speaker hasn't reached yet happens now, so the ui and the sound agree on which song this seek is in
                 if self.shared.switch_at.swap(u64::MAX, Ordering::AcqRel) != u64::MAX {
@@ -343,6 +348,24 @@ impl Decoder {
             }
             None => self.finish_current(),
         }
+    }
+
+    // the queued song blends in from here over the asked length, kept inside what's left of either song, as an equal-power
+    // fade like the kotlin desktop's skip-mix
+    fn mix_now(&mut self, seconds: f64) {
+        let Some(track) = &self.current else { return };
+        if self.fade.is_some() || !self.queued.as_ref().is_some_and(|q| q.buffer.has_enough(NEXT_READY_BYTES)) {
+            return;
+        }
+        let at = track.frames as f64 / self.rate as f64;
+        let left = if track.duration > 0.0 { track.duration - at } else { f64::INFINITY };
+        let next_length = self.queued.as_ref().map_or(f64::INFINITY, |q| if q.duration > 0.0 { q.duration } else { f64::INFINITY });
+        let fade = seconds.min(left).min(next_length).max(2.0);
+        let Some(next) = self.open_queued() else { return };
+        self.plan = None;
+        let plan = TransitionPlan { should_start: true, transition_start: at, transition_end: at + fade, fade_seconds: fade, ..Default::default() };
+        let mixer = Mixer::new(Some(plan), fade, self.rate, 2);
+        self.fade = Some(Fade { next, mixer, out: Vec::new(), inc: Vec::new(), out_ended: false, switched: false });
     }
 
     // the song ran out, a failed download says so unless the song was skipped, a queued song follows with no gap, otherwise the speaker plays out what's left

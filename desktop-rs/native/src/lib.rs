@@ -1775,6 +1775,27 @@ fn headless(args: &[String], gpu_prefs: &gfx::GpuPrefs) -> Result<(), String> {
             }
         }
     }
+    // automix on skip run live: next is pressed once the following song is fetched, and the blend is followed
+    let skip_wait = number("--skip-mix-wait", 0.0);
+    if skip_wait > 0.0 {
+        shell::settings_prefs::set_pref(&mut shell.settings, &["playback", "automixOnSkip"], serde_json::json!(true));
+        let began = Instant::now();
+        let (mut reported, mut pressed) = (0, false);
+        while began.elapsed().as_secs_f32() < skip_wait {
+            std::thread::sleep(Duration::from_millis(50));
+            draw(&mut ui, &mut shell, time - 2.0);
+            if !pressed && shell.player.queued_source().is_some_and(|b| b.has_enough(512 * 1024)) && shell.player.position() > 5.0 {
+                pressed = true;
+                shell.next();
+                println!("t={:.1}s pressed next at {:.1}s", began.elapsed().as_secs_f32(), shell.player.position());
+            }
+            let second = began.elapsed().as_secs() as u32;
+            if second > reported {
+                reported = second;
+                println!("t={second}s {}", shell.automix_report());
+            }
+        }
+    }
     // the next frames see hovers and scrolls and let their animations finish, a second apart
     if let Some(hero_idx) = value("--hero").and_then(|v| v.parse::<usize>().ok()) {
         // --hero-age leaves the slide that many seconds old, so a bench can run through the middle of it
