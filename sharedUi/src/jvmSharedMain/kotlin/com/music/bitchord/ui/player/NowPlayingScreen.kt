@@ -167,6 +167,7 @@ import com.music.bitchord.data.canvas.CanvasSource
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsSource
 import com.music.bitchord.data.settings.LastPlayerScreen
+import com.music.bitchord.data.settings.PlayerStyle
 import com.music.bitchord.data.settings.PlayerTheme
 import com.music.bitchord.data.model.LikeStatus
 import com.music.bitchord.data.model.PlaybackSourceType
@@ -2361,6 +2362,12 @@ fun NowPlayingScreen(
     // [FrostedPlayerFrame], which records the player for it and draws them
     // beside it. None under "reduce dynamic blur": the panels go opaque, and a
     // recording nothing reads is the cost that setting exists to remove.
+    // The Flow style's face, on an upright phone with nothing open over the
+    // player: lyrics and the queue are the classic player's panels, and a
+    // music video keeps its own picture. See [FlowPlayerLayout].
+    val playerStyle by PlayerSettings.playerStyle.collectAsStateWithLifecycle()
+    val flowFace = playerStyle == PlayerStyle.FLOW && !landscape && !tabletArtworkBackdrop &&
+        !videoMode && !videoFullscreen && !lyricsOpen && !queueOpen
     val reportLiveCanvas by rememberUpdatedState(onLiveCanvasChanged)
     LaunchedEffect(spotifyCanvasPresentation) { reportLiveCanvas(spotifyCanvasPresentation) }
     DisposableEffect(Unit) { onDispose { reportLiveCanvas(false) } }
@@ -2426,6 +2433,38 @@ fun NowPlayingScreen(
                             compact = true,
                         )
                     },
+                )
+            }
+        } else if (flowFace) {
+            Box(modifier = Modifier.fillMaxSize().then(dockHost)) {
+                FlowPlayerLayout(
+                    song = song,
+                    artRequest = art.request,
+                    isPlaying = isPlaying,
+                    isLoading = isLoading || audioVersionSwitching,
+                    shown = shown,
+                    durationMs = durationMs,
+                    onScrub = onScrub,
+                    onScrubFinished = onScrubFinished,
+                    lyrics = lyrics,
+                    lyricsLooking = !lyricsUnavailable,
+                    playhead = lyricsPlayhead,
+                    onSeekToLine = seekToLyric,
+                    liked = (likeStatus == LikeStatus.LIKE).takeIf {
+                        signedIn || song.localUri != null &&
+                            (song.videoId.startsWith("content://") || song.videoId.startsWith("file://"))
+                    },
+                    onToggleLike = onToggleLike,
+                    previousEnabled = !controlsLocked && (hasPrevious || pastRestartPoint),
+                    nextEnabled = !controlsLocked && hasNext,
+                    onPrevious = onPrevious,
+                    onPlayPause = onPlayPause,
+                    onNext = onNext,
+                    onOpenLyrics = openLyrics,
+                    onOpenQueue = toggleQueue,
+                    onOpenMenu = onOpenMenu,
+                    onOpenArtist = { onOpenArtist(song.artistId, song.artist) },
+                    showHandle = !hidePlayerHandle,
                 )
             }
         } else if (landscape) {

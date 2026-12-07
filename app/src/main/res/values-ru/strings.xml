@@ -2023,4 +2023,9 @@
     <string name="lyrics_glow_line">Вся строка</string>
     <string name="lyrics_glow_off">Выкл.</string>
     <string name="lyrics_bloom">Сила свечения</string>
+    <string name="player_style">Стиль плеера</string>
+    <string name="player_style_classic">Классический</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">Обложка с управлением под ней; текст и очередь открываются на месте</string>
+    <string name="player_style_flow_subtitle">Обложка на весь экран, крупный текст поверх, управление справа</string>
 </resources>

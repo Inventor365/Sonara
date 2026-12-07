@@ -344,6 +344,8 @@ interface PlayerSettingsSource {
     val lyricsGlowStyle: StateFlow<com.music.bitchord.data.settings.LyricsGlowStyle> get() = defaultLyricsGlowStyle
     /** The glow's strength, 0 to 1. */
     val lyricsBloom: StateFlow<Float> get() = defaultLyricsBloom
+    /** The player's face on an upright phone; see [PlayerStyle]. */
+    val playerStyle: StateFlow<com.music.bitchord.data.settings.PlayerStyle> get() = defaultPlayerStyle
     val lyricsOffsetMs: StateFlow<Int>
     /** Each song's own offset, by video id, added to [lyricsOffsetMs]; see [rememberLyricsOffsetMs]. */
     val songLyricsOffsets: StateFlow<Map<String, Int>>
@@ -459,6 +461,8 @@ private val defaultAutoMixArtwork: StateFlow<AutoMixArtworkPreferences> = Mutabl
 private val defaultLyricsGlowStyle: StateFlow<com.music.bitchord.data.settings.LyricsGlowStyle> =
     MutableStateFlow(com.music.bitchord.data.settings.LyricsGlowStyle.HELD_NOTES)
 private val defaultLyricsBloom: StateFlow<Float> = MutableStateFlow(com.music.bitchord.data.settings.DEFAULT_LYRICS_BLOOM)
+private val defaultPlayerStyle: StateFlow<com.music.bitchord.data.settings.PlayerStyle> =
+    MutableStateFlow(com.music.bitchord.data.settings.PlayerStyle.CLASSIC)
 
 /** The lyric offset sheet's range, in milliseconds either way. */
 const val MIN_LYRICS_OFFSET_MS = -5_000

@@ -2031,4 +2031,9 @@
     <string name="lyrics_glow_line">Cała linijka</string>
     <string name="lyrics_glow_off">Wyłączona</string>
     <string name="lyrics_bloom">Siła poświaty</string>
+    <string name="player_style">Styl odtwarzacza</string>
+    <string name="player_style_classic">Klasyczny</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">Okładka z elementami sterowania pod spodem; tekst i kolejka otwierają się w miejscu</string>
+    <string name="player_style_flow_subtitle">Okładka na cały ekran, duży tekst na niej, sterowanie po prawej</string>
 </resources>

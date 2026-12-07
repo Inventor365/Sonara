@@ -55,6 +55,16 @@ enum class LastPlayerScreen {
  */
 enum class LyricsGlowStyle { HELD_NOTES, WHOLE_LINE, OFF }
 
+/**
+ * The expanded player's face on a phone held upright.
+ *
+ * [CLASSIC] is Sonara's player: the sleeve, the controls under it, lyrics and the queue
+ * opening in place. [FLOW] is the cover across the whole screen with the lyrics running
+ * large over its lower half and the controls in a column on the right (after Mochy's
+ * flow-lyrics skin). Landscape, tablets and music videos keep the classic layouts.
+ */
+enum class PlayerStyle { CLASSIC, FLOW }
+
 /** The bloom strength the glow starts at: the alpha the original held-note bloom always used. */
 const val DEFAULT_LYRICS_BLOOM = 0.62f
 

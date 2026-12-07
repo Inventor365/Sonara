@@ -1827,4 +1827,9 @@
     <string name="lyrics_glow_line">줄 전체</string>
     <string name="lyrics_glow_off">끄기</string>
     <string name="lyrics_bloom">글로우 강도</string>
+    <string name="player_style">플레이어 스타일</string>
+    <string name="player_style_classic">클래식</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">커버 아래에 컨트롤, 가사와 대기열은 그 자리에서 열림</string>
+    <string name="player_style_flow_subtitle">커버를 전체 화면으로, 가사는 크게 위에, 컨트롤은 오른쪽에</string>
 </resources>

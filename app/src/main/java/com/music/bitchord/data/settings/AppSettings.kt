@@ -763,6 +763,9 @@ object AppSettings {
     /** The glow's strength, 0 to 1. */
     val lyricsBloom = MutableStateFlow(DEFAULT_LYRICS_BLOOM)
 
+    /** The expanded player's face on an upright phone: classic, or Flow's cover-and-lyrics. */
+    val playerStyle = MutableStateFlow(PlayerStyle.CLASSIC)
+
     /** Positive values delay synced lyrics; negative values bring them forward. */
     val lyricsOffsetMs = MutableStateFlow(0)
 
@@ -1559,6 +1562,8 @@ object AppSettings {
         lyricsGlowStyle.value = prefs.getString(KEY_LYRICS_GLOW_STYLE, null)
             ?.let { name -> LyricsGlowStyle.entries.firstOrNull { it.name == name } } ?: LyricsGlowStyle.HELD_NOTES
         lyricsBloom.value = prefs.getFloat(KEY_LYRICS_BLOOM, DEFAULT_LYRICS_BLOOM).coerceIn(0f, 1f)
+        playerStyle.value = prefs.getString(KEY_PLAYER_STYLE, null)
+            ?.let { name -> PlayerStyle.entries.firstOrNull { it.name == name } } ?: PlayerStyle.CLASSIC
         lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         songLyricsOffsets.value = readSongMap(KEY_SONG_LYRICS_OFFSETS, Int.serializer())
@@ -2417,6 +2422,11 @@ object AppSettings {
     fun setLyricsGlowStyle(value: LyricsGlowStyle) {
         lyricsGlowStyle.value = value
         prefs.edit().putString(KEY_LYRICS_GLOW_STYLE, value.name).apply()
+    }
+
+    fun setPlayerStyle(value: PlayerStyle) {
+        playerStyle.value = value
+        prefs.edit().putString(KEY_PLAYER_STYLE, value.name).apply()
     }
 
     fun setLyricsBloom(value: Float) {
@@ -3358,6 +3368,7 @@ object AppSettings {
     private const val KEY_PROGRESSIVE_BLUR = "progressive_blur"
     private const val KEY_LYRICS_BLUR = "lyrics_blur"
     private const val KEY_LYRICS_GLOW_STYLE = "lyrics_glow_style"
+    private const val KEY_PLAYER_STYLE = "player_style"
     private const val KEY_LYRICS_BLOOM = "lyrics_bloom"
     private const val KEY_LYRICS_OFFSET_MS = "lyrics_offset_ms"
     private const val KEY_SONG_LYRICS_OFFSETS = "song_lyrics_offsets"

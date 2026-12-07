@@ -1892,4 +1892,9 @@
     <string name="lyrics_glow_line">Cả dòng</string>
     <string name="lyrics_glow_off">Tắt</string>
     <string name="lyrics_bloom">Độ mạnh ánh sáng</string>
+    <string name="player_style">Kiểu trình phát</string>
+    <string name="player_style_classic">Cổ điển</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">Ảnh bìa với các nút điều khiển bên dưới; lời bài hát và hàng đợi mở tại chỗ</string>
+    <string name="player_style_flow_subtitle">Ảnh bìa toàn màn hình, lời bài hát lớn phía trên, nút điều khiển bên phải</string>
 </resources>

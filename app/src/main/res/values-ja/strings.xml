@@ -1951,4 +1951,9 @@
     <string name="lyrics_glow_line">行全体</string>
     <string name="lyrics_glow_off">オフ</string>
     <string name="lyrics_bloom">グローの強さ</string>
+    <string name="player_style">プレーヤーのスタイル</string>
+    <string name="player_style_classic">クラシック</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">ジャケットの下に操作ボタン。歌詞とキューはその場で開きます</string>
+    <string name="player_style_flow_subtitle">ジャケットを全画面に、歌詞を大きく重ね、操作ボタンは右側に</string>
 </resources>

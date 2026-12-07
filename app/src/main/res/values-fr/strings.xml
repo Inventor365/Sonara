@@ -1980,4 +1980,9 @@
     <string name="lyrics_glow_line">Ligne entière</string>
     <string name="lyrics_glow_off">Désactivée</string>
     <string name="lyrics_bloom">Intensité de la lueur</string>
+    <string name="player_style">Style du lecteur</string>
+    <string name="player_style_classic">Classique</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">La pochette avec les commandes en dessous ; paroles et file d\'attente s\'ouvrent sur place</string>
+    <string name="player_style_flow_subtitle">La pochette en plein écran, les paroles en grand par-dessus, les commandes à droite</string>
 </resources>

@@ -1951,4 +1951,9 @@
     <string name="lyrics_glow_line">Línea completa</string>
     <string name="lyrics_glow_off">Desactivado</string>
     <string name="lyrics_bloom">Intensidad del brillo</string>
+    <string name="player_style">Estilo del reproductor</string>
+    <string name="player_style_classic">Clásico</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">La portada con los controles debajo; la letra y la cola se abren en el mismo lugar</string>
+    <string name="player_style_flow_subtitle">La portada a pantalla completa, la letra grande encima y los controles a la derecha</string>
 </resources>

@@ -1962,4 +1962,9 @@
     <string name="lyrics_glow_line">Tüm satır</string>
     <string name="lyrics_glow_off">Kapalı</string>
     <string name="lyrics_bloom">Parlama gücü</string>
+    <string name="player_style">Oynatıcı stili</string>
+    <string name="player_style_classic">Klasik</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">Kapak ve altında kontroller; şarkı sözleri ve sıra yerinde açılır</string>
+    <string name="player_style_flow_subtitle">Kapak tam ekran, sözler üzerinde büyük, kontroller sağda</string>
 </resources>

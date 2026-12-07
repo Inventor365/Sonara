@@ -1987,4 +1987,9 @@
     <string name="lyrics_glow_line">Linha inteira</string>
     <string name="lyrics_glow_off">Desligado</string>
     <string name="lyrics_bloom">Intensidade do brilho</string>
+    <string name="player_style">Estilo do player</string>
+    <string name="player_style_classic">Clássico</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">A capa com os controles embaixo; letra e fila abrem no lugar</string>
+    <string name="player_style_flow_subtitle">A capa em tela cheia, a letra grande por cima e os controles à direita</string>
 </resources>

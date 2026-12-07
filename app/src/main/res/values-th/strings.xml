@@ -1960,4 +1960,9 @@
     <string name="lyrics_glow_line">ทั้งบรรทัด</string>
     <string name="lyrics_glow_off">ปิด</string>
     <string name="lyrics_bloom">ความแรงของแสง</string>
+    <string name="player_style">สไตล์เครื่องเล่น</string>
+    <string name="player_style_classic">คลาสสิก</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">ปกพร้อมปุ่มควบคุมด้านล่าง เนื้อเพลงและคิวเปิดในที่เดิม</string>
+    <string name="player_style_flow_subtitle">ปกเต็มจอ เนื้อเพลงตัวใหญ่ทับด้านบน ปุ่มควบคุมด้านขวา</string>
 </resources>

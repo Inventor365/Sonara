@@ -1979,4 +1979,9 @@
     <string name="lyrics_glow_line">Ganze Zeile</string>
     <string name="lyrics_glow_off">Aus</string>
     <string name="lyrics_bloom">Leuchtstärke</string>
+    <string name="player_style">Player-Stil</string>
+    <string name="player_style_classic">Klassisch</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">Cover mit Steuerung darunter; Songtexte und Warteschlange öffnen sich an Ort und Stelle</string>
+    <string name="player_style_flow_subtitle">Cover über den ganzen Bildschirm, große Songtexte darüber, Steuerung rechts</string>
 </resources>

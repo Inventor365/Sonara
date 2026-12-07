@@ -1950,4 +1950,9 @@
     <string name="lyrics_glow_line">Seluruh baris</string>
     <string name="lyrics_glow_off">Mati</string>
     <string name="lyrics_bloom">Kekuatan cahaya</string>
+    <string name="player_style">Gaya pemutar</string>
+    <string name="player_style_classic">Klasik</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">Sampul dengan kontrol di bawahnya; lirik dan antrean terbuka di tempat</string>
+    <string name="player_style_flow_subtitle">Sampul memenuhi layar, lirik besar di atasnya, kontrol di sisi kanan</string>
 </resources>

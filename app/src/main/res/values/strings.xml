@@ -1868,4 +1868,9 @@
     <string name="lyrics_glow_line">Whole line</string>
     <string name="lyrics_glow_off">Off</string>
     <string name="lyrics_bloom">Glow strength</string>
+    <string name="player_style">Player style</string>
+    <string name="player_style_classic">Classic</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">The cover with the controls under it; lyrics and the queue open in place</string>
+    <string name="player_style_flow_subtitle">The cover across the screen, the lyrics large over it, the controls down the right</string>
 </resources>

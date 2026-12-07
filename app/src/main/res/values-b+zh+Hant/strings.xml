@@ -1968,4 +1968,9 @@
     <string name="lyrics_glow_line">整行</string>
     <string name="lyrics_glow_off">關閉</string>
     <string name="lyrics_bloom">光暈強度</string>
+    <string name="player_style">播放器樣式</string>
+    <string name="player_style_classic">經典</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">封面下方是控制按鈕；歌詞和佇列就地開啟</string>
+    <string name="player_style_flow_subtitle">封面鋪滿螢幕，歌詞大字顯示在上方，控制按鈕在右側</string>
 </resources>

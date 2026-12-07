@@ -317,6 +317,7 @@ fun SettingsScreen(
     val disableDetailGradients by AppSettings.disableDetailGradients.collectAsStateWithLifecycle()
     val showTotalDuration by AppSettings.showTotalDuration.collectAsStateWithLifecycle()
     val playerTheme by AppSettings.playerTheme.collectAsStateWithLifecycle()
+    val playerStyle by AppSettings.playerStyle.collectAsStateWithLifecycle()
     val syncedLyrics by AppSettings.syncedLyrics.collectAsStateWithLifecycle()
     val hideLyricsPreview by AppSettings.hideLyricsPreview.collectAsStateWithLifecycle()
     val lyricsSources by AppSettings.lyricsSources.collectAsStateWithLifecycle()
@@ -1645,6 +1646,23 @@ fun SettingsScreen(
                     options = PlayerTheme.entries.map { it.localizedLabel() },
                     selectedIndex = PlayerTheme.entries.indexOf(playerTheme),
                     onSelect = { AppSettings.setPlayerTheme(PlayerTheme.entries[it]) },
+                    modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
+                )
+            }
+            val playerStyleTitle = stringResource(R.string.player_style)
+            row(playerStyleTitle, "player", "style", "flow", "classic", "lyrics", "cover", "layout", "mochy") {
+                SettingsRow(
+                    icon = SfIcons.Fullscreen,
+                    title = playerStyleTitle,
+                    subtitle = stringResource(
+                        if (playerStyle == com.music.bitchord.data.settings.PlayerStyle.FLOW) R.string.player_style_flow_subtitle
+                        else R.string.player_style_classic_subtitle,
+                    ),
+                )
+                SegmentedControl(
+                    options = listOf(stringResource(R.string.player_style_classic), stringResource(R.string.player_style_flow)),
+                    selectedIndex = com.music.bitchord.data.settings.PlayerStyle.entries.indexOf(playerStyle),
+                    onSelect = { AppSettings.setPlayerStyle(com.music.bitchord.data.settings.PlayerStyle.entries[it]) },
                     modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
                 )
             }

@@ -1984,4 +1984,9 @@
     <string name="lyrics_glow_line">כל השורה</string>
     <string name="lyrics_glow_off">כבוי</string>
     <string name="lyrics_bloom">עוצמת הזוהר</string>
+    <string name="player_style">סגנון הנגן</string>
+    <string name="player_style_classic">קלאסי</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">העטיפה עם הפקדים מתחתיה; מילים ותור נפתחים במקום</string>
+    <string name="player_style_flow_subtitle">העטיפה על כל המסך, המילים גדולות מעליה, הפקדים בצד ימין</string>
 </resources>

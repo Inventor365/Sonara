@@ -1918,4 +1918,9 @@
     <string name="lyrics_glow_line">Riga intera</string>
     <string name="lyrics_glow_off">Disattivato</string>
     <string name="lyrics_bloom">Intensità del bagliore</string>
+    <string name="player_style">Stile del lettore</string>
+    <string name="player_style_classic">Classico</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">La copertina con i comandi sotto; testi e coda si aprono sul posto</string>
+    <string name="player_style_flow_subtitle">La copertina a tutto schermo, i testi grandi sopra, i comandi a destra</string>
 </resources>

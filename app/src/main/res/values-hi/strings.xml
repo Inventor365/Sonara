@@ -1979,4 +1979,9 @@
     <string name="lyrics_glow_line">पूरी पंक्ति</string>
     <string name="lyrics_glow_off">बंद</string>
     <string name="lyrics_bloom">चमक की तीव्रता</string>
+    <string name="player_style">प्लेयर स्टाइल</string>
+    <string name="player_style_classic">क्लासिक</string>
+    <string name="player_style_flow">Flow</string>
+    <string name="player_style_classic_subtitle">कवर के नीचे कंट्रोल; लिरिक्स और कतार वहीं खुलते हैं</string>
+    <string name="player_style_flow_subtitle">पूरी स्क्रीन पर कवर, उस पर बड़े लिरिक्स, दाईं ओर कंट्रोल</string>
 </resources>
