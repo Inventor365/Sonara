@@ -340,6 +340,11 @@ pub(crate) fn autoplay_enabled(s: &AppSettings) -> bool {
     pref_bool(s, &["playback", "autoplay"], true)
 }
 
+// how fast songs play, 1 as recorded; pitch stays where it is
+pub(crate) fn playback_speed(s: &AppSettings) -> f32 {
+    pref_f32(s, &["playback", "speed"], 1.0).clamp(0.25, 3.0)
+}
+
 // 0 means songs join with no gap and no fade
 pub(crate) fn crossfade_secs(s: &AppSettings) -> f32 {
     if pref_str(s, &["playback", "transition"], "gapless") != "crossfade" {

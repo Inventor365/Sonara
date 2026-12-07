@@ -3,6 +3,7 @@
 mod decode;
 pub mod eq;
 mod output;
+mod speed;
 pub mod stream;
 
 pub use output::{devices as output_devices, OutputChoice};
@@ -65,6 +66,8 @@ pub(crate) struct Shared {
     pub switch_at: AtomicU64,
     pub switched: AtomicBool,
     pub crossfade_ms: AtomicU32,
+    // playback speed as f32 bits, 1 untouched; the song moves this many seconds per second of sound
+    pub speed: AtomicU32,
     // the sound output went away (unplugged, switched off), so the player opens it again
     pub lost: AtomicBool,
     // counts the speaker's calls for sound, a count that stops moving means the system quietly stopped playing us
@@ -87,6 +90,7 @@ impl Default for Shared {
             switch_at: AtomicU64::new(u64::MAX),
             switched: AtomicBool::new(false),
             crossfade_ms: AtomicU32::new(0),
+            speed: AtomicU32::new(1.0f32.to_bits()),
             lost: AtomicBool::new(false),
             beats: AtomicU64::new(0),
             error: Mutex::new(None),
@@ -97,6 +101,10 @@ impl Default for Shared {
 }
 
 impl Shared {
+    pub fn speed(&self) -> f32 {
+        f32::from_bits(self.speed.load(Ordering::Acquire))
+    }
+
     pub fn fail(&self, message: String) {
         if let Ok(mut e) = self.error.lock() {
             *e = Some(message);
@@ -268,6 +276,22 @@ impl Player {
         self.shared.crossfade_ms.store((seconds.clamp(0.0, 12.0) * 1000.0) as u32, Ordering::Release);
     }
 
+    /// playback speed without a change of pitch; the position carries on from where it is, at the new pace
+    pub fn set_speed(&self, speed: f32) {
+        let speed = speed.clamp(speed::MIN_SPEED, speed::MAX_SPEED);
+        if (self.shared.speed() - speed).abs() < 1e-4 {
+            return;
+        }
+        let at = self.position();
+        self.shared.speed.store(speed.to_bits(), Ordering::Release);
+        self.shared.base_ms.store((at * 1000.0) as u64, Ordering::Release);
+        self.shared.played.store(0, Ordering::Release);
+    }
+
+    pub fn speed(&self) -> f32 {
+        self.shared.speed()
+    }
+
     pub fn crossfade(&self) -> f32 {
         self.shared.crossfade_ms.load(Ordering::Acquire) as f32 / 1000.0
     }
@@ -285,7 +309,8 @@ impl Player {
     pub fn position(&self) -> f64 {
         let rate = self.output.as_ref().map_or(48_000, |o| o.rate) as f64;
         let base = self.shared.base_ms.load(Ordering::Acquire) as f64 / 1000.0;
-        (base + self.shared.played.load(Ordering::Acquire) as f64 / rate).min(self.duration().max(0.0))
+        let heard = self.shared.played.load(Ordering::Acquire) as f64 / rate * self.shared.speed() as f64;
+        (base + heard).min(self.duration().max(0.0))
     }
 
     pub fn duration(&self) -> f64 {

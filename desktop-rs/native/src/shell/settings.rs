@@ -790,6 +790,15 @@ fn render_playback<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> El<'
         *dirty = true;
     }
     let transition = transition_section(shell, ui, dirty);
+    let speed = super::settings_prefs::playback_speed(&shell.settings);
+    let (r_speed, speed_changed) = slider_row(ui, id("pb-speed"), "Playback speed", speed_label(speed), speed, 0.25, 3.0, 0.05);
+    if let Some(v) = speed_changed {
+        // snaps to 1x near it, so getting back to normal speed is easy by hand
+        let v = if (v - 1.0).abs() < 0.04 { 1.0 } else { (v * 20.0).round() / 20.0 };
+        set_pref(&mut shell.settings, &["playback", "speed"], json!(v));
+        *dirty = true;
+    }
+    let speed_note = text("Pitch stays the same at any speed.", font(12.5, crate::theme::TEXT_TERTIARY)).margin(8.0, 4.0, 0.0, 4.0);
 
     if f_norm {
         shell.settings.normalize_volume = !shell.settings.normalize_volume;
@@ -826,8 +835,16 @@ fn render_playback<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> El<'
         .child(card_group().child(r_auto).child(row_divider()).child(r_norm).child(row_divider()).child(r_mute).child(row_divider()).child(r_rem).child(row_divider()).child(r_shuf))
         .child(section_title("Transition"))
         .child(transition)
+        .child(section_title("Speed"))
+        .child(card_group().child(r_speed))
+        .child(speed_note)
         .child(section_title("Skipping & Recovery"))
         .child(card_group().child(r_sil).child(row_divider()).child(r_fail).child(row_divider()).child(r_to))
+}
+
+fn speed_label(speed: f32) -> String {
+    let s = format!("{speed:.2}");
+    format!("{}×", s.trim_end_matches('0').trim_end_matches('.'))
 }
 
 // gapless or crossfade, each a card with the phone's picture of how the songs meet, and the fade's length under it

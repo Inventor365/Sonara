@@ -464,6 +464,7 @@ impl Shell {
     pub(crate) fn apply_settings(&mut self) {
         self.player.set_eq(settings_prefs::build_eq_settings(&self.settings));
         self.player.set_crossfade(settings_prefs::crossfade_secs(&self.settings));
+        self.player.set_speed(settings_prefs::playback_speed(&self.settings));
         self.player.set_output(play_on::picked_output(self));
         self.restore_volume();
     }

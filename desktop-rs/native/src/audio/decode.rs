@@ -1,5 +1,6 @@
 // one long-lived thread that turns the current song into samples at the speaker's rate, fades into the next one, and keeps the ring topped up
 
+use super::speed::Stretch;
 use super::stream::{Reader, StreamBuffer};
 use super::Shared;
 use rtrb::Producer;
@@ -85,10 +86,13 @@ struct Decoder {
     // samples ready for the ring, and the frames written into it so far
     ready: Vec<f32>,
     written: u64,
+    // the playback speed stage, on the finished stereo before it's spread over the speaker's channels
+    stretch: Stretch,
 }
 
 pub(crate) fn run(commands: Receiver<Command>, mut ring: Producer<f32>, shared: Arc<Shared>, out_rate: u32, out_channels: usize) {
-    let mut d = Decoder { shared, rate: out_rate, channels: out_channels, current: None, queued: None, fade: None, ready: Vec::new(), written: 0 };
+    let stretch = Stretch::new(2, out_rate);
+    let mut d = Decoder { shared, rate: out_rate, channels: out_channels, current: None, queued: None, fade: None, ready: Vec::new(), written: 0, stretch };
     loop {
         // when idle it sleeps until told to do something, and when busy it only glances at the mailbox between chunks
         let command = if d.current.is_none() && d.ready.is_empty() {
@@ -131,6 +135,7 @@ impl Decoder {
         match command {
             Command::Load { buffer, gain, duration } => {
                 self.ready.clear();
+                self.stretch.reset();
                 self.fade = None;
                 self.queued = None;
                 self.flush(0.0);
@@ -173,6 +178,7 @@ impl Decoder {
                 }
                 if let Some(track) = &mut self.current {
                     self.ready.clear();
+                    self.stretch.reset();
                     track.session.seek(seconds);
                     track.frames = (seconds * self.rate as f64) as u64;
                     self.flush(seconds);
@@ -185,6 +191,7 @@ impl Decoder {
                 self.queued = None;
                 self.fade = None;
                 self.ready.clear();
+                self.stretch.reset();
                 self.flush(0.0);
             }
         }
@@ -231,12 +238,13 @@ impl Decoder {
                 return;
             }
         }
+        let speed = self.shared.speed();
         let Some(track) = &mut self.current else { return };
         match track.session.next_stereo() {
             Some(mut stereo) => {
                 scale(&mut stereo, track.gain);
                 track.frames += (stereo.len() / 2) as u64;
-                spread(&stereo, self.channels, &mut self.ready);
+                emit(&mut self.stretch, speed, stereo, self.channels, &mut self.ready);
             }
             None => self.finish_current(),
         }
@@ -262,6 +270,9 @@ impl Decoder {
                 return;
             }
         }
+        // the last of the song still held by the speed stage, so a faster song doesn't lose its ending
+        let rest = self.stretch.drain();
+        spread(&rest, self.channels, &mut self.ready);
         self.current = None;
         self.shared.decoded_all.store(true, Ordering::Release);
     }
@@ -326,13 +337,14 @@ impl Decoder {
         fade.done += frames as u64;
         fade.next.frames += frames as u64;
         cur.frames += frames as u64;
-        spread(&mixed, self.channels, &mut self.ready);
+        let speed = self.shared.speed();
+        emit(&mut self.stretch, speed, mixed, self.channels, &mut self.ready);
         let over = fade.done >= fade.total || (fade.out_ended && fade.out.is_empty()) || next_ended;
         if over {
             if let Some(f) = self.fade.take() {
-                let mut rest = f.inc;
-                if !rest.is_empty() {
-                    spread(&std::mem::take(&mut rest), self.channels, &mut self.ready);
+                if !f.inc.is_empty() {
+                    let speed = self.shared.speed();
+                    emit(&mut self.stretch, speed, f.inc, self.channels, &mut self.ready);
                 }
                 if let Ok(mut slot) = self.shared.decoded.lock() {
                     *slot = f.next.session.meta.clone();
@@ -341,6 +353,12 @@ impl Decoder {
             }
         }
     }
+}
+
+// stereo through the speed stage, then out over the speaker's channels
+fn emit(stretch: &mut Stretch, speed: f32, stereo: Vec<f32>, channels: usize, ready: &mut Vec<f32>) {
+    let out = stretch.process(stereo, speed);
+    spread(&out, channels, ready);
 }
 
 fn scale(stereo: &mut [f32], gain: f32) {

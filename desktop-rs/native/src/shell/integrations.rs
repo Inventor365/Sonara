@@ -63,16 +63,18 @@ impl Integrations {
     }
 
     #[allow(clippy::too_many_arguments)]
-    pub fn tick(&mut self, backend: &Backend, settings: &AppSettings, song: Option<&SongItem>, position: f64, duration: f64, playing: bool, now: f32) {
+    // speed is the playback speed: listening counts song time, and discord is told wall-clock times
+    pub fn tick(&mut self, backend: &Backend, settings: &AppSettings, song: Option<&SongItem>, position: f64, duration: f64, playing: bool, now: f32, speed: f64) {
         let dt = (now - self.last_tick).clamp(0.0, 1.0) as f64;
         self.last_tick = now;
+        let speed = if speed.is_finite() && speed > 0.0 { speed } else { 1.0 };
         if playing {
-            self.listened += dt;
+            self.listened += dt * speed;
         }
         if let Some(song) = song.filter(|s| self.song_id.as_deref() == Some(s.id.as_str())) {
             self.scrobble(backend, settings, song, position, duration, playing);
         }
-        self.presence(backend, settings, song, position, duration, playing, now);
+        self.presence(backend, settings, song, position / speed, duration / speed, playing, now);
     }
 
     fn scrobble(&mut self, backend: &Backend, settings: &AppSettings, song: &SongItem, position: f64, duration: f64, playing: bool) {
