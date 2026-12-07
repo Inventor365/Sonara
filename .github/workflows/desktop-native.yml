@@ -1,7 +1,7 @@
 # Sonara Desktop (the native Rust app in desktop-rs/): builds Windows, macOS and Linux packages as workflow artifacts for testing.
 # Adapted from Mochy Desktop (ryukeicii/Mochy-Desktop, GPL-3.0).
 
-name: Release
+name: Sonara Desktop (native)
 
 on:
   # never on v* tags, which belong to Sonara's main releases (the Android apps and the Compose desktop app);
