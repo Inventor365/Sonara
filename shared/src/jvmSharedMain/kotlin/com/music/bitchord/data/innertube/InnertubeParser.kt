@@ -1416,6 +1416,7 @@ object InnertubeParser {
     private const val MUSIC_VIDEO_TYPE_ATV = "MUSIC_VIDEO_TYPE_ATV"
     private const val MUSIC_VIDEO_TYPE_OMV = "MUSIC_VIDEO_TYPE_OMV"
     private const val MUSIC_VIDEO_TYPE_UGC = "MUSIC_VIDEO_TYPE_UGC"
+    private const val MUSIC_VIDEO_TYPE_PODCAST_EPISODE = "MUSIC_VIDEO_TYPE_PODCAST_EPISODE"
 
     /**
      * Tracks of a watch queue (`next` response) — the AutoPlay radio mix.
@@ -1481,6 +1482,7 @@ object InnertubeParser {
             // A catalogue track is credited "Artist • Album • Year"; the
             // matching music video is "Artist • 417M views • 2.4M likes".
             isVideo = byline.any { it.contains("views", ignoreCase = true) },
+            isEpisode = renderer.musicVideoType() == MUSIC_VIDEO_TYPE_PODCAST_EPISODE,
             isExplicit = renderer.hasExplicitBadge(),
         )
     }
