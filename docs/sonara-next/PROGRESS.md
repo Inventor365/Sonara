@@ -53,7 +53,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | Collaborative playlists | to do |
 | Sonara addons, JioSaavn | **ported** (addons install as modules, same protocol; their HLS/DASH streams are skipped) |
 | Playlist import (Spotify, Apple Music, Amazon / pasted lists) | **ported** |
-| Spotify Canvas | to do (the Apple Music animated covers are in) |
+| Spotify Canvas | **not ported**: Spotify's web-player token endpoint now refuses the app's TOTP secret (`totpVerExpired`, valid until 2025-10-18) and states that using it isn't permitted under its developer terms, so the Compose desktop's Spotify Canvas (which signs that request itself) has stopped working too. Android mints its token by running open.spotify.com in an offscreen WebView, which the Rust app would need a browser engine for. Animated covers come from Apple Music, Tidal and the community sources. |
 | AutoMix transitions | to do |
 | Lyrics translation | **ported** |
 
@@ -75,4 +75,5 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - Phases 4–6: Explore, platform shells, settings tree, onboarding tutorial.
 
 ## Known issues
+- **Spotify Canvas is dead in the Compose desktop app**: `DesktopSpotifyToken` signs `open.spotify.com/api/token` itself with TOTP secret v12, which now answers 400 `totpVerExpired` (valid until 2025-10-18) with a note that the endpoint isn't permitted under Spotify's terms. A new secret would have to be pulled out of Spotify's obfuscated web player, so it wasn't done. Its Spotify Canvas setting does nothing now. Android's WebView route is unaffected by this and wasn't re-checked.
 - `desktopUi` duplicates the player UI; every player change lands twice until the Compose versions are aligned.
