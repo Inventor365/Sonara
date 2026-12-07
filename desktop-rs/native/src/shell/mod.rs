@@ -459,6 +459,10 @@ impl Shell {
     }
 
     /// the library tab on one of its chips, for headless snapshots
+    pub fn open_collab_join(&mut self, link: &str) {
+        collab::open_join(self, Some(link.to_string()));
+    }
+
     pub fn open_import(&mut self, input: Option<&str>) {
         import_sheet::open_with(self, input);
     }

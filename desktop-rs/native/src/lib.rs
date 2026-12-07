@@ -1702,6 +1702,10 @@ fn headless(args: &[String], gpu_prefs: &gfx::GpuPrefs) -> Result<(), String> {
     if let Some(filter) = value("--library-filter").and_then(|v| v.parse::<usize>().ok()) {
         shell.open_library_filter(filter);
     }
+    // the join sheet, with this invite link pasted in
+    if let Some(link) = value("--collab-join") {
+        shell.open_collab_join(link);
+    }
     if flag("--import-sheet") || value("--import").is_some() {
         shell.open_import(value("--import").map(String::as_str));
     }

@@ -60,6 +60,7 @@ enum Act {
     SleepTimer,
     Output,
     ListenTogether,
+    MakeCollab,
 }
 
 // one card or row, what it does, its icon and its words
@@ -91,6 +92,8 @@ enum Then {
     Radio,
     AddTo(String, String),
     NewPlaylist,
+    // a collaborative copy of one of your playlists, its id and name
+    MakeCollab(String, String),
 }
 
 // whose songs a sheet is waiting on
@@ -199,6 +202,7 @@ pub(super) fn open_item(shell: &mut Shell, item: YTItem, anchor: Id, at: Option<
 pub(super) fn open_listed(shell: &mut Shell, song: SongItem, list: &CollectionId, anchor: Id, at: Option<(f32, f32)>) {
     let playlist = match list {
         CollectionId::Playlist(pid) if own_playlist(shell, pid) == Some(true) => Some(pid.clone()),
+        CollectionId::Collab(cid) => super::collab::removable(shell, cid, &song.id),
         _ => None,
     };
     open(shell, Target::Song { song, playlist, queued: None }, anchor, at);
@@ -274,7 +278,7 @@ fn layout(shell: &Shell, target: &Target) -> ([Item; 2], Vec<Vec<Item>>) {
             let mut groups = vec![lists.to_vec()];
             if *editable {
                 let pinned = shell.library.snapshot().is_some_and(|s| s.playlists.iter().any(|p| p.id == *id && p.is_pinned));
-                groups.push(vec![Item(Act::Edit, "list", "Edit"), Item(Act::Pin, "pin", if pinned { "Unpin" } else { "Pin" }), Item(Act::Delete, "close", "Delete")]);
+                groups.push(vec![Item(Act::Edit, "list", "Edit"), Item(Act::Pin, "pin", if pinned { "Unpin" } else { "Pin" }), Item(Act::MakeCollab, "group", "Make collaborative"), Item(Act::Delete, "close", "Delete")]);
             }
             (play, groups)
         }
@@ -442,8 +446,16 @@ fn action_clicks(shell: &mut Shell, ui: &Ui, target: Target) {
                 None => shell.toast("This artist doesn't have a page on YouTube Music.".into()),
             }
         }
-        (Act::RemoveFromPlaylist, Target::Song { song, playlist: Some(playlist_id), .. }) => {
-            shell.backend.playlist(PlaylistEdit::Remove { song_id: song.id.clone(), playlist_id: playlist_id.clone() });
+        (Act::RemoveFromPlaylist, Target::Song { song, playlist: Some(playlist_id), .. }) => match playlist_id.strip_prefix("collab:") {
+            Some(cid) => super::collab::remove(shell, cid, &song.id),
+            None => shell.backend.playlist(PlaylistEdit::Remove { song_id: song.id.clone(), playlist_id: playlist_id.clone() }),
+        },
+        (Act::MakeCollab, Target::Own { id, name, .. }) => {
+            if shell.integrations.youtube.is_none() {
+                shell.toast("Sign in to YouTube Music first (Settings → Integrations → YouTube Music).".into());
+            } else {
+                with_songs(shell, &target, Then::MakeCollab(id.clone(), name.clone()));
+            }
         }
         (Act::RemoveFromQueue, Target::Song { song, queued: Some(at), .. }) => {
             // the queue may have moved on since the sheet opened, so the song is found again by id
@@ -500,8 +512,16 @@ fn writable_playlists(shell: &Shell, target: &Target) -> Vec<(String, String)> {
         Target::Own { id, .. } => Some(id.as_str()),
         _ => None,
     };
-    let Some(snap) = shell.library.snapshot() else { return Vec::new() };
-    snap.playlists.iter().filter(|p| p.device_id.is_none() && Some(p.id.as_str()) != skip).map(|p| (p.id.clone(), p.name.clone())).collect()
+    let mut lists: Vec<(String, String)> = shell.library.snapshot().map_or_else(Vec::new, |snap| {
+        snap.playlists.iter().filter(|p| p.device_id.is_none() && Some(p.id.as_str()) != skip).map(|p| (p.id.clone(), p.name.clone())).collect()
+    });
+    // the collaborative playlists this account may add to, after the ones here
+    let open_collab = match shell.route.as_ref().map(|r| &r.opened.id) {
+        Some(CollectionId::Collab(cid)) => Some(format!("collab:{cid}")),
+        _ => None,
+    };
+    lists.extend(super::collab::add_targets(shell).into_iter().filter(|(id, _)| Some(id) != open_collab.as_ref()));
+    lists
 }
 
 fn share(shell: &mut Shell, target: &Target) {
@@ -589,7 +609,11 @@ fn finish(shell: &mut Shell, songs: Vec<SongItem>, then: Then) {
             shell.pick(first);
             shell.toast("Starting a radio.".into());
         }
-        Then::AddTo(playlist_id, name) => shell.backend.playlist(PlaylistEdit::AddAll { songs, playlist_id, name }),
+        Then::AddTo(playlist_id, name) => match playlist_id.strip_prefix("collab:") {
+            Some(cid) => super::collab::add(shell, cid, &name, songs),
+            None => shell.backend.playlist(PlaylistEdit::AddAll { songs, playlist_id, name }),
+        },
+        Then::MakeCollab(source_id, name) => super::collab::open_new(shell, songs, Some((source_id, name))),
         Then::NewPlaylist => super::playlist_form::open_new(shell, songs),
     }
 }
