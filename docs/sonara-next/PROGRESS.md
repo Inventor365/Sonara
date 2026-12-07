@@ -19,8 +19,34 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - Removed: unofficial Tidal mirrors (`monochrome.tf`), a third-party SimpMusic mirror, Musixmatch.
 - Phase 2 on desktop: **Sonara Graphite** tokens (`native/src/theme.rs`): graphite ramp, Sonara red as the only accent, darker glass, radii and motion timings; **Sora ExtraBold** as the display face for page titles, the hero, the player's song, onboarding and profiles.
 - Onboarding: Sonara's mark floating on a breathing red glow in place of the character.
-- Workflow `Sonara Desktop (native)` (`.github/workflows/desktop-native.yml`): Windows (x64, x86), macOS (arm64, x64, universal), Linux (tarball, deb, rpm) as artifacts; manual runs only.
+- Workflow `Sonara Desktop (native)` (`.github/workflows/desktop-native.yml`): Windows (x64, x86), macOS (arm64, x64, universal), Linux (tarball, deb, rpm) as artifacts; runs on pushes to this branch that touch `desktop-rs/`, versioned `2.2.0-exp.<run>`.
 - Checked headless (software Vulkan): Home, onboarding and the full player with synced lyrics render with the new identity.
+
+### Desktop (Rust): Sonara features ported
+- **YouTube Music sign-in** (`core/src/youtube/account.rs`): reads the cookies of a Firefox or Chromium profile already signed in on the computer (Linux keyring or Chromium's fixed key, macOS Keychain, Windows DPAPI with AES-GCM), or a pasted Cookie, cURL, fetch, PowerShell, cookies.txt, DevTools table or Cookie-Editor export: the same formats the Compose app accepts. music.youtube.com requests are signed with SAPISIDHASH and `X-Goog-AuthUser`. A session is kept only after `account/account_menu` answers for an account; it is saved per profile, owner-only. Settings → Integrations → YouTube Music.
+- **System media controls on Windows and macOS** (`native/src/media_controls.rs`, souvlaki): SMTC (volume flyout, lock screen, media keys) and Now Playing, fed by the same snapshots and commands as Linux's MPRIS.
+- **Replay** (`core/src/library/replay.rs`): listening time in monthly buckets (per song, hour of day, per day) inside the library file; Library → Replay (or tap the stats card) for this month, this year or all time: time, plays, when in the day, busiest day, top songs, artists and albums. Listening from before Replay counts once, for all time.
+- **Playback speed** (`native/src/audio/speed.rs`): the Compose app's WSOLA stretcher ported; 0.25×–3× in Settings → Playback, pitch unchanged; Discord shows wall-clock times and listening time counts song time.
+
+### Parity: Compose desktop → Rust desktop
+| Feature | Rust |
+|---|---|
+| Search, home, artists, albums, playlists, library, local files | had it (Mochy) |
+| Lyrics (synced, word-synced), per-song offsets | had it |
+| Equaliser, crossfade/gapless, output device | had it |
+| Discord, Last.fm, ListenBrainz | had it |
+| Linux MPRIS, tray, GNOME panel | had it |
+| Sleep timer, profiles, updater, downloads | had it |
+| YouTube Music sign-in | **ported** |
+| Windows/macOS media controls | **ported** |
+| Replay / listening stats | **ported** |
+| Playback speed | **ported** |
+| Listen Together | to do |
+| Collaborative playlists | to do |
+| Sonara addons, JioSaavn | to do |
+| Spotify import and canvas | to do |
+| AutoMix transitions | to do |
+| Lyrics translation | to do |
 
 ## Test results
 | Suite | Result |
@@ -29,12 +55,12 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | `:desktopApp:test` DesktopLyricsRematchTest | 5/5 |
 | `:app:compileDevDebugKotlin`, `:desktopApp:compileKotlin` | pass |
 | `:app:assembleProdRelease` (release lint) | pass |
-| `desktop-rs/core` cargo test | 44 passed |
-| `desktop-rs/native` cargo test | 115 passed |
+| `desktop-rs/core` cargo test | 60 passed |
+| `desktop-rs/native` cargo test | 120 passed |
 
 ## Outstanding
 - **On-device check of the Android glow styles** (phone not connected when built).
-- **Desktop (Rust) feature parity with the Compose app** before it replaces it: AutoMix and crossfade, addons, collab playlists, Listen Together, Discord presence, JioSaavn, downloads, equaliser, Sonara's lyrics providers and per-song offsets.
+- **Desktop (Rust) feature parity** before it replaces the Compose app: the "to do" rows above. Windows and macOS code (DPAPI, SMTC, Now Playing) is compile-checked only by the workflow; sign-in needs a check on a real Windows machine with Chrome and Firefox.
 - Phase 2 remainder: glass and card components carried onto every desktop page; Graphite on Android (as a sixth theme, alongside Sonara, Vice, Doom, Winter, Space).
 - Phase 3 remainder: player styles (desktop and Android), mini → full expansion motion, the lyrics-source popover with timing nudges in Sonara's look, music video on desktop (the Rust app already plays artist and canvas video), queue panel polish.
 - Phases 4–6: Explore, platform shells, settings tree, onboarding tutorial.
