@@ -1864,6 +1864,17 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * it just can't offer to take it back out yet.
      */
     fun addSuggestedSong(browseId: String, song: Song) {
+        // The app's own playlist: kept on the device, so no account and no
+        // request — just the same two halves as below.
+        if (com.music.bitchord.data.spotify.LocalPlaylistStore.getPlaylist(browseId) != null) {
+            com.music.bitchord.data.spotify.LocalPlaylistStore.addSong(browseId, song)
+            _detailStack.value = _detailStack.value.map { page ->
+                if (page.browseId != browseId) page
+                else page.copy(suggestedSongs = page.suggestedSongs.filterNot { it.videoId == song.videoId })
+            }
+            appendToOpenPlaylist(browseId, song, null)
+            return
+        }
         if (!requireSignIn()) return
         val playlistId = browseId.removePrefix("VL")
         viewModelScope.launch {
@@ -3568,6 +3579,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             var more: String? = null
             /** Tracks YouTube offers to round the playlist out — see [DetailPage.suggestedSongs]. */
             var suggested: List<Song> = emptyList()
+            /** Whether the signed-in account made this playlist, when the page said. */
+            var owned: Boolean? = null
             /** Whether this release is already saved — see [DetailPage.library]. */
             var library: LibraryState? = null
             /** YouTube's own "About" blurb — see [DetailPage.description]. */
@@ -3642,6 +3655,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                             // so its own menu never has to go and ask. Recorded
                             // even when the listing came back empty.
                             page.owned?.let { setPlaylistOwned(browseId, it) }
+                            owned = page.owned
                             // Only for the caller that had nothing: a card's own
                             // title is what the user just tapped, and must not
                             // be swapped for the header's wording underneath them.
@@ -3700,7 +3714,41 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
             // Only once the first page is on screen: [fillIn] appends to it,
             // and has nothing to append to before this.
-            more?.let { fillIn(detailLoadId, it, thumbnailUrl ?: artwork, browseId) }
+                        more?.let { fillIn(detailLoadId, it, thumbnailUrl ?: artwork, browseId) }
+
+            // A playlist the user can add to gets suggestions even where
+            // YouTube offered none. YouTube's own arrive after the last page
+            // of a long playlist (see [fillIn]), so a playlist still filling
+            // in is given the chance to bring them first.
+            val editable = state is UiState.Success && suggested.isEmpty() && (
+                localPlaylist != null ||
+                    (resolved == BrowseType.PLAYLIST && (owned ?: _playlistOwned.value[browseId]) == true)
+                )
+            if (editable) {
+                fillInJobs[detailLoadId]?.join()
+                suggestFor(detailLoadId)
+            }
+        }
+    }
+
+    /**
+     * Fills in [DetailPage.suggestedSongs] for the open page [detailLoadId]
+     * from YouTube Music's radio for its own tracks — see
+     * [com.music.bitchord.data.PlaylistSuggestions]. Leaves a page that has
+     * suggestions already, YouTube's own included, as it is.
+     */
+    private fun suggestFor(detailLoadId: DetailLoadId) {
+        val page = _detailStack.value.lastOrNull { it.detailLoadId == detailLoadId } ?: return
+        if (page.suggestedSongs.isNotEmpty()) return
+        val songs = (page.songs as? UiState.Success)?.data ?: return
+        viewModelScope.launch {
+            val picks = com.music.bitchord.data.PlaylistSuggestions.pick(songs) { videoId ->
+                YtMusicRepository.radio(videoId).getOrNull()
+            }
+            if (picks.isEmpty()) return@launch
+            _detailStack.value = _detailStack.value.map {
+                if (it.detailLoadId == detailLoadId && it.suggestedSongs.isEmpty()) it.copy(suggestedSongs = picks) else it
+            }
         }
     }
 
