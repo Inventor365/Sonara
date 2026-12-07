@@ -1,0 +1,42 @@
+.sonara-panel-pill {
+    padding: 0;
+}
+
+.sonara-panel-box {
+    spacing: 1px;
+    padding: 1px 2px;
+    border-radius: 999px;
+}
+
+.sonara-panel-btn {
+    padding: 2px 4px;
+    border-radius: 999px;
+    background-color: transparent;
+    transition-duration: 120ms;
+}
+
+.sonara-panel-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.sonara-panel-btn:active {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.sonara-logo-btn {
+    padding: 2px 6px 2px 5px;
+}
+
+.sonara-logo-content {
+    spacing: 5px;
+}
+
+.sonara-track-label {
+    max-width: 92px;
+    font-size: 0.88em;
+    font-weight: 600;
+}
+
+.sonara-btn-disabled {
+    opacity: 0.42;
+}

@@ -1,0 +1,355 @@
+# Sonara Desktop (the native Rust app in desktop-rs/): builds Windows, macOS and Linux packages as workflow artifacts for testing.
+# Adapted from Mochy Desktop (ryukeicii/Mochy-Desktop, GPL-3.0).
+
+name: Release
+
+on:
+  # by hand only: v* tags belong to Sonara's main releases (the Android apps and the Compose desktop app)
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version string without leading v (optional)"
+        required: false
+        default: ""
+      platforms:
+        description: "What to build (a v tag always builds everything)"
+        type: choice
+        options: [ all, macos-x86_64 ]
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    if: inputs.platforms != 'macos-x86_64'
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            word: x64
+            short: win64
+          - target: i686-pc-windows-msvc
+            word: x86
+            short: win32
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop-rs/native
+          key: ${{ matrix.target }}
+
+      - name: Resolve release version
+        shell: pwsh
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if ($env:REF_TYPE -eq "tag") {
+            $raw = $env:REF_NAME
+          } elseif ($env:INPUT_VERSION) {
+            $raw = $env:INPUT_VERSION
+          } else {
+            $raw = "0.1.0-dev"
+          }
+          $ver = $raw -replace '^v', ''
+          "VERSION=$ver" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Build Windows binary
+        working-directory: desktop-rs/native
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+          DISCORD_CLIENT_ID: ${{ secrets.DISCORD_CLIENT_ID }}
+        run: cargo build --release --target ${{ matrix.target }}
+
+      # the zip is what the in-app updater looks for (windows-x64 or windows-x86), and the bare exe is for people downloading by hand
+      - name: Package Windows zip and exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $exe = "desktop-rs/native/target/${{ matrix.target }}/release/sonara-desktop.exe"
+          Copy-Item -Path $exe -Destination dist/Sonara.exe -Force
+          Compress-Archive -Path dist/Sonara.exe -DestinationPath "dist/Sonara-Desktop-$($env:VERSION)-windows-${{ matrix.word }}.zip" -Force
+          Copy-Item -Path $exe -Destination "dist/Sonara-Desktop-$($env:VERSION)-${{ matrix.short }}.exe" -Force
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-${{ matrix.word }}
+          path: |
+            dist/Sonara-Desktop-*-windows-${{ matrix.word }}.zip
+            dist/Sonara-Desktop-*-${{ matrix.short }}.exe
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    env:
+      # a hand run can ask for the intel mac build alone, which skips arm64 and universal
+      INTEL_ONLY: ${{ inputs.platforms == 'macos-x86_64' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop-rs/native
+
+      - name: Resolve release version
+        shell: bash
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$REF_TYPE" = "tag" ]; then
+            raw="$REF_NAME"
+          elif [ -n "$INPUT_VERSION" ]; then
+            raw="$INPUT_VERSION"
+          else
+            raw="0.1.0-dev"
+          fi
+          echo "VERSION=${raw#v}" >> "$GITHUB_ENV"
+
+      - name: Build Apple Silicon and Intel binaries
+        working-directory: desktop-rs/native
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+          DISCORD_CLIENT_ID: ${{ secrets.DISCORD_CLIENT_ID }}
+        run: |
+          cargo build --release --target x86_64-apple-darwin
+          if [ "$INTEL_ONLY" != "true" ]; then
+            cargo build --release --target aarch64-apple-darwin
+          fi
+
+      - name: Package macOS zips and dmgs
+        shell: bash
+        run: |
+          chmod +x desktop-rs/scripts/package-macos.sh
+          ./desktop-rs/scripts/package-macos.sh desktop-rs/native/target/x86_64-apple-darwin/release/sonara-desktop "$VERSION" dist x86_64
+          suffixes="x86_64"
+
+          if [ "$INTEL_ONLY" != "true" ]; then
+            mkdir -p dist/universal
+            lipo -create \
+              desktop-rs/native/target/aarch64-apple-darwin/release/sonara-desktop \
+              desktop-rs/native/target/x86_64-apple-darwin/release/sonara-desktop \
+              -output dist/universal/sonara-desktop
+            ./desktop-rs/scripts/package-macos.sh desktop-rs/native/target/aarch64-apple-darwin/release/sonara-desktop "$VERSION" dist arm64
+            ./desktop-rs/scripts/package-macos.sh dist/universal/sonara-desktop "$VERSION" dist universal
+            suffixes="arm64 x86_64 universal"
+          fi
+
+          # omit the macos- prefix on dmgs so the in-app updater always picks the zip archives
+          chmod +x desktop-rs/scripts/make-dmg.sh
+          for suffix in $suffixes; do
+            ./desktop-rs/scripts/make-dmg.sh "dist/Sonara-Desktop-${VERSION}-macos-${suffix}.zip" "dist/Sonara-Desktop-${VERSION}-${suffix}.dmg"
+          done
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            dist/Sonara-Desktop-*-macos-arm64.zip
+            dist/Sonara-Desktop-*-arm64.dmg
+            dist/Sonara-Desktop-*-macos-x86_64.zip
+            dist/Sonara-Desktop-*-x86_64.dmg
+            dist/Sonara-Desktop-*-macos-universal.zip
+            dist/Sonara-Desktop-*-universal.dmg
+          if-no-files-found: error
+
+  linux-x64:
+    if: inputs.platforms != 'macos-x86_64'
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libasound2-dev libfontconfig1-dev libxkbcommon-dev libwayland-dev \
+            libx11-dev libxcursor-dev libxrandr-dev libxi-dev libvulkan-dev \
+            pkg-config build-essential
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop-rs/native
+
+      - name: Resolve release version
+        shell: bash
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$REF_TYPE" = "tag" ]; then
+            raw="$REF_NAME"
+          elif [ -n "$INPUT_VERSION" ]; then
+            raw="$INPUT_VERSION"
+          else
+            raw="0.1.0-dev"
+          fi
+          echo "VERSION=${raw#v}" >> "$GITHUB_ENV"
+
+      - name: Build Linux binary
+        working-directory: desktop-rs/native
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+          DISCORD_CLIENT_ID: ${{ secrets.DISCORD_CLIENT_ID }}
+        run: cargo build --release
+
+      - name: Package Linux tarball
+        shell: bash
+        run: |
+          pkg_dir="dist/Sonara-Desktop-${VERSION}-linux-x64"
+          mkdir -p "$pkg_dir"
+          cp desktop-rs/native/target/release/sonara-desktop "$pkg_dir/sonara"
+          chmod +x "$pkg_dir/sonara"
+          cp native/assets/app-icons/icon.png "$pkg_dir/sonara.png"
+
+          cat > "$pkg_dir/sonara.desktop" <<'EOF'
+          [Desktop Entry]
+          Name=Sonara
+          Comment=Native desktop music player
+          Exec=sonara
+          Icon=sonara
+          Terminal=false
+          Type=Application
+          Categories=AudioVideo;Audio;Music;Player;
+          StartupWMClass=sonara
+          EOF
+
+          tar -C dist -czf "dist/Sonara-Desktop-${VERSION}-linux-x64.tar.gz" "Sonara-Desktop-${VERSION}-linux-x64"
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-x64
+          path: dist/Sonara-Desktop-*-linux-x64.tar.gz
+          if-no-files-found: error
+
+  # deb, rpm and arch packages made from the same linux build, named the way each distro names them so the updater keeps picking the tarball
+  linux-packages:
+    needs: linux-x64
+    runs-on: ubuntu-latest
+    env:
+      NFPM_VERSION: 2.49.0
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download the Linux build
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-x64
+          path: dist
+
+      - name: Resolve release version
+        shell: bash
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$REF_TYPE" = "tag" ]; then
+            raw="$REF_NAME"
+          elif [ -n "$INPUT_VERSION" ]; then
+            raw="$INPUT_VERSION"
+          else
+            raw="0.1.0-dev"
+          fi
+          echo "VERSION=${raw#v}" >> "$GITHUB_ENV"
+
+      # a pinned nfpm, checked against its published checksum before it runs
+      - name: Install nfpm
+        shell: bash
+        run: |
+          base="https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}"
+          file="nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -sSfLO "$base/$file"
+          curl -sSfLO "$base/checksums.txt"
+          grep " $file\$" checksums.txt | sha256sum -c -
+          tar -xzf "$file" nfpm
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Build the deb, rpm and Arch packages
+        shell: bash
+        run: |
+          mkdir -p build/linux dist/packages
+          tar -xzf "dist/Sonara-Desktop-${VERSION}-linux-x64.tar.gz" -C build/linux --strip-components=1
+          for packager in deb rpm archlinux; do
+            nfpm package --config desktop-rs/scripts/nfpm.yaml --packager "$packager" --target dist/packages/
+          done
+          ls -l dist/packages
+
+      - name: Upload the packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: dist/packages/*
+          if-no-files-found: error
+
+  # installs each package on a clean copy of its distro, so a wrong library name fails here instead of on someone's computer
+  linux-packages-check:
+    needs: linux-packages
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - distro: debian:12
+            install: apt-get update && apt-get install -y --no-install-recommends ./packages/*.deb
+          - distro: ubuntu:24.04
+            install: apt-get update && apt-get install -y --no-install-recommends ./packages/*.deb
+          - distro: fedora:latest
+            install: dnf install -y --setopt=install_weak_deps=False ./packages/*.rpm
+          - distro: archlinux:latest
+            install: pacman -Syu --noconfirm && pacman -U --noconfirm ./packages/*.pkg.tar.zst
+    container: ${{ matrix.distro }}
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Download the packages
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages
+          path: packages
+
+      - name: Install Sonara
+        run: ${{ matrix.install }}
+
+      - name: Check it landed and every library it links is there
+        run: |
+          test -x /usr/bin/sonara
+          test -f /usr/share/applications/sonara.desktop
+          test -f /usr/share/pixmaps/sonara.png
+          if ldd /usr/bin/sonara 2>&1 | grep 'not found'; then exit 1; fi
+
+  # the same app as an arm64 apk named Sonara Native, which installs beside the kotlin Sonara Music instead of over it

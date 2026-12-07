@@ -31,6 +31,10 @@ Both projects are GPL-3.0, so adapting Mochy code is permitted with attribution;
 - **Two copies of the player UI.** `desktopUi` duplicates `sharedUi` on another Compose version, so every player/lyrics change lands twice. Unifying them is its own project (Compose version alignment for Windows); until then changes go to both, kept identical where the files are mirrors.
 - **YouTube video.** Android already swaps a song to its music-video version through `PlaybackService`; the desktop has no video decode path into the player. Desktop music video needs a video surface fed by the engine (the canvas decoder is the starting point). No unsupported extraction is added: videos come through the same InnerTube resolution the app already uses.
 
+## 2a. Decision: the desktop app moves to Rust
+
+The Compose desktop app (JVM, ~340 MB installers) is replaced by a native Rust app drawn on the GPU, `desktop-rs/`, built on Mochy Desktop (GPL-3.0) and given Sonara's identity. Both codebases live in this repository: Kotlin for Android, TV and Wear OS; Rust for Windows, macOS and Linux. The Compose desktop app keeps shipping until the Rust app has its features (AutoMix and crossfade, addons, collab playlists, Listen Together, Discord, JioSaavn, downloads, equaliser). Desktop work in phases 2–7 now targets `desktop-rs/`; Android work stays in `sharedUi`/`app`.
+
 ## 3. Phases
 
 | Phase | Scope | Exit criteria |

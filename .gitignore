@@ -51,3 +51,6 @@ AGENTS.md
 # Claude Code session files (launch configs, worktrees)
 .claude/
 /desktopApp/bin/
+
+# Sonara Desktop (Rust) build output
+desktop-rs/**/target/
