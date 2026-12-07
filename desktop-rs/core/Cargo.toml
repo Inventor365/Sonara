@@ -27,3 +27,10 @@ lofty = "0.25.5"
 if-addrs = "0.15"
 # already built for rustls, and the link's pairing and signed calls use its ecdh, hmac and sha-256
 ring = { version = "0.17", default-features = false, features = ["alloc"] }
+# chromium's linux and macos cookie format (aes-128-cbc), for signing in from a browser
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc", "block-padding"] }
+
+# windows dpapi, which unwraps chromium's cookie key
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }

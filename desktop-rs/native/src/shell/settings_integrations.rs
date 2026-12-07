@@ -35,12 +35,16 @@ pub(crate) struct IntegrationsUi {
     lfm_secret: String,
     pub lastfm_waiting: bool,
     pub lb_checking: bool,
+    yt_paste: String,
+    // the browser profiles on this computer, looked up when the youtube page opens
+    yt_profiles: Option<Vec<sonara_core::youtube::account::BrowserProfile>>,
 }
 
 impl IntegrationsUi {
     pub fn reset(&mut self) {
         self.sub = None;
         self.loaded = false;
+        self.yt_profiles = None;
     }
 }
 
@@ -51,12 +55,13 @@ pub(super) fn render<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> El
     if ui.clicked(id("int-back")) {
         shell.settings_ui.integrations.sub = None;
     }
-    for (me, sub) in [("int-open-discord", "discord"), ("int-open-lastfm", "lastfm"), ("int-open-lb", "listenbrainz")] {
+    for (me, sub) in [("int-open-youtube", "youtube"), ("int-open-discord", "discord"), ("int-open-lastfm", "lastfm"), ("int-open-lb", "listenbrainz")] {
         if ui.clicked(id(me)) {
             shell.settings_ui.integrations.sub = Some(sub);
         }
     }
     match shell.settings_ui.integrations.sub {
+        Some("youtube") => youtube_page(shell, ui),
         Some("discord") => discord_page(shell, ui, dirty),
         Some("lastfm") => lastfm_page(shell, ui, dirty),
         Some("listenbrainz") => listenbrainz_page(shell, ui, dirty),
@@ -107,10 +112,16 @@ fn hub<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> El<'a> {
         note = Some(text(format!("{err} didn't take the last scrobble. It'll keep trying with the next song."), font(12.5, TEXT_SECONDARY)).margin(10.0, 0.0, 0.0, 8.0));
     }
 
+    let (yt_line, yt_live) = match &shell.integrations.youtube {
+        Some(a) => (format!("Signed in as {}", a.handle.clone().unwrap_or_else(|| a.name.clone())), true),
+        None => ("Not signed in. Sign in for your library, likes and mixes".to_string(), false),
+    };
+
     col()
         .w_full()
         .gap(12.0)
         .child(page_title("Integrations"))
+        .child(hub_card(ui, "int-open-youtube", "profile", "YouTube Music", yt_line, yt_live))
         .child(hub_card(ui, "int-open-discord", "share", "Discord", discord_line, discord_live))
         .child(hub_card(ui, "int-open-lastfm", "chart", "Last.fm", signed(&lfm_user), !lfm_user.is_empty()))
         .child(hub_card(ui, "int-open-lb", "music", "ListenBrainz", signed(&lb_user), !lb_user.is_empty()))
@@ -309,6 +320,122 @@ fn clock(seconds: f64) -> String {
     format!("{}:{:02}", s / 60, s % 60)
 }
 
+// sign in to youtube music from a browser already signed in on this computer, or with pasted cookies
+fn youtube_page<'a>(shell: &mut Shell, ui: &mut Ui) -> El<'a> {
+    use sonara_core::youtube::account::{browser_profiles, extract_youtube_cookie, read_profile, ReadResult, Session};
+    if shell.settings_ui.integrations.yt_profiles.is_none() {
+        shell.settings_ui.integrations.yt_profiles = Some(browser_profiles());
+    }
+    let busy = shell.integrations.youtube_busy;
+    if ui.clicked(id("yt-signout")) && !busy {
+        shell.integrations.youtube_busy = true;
+        shell.backend.youtube_session(None);
+    }
+    let profiles = shell.settings_ui.integrations.yt_profiles.clone().unwrap_or_default();
+    for (i, p) in profiles.iter().enumerate() {
+        if ui.clicked(id_at("yt-use", i)) && !busy {
+            match read_profile(p) {
+                ReadResult::Session(cookie) => {
+                    shell.integrations.youtube_busy = true;
+                    shell.backend.youtube_session(Some(Session { cookie, auth_user: 0, source: p.label() }));
+                }
+                ReadResult::SignedOut => shell.toast(format!("{} isn't signed in to YouTube. Sign in there first, then try again.", p.label())),
+                ReadResult::Unavailable(why) => shell.toast(format!("Couldn't use {}: {why}.", p.label())),
+            }
+        }
+    }
+    let (paste, _, submitted) = text_field(
+        ui,
+        id("yt-paste"),
+        &mut shell.settings_ui.integrations.yt_paste,
+        TextFieldOpts { placeholder: "Paste a Cookie header or Copy as cURL", max_len: 32_000, clearable: true, ..TextFieldOpts::default() },
+    );
+    if (ui.clicked(id("yt-paste-go")) || submitted) && !busy {
+        match extract_youtube_cookie(&shell.settings_ui.integrations.yt_paste) {
+            Some(cookie) => {
+                shell.integrations.youtube_busy = true;
+                shell.settings_ui.integrations.yt_paste.clear();
+                shell.backend.youtube_session(Some(Session { cookie, auth_user: 0, source: "Pasted".into() }));
+            }
+            None => shell.toast("That doesn't hold a YouTube sign-in. It needs the SAPISID cookie from music.youtube.com.".into()),
+        }
+    }
+
+    let account = match (&shell.integrations.youtube, busy) {
+        (_, true) => row().w_full().px(14.0).py(14.0).child(text("Checking with YouTube...", font(14.0, TEXT_SECONDARY))),
+        (Some(a), false) => {
+            let line = match &a.handle {
+                Some(h) => format!("{} · {h}", a.name),
+                None => a.name.clone(),
+            };
+            row()
+                .w_full()
+                .px(14.0)
+                .py(12.0)
+                .gap(12.0)
+                .align_center()
+                .child(light_badge("check"))
+                .child(text(line, bold(14.0, TEXT)).grow(1.0).min_w(0.0))
+                .child(action_pill(ui, id("yt-signout"), "Sign out", true, false))
+        }
+        (None, false) => row()
+            .w_full()
+            .px(14.0)
+            .py(14.0)
+            .child(text("Not signed in. Search, play and lyrics work without an account.", font(13.5, TEXT_SECONDARY))),
+    };
+
+    let mut browsers = card_group();
+    if profiles.is_empty() {
+        browsers = browsers.child(row().px(14.0).py(14.0).child(text("No browser profiles found on this computer.", font(13.5, TEXT_SECONDARY))));
+    }
+    for (i, p) in profiles.iter().enumerate() {
+        if i > 0 {
+            browsers = browsers.child(row_divider());
+        }
+        browsers = browsers.child(
+            row()
+                .w_full()
+                .px(14.0)
+                .py(10.0)
+                .gap(12.0)
+                .align_center()
+                .child(
+                    col()
+                        .grow(1.0)
+                        .min_w(0.0)
+                        .gap(2.0)
+                        .child(text(p.browser.clone(), bold(14.0, TEXT)))
+                        .child(text(p.profile.clone(), font(12.5, TEXT_SECONDARY).lines(1))),
+                )
+                .child(action_pill(ui, id_at("yt-use", i), "Use", false, true)),
+        );
+    }
+
+    col()
+        .w_full()
+        .child(back_button(ui, id("int-back"), "Integrations"))
+        .child(page_title("YouTube Music"))
+        .child(card_group().child(account))
+        .child(section_title("Sign in from a browser"))
+        .child(browsers)
+        .child(
+            text(
+                "Sonara reads the YouTube cookies of the profile you pick, on this computer only. Nothing is sent anywhere but YouTube.",
+                font(12.5, TEXT_TERTIARY),
+            )
+            .margin(10.0, 4.0, 0.0, 4.0),
+        )
+        .child(section_title("Or paste cookies"))
+        .child(
+            card_group()
+                .pad(14.0, 14.0, 14.0, 14.0)
+                .gap(10.0)
+                .child(paste)
+                .child(row().child(action_pill(ui, id("yt-paste-go"), "Sign in", false, true))),
+        )
+}
+
 fn lastfm_page<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> El<'a> {
     let user = pref_str(&shell.settings, &["integrations", "lastfm", "user"], "").to_string();
     if ui.clicked(id("lfm-connect")) && !shell.settings_ui.integrations.lastfm_waiting {
@@ -427,6 +554,31 @@ pub(super) fn accept(shell: &mut Shell, news: crate::backend::IntegrationNews) {
             }
         }
         IntegrationNews::ScrobbleFailed(site) => shell.integrations.last_error = Some(site),
+        IntegrationNews::YouTube(result) => {
+            let was_busy = std::mem::take(&mut shell.integrations.youtube_busy);
+            match result {
+                Ok(Some(account)) => {
+                    if was_busy {
+                        shell.toast(format!("Signed in to YouTube Music as {}.", account.name));
+                    }
+                    shell.integrations.youtube = Some(account);
+                    // the home feed and library are the account's own now
+                    shell.backend.home();
+                }
+                Ok(None) => {
+                    if was_busy && shell.integrations.youtube.is_some() {
+                        shell.toast("Signed out of YouTube Music.".into());
+                        shell.backend.home();
+                    }
+                    shell.integrations.youtube = None;
+                }
+                Err(message) => {
+                    if was_busy {
+                        shell.toast(message);
+                    }
+                }
+            }
+        }
     }
 }
 

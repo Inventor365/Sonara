@@ -188,6 +188,8 @@ pub enum IntegrationNews {
     LastfmFailed(String),
     ListenbrainzChecked(Result<String, String>),
     ScrobbleFailed(String),
+    // the youtube music account now signing requests, none when signed out; Err when the cookies didn't work
+    YouTube(Result<Option<sonara_core::youtube::account::AccountInfo>, String>),
 }
 
 // changes to the playlists made on this computer
@@ -296,6 +298,9 @@ enum Request {
     NowPlaying(Accounts, Listen),
     Scrobble(Accounts, Listen),
     LastfmConnect { key: String, secret: String },
+    // sign in to youtube music with these cookies, or sign out with none
+    YouTubeSession(Option<sonara_core::youtube::account::Session>),
+    YouTubeAccount,
     ListenbrainzCheck(String),
     CheckUpdate { previews: bool, manual: bool },
     Search { query: String, filter: Option<String>, hide_explicit: bool },
@@ -939,6 +944,11 @@ impl Backend {
                                     Err(site) => Some(Reply::Integration(IntegrationNews::ScrobbleFailed(site))),
                                 },
                                 Request::LastfmConnect { key, secret } => Some(Reply::Integration(lastfm_sign_in(&innertube.http, &key, &secret).await)),
+                                Request::YouTubeAccount => match innertube.session() {
+                                    None => Some(Reply::Integration(IntegrationNews::YouTube(Ok(None)))),
+                                    Some(_) => Some(Reply::Integration(IntegrationNews::YouTube(innertube.account_info().await.map(Some)))),
+                                },
+                                Request::YouTubeSession(session) => Some(Reply::Integration(IntegrationNews::YouTube(youtube_sign_in(&innertube, session).await))),
                                 Request::Search { query, filter, hide_explicit } => {
                                     let result = match filter.as_deref() {
                                         None => innertube.search_summary(&query).await.map(|s| {
@@ -1406,6 +1416,16 @@ impl Backend {
         let _ = self.requests.send(Request::LastfmConnect { key, secret });
     }
 
+    /// signs in with these cookies (checked with youtube before they're kept), or signs out with none
+    pub fn youtube_session(&self, session: Option<sonara_core::youtube::account::Session>) {
+        let _ = self.requests.send(Request::YouTubeSession(session));
+    }
+
+    /// asks who the saved session belongs to, at start
+    pub fn youtube_account(&self) {
+        let _ = self.requests.send(Request::YouTubeAccount);
+    }
+
     // none searches everything at once, a filter asks for one kind
     pub fn search(&self, query: &str, filter: Option<&str>, hide_explicit: bool) {
         let _ = self.requests.send(Request::Search { query: query.to_string(), filter: filter.map(str::to_string), hide_explicit });
@@ -1496,6 +1516,26 @@ impl Backend {
 }
 
 // last.fm sign in trades a token approved in the browser for a session, waiting up to three minutes for the approval
+// a new session is tried first and only kept when youtube answers for an account; a previous one comes back if not
+async fn youtube_sign_in(
+    innertube: &InnerTube,
+    session: Option<sonara_core::youtube::account::Session>,
+) -> Result<Option<sonara_core::youtube::account::AccountInfo>, String> {
+    let Some(session) = session else {
+        innertube.set_session(None)?;
+        return Ok(None);
+    };
+    let previous = innertube.session();
+    innertube.set_session(Some(session))?;
+    match innertube.account_info().await {
+        Ok(info) => Ok(Some(info)),
+        Err(e) => {
+            innertube.set_session(previous)?;
+            Err(e)
+        }
+    }
+}
+
 async fn lastfm_sign_in(http: &reqwest::Client, key: &str, secret: &str) -> IntegrationNews {
     if key.trim().is_empty() || secret.trim().is_empty() {
         return IntegrationNews::LastfmFailed("Add a Last.fm API key and secret first.".into());

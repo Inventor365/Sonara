@@ -235,7 +235,7 @@ jobs:
           mkdir -p "$pkg_dir"
           cp desktop-rs/native/target/release/sonara-desktop "$pkg_dir/sonara"
           chmod +x "$pkg_dir/sonara"
-          cp native/assets/app-icons/icon.png "$pkg_dir/sonara.png"
+          cp desktop-rs/native/assets/app-icons/icon.png "$pkg_dir/sonara.png"
 
           cat > "$pkg_dir/sonara.desktop" <<'EOF'
           [Desktop Entry]

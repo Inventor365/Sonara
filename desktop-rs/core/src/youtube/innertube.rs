@@ -21,6 +21,8 @@ pub struct InnerTube {
     visitor_data: RwLock<Option<String>>,
     stream_cache: RwLock<HashMap<String, StreamInfo>>,
     proxy_port: RwLock<u16>,
+    // the signed-in youtube music account, when there is one: its cookies sign music.youtube.com requests
+    session: std::sync::RwLock<Option<super::account::Session>>,
 }
 
 impl InnerTube {
@@ -45,6 +47,7 @@ impl InnerTube {
             visitor_data: RwLock::new(None),
             stream_cache: RwLock::new(HashMap::new()),
             proxy_port: RwLock::new(0),
+            session: std::sync::RwLock::new(super::account::load_session()),
         })
     }
 
@@ -120,6 +123,32 @@ impl InnerTube {
             .find(|s| s.starts_with("Cgt") || s.starts_with("Cgs"))
     }
 
+    /// the signed-in account, if any
+    pub fn session(&self) -> Option<super::account::Session> {
+        self.session.read().ok().and_then(|s| s.clone())
+    }
+
+    /// signs in (saved for the active profile) or, with none, signs out
+    pub fn set_session(&self, session: Option<super::account::Session>) -> Result<(), String> {
+        match &session {
+            Some(s) => super::account::save_session(s)?,
+            None => super::account::forget_session(),
+        }
+        if let Ok(mut slot) = self.session.write() {
+            *slot = session;
+        }
+        Ok(())
+    }
+
+    /// whose account the signed-in session answers for, which also proves the cookies still sign
+    pub async fn account_info(&self) -> Result<super::account::AccountInfo, String> {
+        if self.session().is_none() {
+            return Err("Not signed in.".into());
+        }
+        let menu = self.post("account/account_menu", &YouTubeClient::WEB_REMIX, json!({}), &[]).await?;
+        super::account::parse_account_menu(&menu).ok_or_else(|| "YouTube didn't recognise these cookies as signed in.".to_string())
+    }
+
     pub async fn post(
         &self,
         endpoint: &str,
@@ -169,6 +198,16 @@ impl InnerTube {
 
         if let Some(ref v) = visitor {
             req = req.header("X-Goog-Visitor-Id", v);
+        }
+        // only music.youtube.com's own web client is signed, as on the phone: the other clients play streams
+        // and a cookie there can change what youtube answers
+        if client.id == YouTubeClient::WEB_REMIX.id {
+            if let Some(session) = self.session() {
+                let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+                for (name, value) in super::account::signed_headers(&session, now) {
+                    req = req.header(name, value);
+                }
+            }
         }
 
         let resp = req

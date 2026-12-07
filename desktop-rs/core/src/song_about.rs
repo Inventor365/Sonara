@@ -10,8 +10,6 @@ use std::time::Duration;
 const UA: &str = "Sonara (https://github.com/Inventor365/Sonara)";
 const GENIUS_API: &str = "https://genius.com/api";
 const WIKIDATA_API: &str = "https://www.wikidata.org/w/api.php";
-const MUSIXMATCH_API: &str = "https://apic.musixmatch.com/ws/1.1/";
-const MUSIXMATCH_APP_ID: &str = "android-player-v1.0";
 const REQ_TIMEOUT: Duration = Duration::from_secs(10);
 
 // wikidata item kinds for songs, singles and musical compositions
@@ -19,7 +17,6 @@ const SONG_KINDS: &[&str] = &["Q7366", "Q134556", "Q2188189", "Q105543609", "Q55
 
 static ABOUT_CACHE: OnceLock<Mutex<HashMap<String, SongAbout>>> = OnceLock::new();
 static AVATAR_CACHE: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new();
-static MXM_TOKEN: OnceLock<tokio::sync::Mutex<Option<String>>> = OnceLock::new();
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AboutSource {
@@ -338,38 +335,10 @@ pub async fn load(innertube: &InnerTube, song: &SongItem, on_update: impl Fn(Son
         });
     };
 
+    // sonara doesn't call musixmatch (upstream bitchord removed it), so that source reports done with nothing
     let mxm_fut = async {
-        // Sonara doesn't call Musixmatch (upstream BitChord removed it), so this source reports done with nothing
-        let _ = (&innertube, &title, &lead_artist, duration);
-        let found: Option<MxmSong> = None;
-        if let Some(ref m) = found {
-            if m.spotify_id.is_some() {
-                if let Ok(mut s) = spotify_id.lock() {
-                    *s = m.spotify_id.clone();
-                }
-            }
-            if m.apple_music_id.is_some() {
-                if let Ok(mut a) = apple_id.lock() {
-                    *a = m.apple_music_id.clone();
-                }
-            }
-        }
-        publish(&|a| {
-            a.musixmatch_done = true;
-            if let Some(ref m) = found {
-                a.musixmatch_about = m.meaning.clone();
-                a.musixmatch_url = m.page_url.clone();
-                if a.album.is_none() {
-                    a.album = m.album.clone();
-                }
-                if !m.genres.is_empty() {
-                    a.genre = Some(join_genres(&m.genres));
-                }
-                if let Some(date) = m.release_date.as_deref().and_then(readable_date) {
-                    a.released = Some(date);
-                }
-            }
-        });
+        let _ = (&innertube, &title, &lead_artist, duration, &spotify_id, &apple_id);
+        publish(&|a| a.musixmatch_done = true);
     };
 
     let avatars_fut = async {
@@ -802,166 +771,6 @@ fn wiki_release(claims: Option<&Value>) -> Option<String> {
     (time.len() >= take).then(|| time[..take].to_string())
 }
 
-struct MxmSong {
-    album: Option<String>,
-    release_date: Option<String>,
-    genres: Vec<String>,
-    meaning: Option<String>,
-    page_url: Option<String>,
-    spotify_id: Option<String>,
-    apple_music_id: Option<String>,
-}
-
-// musixmatch android api for genres, album, release date and store ids, plus plain page check for meaning
-async fn fetch_musixmatch(http: &reqwest::Client, title: &str, artist: &str, duration: Option<i64>) -> Option<MxmSong> {
-    let lead = lead_name(artist);
-    let body = mxm_call(http, "track.search", &[("q_track", title), ("q_artist", &lead), ("page_size", "10"), ("s_track_rating", "desc")]).await?;
-    let tracks: Vec<&Value> = body
-        .get("track_list")
-        .and_then(Value::as_array)?
-        .iter()
-        .filter_map(|t| t.get("track"))
-        .collect();
-    let wanted_artist = normalize(&lead);
-    let wanted_title = normalize(title);
-    let best = tracks
-        .into_iter()
-        .filter(|t| same_words(&normalize(t.get("artist_name").and_then(Value::as_str).unwrap_or("")), &wanted_artist))
-        .filter_map(|t| {
-            let name = normalize(t.get("track_name").and_then(Value::as_str).unwrap_or(""));
-            let same_len = duration.is_some_and(|d| t.get("track_length").and_then(Value::as_i64).is_some_and(|l| (l - d).abs() <= 3));
-            let title_score = if name == wanted_title {
-                3
-            } else if same_words(&name, &wanted_title) {
-                2
-            } else if same_len {
-                1
-            } else {
-                return None;
-            };
-            let own = normalize(t.get("artist_name").and_then(Value::as_str).unwrap_or("")) == wanted_artist;
-            let analysed = t.get("has_lyrics_analysis").and_then(Value::as_i64) == Some(1);
-            let score = title_score * 4 + if own { 2 } else { 0 } + if analysed { 2 } else { 0 } + if same_len { 1 } else { 0 };
-            Some((score, t))
-        })
-        .max_by_key(|(score, _)| *score)?
-        .1;
-
-    let mut genres: Vec<String> = Vec::new();
-    for key in ["primary_genres", "secondary_genres"] {
-        for item in best.pointer(&format!("/{key}/music_genre_list")).and_then(Value::as_array).into_iter().flatten() {
-            if let Some(g) = json_str(item.pointer("/music_genre/music_genre_name")) {
-                if !genres.contains(&g) {
-                    genres.push(g);
-                }
-            }
-        }
-    }
-    let page_url = json_str(best.get("track_share_url"))
-        .map(|u| u.split('?').next().unwrap_or(&u).to_string())
-        .or_else(|| json_str(best.get("commontrack_vanity_id")).map(|v| format!("https://www.musixmatch.com/lyrics/{v}")));
-    let spotify_id = json_str(best.get("track_spotify_id")).or_else(|| {
-        best.get("commontrack_spotify_ids")
-            .and_then(Value::as_array)
-            .and_then(|a| a.first())
-            .and_then(Value::as_str)
-            .filter(|s| !s.is_empty())
-            .map(str::to_string)
-    });
-    let apple_music_id = best
-        .get("commontrack_itunes_ids")
-        .and_then(Value::as_array)
-        .and_then(|a| a.first())
-        .and_then(Value::as_str)
-        .filter(|s| !s.is_empty())
-        .map(str::to_string);
-    let meaning = match page_url.as_deref() {
-        Some(url) => fetch_mxm_page_meaning(http, url).await,
-        None => None,
-    };
-    Some(MxmSong {
-        album: json_str(best.get("album_name")),
-        release_date: json_str(best.get("first_release_date")).map(|d| d.chars().take(10).collect()),
-        genres,
-        meaning,
-        page_url,
-        spotify_id,
-        apple_music_id,
-    })
-}
-
-async fn mxm_call(http: &reqwest::Client, method: &str, params: &[(&str, &str)]) -> Option<Value> {
-    for attempt in 0..2 {
-        let token = mxm_token(http, attempt > 0).await?;
-        let resp = http
-            .get(format!("{MUSIXMATCH_API}{method}"))
-            .query(&[("app_id", MUSIXMATCH_APP_ID), ("format", "json"), ("usertoken", &token)])
-            .query(params)
-            .header("Accept", "application/json")
-            .timeout(REQ_TIMEOUT)
-            .send()
-            .await
-            .ok()?;
-        if !resp.status().is_success() {
-            return None;
-        }
-        let msg = resp.json::<Value>().await.ok()?.get("message")?.clone();
-        let status = msg.pointer("/header/status_code").and_then(Value::as_i64);
-        if status == Some(200) {
-            return Some(msg.get("body").cloned().unwrap_or(Value::Null));
-        }
-        if status != Some(401) {
-            return None;
-        }
-    }
-    None
-}
-
-async fn mxm_token(http: &reqwest::Client, fresh: bool) -> Option<String> {
-    let lock = MXM_TOKEN.get_or_init(|| tokio::sync::Mutex::new(None));
-    let mut guard = lock.lock().await;
-    if !fresh {
-        if let Some(tok) = guard.as_ref() {
-            return Some(tok.clone());
-        }
-    }
-    let resp = http
-        .get(format!("{MUSIXMATCH_API}token.get"))
-        .query(&[("app_id", MUSIXMATCH_APP_ID), ("format", "json")])
-        .header("Accept", "application/json")
-        .timeout(REQ_TIMEOUT)
-        .send()
-        .await
-        .ok()?;
-    let val: Value = resp.json().await.ok()?;
-    let tok = json_str(val.pointer("/message/body/user_token"))?;
-    if tok.chars().all(|c| c == '0') {
-        return None;
-    }
-    *guard = Some(tok.clone());
-    Some(tok)
-}
-
-async fn fetch_mxm_page_meaning(http: &reqwest::Client, url: &str) -> Option<String> {
-    let resp = http
-        .get(url)
-        .header("User-Agent", UA)
-        .header("Accept", "text/html,application/xhtml+xml")
-        .timeout(Duration::from_secs(6))
-        .send()
-        .await
-        .ok()?;
-    if !resp.status().is_success() || resp.status().as_u16() == 202 || resp.headers().contains_key("x-amzn-waf-action") {
-        return None;
-    }
-    let html = resp.text().await.ok()?;
-    let marker = "<script id=\"__NEXT_DATA__\" type=\"application/json\">";
-    let start = html.find(marker)? + marker.len();
-    let end = html[start..].find("</script>")? + start;
-    let data: Value = serde_json::from_str(&html[start..end]).ok()?;
-    json_str(data.pointer("/props/pageProps/data/trackInfo/data/track/lens/meaning/explanation"))
-}
-
 async fn get_json(http: &reqwest::Client, url: &str) -> Option<Value> {
     let resp = http
         .get(url)
@@ -1002,10 +811,6 @@ fn normalize(s: &str) -> String {
 
 fn has_words(hay: &str, needle: &str) -> bool {
     !needle.is_empty() && format!(" {hay} ").contains(&format!(" {needle} "))
-}
-
-fn same_words(a: &str, b: &str) -> bool {
-    !a.is_empty() && !b.is_empty() && (has_words(a, b) || has_words(b, a))
 }
 
 fn join_genres(genres: &[String]) -> String {

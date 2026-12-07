@@ -31,6 +31,9 @@ pub(crate) struct Integrations {
     presence: Option<(String, bool, i64)>,
     presence_at: f32,
     pub last_error: Option<String>,
+    // the youtube music account signing requests, once the backend has said who it is
+    pub youtube: Option<sonara_core::youtube::account::AccountInfo>,
+    pub youtube_busy: bool,
 }
 
 fn unix_now() -> i64 {
