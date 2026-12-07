@@ -112,6 +112,8 @@ pub enum Reply {
     LyricsTranslated { song_id: String, target: String, result: sonara_core::lyrics::translate::Translation },
     // a playlist import's progress and how it ended
     Import(ImportNews),
+    // a listen together party started or joined, connected and ready, or why not
+    PartyEntered(Result<sonara_core::party::PartyHandle, String>),
     // which sources have lyrics for a song and how well timed they are (3 word, 2 line, 1 plain)
     LyricsScan { song_id: String, found: Vec<(LyricsProvider, i32)> },
     Canvas { song_id: String, clip: Option<PathBuf> },
@@ -330,6 +332,9 @@ enum Request {
     YouTubeAccount,
     TranslateLyrics { song_id: String, lines: Vec<String>, target: String },
     ImportPlaylist(String),
+    // None as the code starts a party
+    EnterParty { server: String, code: Option<String>, who: sonara_core::party::Identity },
+    LeaveParty(sonara_core::party::PartyHandle),
     // what was listened to in a period, for the library's replay
     Replay(sonara_core::library::replay::Period),
     ListenbrainzCheck(String),
@@ -626,6 +631,23 @@ impl Backend {
                                         index: None,
                                     };
                                     Some(Reply::More { result: innertube.next(endpoint, continuation).await, seed })
+                                }
+                                Request::EnterParty { server, code, who } => {
+                                    use sonara_core::party;
+                                    let entered = match &code {
+                                        None => party::create(&innertube.http, &server, &who, false).await,
+                                        Some(code) => party::join(&innertube.http, &server, code, &who).await,
+                                    };
+                                    let result = entered.map(|membership| party::PartyHandle::start(innertube.http.clone(), server, membership, wake.clone())).map_err(|e| match e.code.as_str() {
+                                        "no_such_party" | "http_404" => "There's no party with that code.".to_string(),
+                                        "party_full" | "http_409" => "That party is full.".to_string(),
+                                        _ => e.message,
+                                    });
+                                    Some(Reply::PartyEntered(result))
+                                }
+                                Request::LeaveParty(handle) => {
+                                    handle.leave().await;
+                                    None
                                 }
                                 Request::ImportPlaylist(input) => {
                                     let news = |n: ImportNews| {
@@ -1321,6 +1343,14 @@ impl Backend {
 
     pub fn library(&self) {
         let _ = self.requests.send(Request::Library);
+    }
+
+    pub fn enter_party(&self, server: String, code: Option<String>, who: sonara_core::party::Identity) {
+        let _ = self.requests.send(Request::EnterParty { server, code, who });
+    }
+
+    pub fn leave_party(&self, handle: sonara_core::party::PartyHandle) {
+        let _ = self.requests.send(Request::LeaveParty(handle));
     }
 
     // a pasted spotify or apple music link, or a copied song list, made into a playlist of youtube music's songs

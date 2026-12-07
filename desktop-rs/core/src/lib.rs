@@ -9,6 +9,7 @@ pub mod lyrics;
 pub mod matcher;
 pub mod modules;
 pub mod palette;
+pub mod party;
 pub mod playlist_import;
 pub mod profiles;
 pub mod recommend;

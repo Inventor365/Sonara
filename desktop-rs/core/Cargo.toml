@@ -32,6 +32,8 @@ aes = "0.8"
 cbc = { version = "0.1", features = ["alloc", "block-padding"] }
 # jiosaavn's media urls are des-sealed
 des = "0.8"
+# listen together's socket, on the same rustls as reqwest
+tokio-tungstenite = { version = "0.24", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
 
 # windows dpapi, which unwraps chromium's cookie key
 [target.'cfg(windows)'.dependencies]

@@ -59,6 +59,7 @@ enum Act {
     ToggleHqCovers,
     SleepTimer,
     Output,
+    ListenTogether,
 }
 
 // one card or row, what it does, its icon and its words
@@ -241,6 +242,7 @@ fn layout(shell: &Shell, target: &Target) -> ([Item; 2], Vec<Vec<Item>>) {
                     Item(Act::ToggleHqCovers, "sparkles", "High quality covers"),
                     Item(Act::SleepTimer, "clock", "Sleep timer"),
                     Item(Act::Output, "volume", "Device output"),
+                    Item(Act::ListenTogether, "group", "Listen together"),
                 ]);
             }
             let mut take_out = Vec::new();
@@ -388,6 +390,9 @@ fn action_clicks(shell: &mut Shell, ui: &Ui, target: Target) {
         return;
     }
     shell.sheet.open = false;
+    if act == Act::ListenTogether {
+        return super::party::open(shell);
+    }
     match (act, &target) {
         (Act::Download, Target::Song { song, .. }) => match song.source.as_deref() {
             Some(s) if s.starts_with("link:") => {
@@ -783,6 +788,7 @@ fn menu_row<'a>(shell: &Shell, ui: &mut Ui, Item(act, glyph, name): Item) -> El<
             Some((if hq { "Best".into() } else { "Light".into() }, hq))
         }
         Act::SleepTimer => shell.sleep_timer.badge().map(|b| (b, true)),
+        Act::ListenTogether => shell.party.snapshot().map(|p| (p.code, true)),
         _ => None,
     };
     let mut line = row()

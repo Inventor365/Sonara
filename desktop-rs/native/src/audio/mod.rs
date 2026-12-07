@@ -370,6 +370,10 @@ impl Player {
 
     // the speaker in use isn't the right one, the picked one is plugged back in, or nothing is picked and the system's default changed
     fn should_move(&mut self) -> bool {
+        // the silent output for headless checks isn't any device, so there's nowhere to move it from
+        if output::silent_wanted() {
+            return false;
+        }
         let current = self.output_id();
         if let Some(picked) = self.preferred.clone() {
             if current.as_deref() == Some(picked.as_str()) {

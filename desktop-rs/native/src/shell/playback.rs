@@ -285,7 +285,9 @@ impl Shell {
             self.play.want_now = Some(song.id.clone());
         }
         self.play.queued_id = None;
+        let song_id = song.id.clone();
         self.begin_song(song);
+        self.party_song_started(&song_id);
     }
 
     // everything that follows a new song, whether it was picked or the speaker moved on to it by itself
@@ -357,6 +359,7 @@ impl Shell {
         if self.player.paused() {
             self.player.set_paused(false);
             self.push_player_mirror(true);
+            self.party_intent();
         }
     }
 
@@ -373,6 +376,7 @@ impl Shell {
         }
         self.player.set_paused(true);
         self.push_player_mirror(true);
+        self.party_intent();
     }
 
     // unloads the song but keeps the queue, so play starts it again from the top, and a steered phone only pauses
@@ -466,6 +470,7 @@ impl Shell {
         self.player.seek(target);
         #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
         self.note_mpris_seek(target);
+        self.party_intent();
     }
 
     // a click on a queue row plays that song, here or on the steered phone
@@ -757,7 +762,8 @@ impl Shell {
         // a run of failures is bigger than any one song, so playback stops here instead of skipping through the whole queue
         let in_a_row = self.play.failures >= FAILURES_BEFORE_STOP;
         // a broken sound output fails every song the same way, so skipping ahead would only fail through the whole queue
-        let auto_skip = !in_a_row && !pref_bool(&self.settings, &["playback", "disableAutoSkip"], false) && !is_output_error(&message);
+        // and in a party, one computer's failure mustn't move everyone on
+        let auto_skip = !in_a_row && !self.in_party() && !pref_bool(&self.settings, &["playback", "disableAutoSkip"], false) && !is_output_error(&message);
         self.alert_song = Some(self.index);
         if auto_skip && self.index + 1 < self.queue.len() {
             self.alert = Some(Alert::problem(format!("Skipped \u{201c}{title}\u{201d}"), format!("{message} The next song is playing instead."), vec![AlertAction::Retry, AlertAction::Dismiss]));

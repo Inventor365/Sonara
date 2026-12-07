@@ -75,11 +75,27 @@ pub(super) fn sidebar(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text: &
         .scale(gear_scale)
         .child(icon("settings", 16.0, Color::WHITE.with_alpha(if shell.settings_ui.open { 1.0 } else { 0.72 + 0.28 * gear_glow })));
 
+    // listen together, lit while this computer is in a party
+    let party = id("rail-party");
+    let party_glow = hover(ui, party);
+    let party_scale = bounce(ui, party, 1.08, 0.9);
+    let in_party = shell.in_party();
+    let party_btn = row()
+        .id(party)
+        .size(36.0, 36.0)
+        .radius(18.0)
+        .center()
+        .no_shrink()
+        .bg(Color::WHITE.with_alpha(if in_party { 0.16 } else { 0.08 * party_glow }))
+        .scale(party_scale)
+        .child(icon("group", 17.0, Color::WHITE.with_alpha(if in_party { 1.0 } else { 0.72 + 0.28 * party_glow })));
+
     let profile = id("rail-profile");
     let profile_glow = hover(ui, profile);
     let footer = col()
         .align_center()
         .gap(6.0)
+        .child(party_btn)
         .child(gear_btn)
         .child(
             row().id(profile).size(38.0, 38.0).radius(19.0).center().bg(Color::WHITE.with_alpha(0.08 * profile_glow)).child(

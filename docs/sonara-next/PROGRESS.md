@@ -12,6 +12,10 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - **Lyric clock regression tests** (`LyricClockStallTest`, 5 tests): buffering stalls of 3 s and 8 s, stuttering at 0.3×–0.7×, rushing at 1.8×, and minutes of playback after a stall; the clock is within 300 ms in every case.
 - **Lyrics glow styles** on Android and desktop: *Held notes* (Sonara's letter bloom, the default), *Whole line* (Mochy-style: everything sung so far lit, 11 dp halo, word by word on word-synced lyrics), *Off*; plus *Glow strength* 0–100 %. Settings → Lyrics on both platforms, persisted (`lyrics_glow_style`, `lyrics_bloom`), strings in all 20 locales. Built with portable Compose blur, so desktop renders the same as Android.
 
+- **Checked on a phone** (Xiaomi 2201116PI, Android 16, dev build, 2026-12-07): word-synced lyrics, *Held notes* and *Whole line* both render as designed; the setting persists across restarts; Settings search finds both controls. Frame times in the lyrics view (debug build, 120 Hz, 10 s): Held notes p50 13 ms / p90 32 ms, Whole line p50 14 ms / p90 27 ms, so Whole line costs nothing extra.
+- **Seen, not yet confirmed:** finishing onboarding with *Skip sign in* once landed on the Radio tab. The button sits right above the Radio tab, so the tap probably reached the tab bar as the welcome slid away.
+- **Not done yet on Android:** the Mochy-style redesign (player styles, lyrics screen, onboarding, settings tree). The Android app on this branch is otherwise 2.1.9.
+
 ### Desktop moved to Rust (`desktop-rs/`)
 - Mochy Desktop imported with its GPL notice and credit ([desktop-rs/NOTICE.md](../../desktop-rs/NOTICE.md)); Android/iOS shells and the onboarding character left out.
 - Renamed throughout: crates `sonara-core`/`sonara-desktop`, app name, data folder `Sonara Desktop`, `SONARA_*` variables, file names; Sonara icons (ico, icns, png), the Sonara mark in the rail, tray and GNOME panel (filled outlines, as symbolic icons need).
@@ -29,6 +33,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - **Playlist import** (`core/src/playlist_import.rs`, `native/src/shell/import_sheet.rs`): Library → Playlists → Import playlist, and the onboarding importer's Spotify and Apple Music cards (which used to say "coming soon"). Spotify reads the embed page, then pages the rest through the web player's query (Web API as fallback); Apple Music reads the page's embedded data, then the catalog API with the web app's token; Amazon links are explained, and a copied track list, `Title - Artist` lines or a CSV are read instead. Songs are found on YouTube Music five at a time with the matcher; a search's first hit stands in only when its title shares a word with the one wanted. Checked live: Today's Top Hits 50/50 with every match the right song, All Out 2000s read to 150 past the embed's 100. Apple's paging past 100 is ported but not yet tried on a playlist that long.
 - **JioSaavn** (`core/src/jiosaavn.rs`, `core/src/matcher.rs`): Settings → Playback → Sources, off by default. A YouTube audio track is looked up in JioSaavn and played from its 320 kbps AAC only when the matcher (a port of DesktopTrackMatcher) says it's the same recording: same core title, same version markers (live, remix, slowed, …), an overlapping artist, within 30 s. Installed modules still go first; a retry after a failed file goes to YouTube. Checked live: "Tum Hi Ho" matched, decrypted to the `_320.mp4` file, and symphonia decoded all 262 s.
 - **Lyrics translation** (`core/src/lyrics/translate.rs`): Sonara's LyricsTranslation ported (batched with numbered markers, split back including the Chinese and Arabic marker quirks, native-script retry for Latin-script Hindi/Urdu, 2 MB cache). Settings → Now playing → Translate lyrics, 16 languages; each line's translation shows under it.
+- **Listen Together** (`core/src/party.rs`, `native/src/shell/party.rs`): the same server and wire format as the phones (`backend/README.md`), so a desktop and phones share one party. The group button in the rail (or the player's ⋯ → Listen together) starts a party or joins one by code or invite link, as the signed-in YouTube Music account; the sheet shows the code, copies the invite, lists members, and lets the host keep control. Ported: ServerClock (min-RTT offset), the socket with its ping burst and jittered reconnect, `seq`/`queueSeq` ordering, PartyQueueReading, PartyDriftCorrector (seek-only, learned seek lead) and DesktopPartySync's reconcile (load the party's song from its queue, pause, start at the scheduled time, land on each new control, publish local gestures after a quiet window). Speed is held at 1× in a party, and a song that fails here no longer auto-skips the whole party. Checked live against the public server with a scripted host: joined, landed on the party's position, held within ~40 ms for 36 s (one correction, lead learned to 24 ms), followed the host's pause, and a pause here paused the party at this computer's exact position. `SONARA_SILENT_OUTPUT=1` plays into nothing at a real speaker's pace, which is what made the timing measurable without a sound card.
 - **Playback speed** (`native/src/audio/speed.rs`): the Compose app's WSOLA stretcher ported; 0.25×–3× in Settings → Playback, pitch unchanged; Discord shows wall-clock times and listening time counts song time.
 
 ### Parity: Compose desktop → Rust desktop
@@ -44,7 +49,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | Windows/macOS media controls | **ported** |
 | Replay / listening stats | **ported** |
 | Playback speed | **ported** |
-| Listen Together | to do |
+| Listen Together | **ported** (not yet tried against a phone in the same party) |
 | Collaborative playlists | to do |
 | Sonara addons, JioSaavn | **ported** (addons install as modules, same protocol; their HLS/DASH streams are skipped) |
 | Playlist import (Spotify, Apple Music, Amazon / pasted lists) | **ported** |
@@ -59,7 +64,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | `:desktopApp:test` DesktopLyricsRematchTest | 5/5 |
 | `:app:compileDevDebugKotlin`, `:desktopApp:compileKotlin` | pass |
 | `:app:assembleProdRelease` (release lint) | pass |
-| `desktop-rs/core` cargo test | 78 passed (+3 live, by hand) |
+| `desktop-rs/core` cargo test | 84 passed (+5 live, by hand) |
 | `desktop-rs/native` cargo test | 120 passed |
 
 ## Outstanding

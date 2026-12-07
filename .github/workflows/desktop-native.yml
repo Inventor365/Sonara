@@ -24,6 +24,10 @@ on:
 permissions:
   contents: read
 
+# the listen together server the apps share, read by sonara-core at build time; unset means the public one
+env:
+  LISTEN_TOGETHER_SERVER: ${{ secrets.LISTEN_TOGETHER_SERVER || vars.LISTEN_TOGETHER_SERVER }}
+
 jobs:
   windows:
     if: github.event_name == 'push' || inputs.platforms != 'macos-x86_64'

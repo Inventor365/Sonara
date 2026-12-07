@@ -1,4 +1,4 @@
-// the error toast, a glass pill at the foot of the page saying what went wrong, gone after a few seconds
+// the toast, a glass pill at the foot of the page saying what went wrong (or, as a notice, what went right), gone after a few seconds
 
 use super::Shell;
 use crate::gfx::{Color, Rect, Scene, TextSystem};
@@ -11,7 +11,12 @@ const SHOWN_FOR: f32 = 6.0;
 
 impl Shell {
     pub(crate) fn toast(&mut self, message: String) {
-        self.toast = Some((message, None));
+        self.toast = Some((message, None, false));
+    }
+
+    // good news, with a tick instead of the warning mark
+    pub(crate) fn notice(&mut self, message: String) {
+        self.toast = Some((message, None, true));
     }
 }
 
@@ -21,15 +26,19 @@ pub(super) fn draw(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_syste
         shell.toast = None;
     }
     // the clock starts the first frame it's seen, so a message raised between frames still gets its full time
-    if let Some((_, shown)) = &mut shell.toast {
+    if let Some((_, shown, _)) = &mut shell.toast {
         let since = *shown.get_or_insert(now);
         if now - since > SHOWN_FOR {
             shell.toast = None;
         }
     }
     let on = ui.flag(id("toast"), shell.toast.is_some(), 0.4);
-    let Some((message, _)) = shell.toast.as_ref().filter(|_| on > 0.001) else { return };
-    let warn = row().size(20.0, 20.0).radius(10.0).center().no_shrink().bg(Color::hex(0xff453a)).child(text("!", bold(12.0, TEXT)));
+    let Some((message, _, good)) = shell.toast.as_ref().filter(|_| on > 0.001) else { return };
+    let warn = if *good {
+        row().size(20.0, 20.0).radius(10.0).center().no_shrink().bg(Color::WHITE.with_alpha(0.16)).child(crate::ui::icon("check", 11.0, TEXT))
+    } else {
+        row().size(20.0, 20.0).radius(10.0).center().no_shrink().bg(Color::hex(0xff453a)).child(text("!", bold(12.0, TEXT)))
+    };
     let pill = row()
         .gap(10.0)
         .pad(8.0, 8.0, 8.0, 12.0)

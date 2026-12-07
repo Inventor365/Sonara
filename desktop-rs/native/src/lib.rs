@@ -1704,6 +1704,9 @@ fn headless(args: &[String], gpu_prefs: &gfx::GpuPrefs) -> Result<(), String> {
     if flag("--import-sheet") || value("--import").is_some() {
         shell.open_import(value("--import").map(String::as_str));
     }
+    if flag("--party") || value("--party-join").is_some() {
+        shell.open_party(value("--party-as").map(String::as_str), value("--party-join").map(String::as_str));
+    }
     if flag("--settings") {
         shell.open_settings(value("--settings-cat").map(String::as_str), value("--settings-sub").map(String::as_str));
     }
@@ -1716,6 +1719,30 @@ fn headless(args: &[String], gpu_prefs: &gfx::GpuPrefs) -> Result<(), String> {
     while (shell.waiting() || shell.route_waiting()) && Instant::now() < deadline {
         std::thread::sleep(Duration::from_millis(50));
         draw(&mut ui, &mut shell, time - 2.0);
+    }
+    // a joined party gets time to load its song and land on its position, run live as the app would
+    let party_wait = number("--party-wait", 0.0);
+    if party_wait > 0.0 {
+        let began = Instant::now();
+        let mut reported = 0;
+        // --party-toggle-at presses play/pause that many seconds in, as someone at this computer would
+        let mut toggle_at = value("--party-toggle-at").and_then(|v| v.parse::<f32>().ok());
+        while began.elapsed().as_secs_f32() < party_wait {
+            std::thread::sleep(Duration::from_millis(50));
+            if toggle_at.is_some_and(|t| began.elapsed().as_secs_f32() >= t) {
+                toggle_at = None;
+                shell.toggle_play();
+                println!("t={:.1}s pressed play/pause here", began.elapsed().as_secs_f32());
+            }
+            draw(&mut ui, &mut shell, time - 2.0);
+            let second = began.elapsed().as_secs() as u32;
+            if second >= reported + 2 {
+                reported = second;
+                if let Some(line) = shell.party_report() {
+                    println!("t={second}s {line}");
+                }
+            }
+        }
     }
     // the next frames see hovers and scrolls and let their animations finish, a second apart
     if let Some(hero_idx) = value("--hero").and_then(|v| v.parse::<usize>().ok()) {

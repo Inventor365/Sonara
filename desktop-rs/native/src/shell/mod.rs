@@ -26,6 +26,7 @@ mod settings_integrations;
 mod settings_modules;
 pub(crate) mod settings_prefs;
 mod import_sheet;
+mod party;
 mod playlist_form;
 mod sheet;
 mod sleep_timer;
@@ -144,7 +145,8 @@ pub struct Shell {
     // replies that need the gpu, kept until the window draws again
     deferred: Vec<Reply>,
     // a message for the toast, and when it first showed
-    toast: Option<(String, Option<f32>)>,
+    // the message, when it was first shown, and whether it's good news rather than a problem
+    toast: Option<(String, Option<f32>, bool)>,
     // the full player and the queue over it, and on a phone the lyrics that take the cover's place
     pub full_open: bool,
     pub queue_open: bool,
@@ -162,6 +164,8 @@ pub struct Shell {
     // the phone's sheet for making a playlist or changing one of yours
     pub playlist_form: playlist_form::PlaylistForm,
     import_sheet: import_sheet::ImportSheet,
+    party_ui: party::PartyUi,
+    party: party::PartySync,
     // this computer's own queue set aside while the player shows the phone it steers
     pub steer: Option<steer::Steer>,
     // the steered phone's own settings, shown at the top of the settings window
@@ -368,6 +372,8 @@ impl Shell {
             queued_stream_meta: None,
             playlist_form: playlist_form::PlaylistForm::default(),
             import_sheet: import_sheet::ImportSheet::default(),
+            party_ui: party::PartyUi::default(),
+            party: party::PartySync::default(),
             steer: None,
             clock: 0.0,
             clock_at: 0.0,
@@ -447,6 +453,13 @@ impl Shell {
         import_sheet::open_with(self, input);
     }
 
+    pub fn open_party(&mut self, stand_in: Option<&str>, join: Option<&str>) {
+        match stand_in {
+            Some(name) => party::open_as(self, name, join),
+            None => party::open(self),
+        }
+    }
+
     pub fn open_library_filter(&mut self, filter: usize) {
         self.tab = Tab::Library;
         let _ = self.library.handle(LibraryAction::Filter(filter), &self.backend);
@@ -491,7 +504,8 @@ impl Shell {
         self.translate_lyrics_if_wanted();
         self.player.set_eq(settings_prefs::build_eq_settings(&self.settings));
         self.player.set_crossfade(settings_prefs::crossfade_secs(&self.settings));
-        self.player.set_speed(settings_prefs::playback_speed(&self.settings));
+        // a party plays at its own pace
+        self.player.set_speed(if self.in_party() { 1.0 } else { settings_prefs::playback_speed(&self.settings) });
         self.player.set_output(play_on::picked_output(self));
         self.restore_volume();
     }
@@ -727,6 +741,7 @@ impl Shell {
                     self.translate_lyrics_if_wanted();
                 }
             }
+            Reply::PartyEntered(result) => self.party_entered(result),
             Reply::Import(news) => {
                 if let Some(note) = self.import_sheet.accept(news) {
                     self.toast(note);
@@ -908,6 +923,7 @@ impl Shell {
         }
         self.take_side_replies();
         self.tick_playback(time);
+        self.tick_party();
         self.tick_clock(time);
         #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
         self.sync_mpris();
@@ -1107,7 +1123,7 @@ impl Shell {
         if self.sleep_timer.is_running() {
             push(Duration::from_millis(500));
         }
-        if let Some((_, shown)) = &self.toast {
+        if let Some((_, shown, _)) = &self.toast {
             match shown {
                 Some(since) => {
                     let left = (6.05 - (time - *since)).max(0.0);
@@ -1121,7 +1137,7 @@ impl Shell {
 
     // true while something the screen needs is still on its way, like the feed or covers it asked for
     pub fn waiting(&self) -> bool {
-        matches!(self.home.feed, Feed::Loading) || self.images.loading() > 0 || !self.pending_images.is_empty() || matches!(self.lyrics, LyricsState::Finding) || self.lyrics_translation_pending || self.import_sheet.busy()
+        matches!(self.home.feed, Feed::Loading) || self.images.loading() > 0 || !self.pending_images.is_empty() || matches!(self.lyrics, LyricsState::Finding) || self.lyrics_translation_pending || self.import_sheet.busy() || self.party_ui.busy()
     }
 
     pub fn open_menu_for_current(&mut self) {
@@ -1287,6 +1303,7 @@ impl Shell {
     pub fn frame(&mut self, ui: &mut Ui, scene: &mut Scene, text: &mut TextSystem, time: f32) {
         let m = Metrics::new(scene.width(), scene.height(), self.mac, self.phone, self.insets);
         self.tick_playback(time);
+        self.tick_party();
         self.tick_clock(time);
         self.handle_clicks(ui);
         if let Some(action) = alert::clicked(self, ui) {
@@ -1338,6 +1355,7 @@ impl Shell {
             sheet::draw(self, ui, scene, text, m.width, m.height, scene.scale());
             playlist_form::draw(self, ui, scene, text, m.width, m.height, scene.scale());
             import_sheet::draw(self, ui, scene, text, m.width, m.height, time);
+            party::draw(self, ui, scene, text, m.width, m.height);
             lyrics_menu::draw(self, ui, scene, text, m.width, m.height);
             remote::draw(self, ui, scene, text);
             if !m.phone {
@@ -1440,6 +1458,8 @@ impl Shell {
             self.playlist_form.close();
         } else if self.import_sheet.is_open() {
             self.import_sheet.close();
+        } else if self.party_ui.is_open() {
+            self.party_ui.close();
         } else if self.sheet.step_back() {
         } else if self.lyrics_menu.is_some() {
             self.lyrics_menu = None;
@@ -1568,6 +1588,9 @@ impl Shell {
         }
         if ui.clicked(id("corner-toggle")) {
             self.sidebar_open = !self.sidebar_open;
+        }
+        if ui.clicked(id("rail-party")) {
+            party::open(self);
         }
         if ui.clicked(id("rail-settings")) {
             self.open_settings(None, None);
