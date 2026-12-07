@@ -33,10 +33,11 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | `desktop-rs/native` cargo test | 115 passed |
 
 ## Outstanding
-- **On-device check of the glow styles** (phone not connected when built).
-- Phase 2 design system (Graphite monochrome tokens, glass components) — not started.
-- Phase 3: player styles, expansion motion, queue panel, provider popover with timing nudges, desktop music-video surface — not started.
-- Phases 4–6 (Explore, platform shells, settings tree, onboarding) — not started.
+- **On-device check of the Android glow styles** (phone not connected when built).
+- **Desktop (Rust) feature parity with the Compose app** before it replaces it: AutoMix and crossfade, addons, collab playlists, Listen Together, Discord presence, JioSaavn, downloads, equaliser, Sonara's lyrics providers and per-song offsets.
+- Phase 2 remainder: glass and card components carried onto every desktop page; Graphite on Android (as a sixth theme, alongside Sonara, Vice, Doom, Winter, Space).
+- Phase 3 remainder: player styles (desktop and Android), mini → full expansion motion, the lyrics-source popover with timing nudges in Sonara's look, music video on desktop (the Rust app already plays artist and canvas video), queue panel polish.
+- Phases 4–6: Explore, platform shells, settings tree, onboarding tutorial.
 
 ## Known issues
 - `desktopUi` duplicates the player UI; every player change lands twice until the Compose versions are aligned.
