@@ -61,6 +61,10 @@ objc2-avf-audio = { version = "0.3", default-features = false, features = ["std"
 # the exe's icon in explorer and the taskbar
 winresource = { version = "0.1", default-features = false }
 
+# the system media controls on windows (smtc) and macos (now playing); linux has its own mpris over zbus
+[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
+souvlaki = "0.9"
+
 [target.'cfg(target_os = "linux")'.dependencies]
 # pure-rust d-bus for the mpris media controls, on zbus 5 so it shares one copy with the tray
 zbus = { version = "5", default-features = false, features = ["tokio"] }

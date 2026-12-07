@@ -2,8 +2,14 @@
 
 use std::time::{Duration, Instant};
 
-use super::{Shell, WindowRequest};
-use crate::mpris::{estimated_position_secs, MprisCommand, MprisLoop, MprisPlayback, MprisService, MprisSnapshot, MprisTrack};
+use super::Shell;
+#[cfg(target_os = "linux")]
+use super::WindowRequest;
+use crate::media_types::{estimated_position_secs, MprisCommand, MprisLoop, MprisPlayback, MprisSnapshot, MprisTrack};
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+use crate::media_controls::MprisService;
+#[cfg(target_os = "linux")]
+use crate::mpris::MprisService;
 
 // how far the reported position may drift from mpris's own clock before it hears the real one
 const DRIFT: f64 = 0.4;
@@ -23,8 +29,13 @@ pub(crate) struct MprisState {
 }
 
 impl Shell {
-    pub fn start_mpris(&mut self) {
-        self.mpris.service = Some(MprisService::start(self.wake.clone()));
+    // the window handle is for windows' controls; linux and macos ignore it
+    pub fn start_mpris(&mut self, _hwnd: Option<*mut std::ffi::c_void>) {
+        #[cfg(target_os = "linux")]
+        let service = MprisService::start(self.wake.clone());
+        #[cfg(any(target_os = "windows", target_os = "macos"))]
+        let service = MprisService::start(self.wake.clone(), _hwnd);
+        self.mpris.service = Some(service);
         self.sync_mpris();
     }
 
@@ -44,8 +55,13 @@ impl Shell {
         for cmd in cmds {
             match cmd {
                 // raise goes through the tray's show, which also brings back a window hidden to the tray
+                #[cfg(target_os = "linux")]
                 MprisCommand::Raise => self.window_request = Some(WindowRequest::Show),
+                #[cfg(target_os = "linux")]
                 MprisCommand::Quit => self.window_request = Some(WindowRequest::Quit),
+                // without a tray there's no hidden window to bring back, and quitting stays with the window's own close
+                #[cfg(not(target_os = "linux"))]
+                MprisCommand::Raise | MprisCommand::Quit => {}
                 _ if self.profiles.gate => {}
                 MprisCommand::Play => self.resume_or_retry(),
                 MprisCommand::Pause => self.pause_playback(),
@@ -90,7 +106,7 @@ impl Shell {
             return;
         }
         self.mpris.last_sent = Some(snapshot.clone());
-        if let Some(service) = &self.mpris.service {
+        if let Some(service) = self.mpris.service.as_mut() {
             service.publish(snapshot);
         }
     }

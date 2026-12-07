@@ -9,6 +9,10 @@ mod gnome_panel;
 mod images;
 #[cfg(target_os = "linux")]
 mod mpris;
+#[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
+mod media_types;
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+mod media_controls;
 mod pages;
 mod shell;
 mod system;
@@ -674,8 +678,15 @@ impl Running {
         #[cfg(target_os = "linux")]
         let shell = {
             let mut shell = shell;
-            shell.start_mpris();
+            shell.start_mpris(None);
             shell.start_tray();
+            shell
+        };
+        // windows and macos get their system media controls; windows ties them to this window
+        #[cfg(any(target_os = "windows", target_os = "macos"))]
+        let shell = {
+            let mut shell = shell;
+            shell.start_mpris(window_hwnd(&window));
             shell
         };
         Ok(Self {
@@ -1385,6 +1396,26 @@ mod mac_activity {
                 _ => {}
             }
         }
+    }
+}
+
+// the native handle windows' media controls attach to; macos needs none
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+fn window_hwnd(window: &Window) -> Option<*mut std::ffi::c_void> {
+    #[cfg(target_os = "windows")]
+    {
+        use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+        if let Ok(handle) = window.window_handle() {
+            if let RawWindowHandle::Win32(h) = handle.as_raw() {
+                return Some(h.hwnd.get() as *mut std::ffi::c_void);
+            }
+        }
+        None
+    }
+    #[cfg(target_os = "macos")]
+    {
+        let _ = window;
+        None
     }
 }
 
