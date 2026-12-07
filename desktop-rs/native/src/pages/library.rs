@@ -8,6 +8,7 @@ use crate::gfx::Color;
 use crate::theme::{bold, font, ACCENT, HOVER, SURFACE, TEXT, TEXT_SECONDARY, TEXT_TERTIARY};
 use crate::ui::{col, div, icon, id, id_at, row, sub, text, Curve, El, Ui};
 use crate::widgets::{bounce, hover};
+use sonara_core::library::replay::{Period, ReplaySummary};
 use sonara_core::library::{LibrarySnapshot, PlaylistSummary};
 use sonara_core::youtube::models::{PlaylistItem, SongItem, YTItem};
 
@@ -51,6 +52,8 @@ pub enum LibraryAction {
     SetCover { playlist_id: String, cover: Option<String> },
     PickPicture { playlist_id: String },
     Filter(usize),
+    // replay's this month, this year or all time
+    ReplayPeriod(Period),
     Play(Vec<SongItem>, usize),
     // a right click on a song or a playlist, for its sheet
     Menu(YTItem),
@@ -61,7 +64,8 @@ pub enum LibraryAction {
 }
 
 // the chips along the top, the phone's library tabs
-pub const FILTERS: [&str; 5] = ["All", "Playlists", "Liked", "History", "From devices"];
+pub const FILTERS: [&str; 6] = ["All", "Playlists", "Liked", "History", "From devices", "Replay"];
+const REPLAY: usize = 5;
 
 #[derive(Default)]
 pub struct LibraryPage {
@@ -73,6 +77,8 @@ pub struct LibraryPage {
     filter: usize,
     // a delete waiting for its second press
     delete_armed: Option<String>,
+    replay: Option<ReplaySummary>,
+    replay_period: Option<Period>,
 }
 
 impl LibraryPage {
@@ -90,6 +96,17 @@ impl LibraryPage {
             }
         }
         self.snapshot = Some(snapshot);
+    }
+
+    pub fn accept_replay(&mut self, summary: ReplaySummary) {
+        if Some(summary.period) == self.replay_period {
+            self.replay = Some(summary);
+        }
+    }
+
+    /// the period replay shows, while it's the open view
+    pub fn replay_shown(&self) -> Option<Period> {
+        (self.filter == REPLAY).then(|| self.replay_period.unwrap_or(Period::ThisMonth))
     }
 
     pub fn snapshot(&self) -> Option<&LibrarySnapshot> {
@@ -132,6 +149,19 @@ impl LibraryPage {
             }
             LibraryAction::Filter(i) => {
                 self.filter = i.min(FILTERS.len() - 1);
+                if self.filter == REPLAY {
+                    let period = self.replay_period.unwrap_or(Period::ThisMonth);
+                    self.replay_period = Some(period);
+                    backend.replay(period);
+                }
+                None
+            }
+            LibraryAction::ReplayPeriod(period) => {
+                if self.replay_period != Some(period) {
+                    self.replay_period = Some(period);
+                    self.replay = None;
+                    backend.replay(period);
+                }
                 None
             }
             LibraryAction::TogglePin(id) => {
@@ -166,6 +196,14 @@ impl LibraryPage {
         if ui.clicked(id("lib-new")) {
             action = LibraryAction::NewPlaylist;
         }
+        if ui.clicked(id("lib-stats")) {
+            action = LibraryAction::Filter(REPLAY);
+        }
+        for (i, p) in Period::ALL.into_iter().enumerate() {
+            if ui.clicked(id_at("replay-period", i)) {
+                action = LibraryAction::ReplayPeriod(p);
+            }
+        }
         let this: &'a Self = self;
         let mut page = col().scroll_y(id("library")).w_full().h_full().pad(96.0, frame.gutter, 120.0, frame.content_x);
         let subtitle = match &this.snapshot {
@@ -182,7 +220,8 @@ impl LibraryPage {
         let width = frame.width - frame.content_x - frame.gutter;
         match this.filter {
             0 => {
-                page = page.child(stats_card(covers, snap, width).margin(22.0, 0.0, 0.0, 0.0));
+                let lit = hover(ui, id("lib-stats"));
+                page = page.child(stats_card(covers, snap, width).id(id("lib-stats")).opacity(1.0 - 0.08 * lit).margin(22.0, 0.0, 0.0, 0.0));
                 page = page.child(category_cards(ui, covers, snap, &mut action).margin(18.0, 0.0, 0.0, 0.0));
                 let pinned: Vec<(usize, &PlaylistSummary)> = snap.playlists.iter().enumerate().filter(|(_, p)| p.is_pinned).collect();
                 if !pinned.is_empty() {
@@ -219,6 +258,10 @@ impl LibraryPage {
                 if snap.recent_songs.is_empty() {
                     page = page.child(text("What you play shows up here.", font(14.0, TEXT_TERTIARY)).margin(22.0, 0.0, 0.0, 4.0));
                 }
+            }
+            REPLAY => {
+                let shown = this.replay.as_ref().filter(|r| Some(r.period) == this.replay_period);
+                page = page.child(replay_view(ui, covers, shown, this.replay_period.unwrap_or(Period::ThisMonth), width, &mut action).margin(22.0, 0.0, 0.0, 0.0));
             }
             _ => {
                 let mut remote = row().wrap().align_start().gap(TILE_GAP).margin(22.0, 0.0, 0.0, 0.0);
@@ -771,5 +814,202 @@ mod tests {
         assert_eq!(parse_cover_choice(Some("gt")), Some(CoverChoice::Generated(CoverStyle::GradientTop)));
         assert_eq!(parse_cover_choice(Some("bd")), Some(CoverChoice::Generated(CoverStyle::Backdrop)));
         assert_eq!(parse_cover_choice(Some("/covers/img.1.jpg")), Some(CoverChoice::Picked("/covers/img.1.jpg".into())));
+    }
+}
+
+// replay: time listened in a period, when in the day, the busiest day, and the songs, artists and albums heard most
+fn replay_view<'a>(ui: &mut Ui, covers: &mut Covers<'_>, summary: Option<&'a ReplaySummary>, period: Period, width: f32, action: &mut LibraryAction) -> El<'a> {
+    let mut chips = row().gap(8.0);
+    for (i, p) in Period::ALL.into_iter().enumerate() {
+        let me = id_at("replay-period", i);
+        let lit = hover(ui, me);
+        let on = p == period;
+        chips = chips.child(
+            row()
+                .id(me)
+                .h(32.0)
+                .px(16.0)
+                .radius(16.0)
+                .center()
+                .bg(if on { TEXT } else { Color::WHITE.with_alpha(0.06 + 0.05 * lit) })
+                .child(text(p.chip(), bold(13.0, if on { Color::BLACK } else { TEXT }))),
+        );
+    }
+    let mut view = col().w_full().gap(18.0).child(chips);
+    let Some(r) = summary else {
+        return view.child(div().w_full().h(220.0).radius(30.0).bg(SURFACE));
+    };
+    if r.is_empty() {
+        let line = match period {
+            Period::ThisMonth => "Nothing heard this month yet.",
+            Period::ThisYear => "Nothing heard this year yet.",
+            Period::AllTime => "Nothing heard yet.",
+        };
+        return view.child(
+            col()
+                .w_full()
+                .p(28.0)
+                .gap(6.0)
+                .radius(30.0)
+                .bg(SURFACE)
+                .child(text(line, bold(18.0, TEXT)))
+                .child(text("Every song you listen to for more than a few seconds counts towards Replay.", font(13.5, TEXT_SECONDARY))),
+        );
+    }
+
+    // the summary card: the period, the time, and the counts beside it
+    let big = |value: String, label: &'static str| col().gap(2.0).child(text(value, bold(30.0, TEXT).tracking(-0.04))).child(text(label, font(12.5, TEXT_SECONDARY)));
+    let mut facts = Vec::new();
+    if let Some(h) = r.peak_hour() {
+        facts.push(format!("Most around {}", hour_label(h)));
+    }
+    if let Some((day, ms)) = r.busiest_label() {
+        facts.push(format!("Busiest day {day} · {}", listened(ms)));
+    }
+    if let (Period::AllTime, Some(since)) = (period, r.since_label()) {
+        facts.push(format!("Counting since {since}"));
+    }
+    // the top songs' covers fanned out beside the numbers, when there's room
+    let mut stack = row().gap(-22.0).align_center();
+    for (k, s) in r.songs.iter().take(5).enumerate() {
+        let tile = match covers.get(&s.song.thumbnail, 96.0, 96.0) {
+            Some(img) => crate::ui::image(img).size(96.0, 96.0).radius(18.0),
+            None => div().size(96.0, 96.0).radius(18.0).bg(SURFACE),
+        };
+        stack = stack.child(tile.stroke(2.0, Color::hex(0x1d1d21)).shadow(8.0, 20.0, Color::BLACK.with_alpha(0.5)).offset(0.0, if k % 2 == 0 { 0.0 } else { 10.0 }));
+    }
+    let words = col()
+        .grow(1.0)
+        .min_w(0.0)
+        .gap(18.0)
+        .child(text(r.label.to_uppercase(), bold(12.5, ACCENT).tracking(0.12)))
+        .child(text(listened(r.total_ms), crate::theme::display(56.0, TEXT)))
+        .child(
+            row()
+                .gap(34.0)
+                .wrap()
+                .child(big(r.total_plays.to_string(), "plays"))
+                .child(big(r.songs.len().to_string(), "songs"))
+                .child(big(r.artists.len().to_string(), "artists"))
+                .child(big(r.albums.len().to_string(), "albums")),
+        )
+        .child_if(!facts.is_empty(), || text(facts.join("   ·   "), font(13.5, TEXT_SECONDARY)));
+    let body = if width > 820.0 { row().w_full().gap(28.0).align_center().child(words).child(stack) } else { row().w_full().child(words) };
+    let card = col().w_full().p(26.0).radius(30.0).bg_vertical(Color::hex(0x26262b), Color::hex(0x161619)).child(body);
+    view = view.child(card);
+
+    // when in the day, one bar an hour, the peak in the accent
+    if r.hour_of_day.iter().any(|ms| *ms > 0) {
+        let most = *r.hour_of_day.iter().max().unwrap_or(&1) as f32;
+        let peak = r.peak_hour();
+        let chart_h = 96.0;
+        let mut bars = row().w_full().h(chart_h).gap(4.0).align_end();
+        for (h, ms) in r.hour_of_day.iter().enumerate() {
+            let t = (*ms as f32 / most.max(1.0)).clamp(0.0, 1.0);
+            let colour = if Some(h) == peak { ACCENT } else { Color::WHITE.with_alpha(0.16 + 0.34 * t) };
+            bars = bars.child(div().w(0.0).grow(1.0).h((chart_h * t).max(3.0)).radius(4.0).bg(colour));
+        }
+        let mut ticks = row().w_full().justify_between();
+        for h in [0, 6, 12, 18, 23] {
+            ticks = ticks.child(text(hour_label(h), font(11.5, TEXT_TERTIARY)));
+        }
+        view = view.child(heading("When you listen")).child(col().w_full().p(20.0).gap(10.0).radius(24.0).bg(SURFACE).child(bars).child(ticks));
+    }
+
+    // the top songs, ranked, playable from here as a list
+    let top: Vec<SongItem> = r.songs.iter().take(10).map(|s| s.song.clone()).collect();
+    let mut songs = col().w_full().gap(2.0);
+    for (i, s) in r.songs.iter().take(10).enumerate() {
+        let me = id_at("replay-song", i);
+        if ui.clicked(me) {
+            *action = LibraryAction::Play(top.clone(), i);
+        }
+        if ui.context_clicked(me) {
+            *action = LibraryAction::Menu(YTItem::Song(s.song.clone()));
+        }
+        let lit = hover(ui, me);
+        let art = match covers.get(&s.song.thumbnail, 48.0, 48.0) {
+            Some(img) => crate::ui::image(img).size(48.0, 48.0).radius(10.0),
+            None => div().size(48.0, 48.0).radius(10.0).bg(SURFACE).no_shrink(),
+        };
+        songs = songs.child(
+            row()
+                .id(me)
+                .w_full()
+                .gap(14.0)
+                .p(6.0)
+                .radius(14.0)
+                .align_center()
+                .bg(Color::WHITE.with_alpha(0.05 * lit))
+                .child(text(format!("{}", i + 1), bold(15.0, if i == 0 { ACCENT } else { TEXT_TERTIARY })).w(26.0))
+                .child(art)
+                .child(col().grow(1.0).min_w(0.0).gap(3.0).child(text(s.song.title.clone(), bold(14.5, TEXT).lines(1))).child(text(s.song.artist_names(), font(12.5, TEXT_SECONDARY).lines(1))))
+                .child(col().gap(2.0).align_end().child(text(listened(s.listened_ms), bold(13.5, TEXT))).child(text(plays(s.plays), font(12.0, TEXT_TERTIARY)))),
+        );
+    }
+    view = view.child(heading("Top songs")).child(songs);
+
+    // artists and albums, as cover tiles in a row that wraps
+    let tile_w = if width > 900.0 { 150.0 } else { 128.0 };
+    for (title, entries, round) in [("Top artists", &r.artists, true), ("Top albums", &r.albums, false)] {
+        if entries.is_empty() {
+            continue;
+        }
+        let mut tiles = row().w_full().gap(18.0).wrap().align_start();
+        for (i, e) in entries.iter().take(6).enumerate() {
+            let radius = if round { tile_w / 2.0 } else { 16.0 };
+            let art = match e.artwork.as_deref().and_then(|u| covers.get(u, tile_w, tile_w)) {
+                Some(img) => crate::ui::image(img).size(tile_w, tile_w).radius(radius),
+                None => div().size(tile_w, tile_w).radius(radius).bg(SURFACE),
+            };
+            tiles = tiles.child(
+                col()
+                    .w(tile_w)
+                    .gap(4.0)
+                    .child(art.margin(0.0, 0.0, 6.0, 0.0))
+                    .child(text(format!("{}. {}", i + 1, e.name), bold(14.0, TEXT).lines(1)))
+                    .child(text(listened(e.listened_ms), font(12.5, TEXT_SECONDARY))),
+            );
+        }
+        view = view.child(heading(title)).child(tiles);
+    }
+    view
+}
+
+// "3h 12m", "45m", or under a minute
+fn listened(ms: i64) -> String {
+    let minutes = ms / 60_000;
+    match (minutes / 60, minutes % 60) {
+        (0, 0) => "Under a minute".into(),
+        (0, m) => format!("{m}m"),
+        (h, m) => format!("{h}h {m}m"),
+    }
+}
+
+fn plays(n: u32) -> String {
+    if n == 1 { "1 play".into() } else { format!("{n} plays") }
+}
+
+fn hour_label(h: usize) -> String {
+    match h {
+        0 => "12 AM".into(),
+        12 => "12 PM".into(),
+        h if h < 12 => format!("{h} AM"),
+        h => format!("{} PM", h - 12),
+    }
+}
+
+#[cfg(test)]
+mod replay_tests {
+    use super::*;
+
+    #[test]
+    fn times_and_hours_read_naturally() {
+        assert_eq!(listened(30_000), "Under a minute");
+        assert_eq!(listened(45 * 60_000), "45m");
+        assert_eq!(listened(192 * 60_000), "3h 12m");
+        assert_eq!(hour_label(0), "12 AM");
+        assert_eq!(hour_label(21), "9 PM");
+        assert_eq!(plays(1), "1 play");
     }
 }

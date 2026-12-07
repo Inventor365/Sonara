@@ -227,6 +227,7 @@ pub enum LyricsPick {
 pub enum LibraryReply {
     Snapshot(LibrarySnapshot),
     CoverError(String),
+    Replay(sonara_core::library::replay::ReplaySummary),
 }
 
 // sonara link and remote playback events coming back from the background hub
@@ -301,6 +302,8 @@ enum Request {
     // sign in to youtube music with these cookies, or sign out with none
     YouTubeSession(Option<sonara_core::youtube::account::Session>),
     YouTubeAccount,
+    // what was listened to in a period, for the library's replay
+    Replay(sonara_core::library::replay::Period),
     ListenbrainzCheck(String),
     CheckUpdate { previews: bool, manual: bool },
     Search { query: String, filter: Option<String>, hide_explicit: bool },
@@ -577,6 +580,12 @@ impl Backend {
                                         index: None,
                                     };
                                     Some(Reply::More { result: innertube.next(endpoint, continuation).await, seed })
+                                }
+                                Request::Replay(period) => {
+                                    if lib_outgoing.send(LibraryReply::Replay(library.replay(period).await)).is_ok() {
+                                        wake();
+                                    }
+                                    None
                                 }
                                 Request::Library => {
                                     library.reload().await;
@@ -1249,6 +1258,10 @@ impl Backend {
 
     pub fn library(&self) {
         let _ = self.requests.send(Request::Library);
+    }
+
+    pub fn replay(&self, period: sonara_core::library::replay::Period) {
+        let _ = self.requests.send(Request::Replay(period));
     }
 
     pub fn set_playlist_cover(&self, playlist_id: String, cover: Option<String>) {

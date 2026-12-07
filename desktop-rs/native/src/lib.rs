@@ -1698,6 +1698,9 @@ fn headless(args: &[String], gpu_prefs: &gfx::GpuPrefs) -> Result<(), String> {
         // pinned fully open unless asked otherwise, since the frames here never move the clock and the slide would never finish
         shell.full_progress = Some(value("--full-at").and_then(|v| v.parse().ok()).unwrap_or(1.0));
     }
+    if let Some(filter) = value("--library-filter").and_then(|v| v.parse::<usize>().ok()) {
+        shell.open_library_filter(filter);
+    }
     if flag("--settings") {
         shell.open_settings(value("--settings-cat").map(String::as_str), value("--settings-sub").map(String::as_str));
     }
@@ -1717,6 +1720,7 @@ fn headless(args: &[String], gpu_prefs: &gfx::GpuPrefs) -> Result<(), String> {
         draw(&mut ui, &mut shell, time - 1.5);
     }
     ui.scroll_to(ui::id("home"), number("--scroll", 0.0));
+    ui.scroll_to(ui::id("library"), number("--scroll", 0.0));
     draw(&mut ui, &mut shell, time - 1.0);
     draw(&mut ui, &mut shell, time);
 

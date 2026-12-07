@@ -434,6 +434,12 @@ impl Shell {
         }
     }
 
+    /// the library tab on one of its chips, for headless snapshots
+    pub fn open_library_filter(&mut self, filter: usize) {
+        self.tab = Tab::Library;
+        let _ = self.library.handle(LibraryAction::Filter(filter), &self.backend);
+    }
+
     pub fn launch_onboarding(&mut self) {
         self.onboarding.launch(&self.settings);
     }
@@ -803,7 +809,12 @@ impl Shell {
                     self.lyrics_offsets = snapshot.lyrics_offsets.clone();
                     self.home.set_library(snapshot.clone());
                     self.library.accept(snapshot);
+                    // a replay on screen catches up with what was just heard
+                    if let Some(period) = self.library.replay_shown() {
+                        self.backend.replay(period);
+                    }
                 }
+                LibraryReply::Replay(summary) => self.library.accept_replay(summary),
                 LibraryReply::CoverError(message) => self.toast(message),
             }
         }

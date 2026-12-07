@@ -1,3 +1,5 @@
+pub mod replay;
+
 use crate::lyrics::models::LyricsProvider;
 use crate::youtube::models::SongItem;
 use chrono::{Datelike, Local, TimeZone, Utc};
@@ -337,6 +339,9 @@ struct StoreData {
     // per-song lyrics timing offsets in milliseconds, positive advances lyrics earlier
     #[serde(default)]
     lyrics_offsets: HashMap<String, i32>,
+    // listening time by month for replay, the songs looked up in `songs`
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    replay: Vec<replay::MonthBucket>,
     // keeps top-level fields from other builds intact when saving the shared file
     #[serde(flatten)]
     extra: HashMap<String, serde_json::Value>,
@@ -561,6 +566,7 @@ impl Library {
             return;
         }
         let mut store = self.data.write().await;
+        Self::seed_replay(&mut store);
         if skipped {
             let artists = song.artists.iter().map(|a| a.name.clone()).collect();
             store.skips.push(Skip { song_id: song.id.clone(), artists, at: Self::now_ms() });
@@ -572,11 +578,36 @@ impl Library {
         if listened_ms >= 5_000 {
             let entry = Self::upsert_song(&mut store, &song);
             entry.listened_ms += listened_ms;
+            let play = replay::counts_as_play(&song, listened_ms);
+            replay::record(&mut store.replay, &song.id, replay::local_at(started_at), listened_ms, play);
             if Self::journaled(&song) {
                 Self::journal(&mut store, "play", &song.id, started_at, listened_ms);
             }
         }
         self.save(&store).await;
+    }
+
+    // the songs' totals from before replay kept months, as one bucket only all time counts, done once
+    fn seed_replay(store: &mut StoreData) {
+        if !store.replay.is_empty() {
+            return;
+        }
+        let totals = store.songs.iter().map(|(id, s)| (id.clone(), s.listened_ms, s.play_count as u32));
+        if let Some(earlier) = replay::earlier_bucket(totals) {
+            store.replay.push(earlier);
+        }
+    }
+
+    /// what was listened to in a period, for the replay page
+    pub async fn replay(&self, period: replay::Period) -> replay::ReplaySummary {
+        let mut store = self.data.write().await;
+        let before = store.replay.len();
+        Self::seed_replay(&mut store);
+        if store.replay.len() != before {
+            self.save(&store).await;
+        }
+        let today = Local::now().date_naive();
+        replay::summarise(&store.replay, period, today, |id| store.songs.get(id).map(|s| s.item.clone()))
     }
 
     // what the recommendations need, read in one go so home builds its rows without holding the library
