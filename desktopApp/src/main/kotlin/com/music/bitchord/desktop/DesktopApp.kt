@@ -723,6 +723,16 @@ fun BitChordDesktopApp() {
     var lyricsBlur by remember {
         mutableStateOf(persistence.boolean(DesktopLyricsClient.KEY_LYRICS_BLUR, true))
     }
+    // The lyric glow lives on the player's own settings; the window loads it once and the
+    // settings rows write through to both.
+    remember {
+        DesktopPlayerSettings.lyricsGlowStyle.value = persistence.string(DesktopLyricsClient.KEY_LYRICS_GLOW_STYLE, "")
+            .let { name -> com.music.bitchord.data.settings.LyricsGlowStyle.entries.firstOrNull { it.name == name } }
+            ?: com.music.bitchord.data.settings.LyricsGlowStyle.HELD_NOTES
+        DesktopPlayerSettings.lyricsBloom.value = persistence.string(DesktopLyricsClient.KEY_LYRICS_BLOOM, "")
+            .toFloatOrNull()?.coerceIn(0f, 1f) ?: com.music.bitchord.data.settings.DEFAULT_LYRICS_BLOOM
+        true
+    }
     var prioritizeSyllables by remember {
         mutableStateOf(persistence.boolean(DesktopLyricsClient.KEY_PRIORITIZE_SYLLABLES, false))
     }
@@ -6473,6 +6483,7 @@ private fun DesktopSettingsScreen(
                             lyricsBlur,
                             onLyricsBlurChange,
                         )
+                        DesktopLyricsGlowRows()
                         SettingsNavigationRow(
                             title = DesktopStrings["lyrics_sources", "Lyrics sources"],
                             subtitle = enabledLyricsSources
@@ -8334,6 +8345,109 @@ internal fun DesktopBareSlider(
         },
         modifier = modifier,
     )
+}
+
+/**
+ * The lyric glow: which style, and how strong. Reads and writes the player's own settings, so the
+ * lyrics on screen change as the control moves, and saves to the window's preferences.
+ */
+@Composable
+private fun DesktopLyricsGlowRows() {
+    val persistence = remember { DesktopPersistence() }
+    val style by DesktopPlayerSettings.lyricsGlowStyle.collectAsState()
+    val bloom by DesktopPlayerSettings.lyricsBloom.collectAsState()
+    SettingsChoiceRow(
+        title = DesktopStrings["lyrics_glow", "Lyrics glow"],
+        subtitle = DesktopStrings["lyrics_glow_subtitle", "How the line being sung lights up"],
+        options = listOf(
+            com.music.bitchord.data.settings.LyricsGlowStyle.HELD_NOTES to DesktopStrings["lyrics_glow_held", "Held notes"],
+            com.music.bitchord.data.settings.LyricsGlowStyle.WHOLE_LINE to DesktopStrings["lyrics_glow_line", "Whole line"],
+            com.music.bitchord.data.settings.LyricsGlowStyle.OFF to DesktopStrings["lyrics_glow_off", "Off"],
+        ),
+        selected = style,
+        onSelect = {
+            DesktopPlayerSettings.lyricsGlowStyle.value = it
+            persistence.saveString(DesktopLyricsClient.KEY_LYRICS_GLOW_STYLE, it.name)
+        },
+    )
+    if (style != com.music.bitchord.data.settings.LyricsGlowStyle.OFF) {
+        SettingsSliderRow(
+            title = DesktopStrings["lyrics_bloom", "Glow strength"],
+            valueLabel = "${(bloom * 100).roundToInt()}%",
+            value = bloom,
+            onValueChange = { DesktopPlayerSettings.lyricsBloom.value = it },
+            onValueChangeFinished = {
+                persistence.saveString(DesktopLyricsClient.KEY_LYRICS_BLOOM, DesktopPlayerSettings.lyricsBloom.value.toString())
+            },
+        )
+    }
+}
+
+/** A settings row choosing one of a few options, laid out as pills beside the title. */
+@Composable
+private fun <T> SettingsChoiceRow(
+    title: String,
+    subtitle: String,
+    options: List<Pair<T, String>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+) {
+    if (!settingsRowVisible(title, subtitle)) return
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(subtitle, color = DesktopSecondary, style = MaterialTheme.typography.bodyMedium, maxLines = 2)
+        }
+        Spacer(Modifier.width(18.dp))
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(50))
+                .background(Color.White.copy(alpha = 0.07f))
+                .padding(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            options.forEach { (value, label) ->
+                val on = value == selected
+                Text(
+                    label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (on) Color.Black else Color.White.copy(alpha = 0.78f),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(if (on) Color.White else Color.Transparent)
+                        .desktopRowClickable { onSelect(value) }
+                        .padding(horizontal = 14.dp, vertical = 7.dp),
+                )
+            }
+        }
+    }
+}
+
+/** A settings row whose control is a slider, with its value read out beside the title. */
+@Composable
+private fun SettingsSliderRow(
+    title: String,
+    valueLabel: String,
+    value: Float,
+    onValueChange: (Float) -> Unit,
+    onValueChangeFinished: () -> Unit,
+) {
+    if (!settingsRowVisible(title)) return
+    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            Text(valueLabel, color = DesktopSecondary, style = MaterialTheme.typography.bodyMedium)
+        }
+        DesktopBareSlider(
+            value = value,
+            onValueChange = onValueChange,
+            onValueChangeFinished = onValueChangeFinished,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
 }
 
 @Composable

@@ -340,6 +340,10 @@ interface PlayerSettingsSource {
     val lastPlayerScreen: StateFlow<LastPlayerScreen>
     val playerTheme: StateFlow<PlayerTheme>
     val lyricsBlur: StateFlow<Boolean>
+    /** How the sung line glows; see [LyricsGlowStyle]. */
+    val lyricsGlowStyle: StateFlow<com.music.bitchord.data.settings.LyricsGlowStyle> get() = defaultLyricsGlowStyle
+    /** The glow's strength, 0 to 1. */
+    val lyricsBloom: StateFlow<Float> get() = defaultLyricsBloom
     val lyricsOffsetMs: StateFlow<Int>
     /** Each song's own offset, by video id, added to [lyricsOffsetMs]; see [rememberLyricsOffsetMs]. */
     val songLyricsOffsets: StateFlow<Map<String, Int>>
@@ -452,6 +456,9 @@ internal val PlayerSettings: PlayerSettingsSource
     get() = PlayerPlatform.host.settings
 
 private val defaultAutoMixArtwork: StateFlow<AutoMixArtworkPreferences> = MutableStateFlow(AutoMixArtworkPreferences())
+private val defaultLyricsGlowStyle: StateFlow<com.music.bitchord.data.settings.LyricsGlowStyle> =
+    MutableStateFlow(com.music.bitchord.data.settings.LyricsGlowStyle.HELD_NOTES)
+private val defaultLyricsBloom: StateFlow<Float> = MutableStateFlow(com.music.bitchord.data.settings.DEFAULT_LYRICS_BLOOM)
 
 /** The lyric offset sheet's range, in milliseconds either way. */
 const val MIN_LYRICS_OFFSET_MS = -5_000

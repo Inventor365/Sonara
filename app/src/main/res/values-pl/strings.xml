@@ -2025,4 +2025,10 @@
     <string name="source_proxy_summary_direct">Połączenie bezpośrednie</string>
     <string name="source_proxy_summary_inherit">Używane jest proxy aplikacji</string>
     <string name="source_proxy_test">Testuj proxy tego źródła</string>
+    <string name="lyrics_glow">Poświata tekstu</string>
+    <string name="lyrics_glow_subtitle">Jak rozświetla się śpiewana linijka</string>
+    <string name="lyrics_glow_held">Przeciągane nuty</string>
+    <string name="lyrics_glow_line">Cała linijka</string>
+    <string name="lyrics_glow_off">Wyłączona</string>
+    <string name="lyrics_bloom">Siła poświaty</string>
 </resources>

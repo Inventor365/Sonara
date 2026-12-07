@@ -2017,4 +2017,10 @@
     <string name="source_proxy_summary_direct">Прямое подключение</string>
     <string name="source_proxy_summary_inherit">Используется прокси приложения</string>
     <string name="source_proxy_test">Проверить прокси этого источника</string>
+    <string name="lyrics_glow">Свечение текста</string>
+    <string name="lyrics_glow_subtitle">Как подсвечивается исполняемая строка</string>
+    <string name="lyrics_glow_held">Протяжные ноты</string>
+    <string name="lyrics_glow_line">Вся строка</string>
+    <string name="lyrics_glow_off">Выкл.</string>
+    <string name="lyrics_bloom">Сила свечения</string>
 </resources>

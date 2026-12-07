@@ -195,6 +195,8 @@ internal object DesktopPlayerSettings : PlayerSettingsSource {
     )
     override val legacyMeshGradient = MutableStateFlow(false)
     override val lyricsBlur = MutableStateFlow(true)
+    override val lyricsGlowStyle = MutableStateFlow(com.music.bitchord.data.settings.LyricsGlowStyle.HELD_NOTES)
+    override val lyricsBloom = MutableStateFlow(com.music.bitchord.data.settings.DEFAULT_LYRICS_BLOOM)
     override val lyricsOffsetMs = MutableStateFlow(
         persistence.int(KEY_LYRICS_OFFSET, 0).coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS),
     )

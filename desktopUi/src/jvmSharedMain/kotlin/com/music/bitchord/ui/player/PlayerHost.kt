@@ -131,6 +131,9 @@ interface PlayerHost {
 }
 
 private val NoCast = MutableStateFlow(CastUi())
+private val defaultLyricsGlowStyle: StateFlow<com.music.bitchord.data.settings.LyricsGlowStyle> =
+    MutableStateFlow(com.music.bitchord.data.settings.LyricsGlowStyle.HELD_NOTES)
+private val defaultLyricsBloom: StateFlow<Float> = MutableStateFlow(com.music.bitchord.data.settings.DEFAULT_LYRICS_BLOOM)
 
 private val NoWatch = MutableStateFlow(WatchOutputUi())
 
@@ -181,6 +184,10 @@ interface PlayerSettingsSource {
     val lastPlayerScreen: StateFlow<LastPlayerScreen>
     val legacyMeshGradient: StateFlow<Boolean>
     val lyricsBlur: StateFlow<Boolean>
+    /** How the sung line glows; see [LyricsGlowStyle]. */
+    val lyricsGlowStyle: StateFlow<com.music.bitchord.data.settings.LyricsGlowStyle> get() = defaultLyricsGlowStyle
+    /** The glow's strength, 0 to 1. */
+    val lyricsBloom: StateFlow<Float> get() = defaultLyricsBloom
     val lyricsOffsetMs: StateFlow<Int>
     val lyricsSourceOrder: StateFlow<List<LyricsSource>>
     val meteredConnection: StateFlow<Boolean?>

@@ -40,6 +40,8 @@ object DesktopLyricsClient {
     internal const val KEY_SYNCED_LYRICS = "synced_lyrics"
     internal const val KEY_PRIORITIZE_SYLLABLES = "prioritize_syllable_lyrics"
     internal const val KEY_LYRICS_BLUR = "lyrics_blur"
+    internal const val KEY_LYRICS_GLOW_STYLE = "lyrics_glow_style"
+    internal const val KEY_LYRICS_BLOOM = "lyrics_bloom"
     internal const val KEY_LYRICS_SOURCES = "lyrics_sources"
 
     /**

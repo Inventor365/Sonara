@@ -1944,4 +1944,10 @@
     <string name="source_proxy_summary_direct">Koneksi langsung</string>
     <string name="source_proxy_summary_inherit">Menggunakan proksi aplikasi</string>
     <string name="source_proxy_test">Uji proksi sumber ini</string>
+    <string name="lyrics_glow">Cahaya lirik</string>
+    <string name="lyrics_glow_subtitle">Cara baris yang dinyanyikan menyala</string>
+    <string name="lyrics_glow_held">Nada panjang</string>
+    <string name="lyrics_glow_line">Seluruh baris</string>
+    <string name="lyrics_glow_off">Mati</string>
+    <string name="lyrics_bloom">Kekuatan cahaya</string>
 </resources>

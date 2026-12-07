@@ -1862,4 +1862,10 @@
     <string name="source_proxy_summary_custom">%1$s - %2$s:%3$s</string>
     <string name="source_proxy_edit">Proxy settings</string>
     <string name="source_proxy_test">Test this source\'s proxy</string>
+    <string name="lyrics_glow">Lyrics glow</string>
+    <string name="lyrics_glow_subtitle">How the line being sung lights up</string>
+    <string name="lyrics_glow_held">Held notes</string>
+    <string name="lyrics_glow_line">Whole line</string>
+    <string name="lyrics_glow_off">Off</string>
+    <string name="lyrics_bloom">Glow strength</string>
 </resources>

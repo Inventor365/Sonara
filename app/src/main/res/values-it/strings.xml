@@ -1912,4 +1912,10 @@
     <string name="source_proxy_summary_direct">Connessione diretta</string>
     <string name="source_proxy_summary_inherit">Uso del proxy dell\'app</string>
     <string name="source_proxy_test">Verifica il proxy di questa fonte</string>
+    <string name="lyrics_glow">Bagliore del testo</string>
+    <string name="lyrics_glow_subtitle">Come si illumina la riga cantata</string>
+    <string name="lyrics_glow_held">Note tenute</string>
+    <string name="lyrics_glow_line">Riga intera</string>
+    <string name="lyrics_glow_off">Disattivato</string>
+    <string name="lyrics_bloom">Intensità del bagliore</string>
 </resources>

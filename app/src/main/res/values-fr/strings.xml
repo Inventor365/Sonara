@@ -1974,4 +1974,10 @@
     <string name="source_proxy_summary_direct">Connexion directe</string>
     <string name="source_proxy_summary_inherit">Utilisation du proxy de l\'app</string>
     <string name="source_proxy_test">Tester le proxy de cette source</string>
+    <string name="lyrics_glow">Lueur des paroles</string>
+    <string name="lyrics_glow_subtitle">Comment la ligne chantée s’illumine</string>
+    <string name="lyrics_glow_held">Notes tenues</string>
+    <string name="lyrics_glow_line">Ligne entière</string>
+    <string name="lyrics_glow_off">Désactivée</string>
+    <string name="lyrics_bloom">Intensité de la lueur</string>
 </resources>

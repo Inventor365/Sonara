@@ -1956,4 +1956,10 @@
     <string name="source_proxy_summary_direct">Doğrudan bağlantı</string>
     <string name="source_proxy_summary_inherit">Uygulama proxy\'si kullanılıyor</string>
     <string name="source_proxy_test">Bu kaynağın proxy\'sini test et</string>
+    <string name="lyrics_glow">Şarkı sözü parlaması</string>
+    <string name="lyrics_glow_subtitle">Söylenen satırın nasıl parladığı</string>
+    <string name="lyrics_glow_held">Uzatılan notalar</string>
+    <string name="lyrics_glow_line">Tüm satır</string>
+    <string name="lyrics_glow_off">Kapalı</string>
+    <string name="lyrics_bloom">Parlama gücü</string>
 </resources>

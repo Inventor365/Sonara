@@ -1981,4 +1981,10 @@
     <string name="source_proxy_summary_direct">直接连接</string>
     <string name="source_proxy_summary_inherit">正在使用应用代理</string>
     <string name="source_proxy_test">测试此源的代理</string>
+    <string name="lyrics_glow">歌词光晕</string>
+    <string name="lyrics_glow_subtitle">正在演唱的歌词如何发光</string>
+    <string name="lyrics_glow_held">长音</string>
+    <string name="lyrics_glow_line">整行</string>
+    <string name="lyrics_glow_off">关闭</string>
+    <string name="lyrics_bloom">光晕强度</string>
 </resources>

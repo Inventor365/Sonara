@@ -1954,4 +1954,10 @@
     <string name="source_proxy_summary_direct">การเชื่อมต่อโดยตรง</string>
     <string name="source_proxy_summary_inherit">กำลังใช้พร็อกซีของแอป</string>
     <string name="source_proxy_test">ทดสอบพร็อกซีของแหล่งนี้</string>
+    <string name="lyrics_glow">การเรืองแสงของเนื้อเพลง</string>
+    <string name="lyrics_glow_subtitle">วิธีที่บรรทัดที่กำลังร้องสว่างขึ้น</string>
+    <string name="lyrics_glow_held">โน้ตที่ลากยาว</string>
+    <string name="lyrics_glow_line">ทั้งบรรทัด</string>
+    <string name="lyrics_glow_off">ปิด</string>
+    <string name="lyrics_bloom">ความแรงของแสง</string>
 </resources>

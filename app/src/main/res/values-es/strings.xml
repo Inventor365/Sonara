@@ -1945,4 +1945,10 @@
     <string name="source_proxy_summary_direct">Conexión directa</string>
     <string name="source_proxy_summary_inherit">Usando el proxy de la app</string>
     <string name="source_proxy_test">Probar el proxy de esta fuente</string>
+    <string name="lyrics_glow">Brillo de la letra</string>
+    <string name="lyrics_glow_subtitle">Cómo se ilumina la línea que se canta</string>
+    <string name="lyrics_glow_held">Notas sostenidas</string>
+    <string name="lyrics_glow_line">Línea completa</string>
+    <string name="lyrics_glow_off">Desactivado</string>
+    <string name="lyrics_bloom">Intensidad del brillo</string>
 </resources>

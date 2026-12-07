@@ -227,6 +227,9 @@ private const val GLOW_ALPHA = 0.62f
  */
 private val GLOW_RADIUS = 6.dp
 
+/** The halo of a whole-line glow: wide enough to read as the line lighting up, not a shadow. */
+private val GLOW_LINE_RADIUS = 11.dp
+
 /**
  * Room reserved inside each copy of a line for the halo to spread into.
  *
@@ -839,6 +842,9 @@ private fun SweptLyricLine(
     color: Color = Color.White,
 ) {
     var layout by remember(line) { mutableStateOf<TextLayoutResult?>(null) }
+    // Whole-line glow lights what has been sung, with a wider halo; held-note glow keeps to the letters.
+    val wholeLineGlow = PlayerSettings.lyricsGlowStyle.collectAsStateWithLifecycle().value ==
+        com.music.bitchord.data.settings.LyricsGlowStyle.WHOLE_LINE
 
     // Filled in and read back a letter at a time inside the draw lambdas, and
     // shared by all three copies of the line — they draw one after another on
@@ -961,7 +967,7 @@ private fun SweptLyricLine(
                 overflow = overflow,
                 modifier = Modifier
                     .graphicsLayer { alpha = glowAlpha }
-                    .blur(glowRadius, BlurredEdgeTreatment.Unbounded)
+                    .blur(if (wholeLineGlow) GLOW_LINE_RADIUS else glowRadius, BlurredEdgeTreatment.Unbounded)
                     .then(room)
                     // Each letter is masked to its own brightness with DstIn,
                     // which needs a layer of its own to erase into — against the
@@ -974,6 +980,15 @@ private fun SweptLyricLine(
                         // is the whole difference between this and a halo
                         // travelling under the highlight.
                         val measured = layout ?: return@drawWithContent
+                        if (wholeLineGlow) {
+                            val position = drawnAt()
+                            when {
+                                position >= line.endMs -> drawContent()
+                                position <= line.timeMs -> Unit
+                                else -> sweepTo(measured, line.revealedChars(position), line.sweepSpans, false)
+                            }
+                            return@drawWithContent
+                        }
                         glowGrown(
                             layout = measured,
                             line = line,
@@ -1895,7 +1910,10 @@ internal fun LyricsPanel(
     val lyricsBlur by PlayerSettings.lyricsBlur.collectAsStateWithLifecycle()
     val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
 
+    val glowStyle by PlayerSettings.lyricsGlowStyle.collectAsStateWithLifecycle()
+    val bloom by PlayerSettings.lyricsBloom.collectAsStateWithLifecycle()
     val glowing = !reduceAnimation && !reduceDynamicBlur && lyricsBlur &&
+        glowStyle != com.music.bitchord.data.settings.LyricsGlowStyle.OFF && bloom > 0.01f &&
         renderEffectBlurSupported
 
     LaunchedEffect(listState) {
@@ -2289,7 +2307,7 @@ internal fun LyricsPanel(
                 // the line rather than switching, so a handover is one line's
                 // light going down as the next one's comes up.
                 val glow by animateFloatAsState(
-                    targetValue = if (isActive && glowing) GLOW_ALPHA else 0f,
+                    targetValue = if (isActive && glowing) bloom.coerceIn(0f, 1f) else 0f,
                     animationSpec = tween(durationMillis = 420),
                     label = "lyricGlow",
                 )

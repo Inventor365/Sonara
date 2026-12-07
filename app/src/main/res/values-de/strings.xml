@@ -1973,4 +1973,10 @@
     <string name="source_proxy_summary_direct">Direkte Verbindung</string>
     <string name="source_proxy_summary_inherit">App-Proxy wird verwendet</string>
     <string name="source_proxy_test">Proxy dieser Quelle testen</string>
+    <string name="lyrics_glow">Songtext-Leuchten</string>
+    <string name="lyrics_glow_subtitle">Wie die gesungene Zeile aufleuchtet</string>
+    <string name="lyrics_glow_held">Gehaltene Töne</string>
+    <string name="lyrics_glow_line">Ganze Zeile</string>
+    <string name="lyrics_glow_off">Aus</string>
+    <string name="lyrics_bloom">Leuchtstärke</string>
 </resources>

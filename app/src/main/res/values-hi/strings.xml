@@ -1973,4 +1973,10 @@
     <string name="source_proxy_summary_direct">सीधा कनेक्शन</string>
     <string name="source_proxy_summary_inherit">ऐप प्रॉक्सी का उपयोग हो रहा है</string>
     <string name="source_proxy_test">इस स्रोत की प्रॉक्सी जांचें</string>
+    <string name="lyrics_glow">बोलों की चमक</string>
+    <string name="lyrics_glow_subtitle">गाई जा रही पंक्ति कैसे चमकती है</string>
+    <string name="lyrics_glow_held">लंबे सुर</string>
+    <string name="lyrics_glow_line">पूरी पंक्ति</string>
+    <string name="lyrics_glow_off">बंद</string>
+    <string name="lyrics_bloom">चमक की तीव्रता</string>
 </resources>

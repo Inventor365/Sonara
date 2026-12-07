@@ -1886,4 +1886,10 @@
     <string name="source_proxy_summary_direct">Kết nối trực tiếp</string>
     <string name="source_proxy_summary_inherit">Đang dùng proxy của ứng dụng</string>
     <string name="source_proxy_test">Kiểm tra proxy của nguồn này</string>
+    <string name="lyrics_glow">Ánh sáng lời bài hát</string>
+    <string name="lyrics_glow_subtitle">Cách dòng đang hát sáng lên</string>
+    <string name="lyrics_glow_held">Nốt ngân dài</string>
+    <string name="lyrics_glow_line">Cả dòng</string>
+    <string name="lyrics_glow_off">Tắt</string>
+    <string name="lyrics_bloom">Độ mạnh ánh sáng</string>
 </resources>

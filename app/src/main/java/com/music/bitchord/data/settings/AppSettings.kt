@@ -757,6 +757,12 @@ object AppSettings {
     /** Blurs unfocused lyric lines, keeping the active line sharp. */
     val lyricsBlur = MutableStateFlow(true)
 
+    /** How the sung line glows: Sonara's held-note bloom, the whole line, or none. */
+    val lyricsGlowStyle = MutableStateFlow(LyricsGlowStyle.HELD_NOTES)
+
+    /** The glow's strength, 0 to 1. */
+    val lyricsBloom = MutableStateFlow(DEFAULT_LYRICS_BLOOM)
+
     /** Positive values delay synced lyrics; negative values bring them forward. */
     val lyricsOffsetMs = MutableStateFlow(0)
 
@@ -1550,6 +1556,9 @@ object AppSettings {
         glassPerformance.value = prefs.getBoolean(KEY_GLASS_PERFORMANCE, false)
         progressiveBlur.value = prefs.getBoolean(KEY_PROGRESSIVE_BLUR, false)
         lyricsBlur.value = prefs.getBoolean(KEY_LYRICS_BLUR, true)
+        lyricsGlowStyle.value = prefs.getString(KEY_LYRICS_GLOW_STYLE, null)
+            ?.let { name -> LyricsGlowStyle.entries.firstOrNull { it.name == name } } ?: LyricsGlowStyle.HELD_NOTES
+        lyricsBloom.value = prefs.getFloat(KEY_LYRICS_BLOOM, DEFAULT_LYRICS_BLOOM).coerceIn(0f, 1f)
         lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         songLyricsOffsets.value = readSongMap(KEY_SONG_LYRICS_OFFSETS, Int.serializer())
@@ -2403,6 +2412,17 @@ object AppSettings {
     fun setLyricsBlur(value: Boolean) {
         lyricsBlur.value = value
         prefs.edit().putBoolean(KEY_LYRICS_BLUR, value).apply()
+    }
+
+    fun setLyricsGlowStyle(value: LyricsGlowStyle) {
+        lyricsGlowStyle.value = value
+        prefs.edit().putString(KEY_LYRICS_GLOW_STYLE, value.name).apply()
+    }
+
+    fun setLyricsBloom(value: Float) {
+        val normalized = value.coerceIn(0f, 1f)
+        lyricsBloom.value = normalized
+        prefs.edit().putFloat(KEY_LYRICS_BLOOM, normalized).apply()
     }
 
     fun setLyricsOffsetMs(value: Int) {
@@ -3337,6 +3357,8 @@ object AppSettings {
     private const val KEY_GLASS_PERFORMANCE = "glass_performance"
     private const val KEY_PROGRESSIVE_BLUR = "progressive_blur"
     private const val KEY_LYRICS_BLUR = "lyrics_blur"
+    private const val KEY_LYRICS_GLOW_STYLE = "lyrics_glow_style"
+    private const val KEY_LYRICS_BLOOM = "lyrics_bloom"
     private const val KEY_LYRICS_OFFSET_MS = "lyrics_offset_ms"
     private const val KEY_SONG_LYRICS_OFFSETS = "song_lyrics_offsets"
     private const val KEY_SONG_LYRICS_PROVIDERS = "song_lyrics_providers"

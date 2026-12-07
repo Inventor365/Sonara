@@ -1978,4 +1978,10 @@
     <string name="source_proxy_summary_direct">חיבור ישיר</string>
     <string name="source_proxy_summary_inherit">משתמש בפרוקסי של האפליקציה</string>
     <string name="source_proxy_test">בדוק את הפרוקסי של מקור זה</string>
+    <string name="lyrics_glow">זוהר מילים</string>
+    <string name="lyrics_glow_subtitle">איך השורה שמושרת מוארת</string>
+    <string name="lyrics_glow_held">צלילים מוחזקים</string>
+    <string name="lyrics_glow_line">כל השורה</string>
+    <string name="lyrics_glow_off">כבוי</string>
+    <string name="lyrics_bloom">עוצמת הזוהר</string>
 </resources>

@@ -1945,4 +1945,10 @@
     <string name="source_proxy_summary_direct">直接接続</string>
     <string name="source_proxy_summary_inherit">アプリのプロキシを使用中</string>
     <string name="source_proxy_test">このソースのプロキシをテスト</string>
+    <string name="lyrics_glow">歌詞のグロー</string>
+    <string name="lyrics_glow_subtitle">歌われている行の光り方</string>
+    <string name="lyrics_glow_held">伸ばす音</string>
+    <string name="lyrics_glow_line">行全体</string>
+    <string name="lyrics_glow_off">オフ</string>
+    <string name="lyrics_bloom">グローの強さ</string>
 </resources>

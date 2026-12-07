@@ -300,6 +300,8 @@ fun SettingsScreen(
     val progressiveBlur by AppSettings.progressiveBlur.collectAsStateWithLifecycle()
     val liquidGlassSupported = isGlassSupported()
     val lyricsBlur by AppSettings.lyricsBlur.collectAsStateWithLifecycle()
+    val lyricsGlowStyle by AppSettings.lyricsGlowStyle.collectAsStateWithLifecycle()
+    val lyricsBloom by AppSettings.lyricsBloom.collectAsStateWithLifecycle()
     val animatedCanvas by AppSettings.animatedCanvasPref.collectAsStateWithLifecycle()
     val disableArtistVideo by AppSettings.disableArtistVideo.collectAsStateWithLifecycle()
     val canvasOverCellular by AppSettings.canvasOverCellular.collectAsStateWithLifecycle()
@@ -1816,6 +1818,35 @@ fun SettingsScreen(
                         },
                         onClick = { AppSettings.setLyricsBlur(!lyricsBlur) },
                     )
+                }
+                val lyricsGlowTitle = stringResource(R.string.lyrics_glow)
+                row(lyricsGlowTitle, "lyrics", "glow", "bloom") {
+                    SettingsRow(
+                        icon = SfIcons.AutoAwesome,
+                        title = lyricsGlowTitle,
+                        subtitle = stringResource(R.string.lyrics_glow_subtitle),
+                    )
+                    SegmentedControl(
+                        options = listOf(
+                            stringResource(R.string.lyrics_glow_held),
+                            stringResource(R.string.lyrics_glow_line),
+                            stringResource(R.string.lyrics_glow_off),
+                        ),
+                        selectedIndex = com.music.bitchord.data.settings.LyricsGlowStyle.entries.indexOf(lyricsGlowStyle),
+                        onSelect = { AppSettings.setLyricsGlowStyle(com.music.bitchord.data.settings.LyricsGlowStyle.entries[it]) },
+                        modifier = Modifier.padding(start = TEXT_INSET, end = ROW_INSET, bottom = 14.dp),
+                    )
+                    if (lyricsGlowStyle != com.music.bitchord.data.settings.LyricsGlowStyle.OFF) {
+                        SliderRow(
+                            icon = SfIcons.AutoAwesome,
+                            title = stringResource(R.string.lyrics_bloom),
+                            value = "${(lyricsBloom * 100).roundToInt()}%",
+                            sliderValue = lyricsBloom,
+                            onSliderValue = AppSettings::setLyricsBloom,
+                            valueRange = 0f..1f,
+                            steps = 0,
+                        )
+                    }
                 }
                 val lyricsSourcesTitle = stringResource(R.string.lyrics_sources)
                 row(lyricsSourcesTitle, "lyrics", "lrclib") {

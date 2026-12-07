@@ -45,3 +45,16 @@ enum class LastPlayerScreen {
     LYRICS,
     QUEUE,
 }
+
+/**
+ * How the line being sung lights up.
+ *
+ * [HELD_NOTES] is Sonara's original bloom: light only on the letters of a note being carried.
+ * [WHOLE_LINE] lights everything sung so far, word by word on word-synced lyrics and the whole
+ * line on line-synced ones, with a wider halo. [OFF] draws no glow at all.
+ */
+enum class LyricsGlowStyle { HELD_NOTES, WHOLE_LINE, OFF }
+
+/** The bloom strength the glow starts at: the alpha the original held-note bloom always used. */
+const val DEFAULT_LYRICS_BLOOM = 0.62f
+
