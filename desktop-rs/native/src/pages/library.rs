@@ -62,6 +62,21 @@ pub enum LibraryAction {
     ImportPlaylist,
     TogglePin(String),
     Delete(String),
+    // collaborative playlists: open one, make one, join one from a link, or sign in to youtube music for them
+    OpenCollab(String, String, Option<String>),
+    NewCollab,
+    JoinCollab,
+    SignInForCollab,
+}
+
+/// what the library shows of collaborative playlists, handed over by the shell each frame
+#[derive(Default)]
+pub struct CollabShelf {
+    pub playlists: Vec<sonara_core::collab::Summary>,
+    pub signed_out: bool,
+    // still waiting on the first list
+    pub loading: bool,
+    pub my_id: Option<String>,
 }
 
 // the chips along the top, the phone's library tabs
@@ -80,6 +95,7 @@ pub struct LibraryPage {
     delete_armed: Option<String>,
     replay: Option<ReplaySummary>,
     replay_period: Option<Period>,
+    pub collab: CollabShelf,
 }
 
 impl LibraryPage {
@@ -182,7 +198,14 @@ impl LibraryPage {
             }
             // playing and the song menu are the shell's to do
             // the shell answers these itself
-            LibraryAction::Play(..) | LibraryAction::Menu(_) | LibraryAction::NewPlaylist | LibraryAction::ImportPlaylist => None,
+            LibraryAction::Play(..)
+            | LibraryAction::Menu(_)
+            | LibraryAction::NewPlaylist
+            | LibraryAction::ImportPlaylist
+            | LibraryAction::OpenCollab(..)
+            | LibraryAction::NewCollab
+            | LibraryAction::JoinCollab
+            | LibraryAction::SignInForCollab => None,
         }
     }
 
@@ -202,6 +225,12 @@ impl LibraryPage {
         }
         if ui.clicked(id("lib-stats")) {
             action = LibraryAction::Filter(REPLAY);
+        }
+        if ui.clicked(id("lib-collab-new")) {
+            action = if self.collab.signed_out { LibraryAction::SignInForCollab } else { LibraryAction::NewCollab };
+        }
+        if ui.clicked(id("lib-collab-join")) {
+            action = if self.collab.signed_out { LibraryAction::SignInForCollab } else { LibraryAction::JoinCollab };
         }
         for (i, p) in Period::ALL.into_iter().enumerate() {
             if ui.clicked(id_at("replay-period", i)) {
@@ -245,7 +274,7 @@ impl LibraryPage {
                 for (i, p) in snap.playlists.iter().enumerate() {
                     tiles = tiles.child(this.tile(ui, covers, p, i, &mut action));
                 }
-                page = page.child(tiles);
+                page = page.child(tiles).child(collab_section(ui, covers, &this.collab, &mut action));
             }
             2 => {
                 if ui.clicked(id("lib-liked-play")) && !snap.liked_songs.is_empty() {
@@ -428,6 +457,61 @@ fn song_list<'a>(ui: &mut Ui, covers: &mut Covers<'_>, songs: &'a [SongItem], ma
 // a dashed tile with a plus that opens the sheet for making a playlist, like the phone's
 fn new_tile<'a>(ui: &mut Ui) -> El<'a> {
     action_tile(ui, id("lib-new"), "plus", "New playlist")
+}
+
+// youtube music's collaborative playlists: the ones you own and the ones you've joined, with tiles to make or join one
+fn collab_section<'a>(ui: &mut Ui, covers: &mut Covers<'_>, shelf: &'a CollabShelf, action: &mut LibraryAction) -> El<'a> {
+    let note = if shelf.signed_out {
+        "Sign in to YouTube Music to make playlists friends can add songs to."
+    } else if shelf.loading && shelf.playlists.is_empty() {
+        "Looking for your collaborative playlists…"
+    } else {
+        "Playlists on YouTube Music that friends add songs to, here and on their phones."
+    };
+    let mut tiles = row().wrap().align_start().gap(TILE_GAP).margin(4.0, 0.0, 0.0, 0.0);
+    tiles = tiles.child(action_tile(ui, id("lib-collab-new"), "group", "New collaborative")).child(action_tile(ui, id("lib-collab-join"), "link", "Join with a link"));
+    for (i, p) in shelf.playlists.iter().enumerate() {
+        tiles = tiles.child(collab_tile(ui, covers, p, i, action));
+    }
+    col().child(heading("Collaborative")).child(text(note, font(13.0, TEXT_SECONDARY)).margin(-6.0, 0.0, 14.0, 0.0)).child(tiles)
+}
+
+fn collab_tile<'a>(ui: &mut Ui, covers: &mut Covers<'_>, p: &'a sonara_core::collab::Summary, index: usize, action: &mut LibraryAction) -> El<'a> {
+    let me = id_at("lib-collab", index);
+    let h = hover(ui, me);
+    let press = bounce(ui, me, 1.0, 0.97);
+    if ui.clicked(me) {
+        *action = LibraryAction::OpenCollab(p.id.clone(), p.title.clone(), p.artwork.clone());
+    }
+    let cover = p.artwork.as_deref().and_then(|u| covers.get(u, ART_SIZE, ART_SIZE));
+    let mut faces = row().gap(-7.0).absolute(None, None, Some(8.0), Some(8.0));
+    for url in p.member_avatars.iter().take(3) {
+        let face = covers.get(url, 24.0, 24.0);
+        faces = faces.child(div().size(24.0, 24.0).radius(12.0).bg(SURFACE).stroke(1.5, Color::BLACK.with_alpha(0.5)).clip().child_opt(face.map(|f| crate::ui::image(f).size(24.0, 24.0))));
+    }
+    let art = div()
+        .size(ART_SIZE, ART_SIZE)
+        .no_shrink()
+        .radius(ART_RADIUS)
+        .bg(SURFACE)
+        .clip()
+        .shadow(8.0 + 4.0 * h, 22.0 + 6.0 * h, Color::BLACK.with_alpha(0.38 + 0.14 * h))
+        .scale(1.0 + 0.025 * h)
+        .child_opt(cover.map(|c| crate::ui::image(c).size(ART_SIZE, ART_SIZE)))
+        .child_if(cover.is_none(), || div().absolute(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).center().child(icon("group", 34.0, Color::WHITE.with_alpha(0.4))))
+        .child(faces);
+    let who = if p.is_owner() { "Yours".to_string() } else { format!("By {}", p.owner_name) };
+    let line = if p.sharing { format!("{who} · {}", song_count(p.track_count)) } else { format!("{who} · not shared") };
+    col()
+        .id(me)
+        .w(TILE_W)
+        .no_shrink()
+        .p(TILE_PAD)
+        .radius(16.0)
+        .bg(Color::WHITE.with_alpha(0.06 * h))
+        .scale(press)
+        .child(art)
+        .child(col().margin(10.0, 0.0, 0.0, 0.0).min_w(0.0).child(text(p.title.as_str(), bold(13.5, TEXT).lines(1))).child(text(line, font(12.0, TEXT_SECONDARY).lines(1)).margin(2.0, 0.0, 0.0, 0.0)))
 }
 
 // a playlist from spotify, apple music or a pasted song list

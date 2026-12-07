@@ -13,6 +13,21 @@ use std::sync::Arc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tokio::sync::RwLock;
 
+/// a refused or failed call: the http status when youtube answered at all, a sentence to show, and youtube's own
+/// error message for the log
+#[derive(Clone, Debug)]
+pub struct ApiError {
+    pub status: Option<u16>,
+    pub message: String,
+    pub detail: String,
+}
+
+impl std::fmt::Display for ApiError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.message)
+    }
+}
+
 pub struct InnerTube {
     pub http: Client,
     pub stream_http: Client,
@@ -165,9 +180,26 @@ impl InnerTube {
         http: &Client,
         endpoint: &str,
         client: &YouTubeClient,
-        mut body: Value,
+        body: Value,
         query: &[(&str, &str)],
     ) -> Result<Json, String> {
+        self.post_status_with(http, endpoint, client, body, query).await.map_err(|e| e.message)
+    }
+
+    /// music.youtube.com's own client, signed when there's a session, with the http status kept on a refusal: what
+    /// playlist edits need, since youtube's 401 and 409 there mean different things
+    pub async fn post_status(&self, endpoint: &str, body: Value, query: &[(&str, &str)]) -> Result<Json, ApiError> {
+        self.post_status_with(&self.http, endpoint, &YouTubeClient::WEB_REMIX, body, query).await
+    }
+
+    async fn post_status_with(
+        &self,
+        http: &Client,
+        endpoint: &str,
+        client: &YouTubeClient,
+        mut body: Value,
+        query: &[(&str, &str)],
+    ) -> Result<Json, ApiError> {
         let mut url = format!(
             "https://music.youtube.com/youtubei/v1/{}?prettyPrint=false",
             endpoint
@@ -214,18 +246,17 @@ impl InnerTube {
             .json(&body)
             .send()
             .await
-            .map_err(|e| format!("Network error: {}", e))?;
+            .map_err(|e| ApiError { status: None, message: format!("Network error: {}", e), detail: String::new() })?;
 
         let status = resp.status();
         if !status.is_success() {
-            return Err(format!(
-                "YouTube answered with an error ({}).",
-                status.as_u16()
-            ));
+            let detail = resp.text().await.unwrap_or_default();
+            let detail = Json::from_str(&detail).ok().and_then(|j| j.get("error").get("message").string()).unwrap_or_default();
+            return Err(ApiError { status: Some(status.as_u16()), message: format!("YouTube answered with an error ({}).", status.as_u16()), detail });
         }
 
-        let bytes = resp.bytes().await.map_err(|e| e.to_string())?;
-        Json::from_slice(&bytes)
+        let bytes = resp.bytes().await.map_err(|e| ApiError { status: None, message: e.to_string(), detail: String::new() })?;
+        Json::from_slice(&bytes).map_err(|e| ApiError { status: None, message: e, detail: String::new() })
     }
 
     pub async fn home(&self, params: Option<&str>) -> Result<HomePage, String> {

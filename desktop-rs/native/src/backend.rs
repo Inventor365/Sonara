@@ -85,6 +85,8 @@ pub struct Collection {
 pub enum CollectionId {
     Album(String),
     Playlist(String),
+    // a collaborative playlist on youtube music, its playlist id; it loads through the collab requests instead
+    Collab(String),
 }
 
 // storage numbers shown in settings -> storage
@@ -112,6 +114,8 @@ pub enum Reply {
     LyricsTranslated { song_id: String, target: String, result: sonara_core::lyrics::translate::Translation },
     // a playlist import's progress and how it ended
     Import(ImportNews),
+    // who's signed in (None when nobody is), and what came back
+    Collab(Option<sonara_core::collab::Me>, CollabNews),
     // a listen together party started or joined, connected and ready, or why not
     PartyEntered(Result<sonara_core::party::PartyHandle, String>),
     // which sources have lyrics for a song and how well timed they are (3 word, 2 line, 1 plain)
@@ -332,6 +336,7 @@ enum Request {
     YouTubeAccount,
     TranslateLyrics { song_id: String, lines: Vec<String>, target: String },
     ImportPlaylist(String),
+    Collab(CollabAsk),
     // None as the code starts a party
     EnterParty { server: String, code: Option<String>, who: sonara_core::party::Identity },
     LeaveParty(sonara_core::party::PartyHandle),
@@ -394,6 +399,7 @@ impl Backend {
                     let local = LocalMusic::new(&library.data_dir());
                     let mods = Arc::new(tokio::sync::RwLock::new(modules::load(&library.data_dir())));
                     let link = LinkHub::new(library.clone(), local.clone());
+                    let collab_state = CollabState::default();
                     // caps concurrent cover decodes so startup shelves never pile up dozens of decoded bitmaps in ram
                     let image_gate = Arc::new(tokio::sync::Semaphore::new(4));
 
@@ -462,6 +468,7 @@ impl Backend {
                         let mods = mods.clone();
                         let recommender = recommender.clone();
                         let image_gate = image_gate.clone();
+                        let collab_state = collab_state.clone();
                         let (innertube, lyrics, library, local, link, outgoing, lib_outgoing, link_outgoing, wake) = (
                             innertube.clone(),
                             lyrics.clone(),
@@ -648,6 +655,10 @@ impl Backend {
                                 Request::LeaveParty(handle) => {
                                     handle.leave().await;
                                     None
+                                }
+                                Request::Collab(ask) => {
+                                    let (me, news) = collab_answer(&innertube, &library, &collab_state, ask).await;
+                                    Some(Reply::Collab(me, news))
                                 }
                                 Request::ImportPlaylist(input) => {
                                     let news = |n: ImportNews| {
@@ -1354,6 +1365,10 @@ impl Backend {
     }
 
     // a pasted spotify or apple music link, or a copied song list, made into a playlist of youtube music's songs
+    pub fn collab(&self, ask: CollabAsk) {
+        let _ = self.requests.send(Request::Collab(ask));
+    }
+
     pub fn import_playlist(&self, input: String) {
         let _ = self.requests.send(Request::ImportPlaylist(input));
     }
@@ -1674,6 +1689,7 @@ async fn lastfm_sign_in(http: &reqwest::Client, key: &str, secret: &str) -> Inte
 async fn load_collection(innertube: &InnerTube, library: &Library, id: &CollectionId) -> Result<Collection, String> {
     let sorry = |_| "Couldn't open this. Check your connection and try again.".to_string();
     match id {
+        CollectionId::Collab(_) => Err("Collaborative playlists open through their own page.".into()),
         CollectionId::Album(browse_id) => {
             let page = innertube.album(browse_id).await.map_err(sorry)?;
             let artists = page.album.artists.iter().map(|a| a.name.as_str()).collect::<Vec<_>>().join(", ");
@@ -2416,5 +2432,117 @@ mod tests {
         let fit_px = cover_pixels(&bytes, 160, 160, 0.0, false, true).unwrap();
         assert_eq!((fit_px.width, fit_px.height), (160, 160));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+// ---- collaborative playlists ----
+
+/// what the collaborative playlists screens ask of youtube music
+#[derive(Clone, Debug)]
+pub enum CollabAsk {
+    Refresh,
+    // a playlist's page; all_pages false reads only its head, what the five-second refresh wants
+    Open { id: String, all_pages: bool },
+    Create { title: String, description: String, songs: Vec<SongItem> },
+    Convert { source_id: String, title: String, description: String, songs: Vec<SongItem> },
+    Invite { id: String, fresh: bool },
+    Join(String),
+    Add { id: String, songs: Vec<SongItem> },
+    Remove { id: String, entry_id: String },
+    Edit { id: String, title: String, description: String },
+    StopSharing(String),
+    Leave(String),
+    Delete(String),
+}
+
+#[derive(Clone, Debug)]
+pub enum CollabNews {
+    // signed out of youtube music, so there's nothing to show
+    SignedOut,
+    List(Result<Vec<sonara_core::collab::Summary>, String>),
+    // a playlist read or changed, with a sentence for a toast when there's something to say
+    Detail { id: String, result: Result<sonara_core::collab::Detail, String>, notice: Option<String> },
+    Invite { id: String, result: Result<String, String> },
+    Joined(Result<(sonara_core::collab::Detail, bool), String>),
+    Gone { id: String, result: Result<(), String> },
+}
+
+// the collaborative playlists of the profile in use, and who the signed-in account is, worked out once a session
+#[derive(Clone, Default)]
+struct CollabState {
+    open: Arc<std::sync::Mutex<Option<(PathBuf, Arc<sonara_core::collab::Collab>)>>>,
+    me: Arc<std::sync::Mutex<Option<(String, sonara_core::collab::Me)>>>,
+}
+
+impl CollabState {
+    fn collab(&self, library: &Library) -> Arc<sonara_core::collab::Collab> {
+        let path = library.data_dir().join("collab.json");
+        let mut open = self.open.lock().unwrap();
+        if let Some((at, c)) = open.as_ref() {
+            if *at == path {
+                return c.clone();
+            }
+        }
+        let c = Arc::new(sonara_core::collab::Collab::open(Some(path.clone())));
+        *open = Some((path, c.clone()));
+        c
+    }
+
+    async fn me(&self, innertube: &InnerTube) -> Option<sonara_core::collab::Me> {
+        let cookie = innertube.session()?.cookie;
+        if let Some((key, me)) = self.me.lock().unwrap().as_ref() {
+            if *key == cookie {
+                return Some(me.clone());
+            }
+        }
+        let info = innertube.account_info().await.ok()?;
+        let me = sonara_core::collab::Me {
+            id: info.handle.as_deref().map_or_else(|| format!("ytm:{}", info.name.to_lowercase()), |h| format!("ytm:{}", h.to_lowercase())),
+            name: if info.name.trim().is_empty() { "You".into() } else { info.name.clone() },
+            avatar: info.photo.clone(),
+        };
+        *self.me.lock().unwrap() = Some((cookie, me.clone()));
+        Some(me)
+    }
+}
+
+async fn collab_answer(innertube: &Arc<InnerTube>, library: &Arc<Library>, state: &CollabState, ask: CollabAsk) -> (Option<sonara_core::collab::Me>, CollabNews) {
+    let collab = state.collab(library);
+    let Some(me) = state.me(innertube).await else {
+        // signed out (or youtube didn't recognise the session): what was known stays on disk for when it's back
+        return (None, CollabNews::SignedOut);
+    };
+    let news = collab_work(innertube, &collab, &me, ask).await;
+    (Some(me), news)
+}
+
+async fn collab_work(innertube: &Arc<InnerTube>, collab: &sonara_core::collab::Collab, me: &sonara_core::collab::Me, ask: CollabAsk) -> CollabNews {
+    let me = me.clone();
+    let detail = |id: String, r: Result<(sonara_core::collab::Detail, Option<String>), String>| match r {
+        Ok((d, notice)) => CollabNews::Detail { id, result: Ok(d), notice },
+        Err(e) => CollabNews::Detail { id, result: Err(e), notice: None },
+    };
+    match ask {
+        CollabAsk::Refresh => CollabNews::List(collab.refresh(innertube, &me).await),
+        CollabAsk::Open { id, all_pages } => CollabNews::Detail { result: collab.detail(innertube, &me, &id, all_pages).await, id, notice: None },
+        CollabAsk::Create { title, description, songs } => match collab.create(innertube, &me, &title, &description, songs).await {
+            Ok((d, notice)) => CollabNews::Detail { id: d.summary.id.clone(), result: Ok(d), notice },
+            Err(e) => CollabNews::Detail { id: String::new(), result: Err(e), notice: None },
+        },
+        CollabAsk::Convert { source_id, title, description, songs } => match collab.convert(innertube, &me, &source_id, &title, &description, songs).await {
+            Ok((d, notice)) => CollabNews::Detail { id: d.summary.id.clone(), result: Ok(d), notice },
+            Err(e) => CollabNews::Detail { id: String::new(), result: Err(e), notice: None },
+        },
+        CollabAsk::Invite { id, fresh } => CollabNews::Invite { result: collab.invite_link(innertube, &id, fresh).await, id },
+        CollabAsk::Join(link) => CollabNews::Joined(collab.join(innertube, &me, &link).await.map(|(d, j)| (d, j == sonara_core::collab::api::Joined::AlreadyIn))),
+        CollabAsk::Add { id, songs } => detail(id.clone(), collab.add(innertube, &me, &id, songs).await),
+        CollabAsk::Remove { id, entry_id } => CollabNews::Detail { result: collab.remove(innertube, &me, &id, &entry_id).await, id, notice: None },
+        CollabAsk::Edit { id, title, description } => CollabNews::Detail { result: collab.edit(innertube, &me, &id, &title, &description).await, id, notice: None },
+        CollabAsk::StopSharing(id) => CollabNews::Detail { result: collab.stop_sharing(innertube, &me, &id).await, id, notice: Some("Sharing stopped. Only you can add songs now.".into()) },
+        CollabAsk::Leave(id) => {
+            collab.leave(innertube, &id).await;
+            CollabNews::Gone { id, result: Ok(()) }
+        }
+        CollabAsk::Delete(id) => CollabNews::Gone { result: collab.delete(innertube, &id).await, id },
     }
 }

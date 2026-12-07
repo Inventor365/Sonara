@@ -26,6 +26,7 @@ mod settings;
 mod settings_integrations;
 mod settings_modules;
 pub(crate) mod settings_prefs;
+mod collab;
 mod import_sheet;
 mod party;
 mod playlist_form;
@@ -165,6 +166,7 @@ pub struct Shell {
     // the phone's sheet for making a playlist or changing one of yours
     pub playlist_form: playlist_form::PlaylistForm,
     import_sheet: import_sheet::ImportSheet,
+    collab: collab::CollabUi,
     party_ui: party::PartyUi,
     party: party::PartySync,
     // this computer's own queue set aside while the player shows the phone it steers
@@ -377,6 +379,7 @@ impl Shell {
             queued_stream_meta: None,
             playlist_form: playlist_form::PlaylistForm::default(),
             import_sheet: import_sheet::ImportSheet::default(),
+            collab: collab::CollabUi::default(),
             party_ui: party::PartyUi::default(),
             party: party::PartySync::default(),
             steer: None,
@@ -749,6 +752,7 @@ impl Shell {
                 }
             }
             Reply::PartyEntered(result) => self.party_entered(result),
+            Reply::Collab(me, news) => collab::accept(self, me, news),
             Reply::Import(news) => {
                 if let Some(note) = self.import_sheet.accept(news) {
                     self.toast(note);
@@ -1178,7 +1182,13 @@ impl Shell {
 
     // opens an album or playlist page over the current tab, morphing smoothly out of the clicked card's rect
     pub fn open(&mut self, opened: Opened, from: Option<Rect>) {
-        self.backend.collection(opened.id.clone());
+        match &opened.id {
+            CollectionId::Collab(cid) => {
+                let cid = cid.clone();
+                collab::load(self, &cid);
+            }
+            other => self.backend.collection(other.clone()),
+        }
         self.closing_route = None;
         self.route_from = from;
         self.route = Some(CollectionPage::new(opened));
@@ -1362,6 +1372,7 @@ impl Shell {
             sheet::draw(self, ui, scene, text, m.width, m.height, scene.scale());
             playlist_form::draw(self, ui, scene, text, m.width, m.height, scene.scale());
             import_sheet::draw(self, ui, scene, text, m.width, m.height, time);
+            collab::draw(self, ui, scene, text, m.width, m.height, time);
             party::draw(self, ui, scene, text, m.width, m.height);
             lyrics_menu::draw(self, ui, scene, text, m.width, m.height);
             remote::draw(self, ui, scene, text);
@@ -1465,6 +1476,8 @@ impl Shell {
             self.playlist_form.close();
         } else if self.import_sheet.is_open() {
             self.import_sheet.close();
+        } else if self.collab.is_open() {
+            self.collab.close();
         } else if self.party_ui.is_open() {
             self.party_ui.close();
         } else if self.sheet.step_back() {
@@ -1838,6 +1851,7 @@ impl Shell {
     fn tab_page(&mut self, ui: &mut Ui, scene: &mut Scene, text: &mut TextSystem, main: Rect, content_x: f32, m: &Metrics, time: f32) {
         let scale = scene.scale();
         let clicked_rect = ui.clicked_rect().or_else(|| ui.input.pointer.map(|(x, y)| Rect::new(x - 84.0, y - 84.0, 168.0, 168.0)));
+        collab::tick(self, self.tab == Tab::Library);
         match self.tab {
             Tab::Home => {
                 let playing = self.playing();
@@ -1868,6 +1882,10 @@ impl Shell {
                     LibraryAction::Menu(item) => sheet::open_item(self, item, id("pointer-menu"), ui.input.pointer),
                     LibraryAction::NewPlaylist => playlist_form::open_new(self, Vec::new()),
                     LibraryAction::ImportPlaylist => import_sheet::open(self),
+                    LibraryAction::OpenCollab(cid, title, cover) => collab::open_playlist(self, cid, title, cover),
+                    LibraryAction::NewCollab => collab::open_new(self, Vec::new(), None),
+                    LibraryAction::JoinCollab => collab::open_join(self, None),
+                    LibraryAction::SignInForCollab => self.open_settings(Some("integrations"), Some("youtube")),
                     other => {
                         if let Some(opened) = self.library.handle(other, &self.backend) {
                             self.open(opened, clicked_rect);
@@ -1997,7 +2015,23 @@ impl Shell {
                 if let Some(r) = self.route.as_mut() {
                     r.loaded = None;
                 }
-                self.backend.collection(reload);
+                match &reload {
+                    CollectionId::Collab(cid) => {
+                        let cid = cid.clone();
+                        collab::load(self, &cid);
+                    }
+                    _ => self.backend.collection(reload),
+                }
+            }
+            Action::Invite => {
+                if let CollectionId::Collab(cid) = &reload {
+                    collab::open_invite(self, &cid.clone());
+                }
+            }
+            Action::Manage => {
+                if let CollectionId::Collab(cid) = &reload {
+                    collab::open_manage(self, &cid.clone());
+                }
             }
             Action::Play(i) => self.play_list(songs, i),
             Action::Shuffle => {

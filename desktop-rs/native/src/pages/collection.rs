@@ -47,6 +47,38 @@ pub struct CollectionPage {
     pub loaded: Option<Result<Collection, String>>,
     // one of your own playlists, whose songs can be dragged into a new order
     pub editable: bool,
+    // a collaborative playlist's members, who added what, and what this account may do
+    pub collab: Option<CollabView>,
+}
+
+pub struct CollabView {
+    pub detail: sonara_core::collab::Detail,
+    pub me: Option<sonara_core::collab::Me>,
+}
+
+impl CollabView {
+    // "Ana, Ben and you", the people in it, you last
+    fn people(&self) -> String {
+        let me = self.me.as_ref().map(|m| m.id.as_str());
+        let mut names: Vec<&str> = self.detail.members.iter().filter(|m| Some(m.id.as_str()) != me).map(|m| m.name.as_str()).collect();
+        let you = self.detail.members.iter().any(|m| Some(m.id.as_str()) == me);
+        let extra = self.detail.summary.member_count.saturating_sub(self.detail.members.len());
+        let shown = names.len().min(3);
+        let rest = names.len() - shown + extra;
+        names.truncate(shown);
+        let mut parts: Vec<String> = names.iter().map(|n| n.to_string()).collect();
+        if rest > 0 {
+            parts.push(format!("{rest} more"));
+        }
+        if you {
+            parts.push("you".into());
+        }
+        match parts.len() {
+            0 => "Just you".into(),
+            1 => parts[0].clone(),
+            n => format!("{} and {}", parts[..n - 1].join(", "), parts[n - 1]),
+        }
+    }
 }
 
 pub enum Action {
@@ -57,11 +89,14 @@ pub enum Action {
     Retry,
     // a song's menu, from its ••• (anchored there) or a right click (at the pointer)
     Menu(usize, bool),
+    // a collaborative playlist's invite link, and its sharing, rename and delete
+    Invite,
+    Manage,
 }
 
 impl CollectionPage {
     pub fn new(opened: Opened) -> Self {
-        Self { opened, loaded: None, editable: false }
+        Self { opened, loaded: None, editable: false, collab: None }
     }
 
     // reads a drag on your own playlist's rows, and a drop moves the song on the page at once so this frame already draws the new order, handing back the song and the one whose spot it took
@@ -174,6 +209,12 @@ impl CollectionPage {
         if ui.clicked(id("collection-retry")) {
             action = Action::Retry;
         }
+        if ui.clicked(id("collection-invite")) {
+            action = Action::Invite;
+        }
+        if ui.clicked(id("collection-manage")) {
+            action = Action::Manage;
+        }
         let cw = area.w * COVER_FRAC;
         let pad_x = (cw * 0.12).clamp(36.0, 96.0);
         let title_size = (area.w * 0.022).clamp(24.0, 36.0);
@@ -210,17 +251,47 @@ impl CollectionPage {
             .bg(PILL_FILL.lerp(Color::WHITE.with_alpha(0.8), shuffle_lit))
             .scale(shuffle_press)
             .child(icon("shuffle", 15.0, PILL_INK));
+        let mut pills = row().gap(9.0).align_center().margin(14.0, 0.0, 0.0, 0.0).child(play).child(shuffle);
+        let mut people = None;
+        if let Some(c) = &self.collab {
+            let summary = &c.detail.summary;
+            // a frosted round pill like shuffle's, for the invite link and for the playlist's own menu
+            let round = |ui: &mut Ui, me: crate::ui::Id, glyph: &'static str, label: Option<&'static str>| {
+                let lit = hover(ui, me);
+                let press = bounce(ui, me, 1.04, 0.93);
+                let mut pill = row().id(me).h(PILL_H).radius(PILL_H * 0.5).align_center().gap(7.0).bg(PILL_FILL.lerp(Color::WHITE.with_alpha(0.8), lit)).scale(press).child(icon(glyph, 14.0, PILL_INK));
+                pill = match label {
+                    Some(words) => pill.pad(0.0, 16.0, 0.0, 14.0).child(text(words, bold(14.0, PILL_INK))),
+                    None => pill.w(PILL_H).center(),
+                };
+                pill
+            };
+            if summary.sharing && summary.role != sonara_core::collab::Role::Viewer {
+                pills = pills.child(round(ui, id("collection-invite"), "group", Some("Invite")));
+            }
+            pills = pills.child(round(ui, id("collection-manage"), "more", None));
+            let mut stack = row().gap(-8.0).align_center();
+            for url in summary.member_avatars.iter().take(5) {
+                let face = covers.get(url, 26.0, 26.0);
+                stack = stack.child(div().size(26.0, 26.0).radius(13.0).no_shrink().bg(SURFACE).stroke(1.5, Color::BLACK.with_alpha(0.35)).clip().child_opt(face.map(|f| image(f).size(26.0, 26.0))));
+            }
+            let line = if summary.sharing { c.people() } else { format!("{} · not shared", c.people()) };
+            people = Some(row().gap(10.0).align_center().margin(0.0, 0.0, 10.0, 0.0).child(stack).child(text(line, bold(13.0, Color::WHITE.with_alpha(0.85)).lines(1)).min_w(0.0)));
+        }
         let words = col()
             .absolute(None, None, Some(area.h * 0.08), Some(pad_x))
             .w(cw - pad_x * 1.5)
+            .child_opt(people)
             .child(text(title, bold(title_size, TEXT).tracking(-0.04).line_height(1.05).lines(2)))
             .child_if(!subtitle.is_empty(), || text(subtitle, font(14.0, Color::WHITE.with_alpha(0.75)).lines(1)).margin(4.0, 0.0, 0.0, 0.0))
-            .child(row().gap(9.0).align_center().margin(14.0, 0.0, 0.0, 0.0).child(play).child(shuffle));
+            .child(pills);
 
         // the column titles scroll with the songs, so the list reads as one table
         let table_x = area.w * TABLE_FROM;
-        let artist_w = ((area.w - table_x - LIST_RIGHT) * ARTIST_SHARE).round();
-        let table = col().absolute(Some(0.0), Some(0.0), Some(0.0), Some(table_x)).child(self.rows(ui, covers, playing, artist_w, top.max(TABLE_TOP), area.h, drag, &mut action));
+        let room = area.w - table_x - LIST_RIGHT;
+        // a collaborative playlist gives some of the artist's room to who added each song
+        let (artist_w, added_w) = if self.collab.is_some() { ((room * 0.24).round(), (room * 0.2).round()) } else { ((room * ARTIST_SHARE).round(), 0.0) };
+        let table = col().absolute(Some(0.0), Some(0.0), Some(0.0), Some(table_x)).child(self.rows(ui, covers, playing, artist_w, added_w, top.max(TABLE_TOP), area.h, drag, &mut action));
         (div().w_full().h_full().child(words).child(table), action)
     }
 
@@ -252,9 +323,9 @@ impl CollectionPage {
     }
 
     #[allow(clippy::too_many_arguments)]
-    fn rows<'a>(&'a self, ui: &mut Ui, covers: &mut Covers<'_>, playing: Option<&str>, artist_w: f32, top: f32, viewport_h: f32, drag: &Reorder, action: &mut Action) -> El<'a> {
+    fn rows<'a>(&'a self, ui: &mut Ui, covers: &mut Covers<'_>, playing: Option<&str>, artist_w: f32, added_w: f32, top: f32, viewport_h: f32, drag: &Reorder, action: &mut Action) -> El<'a> {
         let list_id = id("collection-rows");
-        let list = col().scroll_y(list_id).grow(1.0).min_h(0.0).gap(2.0).pad(top, LIST_RIGHT, 60.0, 0.0).child(header(artist_w, self.editable));
+        let list = col().scroll_y(list_id).grow(1.0).min_h(0.0).gap(2.0).pad(top, LIST_RIGHT, 60.0, 0.0).child(header(artist_w, added_w, self.editable));
         match &self.loaded {
             None => {
                 let block = |w: f32| div().h(12.0).w(w).radius(6.0).bg(Color::WHITE.with_alpha(0.12));
@@ -312,6 +383,7 @@ impl CollectionPage {
                         .child(art)
                         .child(row().grow(1.0).min_w(0.0).child(name))
                         .child(cell(song.artist_names(), artist_w))
+                        .child_if(added_w > 0.0, || self.added_by(covers, i, added_w))
                         .child(cell(song.duration.map(clock).unwrap_or_default(), TIME_W))
                         .child(more_button);
                     if self.editable {
@@ -336,8 +408,28 @@ impl CollectionPage {
     }
 }
 
+impl CollectionPage {
+    // who added the song in this row of a collaborative playlist: their face and first name, or "You"
+    fn added_by<'a>(&self, covers: &mut Covers<'_>, i: usize, width: f32) -> El<'a> {
+        let Some(c) = &self.collab else { return div() };
+        let Some(track) = c.detail.tracks.get(i) else { return row().w(width).no_shrink() };
+        let mine = c.me.as_ref().is_some_and(|m| track.contributor_id.as_deref() == Some(m.id.as_str()));
+        let name = if mine { "You".to_string() } else { track.contributor_name.as_deref().unwrap_or("").split_whitespace().next().unwrap_or("").to_string() };
+        let face = track.contributor_avatar.as_deref().and_then(|u| covers.get(u, 20.0, 20.0));
+        row()
+            .w(width)
+            .no_shrink()
+            .px(12.0)
+            .gap(8.0)
+            .align_center()
+            .min_w(0.0)
+            .child(div().size(20.0, 20.0).radius(10.0).no_shrink().bg(Color::WHITE.with_alpha(0.14)).clip().child_opt(face.map(|f| image(f).size(20.0, 20.0))))
+            .child(text(name, font(13.0, Color::WHITE.with_alpha(0.62)).lines(1)).min_w(0.0))
+    }
+}
+
 // the column titles with thin rules between them, padded exactly like a row so every column lines up with the cells below
-fn header<'a>(artist_w: f32, editable: bool) -> El<'a> {
+fn header<'a>(artist_w: f32, added_w: f32, editable: bool) -> El<'a> {
     let label = |words: &'static str| text(words, font(12.5, Color::WHITE.with_alpha(0.55)));
     let rule = || div().size(1.0, 16.0).no_shrink().bg(Color::WHITE.with_alpha(0.2));
     row()
@@ -348,6 +440,8 @@ fn header<'a>(artist_w: f32, editable: bool) -> El<'a> {
         .child(rule())
         .child(row().w(artist_w - 1.0).no_shrink().px(12.0).child(label("Artist")))
         .child(rule())
+        .child_if(added_w > 0.0, || row().w(added_w - 1.0).no_shrink().px(12.0).child(label("Added by")))
+        .child_if(added_w > 0.0, rule)
         .child(row().w(TIME_W - 1.0).no_shrink().px(12.0).child(label("Time")))
         .child(div().w(MORE_W).no_shrink())
         .child_if(editable, || div().w(NAME_GAP + GRIP_W).no_shrink())
