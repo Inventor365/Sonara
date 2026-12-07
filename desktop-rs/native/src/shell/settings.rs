@@ -799,6 +799,17 @@ fn render_playback<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> El<'
         *dirty = true;
     }
     let speed_note = text("Pitch stays the same at any speed.", font(12.5, crate::theme::TEXT_TERTIARY)).margin(8.0, 4.0, 0.0, 4.0);
+    let saavn_on = crate::shell::settings_prefs::jiosaavn_enabled(&shell.settings);
+    let (r_saavn, f_saavn) = toggle_row(ui, id("pb-saavn"), Some("radio"), "Play from JioSaavn when it has the song", saavn_on);
+    if f_saavn {
+        set_pref(&mut shell.settings, &["sources", "jiosaavn"], json!(!saavn_on));
+        *dirty = true;
+    }
+    let saavn_note = text(
+        "Only the same recording is used, never a live take, remix or cover. Anything JioSaavn doesn't have plays from YouTube Music.",
+        font(12.5, crate::theme::TEXT_TERTIARY),
+    )
+    .margin(8.0, 4.0, 0.0, 4.0);
 
     if f_norm {
         shell.settings.normalize_volume = !shell.settings.normalize_volume;
@@ -838,6 +849,9 @@ fn render_playback<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> El<'
         .child(section_title("Speed"))
         .child(card_group().child(r_speed))
         .child(speed_note)
+        .child(section_title("Sources"))
+        .child(card_group().child(r_saavn))
+        .child(saavn_note)
         .child(section_title("Skipping & Recovery"))
         .child(card_group().child(r_sil).child(row_divider()).child(r_fail).child(row_divider()).child(r_to))
 }

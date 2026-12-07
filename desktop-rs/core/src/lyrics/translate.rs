@@ -218,7 +218,7 @@ async fn request_batch(http: &reqwest::Client, batch: &Batch, target: &str, sour
     parse_answer(&root, batch.slots.len(), batch.payload.chars().count())
 }
 
-pub(crate) fn parse_answer(root: &serde_json::Value, expected: usize, weight: usize) -> Option<Answer> {
+fn parse_answer(root: &serde_json::Value, expected: usize, weight: usize) -> Option<Answer> {
     let body: String = root.get(0)?.as_array()?.iter().filter_map(|seg| seg.get(0).and_then(|s| s.as_str())).collect();
     let source = root.get(2).and_then(|s| s.as_str()).unwrap_or("").to_string();
     let texts = split_marked(&body);

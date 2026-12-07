@@ -1719,8 +1719,15 @@ fn headless(args: &[String], gpu_prefs: &gfx::GpuPrefs) -> Result<(), String> {
         shell.set_hero(hero_idx, time - number("--hero-age", 3.0));
         draw(&mut ui, &mut shell, time - 1.5);
     }
+    // a modal opening at time - 2 isn't laid out yet, so its pane has no length to scroll through
+    if number("--scroll", 0.0) > 0.0 && flag("--settings") {
+        draw(&mut ui, &mut shell, time - 1.5);
+    }
     ui.scroll_to(ui::id("home"), number("--scroll", 0.0));
     ui.scroll_to(ui::id("library"), number("--scroll", 0.0));
+    for page in 0..24 {
+        ui.scroll_to(ui::id_at("sp-pane", page), number("--scroll", 0.0));
+    }
     draw(&mut ui, &mut shell, time - 1.0);
     draw(&mut ui, &mut shell, time);
 

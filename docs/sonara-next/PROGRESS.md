@@ -26,6 +26,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - **YouTube Music sign-in** (`core/src/youtube/account.rs`): reads the cookies of a Firefox or Chromium profile already signed in on the computer (Linux keyring or Chromium's fixed key, macOS Keychain, Windows DPAPI with AES-GCM), or a pasted Cookie, cURL, fetch, PowerShell, cookies.txt, DevTools table or Cookie-Editor export: the same formats the Compose app accepts. music.youtube.com requests are signed with SAPISIDHASH and `X-Goog-AuthUser`. A session is kept only after `account/account_menu` answers for an account; it is saved per profile, owner-only. Settings → Integrations → YouTube Music.
 - **System media controls on Windows and macOS** (`native/src/media_controls.rs`, souvlaki): SMTC (volume flyout, lock screen, media keys) and Now Playing, fed by the same snapshots and commands as Linux's MPRIS.
 - **Replay** (`core/src/library/replay.rs`): listening time in monthly buckets (per song, hour of day, per day) inside the library file; Library → Replay (or tap the stats card) for this month, this year or all time: time, plays, when in the day, busiest day, top songs, artists and albums. Listening from before Replay counts once, for all time.
+- **JioSaavn** (`core/src/jiosaavn.rs`, `core/src/matcher.rs`): Settings → Playback → Sources, off by default. A YouTube audio track is looked up in JioSaavn and played from its 320 kbps AAC only when the matcher (a port of DesktopTrackMatcher) says it's the same recording: same core title, same version markers (live, remix, slowed, …), an overlapping artist, within 30 s. Installed modules still go first; a retry after a failed file goes to YouTube. Checked live: "Tum Hi Ho" matched, decrypted to the `_320.mp4` file, and symphonia decoded all 262 s.
 - **Lyrics translation** (`core/src/lyrics/translate.rs`): Sonara's LyricsTranslation ported (batched with numbered markers, split back including the Chinese and Arabic marker quirks, native-script retry for Latin-script Hindi/Urdu, 2 MB cache). Settings → Now playing → Translate lyrics, 16 languages; each line's translation shows under it.
 - **Playback speed** (`native/src/audio/speed.rs`): the Compose app's WSOLA stretcher ported; 0.25×–3× in Settings → Playback, pitch unchanged; Discord shows wall-clock times and listening time counts song time.
 
@@ -44,7 +45,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | Playback speed | **ported** |
 | Listen Together | to do |
 | Collaborative playlists | to do |
-| Sonara addons, JioSaavn | to do |
+| Sonara addons, JioSaavn | **ported** (addons install as modules, same protocol; their HLS/DASH streams are skipped) |
 | Spotify import and canvas | to do |
 | AutoMix transitions | to do |
 | Lyrics translation | **ported** |
@@ -56,7 +57,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | `:desktopApp:test` DesktopLyricsRematchTest | 5/5 |
 | `:app:compileDevDebugKotlin`, `:desktopApp:compileKotlin` | pass |
 | `:app:assembleProdRelease` (release lint) | pass |
-| `desktop-rs/core` cargo test | 65 passed (+1 live, by hand) |
+| `desktop-rs/core` cargo test | 72 passed (+2 live, by hand) |
 | `desktop-rs/native` cargo test | 120 passed |
 
 ## Outstanding

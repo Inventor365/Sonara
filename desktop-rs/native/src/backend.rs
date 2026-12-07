@@ -539,15 +539,33 @@ impl Backend {
                                     // a module that plays songs gets the first go, and youtube plays what none of them have
                                     let sources: Vec<Module> = mods.read().await.iter().filter(|m| m.enabled && m.plays_songs()).cloned().collect();
                                     let mut result = linked_or_local(&link, &local, &song).await;
-                                    if song.source.is_none() {
+                                    let settings = library.get_settings().await;
+                                    if song.source.is_none() && result.is_none() {
                                         for module in &sources {
                                             if let Some(found) = modules::find_stream(&innertube.http, module, &track_of(&song)).await {
-                                                if library.get_settings().await.prefs.pointer("/advanced/showStreamSourceToast").and_then(Value::as_bool) == Some(true) {
+                                                if settings.prefs.pointer("/advanced/showStreamSourceToast").and_then(Value::as_bool) == Some(true) {
                                                     let _ = outgoing.send(Reply::Toast(format!("Playing from {}.", found.module)));
                                                 }
                                                 result = Some(Ok(start_module_stream(&innertube, &song_id, found)));
                                                 break;
                                             }
+                                        }
+                                    }
+                                    // jiosaavn when switched on, for what no module had
+                                    // a retry after its file failed goes to youtube, and a music video's audio (intros, skits) isn't the album track
+                                    let audio_track = song.music_video_type.as_deref().is_none_or(|t| t == "MUSIC_VIDEO_TYPE_ATV");
+                                    if !fresh && audio_track && song.source.is_none() && result.is_none() && crate::shell::settings_prefs::jiosaavn_enabled(&settings) {
+                                        let wanted = sonara_core::matcher::Candidate {
+                                            title: song.title.clone(),
+                                            artist: song.artists.iter().map(|a| a.name.as_str()).collect::<Vec<_>>().join(", "),
+                                            duration_secs: song.duration,
+                                        };
+                                        if let Ok(Some((_, stream))) = tokio::time::timeout(Duration::from_secs(6), sonara_core::jiosaavn::find(&innertube.http, &wanted)).await {
+                                            if settings.prefs.pointer("/advanced/showStreamSourceToast").and_then(Value::as_bool) == Some(true) {
+                                                let _ = outgoing.send(Reply::Toast("Playing from JioSaavn.".into()));
+                                            }
+                                            let found = modules::Found { url: stream.url, module: "JioSaavn".into(), format: "aac".into() };
+                                            result = Some(Ok(start_module_stream(&innertube, &song_id, found)));
                                         }
                                     }
                                     let result = match result {

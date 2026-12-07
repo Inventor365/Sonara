@@ -24,7 +24,7 @@ pub(crate) mod romanize;
 mod settings;
 mod settings_integrations;
 mod settings_modules;
-mod settings_prefs;
+pub(crate) mod settings_prefs;
 mod playlist_form;
 mod sheet;
 mod sleep_timer;

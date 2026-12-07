@@ -112,6 +112,10 @@ pub(crate) const SEARCH_INDEX: &[SearchEntry] = &[
     SearchEntry { title: "Skip silence", keywords: "trim quiet", cat: Category::Playback, sub: None },
     SearchEntry { title: "Autoplay", keywords: "endless radio infinite continue", cat: Category::Playback, sub: None },
     SearchEntry { title: "Crossfade", keywords: "transition gapless fade blend mix", cat: Category::Playback, sub: None },
+    SearchEntry { title: "Playback speed", keywords: "tempo faster slower pitch rate", cat: Category::Playback, sub: None },
+    SearchEntry { title: "Play from JioSaavn", keywords: "jiosaavn saavn source aac 320 india", cat: Category::Playback, sub: None },
+    SearchEntry { title: "Translate lyrics", keywords: "translation language english meaning", cat: Category::NowPlaying, sub: None },
+    SearchEntry { title: "YouTube Music account", keywords: "sign in login google youtube cookies library", cat: Category::Integrations, sub: Some("youtube") },
     SearchEntry { title: "Lyrics source", keywords: "provider auto apple musixmatch lrclib", cat: Category::NowPlaying, sub: None },
     SearchEntry { title: "Discord", keywords: "rich presence status rpc", cat: Category::Integrations, sub: Some("discord") },
     SearchEntry { title: "Last.fm", keywords: "scrobble lastfm audioscrobbler", cat: Category::Integrations, sub: Some("lastfm") },
@@ -133,8 +137,6 @@ pub(crate) const SEARCH_INDEX: &[SearchEntry] = &[
     SearchEntry { title: "Keep playing in tray when closed", keywords: "tray close background minimize indicator", cat: Category::Behavior, sub: None },
     #[cfg(target_os = "linux")]
     SearchEntry { title: "Show playback buttons in top bar", keywords: "tray panel gnome top bar pill buttons controls", cat: Category::Behavior, sub: None },
-    //some olaceholder for corner sadius
-    SearchEntry { title: "not working but here is a ghost thing", keywords: "corner radius artwork", cat: Category::Appearance, sub: None },
     SearchEntry { title: "Auto-advance Home hero", keywords: "hero carousel", cat: Category::Appearance, sub: None },
     SearchEntry { title: "Animated ambient backdrop", keywords: "background colors", cat: Category::Appearance, sub: None },
     SearchEntry { title: "Blur", keywords: "glass frosted", cat: Category::Appearance, sub: None },
@@ -293,6 +295,11 @@ pub(crate) fn high_bloom_enabled(s: &AppSettings) -> bool {
 // the language lyrics are translated into, none when translation is off
 pub(crate) fn lyrics_translation(s: &AppSettings) -> Option<String> {
     pref_bool(s, &["nowPlaying", "translateLyrics"], false).then(|| pref_str(s, &["nowPlaying", "translateTo"], "en").to_string())
+}
+
+// jiosaavn stands in for youtube where it has the same recording, off unless asked for
+pub(crate) fn jiosaavn_enabled(s: &AppSettings) -> bool {
+    pref_bool(s, &["sources", "jiosaavn"], false)
 }
 
 pub(crate) fn romanize_enabled(s: &AppSettings) -> bool {

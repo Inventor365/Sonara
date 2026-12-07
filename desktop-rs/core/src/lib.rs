@@ -1,10 +1,12 @@
 // everything sonara knows that isn't drawing
 
 pub mod integrations;
+pub mod jiosaavn;
 pub mod library;
 pub mod link;
 pub mod local;
 pub mod lyrics;
+pub mod matcher;
 pub mod modules;
 pub mod palette;
 pub mod profiles;
