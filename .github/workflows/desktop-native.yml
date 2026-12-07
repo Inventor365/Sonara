@@ -4,7 +4,11 @@
 name: Release
 
 on:
-  # by hand only: v* tags belong to Sonara's main releases (the Android apps and the Compose desktop app)
+  # never on v* tags, which belong to Sonara's main releases (the Android apps and the Compose desktop app);
+  # on pushes to the experimental branch that touch the native app, and by hand once this file is on main
+  push:
+    branches: [experimental/sonara-next]
+    paths: ["desktop-rs/**", ".github/workflows/desktop-native.yml"]
   workflow_dispatch:
     inputs:
       version:
@@ -22,7 +26,7 @@ permissions:
 
 jobs:
   windows:
-    if: inputs.platforms != 'macos-x86_64'
+    if: github.event_name == 'push' || inputs.platforms != 'macos-x86_64'
     runs-on: windows-latest
     strategy:
       fail-fast: false
@@ -61,7 +65,7 @@ jobs:
           } elseif ($env:INPUT_VERSION) {
             $raw = $env:INPUT_VERSION
           } else {
-            $raw = "0.1.0-dev"
+            $raw = "2.2.0-exp.${{ github.run_number }}"
           }
           $ver = $raw -replace '^v', ''
           "VERSION=$ver" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
@@ -97,7 +101,7 @@ jobs:
     runs-on: macos-latest
     env:
       # a hand run can ask for the intel mac build alone, which skips arm64 and universal
-      INTEL_ONLY: ${{ inputs.platforms == 'macos-x86_64' }}
+      INTEL_ONLY: ${{ github.event_name != 'push' && inputs.platforms == 'macos-x86_64' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -124,7 +128,7 @@ jobs:
           elif [ -n "$INPUT_VERSION" ]; then
             raw="$INPUT_VERSION"
           else
-            raw="0.1.0-dev"
+            raw="2.2.0-exp.${{ github.run_number }}"
           fi
           echo "VERSION=${raw#v}" >> "$GITHUB_ENV"
 
@@ -178,7 +182,7 @@ jobs:
           if-no-files-found: error
 
   linux-x64:
-    if: inputs.platforms != 'macos-x86_64'
+    if: github.event_name == 'push' || inputs.platforms != 'macos-x86_64'
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository
@@ -212,7 +216,7 @@ jobs:
           elif [ -n "$INPUT_VERSION" ]; then
             raw="$INPUT_VERSION"
           else
-            raw="0.1.0-dev"
+            raw="2.2.0-exp.${{ github.run_number }}"
           fi
           echo "VERSION=${raw#v}" >> "$GITHUB_ENV"
 
@@ -282,7 +286,7 @@ jobs:
           elif [ -n "$INPUT_VERSION" ]; then
             raw="$INPUT_VERSION"
           else
-            raw="0.1.0-dev"
+            raw="2.2.0-exp.${{ github.run_number }}"
           fi
           echo "VERSION=${raw#v}" >> "$GITHUB_ENV"
 
