@@ -112,6 +112,7 @@ pub(crate) const SEARCH_INDEX: &[SearchEntry] = &[
     SearchEntry { title: "Skip silence", keywords: "trim quiet", cat: Category::Playback, sub: None },
     SearchEntry { title: "Autoplay", keywords: "endless radio infinite continue", cat: Category::Playback, sub: None },
     SearchEntry { title: "Crossfade", keywords: "transition gapless fade blend mix", cat: Category::Playback, sub: None },
+    SearchEntry { title: "Automix", keywords: "transition dj blend mix beatmatch tempo bars phrase", cat: Category::Playback, sub: None },
     SearchEntry { title: "Playback speed", keywords: "tempo faster slower pitch rate", cat: Category::Playback, sub: None },
     SearchEntry { title: "Play from JioSaavn", keywords: "jiosaavn saavn source aac 320 india", cat: Category::Playback, sub: None },
     SearchEntry { title: "Translate lyrics", keywords: "translation language english meaning", cat: Category::NowPlaying, sub: None },
@@ -363,6 +364,19 @@ pub(crate) fn crossfade_secs(s: &AppSettings) -> f32 {
         return 0.0;
     }
     pref_f32(s, &["playback", "crossfadeSecs"], 6.0).clamp(1.0, 12.0)
+}
+
+// songs blend into each other as automix plans from measuring them
+pub(crate) fn automix_enabled(s: &AppSettings) -> bool {
+    pref_str(s, &["playback", "transition"], "gapless") == "automix"
+}
+
+// 8 or 16 to blend over that many bars, 0 for automix to choose
+pub(crate) fn automix_phrase_bars(s: &AppSettings) -> i32 {
+    match pref_f32(s, &["playback", "automixPhraseBars"], 0.0) as i32 {
+        b @ (8 | 16) => b,
+        _ => 0,
+    }
 }
 
 // the canvas also moves behind the player as its background, not only in the cover's square

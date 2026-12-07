@@ -14,6 +14,9 @@ const RESTART_AFTER: f64 = 3.0;
 // the next song's stream is asked for this long before the current one ends (plus the crossfade)
 const PREFETCH_LEAD: f64 = 30.0;
 
+// with automix the next song is fetched this much earlier still, so it's measured before a mix that may start 30s out
+const AUTOMIX_LEAD: f64 = 45.0;
+
 // autoplay keeps at least this many songs waiting after the one playing
 const AUTOPLAY_AHEAD: usize = 3;
 
@@ -682,6 +685,7 @@ impl Shell {
             }
         }
         self.prefetch_next();
+        self.tick_automix();
         self.keep_queue_full();
         self.watch_stall(now);
         if self.play.failures > 0 && self.player.position() > PLAYING_AGAIN_SECS {
@@ -708,7 +712,9 @@ impl Shell {
             return;
         }
         let (position, duration) = (self.player.position(), self.player.duration());
-        if duration <= 0.0 || duration - position > PREFETCH_LEAD + self.player.crossfade() as f64 {
+        // automix may start mixing up to half a minute before the end, and needs the next song whole to measure it first
+        let lead = if self.automix_active() { PREFETCH_LEAD + AUTOMIX_LEAD } else { PREFETCH_LEAD + self.player.crossfade() as f64 };
+        if duration <= 0.0 || duration - position > lead {
             return;
         }
         self.play.want_next = Some(next.clone());

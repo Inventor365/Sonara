@@ -136,11 +136,18 @@ pub(crate) fn open(shared: Arc<Shared>, preferred: Option<&str>, make_ring: impl
         let switch_at = shared.switch_at.load(Ordering::Acquire);
         if switch_at != u64::MAX && consumed + taken >= switch_at {
             shared.switch_at.store(u64::MAX, Ordering::Release);
-            shared.base_ms.store(0, Ordering::Release);
+            shared.base_ms.store(shared.switch_ms.load(Ordering::Acquire), Ordering::Release);
             shared.played.store(consumed + taken - switch_at, Ordering::Release);
             shared.switched.store(true, Ordering::Release);
         } else {
             shared.played.fetch_add(taken, Ordering::AcqRel);
+        }
+        // the decoder's word on where the song really is at a frame, for a deck it's playing faster than the position counts
+        let rebase_at = shared.rebase_at.load(Ordering::Acquire);
+        if rebase_at != u64::MAX && shared.switch_at.load(Ordering::Acquire) == u64::MAX && consumed + taken >= rebase_at {
+            shared.rebase_at.store(u64::MAX, Ordering::Release);
+            shared.base_ms.store(shared.rebase_ms.load(Ordering::Acquire), Ordering::Release);
+            shared.played.store(consumed + taken - rebase_at, Ordering::Release);
         }
         consumed += taken;
         if n < out.len() && shared.decoded_all.load(Ordering::Acquire) && ring.is_empty() {

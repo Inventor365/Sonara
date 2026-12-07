@@ -111,6 +111,18 @@ impl StreamBuffer {
         }
     }
 
+    // the song is downloaded at least this fraction of the way, plus extra bytes, so a decoder can seek that far without
+    // waiting; with no length known it has to be all here
+    pub fn has_through(&self, fraction: f64, extra: usize) -> bool {
+        match &self.backing {
+            Backing::Memory { bytes, .. } => bytes
+                .lock()
+                .map(|b| (b.done && !b.failed) || b.total.is_some_and(|t| b.data.len() as u64 >= (t as f64 * fraction.clamp(0.0, 1.0)) as u64 + extra as u64))
+                .unwrap_or(false),
+            Backing::File { .. } => true,
+        }
+    }
+
     // how far the download got, so a dropped connection can pick up from there
     pub fn len(&self) -> u64 {
         match &self.backing {

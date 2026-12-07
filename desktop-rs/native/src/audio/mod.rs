@@ -2,6 +2,7 @@
 
 mod decode;
 pub mod eq;
+mod mix;
 mod output;
 mod speed;
 pub mod stream;
@@ -64,7 +65,12 @@ pub(crate) struct Shared {
     pub ended: AtomicBool,
     // the output frame where the next song begins (none is the u64 max) and the speaker's word that it got there
     pub switch_at: AtomicU64,
+    // where in the next song the position starts counting from at the switch, past the planned cue and the overlap
+    pub switch_ms: AtomicU64,
     pub switched: AtomicBool,
+    // a frame where the position is set again to rebase_ms (none is the u64 max), for a song played faster to beatmatch
+    pub rebase_at: AtomicU64,
+    pub rebase_ms: AtomicU64,
     pub crossfade_ms: AtomicU32,
     // playback speed as f32 bits, 1 untouched; the song moves this many seconds per second of sound
     pub speed: AtomicU32,
@@ -88,7 +94,10 @@ impl Default for Shared {
             decoded_all: AtomicBool::new(false),
             ended: AtomicBool::new(false),
             switch_at: AtomicU64::new(u64::MAX),
+            switch_ms: AtomicU64::new(0),
             switched: AtomicBool::new(false),
+            rebase_at: AtomicU64::new(u64::MAX),
+            rebase_ms: AtomicU64::new(0),
             crossfade_ms: AtomicU32::new(0),
             speed: AtomicU32::new(1.0f32.to_bits()),
             lost: AtomicBool::new(false),
@@ -134,6 +143,8 @@ pub struct Player {
     // the speaker picked on the device output page, none follows the system's default
     preferred: Option<String>,
     picked_checked: Instant,
+    // automix's plan for the coming transition, kept to hand a reopened decoder
+    plan: Option<sonara_core::automix::planner::TransitionPlan>,
 }
 
 impl Default for Player {
@@ -156,6 +167,7 @@ impl Player {
             heard: (0, Instant::now()),
             preferred: None,
             picked_checked: Instant::now(),
+            plan: None,
         }
     }
 
@@ -192,6 +204,7 @@ impl Player {
     }
 
     fn start(&mut self, song: Song) {
+        self.plan = None;
         if let Err(e) = self.ensure_output() {
             self.shared.fail(e);
             return;
@@ -210,14 +223,38 @@ impl Player {
     // the song that follows, faded into (or joined with no gap) when this one ends
     pub fn queue_next(&mut self, source: Arc<StreamBuffer>, duration: f64, loudness_db: Option<f64>) {
         let song = Song { source, duration, gain: evening(loudness_db) };
+        self.plan = None;
         self.send(Command::Queue { buffer: song.source.clone(), gain: song.gain, duration });
         self.queued = Some(song);
     }
 
     pub fn unqueue(&mut self) {
+        self.plan = None;
         if self.queued.take().is_some() {
             self.send(Command::Unqueue);
         }
+    }
+
+    /// how automix wants to mix into the queued song, none for the plain crossfade; the same plan again is no news
+    pub fn set_plan(&mut self, plan: Option<sonara_core::automix::planner::TransitionPlan>) {
+        if self.plan == plan {
+            return;
+        }
+        self.plan = plan.clone();
+        self.send(Command::Plan(plan.map(Box::new)));
+    }
+
+    pub fn plan(&self) -> Option<&sonara_core::automix::planner::TransitionPlan> {
+        self.plan.as_ref()
+    }
+
+    /// the bytes of the playing song and the one queued after it, for automix to measure
+    pub fn current_source(&self) -> Option<Arc<StreamBuffer>> {
+        self.current.as_ref().map(|s| s.source.clone())
+    }
+
+    pub fn queued_source(&self) -> Option<Arc<StreamBuffer>> {
+        self.queued.as_ref().map(|s| s.source.clone())
     }
 
     // true once, when the speaker has moved on to the queued song by itself
@@ -228,10 +265,12 @@ impl Player {
         if let Some(next) = self.queued.take() {
             self.current = Some(next);
         }
+        self.plan = None;
         true
     }
 
     pub fn stop(&mut self) {
+        self.plan = None;
         self.let_go(None);
         self.send(Command::Stop);
     }
@@ -315,6 +354,10 @@ impl Player {
 
     pub fn duration(&self) -> f64 {
         self.current.as_ref().map_or(0.0, |s| s.duration)
+    }
+
+    pub fn queued_duration(&self) -> Option<f64> {
+        self.queued.as_ref().map(|s| s.duration)
     }
 
     pub fn has_song(&self) -> bool {
@@ -405,6 +448,9 @@ impl Player {
         }
         if let Some(next) = self.queued.clone() {
             self.send(Command::Queue { buffer: next.source, gain: next.gain, duration: next.duration });
+            if let Some(plan) = self.plan.clone() {
+                self.send(Command::Plan(Some(Box::new(plan))));
+            }
         }
         true
     }
@@ -461,6 +507,11 @@ impl Player {
         self.heard = (self.shared.beats.load(Ordering::Relaxed), Instant::now());
         Ok(())
     }
+}
+
+// a whole downloaded song as mono at its own rate, for automix to measure, up to twenty minutes of it
+pub(crate) fn decode_mono_buffer(buffer: Arc<StreamBuffer>) -> Option<(Vec<f32>, f64)> {
+    decode::decode_mono(Box::new(stream::Reader::new(buffer)), 20.0 * 60.0)
 }
 
 // loudness evening, louder songs come down and quiet ones up a little, within limits

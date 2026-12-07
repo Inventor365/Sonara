@@ -1,6 +1,7 @@
 // sonara drawn natively, it opens the window and feeds it input or renders frames headless with --snapshot and --bench, and main.rs on the desktop and the iphone and android_main on android all start here
 
 mod audio;
+mod automix;
 mod backend;
 mod canvas;
 mod gfx;
@@ -1741,6 +1742,36 @@ fn headless(args: &[String], gpu_prefs: &gfx::GpuPrefs) -> Result<(), String> {
                 if let Some(line) = shell.party_report() {
                     println!("t={second}s {line}");
                 }
+            }
+        }
+    }
+    // automix run live: the song is moved near its end so the next one is fetched and both are measured, then to just
+    // before the planned mix, and what automix knows is printed every two seconds
+    let automix_wait = number("--automix-wait", 0.0);
+    if automix_wait > 0.0 {
+        shell::settings_prefs::set_pref(&mut shell.settings, &["playback", "transition"], serde_json::json!("automix"));
+        let began = Instant::now();
+        let (mut reported, mut stage) = (0, 0);
+        while began.elapsed().as_secs_f32() < automix_wait {
+            std::thread::sleep(Duration::from_millis(50));
+            draw(&mut ui, &mut shell, time - 2.0);
+            let duration = shell.player.duration();
+            if stage == 0 && duration > 100.0 && shell.player.position() > 1.0 {
+                stage = 1;
+                shell.seek_here(duration - 80.0);
+                println!("t={:.1}s seeked to {:.1}s", began.elapsed().as_secs_f32(), duration - 80.0);
+            }
+            if stage == 1 && shell.mix_window.is_some() {
+                if let Some(start) = shell.player.plan().map(|p| p.transition_start) {
+                    stage = 2;
+                    shell.seek_here(start - 8.0);
+                    println!("t={:.1}s planned, seeked to {:.1}s, 8s before the mix", began.elapsed().as_secs_f32(), start - 8.0);
+                }
+            }
+            let second = began.elapsed().as_secs() as u32;
+            if second >= reported + 2 {
+                reported = second;
+                println!("t={second}s {}", shell.automix_report());
             }
         }
     }

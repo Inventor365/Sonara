@@ -3,7 +3,7 @@
 use super::devices;
 use super::settings_integrations::{self, IntegrationsUi};
 use super::settings_prefs::{
-    animated_covers_enabled, animations_enabled, autoplay_enabled, background_restriction_enabled, blur_enabled, blur_quality, build_eq_settings,
+    animated_covers_enabled, animations_enabled, automix_phrase_bars, autoplay_enabled, background_restriction_enabled, blur_enabled, blur_quality, build_eq_settings,
     canvas_background_enabled, canvas_high_quality, element_blur_enabled, eq_gains, high_bloom_enabled, pref_bool, pref_f32, pref_str,
     romanize_enabled, search_matches, set_eq_gains, set_pref, yt_video_enabled, Category, EQ_LABELS, EQ_PRESETS,
 };
@@ -861,11 +861,12 @@ fn speed_label(speed: f32) -> String {
     format!("{}×", s.trim_end_matches('0').trim_end_matches('.'))
 }
 
-// gapless or crossfade, each a card with the phone's picture of how the songs meet, and the fade's length under it
+// gapless, crossfade or automix, each a card with the phone's picture of how the songs meet, and under it the fade's
+// length or automix's phrase length
 fn transition_section<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> El<'a> {
     let mode = pref_str(&shell.settings, &["playback", "transition"], "gapless").to_string();
     let secs = pref_f32(&shell.settings, &["playback", "crossfadeSecs"], 6.0).clamp(1.0, 12.0);
-    let modes = [("gapless", "Gapless", 0.04), ("crossfade", "Crossfade", 0.18 + 0.62 * (secs - 1.0) / 11.0)];
+    let modes = [("gapless", "Gapless", 0.04), ("crossfade", "Crossfade", 0.18 + 0.62 * (secs - 1.0) / 11.0), ("automix", "Automix", 0.55)];
     let mut cards = row().w_full().gap(10.0);
     for (i, (key, label, overlap)) in modes.iter().enumerate() {
         let me = id_at("pb-transition", i);
@@ -876,7 +877,7 @@ fn transition_section<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> E
         let picked = mode == *key;
         let h = hover(ui, me);
         let lit = ui.flag(crate::ui::sub(me, 3), picked, 0.3);
-        let picture = transition_picture::picture(ui, me, *overlap, picked && *key == "crossfade").w_full().h(64.0);
+        let picture = transition_picture::picture(ui, me, *overlap, picked && *key != "gapless").w_full().h(64.0);
         cards = cards.child(
             col()
                 .id(me)
@@ -900,7 +901,31 @@ fn transition_section<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> E
         }
         block = block.child(card_group().child(r_len));
     }
+    if mode == "automix" {
+        block = block.child(card_group().child(automix_phrase_row(shell, ui, dirty)));
+    }
     block
+}
+
+// automix picks how long each blend runs, unless it's told a fixed number of bars
+fn automix_phrase_row<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> El<'a> {
+    let current = automix_phrase_bars(&shell.settings);
+    let mut pills = row().gap(6.0);
+    for (idx, (bars, label)) in [(0, "Auto"), (8, "8 bars"), (16, "16 bars")].into_iter().enumerate() {
+        let me = id_at("pb-phrase", idx);
+        if ui.clicked(me) && bars != current {
+            set_pref(&mut shell.settings, &["playback", "automixPhraseBars"], json!(bars));
+            *dirty = true;
+        }
+        pills = pills.child(action_pill(ui, me, label, false, bars == current));
+    }
+    let note = match current {
+        8 => "Blends over 8 bars, starting and ending on the beat",
+        16 => "Blends over 16 bars, starting and ending on the beat",
+        _ => "Blend length picked from the tempo, key and vocals of each pair",
+    };
+    let copy = col().grow(1.0).min_w(0.0).gap(3.0).child(text("Phrase length", bold(14.0, TEXT))).child(text(note, font(12.5, TEXT_SECONDARY)));
+    row().w_full().min_h(52.0).px(14.0).py(10.0).gap(13.0).child(light_badge("music")).child(copy).child(pills)
 }
 
 // now playing

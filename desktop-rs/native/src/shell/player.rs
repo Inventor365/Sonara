@@ -482,19 +482,26 @@ fn info_block<'a>(shell: &mut Shell, ui: &mut Ui, cw: f32, h: f32, controls_vis:
 
     let seek = id("fp-seek");
     let thick = 4.0 + 2.0 * hover(ui, seek);
-    let line = div().id(seek).h(16.0).w_full().child(
-        div()
-            .absolute(None, Some(0.0), Some(6.0), Some(0.0))
-            .h(thick)
-            .radius(thick * 0.5)
-            .bg(Color::WHITE.with_alpha(0.28))
-            .clip()
-            .child(div().absolute(Some(0.0), None, Some(0.0), Some(0.0)).w_pct(progress.clamp(0.0, 1.0)).bg(Color::WHITE)),
-    );
-    let times = row()
-        .justify_between()
-        .child(text(clock(position), font(12.5, Color::WHITE.with_alpha(0.72))))
-        .child(text(clock(duration), font(12.5, Color::WHITE.with_alpha(0.72))));
+    // automix's planned mix, lit on the track so the blend's place shows before it comes
+    let window = shell.mix_window.filter(|_| shell.steered().is_none());
+    let marker = window.map(|w| {
+        let (start, span) = (w.start.clamp(0.0, 1.0), (w.end - w.start).clamp(0.0, 1.0));
+        row()
+            .absolute(Some(0.0), Some(0.0), Some(0.0), Some(0.0))
+            .child(div().grow(start.max(0.0001)).min_w(0.0).h_full())
+            .child(div().grow(span.max(0.0001)).min_w(0.0).h_full().bg(Color::WHITE.with_alpha(0.45)))
+            .child(div().grow((1.0 - start - span).max(0.0001)).min_w(0.0).h_full())
+    });
+    let mut track = div().absolute(None, Some(0.0), Some(6.0), Some(0.0)).h(thick).radius(thick * 0.5).bg(Color::WHITE.with_alpha(0.28)).clip();
+    if let Some(m) = marker {
+        track = track.child(m);
+    }
+    let line = div().id(seek).h(16.0).w_full().child(track.child(div().absolute(Some(0.0), None, Some(0.0), Some(0.0)).w_pct(progress.clamp(0.0, 1.0)).bg(Color::WHITE)));
+    let mut times = row().justify_between().align_center().gap(10.0).child(text(clock(position), font(12.5, Color::WHITE.with_alpha(0.72))));
+    if let Some(status) = shell.automix_status().filter(|_| shell.steered().is_none()) {
+        times = times.child(text(status, font(12.0, Color::WHITE.with_alpha(0.5)).lines(1)).min_w(0.0));
+    }
+    let times = times.child(text(clock(duration), font(12.5, Color::WHITE.with_alpha(0.72))));
 
     let shuf_btn = mode_pill_button(ui, id("fp-shuffle"), "shuffle", shell.shuffle);
     let rep_btn = mode_pill_button(ui, id("fp-repeat"), "repeat", shell.repeat);

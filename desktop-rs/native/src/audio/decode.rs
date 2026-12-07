@@ -1,12 +1,13 @@
 // one long-lived thread that turns the current song into samples at the speaker's rate, fades into the next one, and keeps the ring topped up
 
+use super::mix::Mixer;
 use super::speed::Stretch;
+use sonara_core::automix::planner::TransitionPlan;
 use super::stream::{Reader, StreamBuffer};
 use super::Shared;
 use rtrb::Producer;
 use rubato::audioadapter_buffers::direct::InterleavedSlice;
 use rubato::{Fft, FixedSync, Resampler};
-use std::f32::consts::FRAC_PI_2;
 use std::sync::atomic::Ordering;
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::sync::{Arc, OnceLock};
@@ -31,6 +32,8 @@ pub(crate) enum Command {
     // the song to fade into (or follow with no gap) once this one nears its end
     Queue { buffer: Arc<StreamBuffer>, gain: f32, duration: f64 },
     Unqueue,
+    // how to mix into the queued song, from automix; none goes back to the plain crossfade
+    Plan(Option<Box<TransitionPlan>>),
     Seek(f64),
     Stop,
 }
@@ -57,6 +60,46 @@ struct Track {
     duration: f64,
     // output frames made from it so far, which says where in the song the decoder is
     frames: u64,
+    // played faster to beatmatch the song before it, and eased back to its own tempo once the mix is over
+    tempo: Option<Tempo>,
+}
+
+// the most a song is sped up to meet the one before it, as on the kotlin desktop
+const MAX_TEMPO: f64 = 1.1;
+// how much of the speed-up comes off on each beat once a mix is over
+const TEMPO_STEP_PER_BEAT: f64 = 0.0075;
+const EASE_FALLBACK_SECONDS: f64 = 0.5;
+
+struct Tempo {
+    stretch: Stretch,
+    rate: f64,
+    // the step taken off every `every` output frames, from `next` on; no step while the mix is still running
+    step: f64,
+    every: u64,
+    next: u64,
+    out: u64,
+}
+
+impl Tempo {
+    fn pass(&mut self, stereo: Vec<f32>) -> Vec<f32> {
+        let out = self.stretch.process(stereo, self.rate as f32);
+        self.out += (out.len() / 2) as u64;
+        out
+    }
+
+    // a step off the speed-up for each beat gone by, true when it took one
+    fn ease(&mut self) -> bool {
+        let mut eased = false;
+        while self.step > 0.0 && self.out >= self.next && self.rate > 1.0 {
+            self.rate = (self.rate - self.step).max(1.0);
+            self.next += self.every;
+            eased = true;
+        }
+        if self.rate <= 1.0001 {
+            self.rate = 1.0;
+        }
+        eased
+    }
 }
 
 // a song waiting its turn, not opened yet
@@ -69,11 +112,12 @@ struct Queued {
 // two songs overlapping, the outgoing one fading down while the next one comes up
 struct Fade {
     next: Track,
-    done: u64,
-    total: u64,
+    mixer: Mixer,
     out: Vec<f32>,
     inc: Vec<f32>,
     out_ended: bool,
+    // the speaker has been told to show the next song from the handoff on
+    switched: bool,
 }
 
 struct Decoder {
@@ -83,6 +127,7 @@ struct Decoder {
     current: Option<Track>,
     queued: Option<Queued>,
     fade: Option<Fade>,
+    plan: Option<TransitionPlan>,
     // samples ready for the ring, and the frames written into it so far
     ready: Vec<f32>,
     written: u64,
@@ -92,7 +137,7 @@ struct Decoder {
 
 pub(crate) fn run(commands: Receiver<Command>, mut ring: Producer<f32>, shared: Arc<Shared>, out_rate: u32, out_channels: usize) {
     let stretch = Stretch::new(2, out_rate);
-    let mut d = Decoder { shared, rate: out_rate, channels: out_channels, current: None, queued: None, fade: None, ready: Vec::new(), written: 0, stretch };
+    let mut d = Decoder { shared, rate: out_rate, channels: out_channels, current: None, queued: None, fade: None, plan: None, ready: Vec::new(), written: 0, stretch };
     loop {
         // when idle it sleeps until told to do something, and when busy it only glances at the mailbox between chunks
         let command = if d.current.is_none() && d.ready.is_empty() {
@@ -138,6 +183,7 @@ impl Decoder {
                 self.stretch.reset();
                 self.fade = None;
                 self.queued = None;
+                self.plan = None;
                 self.flush(0.0);
                 self.shared.decoded_all.store(false, Ordering::Release);
                 self.shared.ended.store(false, Ordering::Release);
@@ -146,7 +192,7 @@ impl Decoder {
                         if let Ok(mut slot) = self.shared.decoded.lock() {
                             *slot = session.meta.clone();
                         }
-                        Some(Track { session, buffer, gain, duration, frames: 0 })
+                        Some(Track { session, buffer, gain, duration, frames: 0, tempo: None })
                     }
                     // a song skipped while it was still opening goes quietly, or its error would land on the next one
                     Err(e) => {
@@ -160,11 +206,18 @@ impl Decoder {
             Command::Queue { buffer, gain, duration } => {
                 if self.fade.is_none() {
                     self.queued = Some(Queued { buffer, gain, duration });
+                    self.plan = None;
                 }
             }
             Command::Unqueue => {
                 if self.fade.is_none() {
                     self.queued = None;
+                    self.plan = None;
+                }
+            }
+            Command::Plan(plan) => {
+                if self.fade.is_none() {
+                    self.plan = plan.map(|p| *p);
                 }
             }
             Command::Seek(seconds) => {
@@ -172,9 +225,17 @@ impl Decoder {
                 if self.shared.switch_at.swap(u64::MAX, Ordering::AcqRel) != u64::MAX {
                     self.shared.switched.store(true, Ordering::Release);
                 }
-                // a fade in progress is called off, and the next song goes back to waiting
+                // a mix in progress is called off: past its handoff the next song is the one on screen, so it carries on
+                // alone and the seek is in it, and before that the next song goes back to waiting
                 if let Some(fade) = self.fade.take() {
-                    self.queued = Some(Queued { buffer: fade.next.buffer, gain: fade.next.gain, duration: fade.next.duration });
+                    if fade.switched {
+                        self.current = Some(Track { tempo: None, ..fade.next });
+                    } else {
+                        self.queued = Some(Queued { buffer: fade.next.buffer, gain: fade.next.gain, duration: fade.next.duration });
+                    }
+                }
+                if let Some(track) = &mut self.current {
+                    track.tempo = None;
                 }
                 if let Some(track) = &mut self.current {
                     self.ready.clear();
@@ -190,6 +251,7 @@ impl Decoder {
                 self.current = None;
                 self.queued = None;
                 self.fade = None;
+                self.plan = None;
                 self.ready.clear();
                 self.stretch.reset();
                 self.flush(0.0);
@@ -200,6 +262,7 @@ impl Decoder {
     // empties what's queued for the speaker and starts counting the position again from seconds
     fn flush(&self, seconds: f64) {
         self.shared.switch_at.store(u64::MAX, Ordering::Release);
+        self.shared.rebase_at.store(u64::MAX, Ordering::Release);
         self.shared.base_ms.store((seconds * 1000.0) as u64, Ordering::Release);
         self.shared.flush.store(true, Ordering::Release);
         // the speaker drops what's queued on its next pass, which is a few milliseconds away
@@ -226,24 +289,56 @@ impl Decoder {
             return;
         }
         let Some(track) = &self.current else { return };
-        // close enough to the end with the next song in hand, so start fading
-        let fade = self.fade_secs();
+        // automix's planned moment, or close enough to the end for the crossfade, with the next song in hand
         let at = track.frames as f64 / self.rate as f64;
-        let due = fade > 0.05 && track.duration > fade * 2.0 && at >= track.duration - fade;
-        if due && self.queued.as_ref().is_some_and(|q| q.buffer.has_enough(NEXT_READY_BYTES)) {
-            if let Some(next) = self.open_queued() {
-                let total = (fade * self.rate as f64) as u64;
-                self.mark_switch();
-                self.fade = Some(Fade { next, done: 0, total: total.max(1), out: Vec::new(), inc: Vec::new(), out_ended: false });
+        let (due, fade, cue) = match &self.plan {
+            Some(p) => (!p.blocked && p.fade_seconds > 0.05 && at >= p.transition_start && at < p.transition_end.max(p.transition_start + 0.5), p.fade_seconds, p.incoming_cue_time.max(0.0)),
+            None => {
+                let fade = self.fade_secs();
+                (fade > 0.05 && track.duration > fade * 2.0 && at >= track.duration - fade, fade, 0.0)
+            }
+        };
+        // a song entered partway in needs its bytes that far along, or opening it would stall the one still playing
+        let ready = self.queued.as_ref().is_some_and(|q| q.buffer.has_enough(NEXT_READY_BYTES) && (cue <= 0.0 || q.buffer.has_through(cue / q.duration.max(1.0), NEXT_READY_BYTES)));
+        if due && ready {
+            if let Some(mut next) = self.open_queued() {
+                let plan = self.plan.take();
+                if cue > 0.0 {
+                    next.session.seek(cue);
+                    next.frames = (cue * self.rate as f64) as u64;
+                }
+                let rate = plan.as_ref().map_or(1.0, |p| p.incoming_playback_rate);
+                if rate > 1.0001 {
+                    next.tempo = Some(Tempo { stretch: Stretch::new(2, self.rate), rate: rate.min(MAX_TEMPO), step: 0.0, every: 0, next: 0, out: 0 });
+                }
+                let mixer = Mixer::new(plan, fade, self.rate, 2);
+                self.fade = Some(Fade { next, mixer, out: Vec::new(), inc: Vec::new(), out_ended: false, switched: false });
                 return;
             }
         }
         let speed = self.shared.speed();
+        let rate = self.rate as f64;
         let Some(track) = &mut self.current else { return };
         match track.session.next_stereo() {
             Some(mut stereo) => {
                 scale(&mut stereo, track.gain);
+                let from = track.frames;
                 track.frames += (stereo.len() / 2) as u64;
+                let mut rebase = false;
+                if let Some(t) = &mut track.tempo {
+                    stereo = t.pass(stereo);
+                    rebase = t.ease();
+                    if t.rate <= 1.0 {
+                        // back at its own tempo: what the stretch still holds goes out as it is and the song plays straight
+                        stereo.extend(t.stretch.drain());
+                        track.tempo = None;
+                        rebase = true;
+                    }
+                }
+                if rebase {
+                    let ms = (from as f64 / rate * 1000.0) as u64;
+                    rebase_at(&self.shared, self.written + (self.ready.len() / self.channels) as u64, ms);
+                }
                 emit(&mut self.stretch, speed, stereo, self.channels, &mut self.ready);
             }
             None => self.finish_current(),
@@ -280,17 +375,22 @@ impl Decoder {
     fn open_queued(&mut self) -> Option<Track> {
         let q = self.queued.take()?;
         match open(q.buffer.clone(), self.rate) {
-            Ok(session) => Some(Track { session, buffer: q.buffer, gain: q.gain, duration: q.duration, frames: 0 }),
+            Ok(session) => Some(Track { session, buffer: q.buffer, gain: q.gain, duration: q.duration, frames: 0, tempo: None }),
             Err(_) => None,
         }
     }
 
-    // the speaker counts the next song from here on
+    // the speaker counts the next song from here on, starting at ms into it
     fn mark_switch(&self) {
+        self.switch_from(0);
+    }
+
+    fn switch_from(&self, ms: u64) {
+        self.shared.switch_ms.store(ms, Ordering::Release);
         self.shared.switch_at.store(self.produced(), Ordering::Release);
     }
 
-    // both songs, mixed on equal-power curves, one chunk at a time
+    // both songs through the mixer, one chunk at a time, and past the faders the sends ringing out over the next song
     fn produce_fade(&mut self) {
         let Some(fade) = &mut self.fade else { return };
         let Some(cur) = &mut self.current else {
@@ -315,6 +415,11 @@ impl Decoder {
             match fade.next.session.next_stereo() {
                 Some(mut s) => {
                     scale(&mut s, fade.next.gain);
+                    fade.next.frames += (s.len() / 2) as u64;
+                    let s = match &mut fade.next.tempo {
+                        Some(t) => t.pass(s),
+                        None => s,
+                    };
                     fade.inc.extend_from_slice(&s);
                 }
                 None => {
@@ -323,35 +428,63 @@ impl Decoder {
                 }
             }
         }
+        // an outgoing song that ran out is silence for the rest of the mix
         let frames = if fade.out_ended { fade.inc.len() / 2 } else { (fade.out.len() / 2).min(fade.inc.len() / 2) };
         let mut mixed = Vec::with_capacity(frames * 2);
-        for k in 0..frames {
-            let t = ((fade.done + k as u64) as f32 / fade.total as f32).min(1.0);
-            let (down, up) = ((t * FRAC_PI_2).cos(), (t * FRAC_PI_2).sin());
-            let a = |i: usize| fade.out.get(i).copied().unwrap_or(0.0);
-            mixed.push(a(k * 2) * down + fade.inc[k * 2] * up);
-            mixed.push(a(k * 2 + 1) * down + fade.inc[k * 2 + 1] * up);
-        }
+        fade.mixer.mix(&fade.out, &fade.inc, frames, &mut mixed);
         fade.out.drain(..(frames * 2).min(fade.out.len()));
         fade.inc.drain(..frames * 2);
-        fade.done += frames as u64;
-        fade.next.frames += frames as u64;
         cur.frames += frames as u64;
         let speed = self.shared.speed();
         emit(&mut self.stretch, speed, mixed, self.channels, &mut self.ready);
-        let over = fade.done >= fade.total || (fade.out_ended && fade.out.is_empty()) || next_ended;
-        if over {
-            if let Some(f) = self.fade.take() {
-                if !f.inc.is_empty() {
-                    let speed = self.shared.speed();
-                    emit(&mut self.stretch, speed, f.inc, self.channels, &mut self.ready);
-                }
-                if let Ok(mut slot) = self.shared.decoded.lock() {
-                    *slot = f.next.session.meta.clone();
-                }
-                self.current = Some(f.next);
+        // the player shows the next song once it's the louder one, counting from where it really is
+        let rate = self.rate as f64;
+        let Some(fade) = &mut self.fade else { return };
+        if !fade.switched && fade.mixer.progress() >= fade.mixer.handoff() {
+            fade.switched = true;
+            let tempo = fade.next.tempo.as_ref().map_or(1.0, |t| t.rate);
+            let buffered = (fade.inc.len() / 2) as f64 * tempo;
+            let ms = ((fade.next.frames as f64 - buffered).max(0.0) / rate * 1000.0) as u64;
+            let meta = fade.next.session.meta.clone();
+            self.switch_from(ms);
+            if let Ok(mut slot) = self.shared.decoded.lock() {
+                *slot = meta;
             }
         }
+        let Some(fade) = &mut self.fade else { return };
+        let over = fade.mixer.over() || (fade.out_ended && fade.out.is_empty() && fade.mixer.progress() >= 1.0) || next_ended;
+        if over {
+            if let Some(f) = self.fade.take() {
+                let mut next = f.next;
+                let beat = f.mixer.plan().map_or(0.0, |p| p.beat_seconds);
+                if !f.inc.is_empty() {
+                    emit(&mut self.stretch, speed, f.inc, self.channels, &mut self.ready);
+                }
+                // the speed-up comes off a little on every beat from here, so the tempo drifts home unheard
+                if let Some(t) = &mut next.tempo {
+                    let steps = ((t.rate - 1.0) / TEMPO_STEP_PER_BEAT).ceil().max(1.0);
+                    t.step = (t.rate - 1.0) / steps;
+                    t.every = ((if beat > 0.0 { beat } else { EASE_FALLBACK_SECONDS }) * rate).max(1.0) as u64;
+                    t.next = t.out + t.every;
+                }
+                if !f.switched {
+                    let ms = (next.frames as f64 / rate * 1000.0) as u64;
+                    self.switch_from(ms);
+                    if let Ok(mut slot) = self.shared.decoded.lock() {
+                        *slot = next.session.meta.clone();
+                    }
+                }
+                self.current = Some(next);
+            }
+        }
+    }
+}
+
+// the speaker sets the position to ms when it reaches frame, unless an earlier word is still waiting
+fn rebase_at(shared: &Shared, frame: u64, ms: u64) {
+    if shared.rebase_at.load(Ordering::Acquire) == u64::MAX {
+        shared.rebase_ms.store(ms, Ordering::Release);
+        shared.rebase_at.store(frame, Ordering::Release);
     }
 }
 
@@ -379,7 +512,7 @@ fn codecs() -> &'static CodecRegistry {
 }
 
 // a whole song as mono at its own rate, for automix's analysis; none when it can't be read
-pub(crate) fn decode_mono(source: Box<dyn symphonia::core::io::MediaSource>) -> Option<(Vec<f32>, f64)> {
+pub(crate) fn decode_mono(source: Box<dyn symphonia::core::io::MediaSource>, max_seconds: f64) -> Option<(Vec<f32>, f64)> {
     let stream = MediaSourceStream::new(source, MediaSourceStreamOptions::default());
     let mut hint = Hint::new();
     hint.with_extension("m4a");
@@ -400,6 +533,9 @@ pub(crate) fn decode_mono(source: Box<dyn symphonia::core::io::MediaSource>) -> 
         scratch.clear();
         decoded.copy_to_vec_interleaved::<f32>(&mut scratch);
         mono.extend(scratch.chunks(channels).map(|f| f.iter().sum::<f32>() / channels as f32));
+        if mono.len() as f64 >= max_seconds * rate {
+            break;
+        }
     }
     (!mono.is_empty()).then_some((mono, rate))
 }
@@ -539,13 +675,140 @@ fn spread(stereo: &[f32], channels: usize, out: &mut Vec<f32>) {
 
 #[cfg(test)]
 mod tests {
+    use super::super::stream::StreamBuffer;
+    use super::super::Shared;
+    use super::Command;
+    use sonara_core::automix::planner::{plan_transition, CrossfadeMode, PlanRequest, TransitionTrackInfo};
+    use std::sync::atomic::Ordering;
+    use std::sync::Arc;
+
+    fn measure(path: &str) -> (sonara_core::automix::analysis::TrackAnalysis, f64) {
+        let (mono, rate) = super::decode_mono(Box::new(std::fs::File::open(path).unwrap()), 1200.0).expect("decode");
+        let duration = mono.len() as f64 / rate;
+        (sonara_core::automix::analysis::analyze(path, &mono, rate, duration).expect("analysis"), duration)
+    }
+
+    // a planned automix between two real files through the decoder thread, by hand:
+    // AUTOMIX_A=a.m4a AUTOMIX_B=b.m4a AUTOMIX_OUT=mix.wav cargo test mix_two_real_tracks -- --ignored --nocapture
+    #[test]
+    #[ignore]
+    fn mix_two_real_tracks() {
+        let (Ok(a), Ok(b)) = (std::env::var("AUTOMIX_A"), std::env::var("AUTOMIX_B")) else { return };
+        let ((first, first_len), (second, second_len)) = (measure(&a), measure(&b));
+        println!("A {:.1} bpm conf {:.2} key {} | B {:.1} bpm conf {:.2} key {}", first.bpm, first.beat_confidence, first.key, second.bpm, second.beat_confidence, second.key);
+        let info = |id: &str, len: f64| TransitionTrackInfo { id: id.into(), duration_ms: (len * 1000.0) as i64, ..Default::default() };
+        let (ia, ib) = (info(&a, first_len), info(&b, second_len));
+        let request = |at: f64| PlanRequest { current_track: Some(&ia), next_track: Some(&ib), current_time: at, duration: first_len, mode: CrossfadeMode::Smart, advanced: true, mix_window: true, ..PlanRequest::new(&first, &second) };
+        let plan = plan_transition(&request(10.0));
+        println!(
+            "plan: {:?} {:?} start {:.2} end {:.2} fade {:.2}s beats {} cue {:.2} rate {:.4} swap {:.3} vocal {:.2} reasons {:?} ({})",
+            plan.transition_style, plan.filter_variant, plan.transition_start, plan.transition_end, plan.fade_seconds, plan.transition_beats, plan.incoming_cue_time, plan.incoming_playback_rate, plan.bass_swap_fraction, plan.vocal_overlap, plan.policy_reasons, plan.reason
+        );
+        assert!(!plan.blocked);
+
+        // the decoder thread, with this test standing in for the speaker
+        let (rate, channels) = (48_000u32, 2usize);
+        let shared = Arc::new(Shared::default());
+        let (tx, rx) = std::sync::mpsc::channel();
+        let (producer, mut consumer) = rtrb::RingBuffer::new(rate as usize * channels / 2);
+        let decoder_shared = shared.clone();
+        std::thread::spawn(move || super::run(rx, producer, decoder_shared, rate, channels));
+        let lead = 6.0;
+        let from = (plan.transition_start - lead).max(0.0);
+        tx.send(Command::Load { buffer: StreamBuffer::from_file(a.clone().into()).unwrap(), gain: 1.0, duration: first_len }).unwrap();
+        tx.send(Command::Queue { buffer: StreamBuffer::from_file(b.clone().into()).unwrap(), gain: 1.0, duration: second_len }).unwrap();
+        tx.send(Command::Plan(Some(Box::new(plan.clone())))).unwrap();
+        tx.send(Command::Seek(from)).unwrap();
+        let want = ((lead + plan.fade_seconds + 12.0) * rate as f64) as usize * channels;
+        let mut out: Vec<f32> = Vec::with_capacity(want);
+        let (mut consumed, mut switch) = (0u64, None);
+        let mut rebases = Vec::new();
+        let started = std::time::Instant::now();
+        while out.len() < want && started.elapsed().as_secs() < 60 {
+            if shared.flush.swap(false, Ordering::AcqRel) {
+                while consumer.pop().is_ok() {}
+                out.clear();
+                consumed = 0;
+                continue;
+            }
+            let n = (consumer.slots() / channels) * channels;
+            if n == 0 {
+                std::thread::sleep(std::time::Duration::from_millis(1));
+                continue;
+            }
+            let chunk = consumer.read_chunk(n).unwrap();
+            out.extend(chunk.into_iter());
+            let frames = (n / channels) as u64;
+            let at = shared.switch_at.load(Ordering::Acquire);
+            if at != u64::MAX && consumed + frames >= at {
+                shared.switch_at.store(u64::MAX, Ordering::Release);
+                switch = Some((at, shared.switch_ms.load(Ordering::Acquire)));
+            }
+            let at = shared.rebase_at.load(Ordering::Acquire);
+            if at != u64::MAX && shared.switch_at.load(Ordering::Acquire) == u64::MAX && consumed + frames >= at {
+                shared.rebase_at.store(u64::MAX, Ordering::Release);
+                rebases.push((at, shared.rebase_ms.load(Ordering::Acquire)));
+            }
+            consumed += frames;
+        }
+        tx.send(Command::Stop).unwrap();
+
+        // the levels in 100 ms windows, from the seek on
+        let window = rate as usize / 10 * channels;
+        let rms: Vec<f32> = out.chunks(window).map(|w| (w.iter().map(|s| s * s).sum::<f32>() / w.len() as f32).sqrt()).collect();
+        // the mix and its sends' tail; a song's own peaks before and after it are the song's
+        let mixed = ((lead * rate as f64) as usize * channels).min(out.len())..(((lead + plan.fade_seconds + 2.9) * rate as f64) as usize * channels).min(out.len());
+        let peak = out[mixed].iter().fold(0.0f32, |m, s| m.max(s.abs()));
+        let mix_from = (lead * 10.0) as usize;
+        let mix_to = ((lead + plan.fade_seconds) * 10.0) as usize;
+        let quietest = rms[mix_from.min(rms.len() - 1)..mix_to.min(rms.len())].iter().fold(f32::MAX, |m, v| m.min(*v));
+        let median = {
+            let mut sorted = rms.clone();
+            sorted.sort_by(|a, b| a.total_cmp(b));
+            sorted[sorted.len() / 2]
+        };
+        println!("peak {peak:.3}, median 100ms rms {median:.3}, quietest in the mix {quietest:.3}");
+        let line: String = rms.iter().step_by(5).map(|v| format!("{:.2} ", v)).collect();
+        println!("rms every 0.5s from {from:.1}s: {line}");
+        if let Ok(path) = std::env::var("AUTOMIX_OUT") {
+            let mut wav = Vec::new();
+            let bytes = (out.len() * 2) as u32;
+            wav.extend_from_slice(b"RIFF");
+            wav.extend_from_slice(&(36 + bytes).to_le_bytes());
+            wav.extend_from_slice(b"WAVEfmt ");
+            wav.extend_from_slice(&16u32.to_le_bytes());
+            wav.extend_from_slice(&1u16.to_le_bytes());
+            wav.extend_from_slice(&(channels as u16).to_le_bytes());
+            wav.extend_from_slice(&rate.to_le_bytes());
+            wav.extend_from_slice(&(rate * channels as u32 * 2).to_le_bytes());
+            wav.extend_from_slice(&(channels as u16 * 2).to_le_bytes());
+            wav.extend_from_slice(&16u16.to_le_bytes());
+            wav.extend_from_slice(b"data");
+            wav.extend_from_slice(&bytes.to_le_bytes());
+            for s in &out {
+                wav.extend_from_slice(&((s.clamp(-1.0, 1.0) * 32767.0) as i16).to_le_bytes());
+            }
+            std::fs::write(path, wav).unwrap();
+        }
+        let (switch_frame, switch_ms) = switch.expect("the speaker was told to switch songs");
+        let switch_secs = switch_frame as f64 / rate as f64;
+        println!("switched {switch_secs:.2}s after the seek, into B at {:.2}s; rebased {} times: {:?}", switch_ms as f64 / 1000.0, rebases.len(), rebases.iter().map(|(f, ms)| (*f as f64 / rate as f64, *ms as f64 / 1000.0)).collect::<Vec<_>>());
+        let handoff = super::super::mix::handoff_at(&plan) as f64;
+        let expect_switch = (plan.transition_start - from) + handoff * plan.fade_seconds;
+        assert!((switch_secs - expect_switch).abs() < 0.3, "switch at {switch_secs:.2}s, expected {expect_switch:.2}s");
+        let expect_b = plan.incoming_cue_time + handoff * plan.fade_seconds * plan.incoming_playback_rate.clamp(1.0, 1.1);
+        assert!((switch_ms as f64 / 1000.0 - expect_b).abs() < 0.3, "B at {:.2}s, expected {expect_b:.2}s", switch_ms as f64 / 1000.0);
+        assert!(peak <= 1.0, "clipped at {peak}");
+        assert!(quietest > median * 0.05, "a dropout in the mix");
+    }
+
     // the automix analyzer over a real file, by hand: AUTOMIX_FILE=song.m4a cargo test analyse_a_real_track -- --ignored --nocapture
     #[test]
     #[ignore]
     fn analyse_a_real_track() {
         let Ok(path) = std::env::var("AUTOMIX_FILE") else { return };
         let started = std::time::Instant::now();
-        let (mono, rate) = super::decode_mono(Box::new(std::fs::File::open(&path).unwrap())).expect("decode");
+        let (mono, rate) = super::decode_mono(Box::new(std::fs::File::open(&path).unwrap()), 1200.0).expect("decode");
         let duration = mono.len() as f64 / rate;
         let decoded_in = started.elapsed();
         let started = std::time::Instant::now();

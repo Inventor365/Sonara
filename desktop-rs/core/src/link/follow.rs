@@ -20,7 +20,12 @@ pub fn values(s: &AppSettings) -> Map<String, Value> {
     out.insert("pauseOnMute".into(), json!(flag(&["playback", "pauseOnMute"], false)));
     out.insert("rememberState".into(), json!(flag(&["playback", "rememberState"], true)));
     out.insert("keepShuffle".into(), json!(flag(&["playback", "persistentShuffle"], false)));
-    out.insert("transition".into(), json!(if transition == "crossfade" { "MANUAL_CROSSFADE" } else { "OFF" }));
+    let transition = match transition {
+        "crossfade" => "MANUAL_CROSSFADE",
+        "automix" => "AUTOMIX",
+        _ => "OFF",
+    };
+    out.insert("transition".into(), json!(transition));
     out.insert("crossfadeSeconds".into(), json!(seconds));
     out.insert("audioQuality".into(), json!(quality));
     out.insert("dataSaver".into(), json!(flag(&["behavior", "dataSaver"], false)));
@@ -54,7 +59,15 @@ pub fn apply_one(s: &mut AppSettings, key: &str, value: &Value) -> bool {
         ("rememberState", Some(v), _) => set_pref(s, &["playback", "rememberState"], json!(v)),
         ("keepShuffle", Some(v), _) => set_pref(s, &["playback", "persistentShuffle"], json!(v)),
         // auto crossfade and crossmix are both songs blending, which this computer only does one way
-        ("transition", _, Some(v)) => set_pref(s, &["playback", "transition"], json!(if v == "OFF" { "gapless" } else { "crossfade" })),
+        ("transition", _, Some(v)) => set_pref(
+            s,
+            &["playback", "transition"],
+            json!(match v {
+                "OFF" => "gapless",
+                "AUTOMIX" => "automix",
+                _ => "crossfade",
+            }),
+        ),
         ("crossfadeSeconds", _, _) => match value.as_f64() {
             Some(v) => set_pref(s, &["playback", "crossfadeSecs"], json!(v.clamp(1.0, 12.0).round())),
             None => return false,

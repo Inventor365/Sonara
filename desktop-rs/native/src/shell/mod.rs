@@ -1,6 +1,7 @@
 // the app's frame, the corner nav, sidebar rail, the page, the floating pill and the right pane, or on an iphone the page under a mini player and tabs
 
 mod alert;
+mod automix;
 mod devices;
 mod integrations;
 mod lyrics;
@@ -197,6 +198,10 @@ pub struct Shell {
     yt_ambient: player::VideoAmbient,
     col_canvas: Option<crate::canvas::CanvasPlayer>,
     col_canvas_image: Option<crate::gfx::ImageId>,
+    // automix's measurements of the playing and coming songs
+    pub(crate) analyzer: crate::automix::Analyzer,
+    // where on the seek bar the planned mix runs
+    pub(crate) mix_window: Option<automix::MixWindow>,
     wake: Wake,
     // the full player's controls hide after a while of no movement during playback and come back on hover or move
     pub(crate) fp_last_pointer: Option<(f32, f32)>,
@@ -394,6 +399,8 @@ impl Shell {
             yt_ambient: player::VideoAmbient::default(),
             col_canvas: None,
             col_canvas_image: None,
+            analyzer: crate::automix::Analyzer::new(wake.clone()),
+            mix_window: None,
             wake,
             fp_last_pointer: None,
             fp_controls_at: 0.0,
