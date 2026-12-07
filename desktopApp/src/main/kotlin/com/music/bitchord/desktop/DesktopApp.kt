@@ -1937,6 +1937,19 @@ fun BitChordDesktopApp() {
         if (lyricsLengthMs <= 0L && playingLengthMs > 0L) lyricsLengthMs = playingLengthMs
     }
 
+    // The length the shown lyrics were matched on, and whether it was the engine's own. A source
+    // that takes longer than the wait to open (an addon routinely takes 10-15 s) left the match to
+    // the catalogue's length, often another recording's: the lyrics ran seconds off the song, and
+    // only switching lyrics off and on (a new lookup, by then with the real length) put them right.
+    var lyricsMatchedOnMs by remember(selectedSong?.videoId) { mutableStateOf(0L) }
+    var lyricsMatchedOnEngine by remember(selectedSong?.videoId) { mutableStateOf(false) }
+    LaunchedEffect(selectedSong?.videoId, lyricsLengthMs) {
+        if (desktopLyricsNeedRematch(lyricsLengthMs, lyricsMatchedOnMs, lyricsMatchedOnEngine, manual = lyricsOnly != null || lyricsQuery != null)) {
+            DesktopTrackLog.log("lyrics: matched on ${lyricsMatchedOnMs} ms, the stream is ${lyricsLengthMs} ms; matching again")
+            lyricsSearchTick++
+        }
+    }
+
     // Keyed on the duration too: it lands a beat after the track, and a database match needs it,
     // so looking up against a length of zero would settle on the wrong recording.
     LaunchedEffect(
@@ -1967,9 +1980,12 @@ fun BitChordDesktopApp() {
         // showed that recording's lyrics, and was then replaced when the real length arrived. The
         // catalogue's length is the fallback for a stream that never reports one.
         lyricsLoading = true
-        val length = kotlinx.coroutines.withTimeoutOrNull(LYRICS_LENGTH_WAIT_MS) {
+        val engineLength = kotlinx.coroutines.withTimeoutOrNull(LYRICS_LENGTH_WAIT_MS) {
             snapshotFlow { lyricsLengthMs }.first { it > 0L }
-        } ?: current.durationMillis()
+        }
+        val length = engineLength ?: current.durationMillis()
+        lyricsMatchedOnMs = length
+        lyricsMatchedOnEngine = engineLength != null
         if (length <= 0L) {
             lyricsLoading = false
             lyricsError = "Lyrics unavailable"
@@ -8442,3 +8458,21 @@ private const val SHOWN_SONG_SETTLE_MS = 1_500L
 
 /** Library's Listen Together tile: opens the party dialog rather than a page. */
 private const val LISTEN_TOGETHER_LINK_ID = "app:listen_together"
+
+/**
+ * Whether lyrics matched on the catalogue's length should be looked up again now that the stream
+ * has reported its own: only when they were matched on a fallback, and the two lengths are far
+ * enough apart to be different recordings. A manual provider pick or search is left alone.
+ */
+internal fun desktopLyricsNeedRematch(
+    streamLengthMs: Long,
+    matchedOnMs: Long,
+    matchedOnEngine: Boolean,
+    manual: Boolean,
+): Boolean =
+    !manual && !matchedOnEngine && streamLengthMs > 0L && matchedOnMs > 0L &&
+        kotlin.math.abs(streamLengthMs - matchedOnMs) > LYRICS_REMATCH_DIFF_MS
+
+/** Lengths further apart than this are treated as different recordings of a song. */
+internal const val LYRICS_REMATCH_DIFF_MS = 2_000L
+
