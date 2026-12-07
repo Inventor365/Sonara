@@ -378,6 +378,32 @@ fn codecs() -> &'static CodecRegistry {
     })
 }
 
+// a whole song as mono at its own rate, for automix's analysis; none when it can't be read
+pub(crate) fn decode_mono(source: Box<dyn symphonia::core::io::MediaSource>) -> Option<(Vec<f32>, f64)> {
+    let stream = MediaSourceStream::new(source, MediaSourceStreamOptions::default());
+    let mut hint = Hint::new();
+    hint.with_extension("m4a");
+    let mut format = symphonia::default::get_probe().probe(&hint, stream, FormatOptions::default(), MetadataOptions::default()).ok()?;
+    let track = format.default_track(TrackType::Audio)?;
+    let track_id = track.id;
+    let params = track.codec_params.as_ref().and_then(|p| p.audio())?.clone();
+    let mut decoder = codecs().make_audio_decoder(&params, &AudioDecoderOptions::default()).ok()?;
+    let rate = params.sample_rate? as f64;
+    let mut mono = Vec::new();
+    let mut scratch = Vec::new();
+    while let Ok(Some(packet)) = format.next_packet() {
+        if packet.track_id != track_id {
+            continue;
+        }
+        let Ok(decoded) = decoder.decode(&packet) else { continue };
+        let channels = decoded.spec().channels().count().max(1);
+        scratch.clear();
+        decoded.copy_to_vec_interleaved::<f32>(&mut scratch);
+        mono.extend(scratch.chunks(channels).map(|f| f.iter().sum::<f32>() / channels as f32));
+    }
+    (!mono.is_empty()).then_some((mono, rate))
+}
+
 fn open(buffer: Arc<StreamBuffer>, out_rate: u32) -> Result<Session, String> {
     let failed = buffer.clone();
     let source = MediaSourceStream::new(Box::new(Reader::new(buffer)), MediaSourceStreamOptions::default());
@@ -508,5 +534,27 @@ fn spread(stereo: &[f32], channels: usize, out: &mut Vec<f32>) {
                 out.extend(std::iter::repeat_n(0.0, channels - 2));
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    // the automix analyzer over a real file, by hand: AUTOMIX_FILE=song.m4a cargo test analyse_a_real_track -- --ignored --nocapture
+    #[test]
+    #[ignore]
+    fn analyse_a_real_track() {
+        let Ok(path) = std::env::var("AUTOMIX_FILE") else { return };
+        let started = std::time::Instant::now();
+        let (mono, rate) = super::decode_mono(Box::new(std::fs::File::open(&path).unwrap())).expect("decode");
+        let duration = mono.len() as f64 / rate;
+        let decoded_in = started.elapsed();
+        let started = std::time::Instant::now();
+        let a = sonara_core::automix::analysis::analyze("file", &mono, rate, duration).expect("analysis");
+        println!("decoded {duration:.1}s in {decoded_in:?}, analysed in {:?}", started.elapsed());
+        println!("bpm {:.2} (beat {:.4}s, confidence {:.2}), first beat {:.2}s, key {} ({:.2})", a.bpm, a.beat_interval, a.beat_confidence, a.first_beat, a.key, a.key_confidence);
+        println!("audible from {:?}, intro ends {:.1}, outro from {:.1}, content ends {:.1} of {:.1}", a.audible_start_time, a.intro_end_time, a.outro_start_time, a.content_end_time, a.duration);
+        println!("mix in {:.1}, mix out {:.1}; vocals {:.2}; {} downbeats, {} phrases, {} energy points", a.mix_in_time, a.mix_out_time, a.vocal_probability, a.downbeats.len(), a.phrase_boundaries.len(), a.energy_curve.len());
+        println!("mix-in candidates {:?}", a.mix_in_candidates.iter().take(4).map(|c| (c.time.round(), c.kind.as_str())).collect::<Vec<_>>());
+        println!("mix-out candidates {:?}", a.mix_out_candidates.iter().take(4).map(|c| (c.time.round(), c.kind.as_str())).collect::<Vec<_>>());
     }
 }

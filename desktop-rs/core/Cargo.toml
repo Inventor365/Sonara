@@ -35,6 +35,10 @@ des = "0.8"
 # listen together's socket, on the same rustls as reqwest
 tokio-tungstenite = { version = "0.24", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
 
+[build-dependencies]
+# the automix analyzer is the phones' c++, compiled in
+cc = "1"
+
 # windows dpapi, which unwraps chromium's cookie key
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }

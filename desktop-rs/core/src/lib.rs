@@ -1,5 +1,6 @@
 // everything sonara knows that isn't drawing
 
+pub mod automix;
 pub mod integrations;
 pub mod jiosaavn;
 pub mod library;

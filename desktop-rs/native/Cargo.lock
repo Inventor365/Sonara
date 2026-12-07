@@ -4046,6 +4046,7 @@ dependencies = [
  "aes",
  "base64 0.22.1",
  "cbc",
+ "cc",
  "chrono",
  "des",
  "dirs",
