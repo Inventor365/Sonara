@@ -733,7 +733,9 @@ fn draw_importer(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_system:
             if idx == 2 {
                 shell.toast("YouTube Music is already built into Sonara.".into());
             } else {
-                shell.toast(format!("{label} importer coming soon — you can also import a backup JSON."));
+                // the playlist goes into the library while the walkthrough carries on
+                let _ = label;
+                super::import_sheet::open(shell);
             }
         }
     }

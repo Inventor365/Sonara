@@ -110,6 +110,8 @@ pub enum Reply {
     Lyrics { song_id: String, lyrics: Option<Lyrics>, picked: Option<LyricsProvider> },
     // a song's lyrics in the listener's language, one per line
     LyricsTranslated { song_id: String, target: String, result: sonara_core::lyrics::translate::Translation },
+    // a playlist import's progress and how it ended
+    Import(ImportNews),
     // which sources have lyrics for a song and how well timed they are (3 word, 2 line, 1 plain)
     LyricsScan { song_id: String, found: Vec<(LyricsProvider, i32)> },
     Canvas { song_id: String, clip: Option<PathBuf> },
@@ -182,6 +184,28 @@ pub enum UpdateNews {
     Progress(f32),
     Ready(Prepared),
     Failed(String),
+}
+
+// how far a playlist import has got
+#[derive(Clone, Debug)]
+pub enum ImportNews {
+    Reading { read: usize, total: Option<usize> },
+    Matching { done: usize, total: usize },
+    Finished(Result<ImportOutcome, String>),
+}
+
+#[derive(Clone, Debug)]
+pub struct ImportOutcome {
+    pub playlist_id: String,
+    pub name: String,
+    pub service: &'static str,
+    pub matched: usize,
+    pub read: usize,
+    // songs youtube music had nothing for
+    pub unmatched: Vec<sonara_core::playlist_import::ImportTrack>,
+    // songs the service has that couldn't be read, and why reading stopped
+    pub missing: usize,
+    pub stopped_by: Option<String>,
 }
 
 // what came back from the scrobble sites and their sign-ins
@@ -305,6 +329,7 @@ enum Request {
     YouTubeSession(Option<sonara_core::youtube::account::Session>),
     YouTubeAccount,
     TranslateLyrics { song_id: String, lines: Vec<String>, target: String },
+    ImportPlaylist(String),
     // what was listened to in a period, for the library's replay
     Replay(sonara_core::library::replay::Period),
     ListenbrainzCheck(String),
@@ -601,6 +626,18 @@ impl Backend {
                                         index: None,
                                     };
                                     Some(Reply::More { result: innertube.next(endpoint, continuation).await, seed })
+                                }
+                                Request::ImportPlaylist(input) => {
+                                    let news = |n: ImportNews| {
+                                        if outgoing.send(Reply::Import(n)).is_ok() {
+                                            wake();
+                                        }
+                                    };
+                                    let outcome = import_playlist(&innertube, &library, &input, &news).await;
+                                    if outcome.is_ok() && lib_outgoing.send(LibraryReply::Snapshot(library.snapshot().await)).is_ok() {
+                                        wake();
+                                    }
+                                    Some(Reply::Import(ImportNews::Finished(outcome)))
                                 }
                                 Request::TranslateLyrics { song_id, lines, target } => {
                                     let cache = Some(library.data_dir().join("cache"));
@@ -1286,6 +1323,11 @@ impl Backend {
         let _ = self.requests.send(Request::Library);
     }
 
+    // a pasted spotify or apple music link, or a copied song list, made into a playlist of youtube music's songs
+    pub fn import_playlist(&self, input: String) {
+        let _ = self.requests.send(Request::ImportPlaylist(input));
+    }
+
     pub fn translate_lyrics(&self, song_id: String, lines: Vec<String>, target: String) {
         let _ = self.requests.send(Request::TranslateLyrics { song_id, lines, target });
     }
@@ -1807,6 +1849,100 @@ pub fn format_bytes(bytes: u64) -> String {
 }
 
 // what a module is asked about, the song's name, its first artist, album and length
+// searches at once while matching: quick, without tripping youtube's rate limit
+const IMPORT_PARALLELISM: usize = 5;
+
+async fn import_playlist(innertube: &Arc<InnerTube>, library: &Arc<Library>, input: &str, news: &(dyn Fn(ImportNews) + Sync)) -> Result<ImportOutcome, String> {
+    use sonara_core::playlist_import as import;
+    let source = import::detect(input).ok_or("Paste a Spotify or Apple Music playlist link, or a list of songs.")?;
+    let fetched = import::fetch(&innertube.http, &source, &mut |read, total| news(ImportNews::Reading { read, total })).await?;
+    let tracks: Vec<import::ImportTrack> = fetched.tracks.iter().take(import::MAX_TRACKS).cloned().collect();
+    let total = tracks.len();
+    news(ImportNews::Matching { done: 0, total });
+
+    let gate = Arc::new(tokio::sync::Semaphore::new(IMPORT_PARALLELISM));
+    let done = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let mut tasks = tokio::task::JoinSet::new();
+    for (i, track) in tracks.iter().cloned().enumerate() {
+        let (gate, innertube) = (gate.clone(), innertube.clone());
+        tasks.spawn(async move {
+            let _permit = gate.acquire_owned().await;
+            (i, match_on_youtube(&innertube, &track).await)
+        });
+    }
+    let mut found: Vec<Option<SongItem>> = vec![None; total];
+    let mut failed = 0;
+    while let Some(joined) = tasks.join_next().await {
+        let Ok((i, result)) = joined else { continue };
+        match result {
+            Ok(song) => found[i] = song,
+            Err(()) => failed += 1,
+        }
+        let n = done.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+        if n % 3 == 0 || n == total {
+            news(ImportNews::Matching { done: n, total });
+        }
+    }
+    if total > 0 && failed == total {
+        return Err("Couldn't reach YouTube Music to find the songs. Check your connection and try again.".into());
+    }
+    let mut seen = std::collections::HashSet::new();
+    let mut songs = Vec::new();
+    let mut unmatched = Vec::new();
+    for (track, song) in tracks.into_iter().zip(found) {
+        match song {
+            // the same video twice would show twice; the playlist keeps the first
+            Some(song) => {
+                if seen.insert(song.id.clone()) {
+                    songs.push(song);
+                }
+            }
+            None => unmatched.push(track),
+        }
+    }
+    if songs.is_empty() {
+        return Err("None of those songs were found on YouTube Music.".into());
+    }
+    let id = sonara_core::library::new_playlist_id();
+    let service = source.service();
+    let name = fetched.title.trim().to_string();
+    let name = if name.is_empty() { format!("Imported from {service}") } else { name };
+    library.create_playlist(id.clone(), name.clone(), Some(format!("Imported from {service}")), None).await;
+    let matched = songs.len();
+    library.add_all_to_playlist(songs, &id).await;
+    Ok(ImportOutcome { playlist_id: id, name, service, matched, read: total, unmatched, missing: fetched.missing(), stopped_by: fetched.stopped_by })
+}
+
+// the youtube music song a track is, or the search's first song when nothing is surely it; Err when the search itself
+// kept failing, which isn't the same as finding nothing
+async fn match_on_youtube(innertube: &InnerTube, track: &sonara_core::playlist_import::ImportTrack) -> Result<Option<SongItem>, ()> {
+    let query = [track.title.as_str(), track.artist.as_str()].iter().filter(|s| !s.is_empty()).copied().collect::<Vec<_>>().join(" ");
+    let mut wait = Duration::from_millis(900);
+    for attempt in 0..3 {
+        match innertube.search(&query, "songs").await {
+            Ok(result) => {
+                let candidates: Vec<SongItem> = result.items.into_iter().filter_map(|item| if let YTItem::Song(s) = item { Some(s) } else { None }).collect();
+                let wanted = sonara_core::matcher::Candidate { title: track.title.clone(), artist: track.artist.clone(), duration_secs: None };
+                let best = sonara_core::matcher::ranked(&candidates, &wanted, |s| sonara_core::matcher::Candidate {
+                    title: s.title.clone(),
+                    artist: s.artist_names(),
+                    duration_secs: s.duration,
+                })
+                .first()
+                .map(|s| (*s).clone());
+                let fallback = || candidates.iter().find(|s| sonara_core::matcher::loosely_same_title(&s.title, &track.title)).cloned();
+                return Ok(best.or_else(fallback));
+            }
+            Err(_) if attempt < 2 => {
+                tokio::time::sleep(wait).await;
+                wait *= 2;
+            }
+            Err(_) => {}
+        }
+    }
+    Err(())
+}
+
 fn track_of(song: &SongItem) -> modules::Track {
     modules::Track {
         title: song.title.clone(),

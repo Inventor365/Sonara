@@ -90,6 +90,16 @@ pub fn ranked<'a, T>(candidates: &'a [T], target: &Candidate, view: impl Fn(&T) 
     scored.into_iter().map(|(c, _)| c).collect()
 }
 
+/// whether two titles share a real word: the bar for taking a search's first hit when nothing matched for sure, so a
+/// song a search only half knows still comes in while one it doesn't know at all isn't swapped for a stranger
+pub fn loosely_same_title(a: &str, b: &str) -> bool {
+    let words = |s: &str| -> BTreeSet<String> {
+        s.to_lowercase().split(|c: char| !c.is_alphanumeric()).filter(|w| w.chars().count() >= 3 || w.chars().any(|c| !c.is_ascii())).map(str::to_string).collect()
+    };
+    let (a, b) = (words(a), words(b));
+    a.iter().any(|w| b.contains(w))
+}
+
 fn score(candidate: &Candidate, target: &Candidate) -> Option<i32> {
     let wanted = parse_title(&target.title, &target.artist);
     let got = parse_title(&candidate.title, &candidate.artist);
@@ -247,6 +257,13 @@ mod tests {
         let got = ranked(&pool, &target, Candidate::clone);
         assert_eq!(got.len(), 1);
         assert_eq!(got[0].duration_secs, Some(261));
+    }
+
+    #[test]
+    fn a_first_hit_needs_a_word_in_common() {
+        assert!(loosely_same_title("Rein Me In (with Olivia Dean)", "Rein Me In"));
+        assert!(loosely_same_title("तुम ही हो", "तुम ही हो (Tum Hi Ho)"));
+        assert!(!loosely_same_title("Zzqxv Plonkwhistle Gargantuan", "Dame Tu Cosita"));
     }
 
     #[test]

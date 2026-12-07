@@ -1701,6 +1701,9 @@ fn headless(args: &[String], gpu_prefs: &gfx::GpuPrefs) -> Result<(), String> {
     if let Some(filter) = value("--library-filter").and_then(|v| v.parse::<usize>().ok()) {
         shell.open_library_filter(filter);
     }
+    if flag("--import-sheet") || value("--import").is_some() {
+        shell.open_import(value("--import").map(String::as_str));
+    }
     if flag("--settings") {
         shell.open_settings(value("--settings-cat").map(String::as_str), value("--settings-sub").map(String::as_str));
     }
@@ -1708,7 +1711,8 @@ fn headless(args: &[String], gpu_prefs: &gfx::GpuPrefs) -> Result<(), String> {
         shell.open_onboarding(value("--onboarding-step").map(String::as_str), value("--onboarding-modal").map(String::as_str));
     }
     draw(&mut ui, &mut shell, time - 2.0);
-    let deadline = Instant::now() + Duration::from_secs(20);
+    // a real import searches youtube once a song, which takes longer than a page does to load
+    let deadline = Instant::now() + Duration::from_secs(if value("--import").is_some() { 180 } else { 20 });
     while (shell.waiting() || shell.route_waiting()) && Instant::now() < deadline {
         std::thread::sleep(Duration::from_millis(50));
         draw(&mut ui, &mut shell, time - 2.0);

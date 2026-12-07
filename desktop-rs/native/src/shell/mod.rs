@@ -25,6 +25,7 @@ mod settings;
 mod settings_integrations;
 mod settings_modules;
 pub(crate) mod settings_prefs;
+mod import_sheet;
 mod playlist_form;
 mod sheet;
 mod sleep_timer;
@@ -160,6 +161,7 @@ pub struct Shell {
     pub queued_stream_meta: Option<crate::backend::StreamMeta>,
     // the phone's sheet for making a playlist or changing one of yours
     pub playlist_form: playlist_form::PlaylistForm,
+    import_sheet: import_sheet::ImportSheet,
     // this computer's own queue set aside while the player shows the phone it steers
     pub steer: Option<steer::Steer>,
     // the steered phone's own settings, shown at the top of the settings window
@@ -365,6 +367,7 @@ impl Shell {
             stream_meta: None,
             queued_stream_meta: None,
             playlist_form: playlist_form::PlaylistForm::default(),
+            import_sheet: import_sheet::ImportSheet::default(),
             steer: None,
             clock: 0.0,
             clock_at: 0.0,
@@ -440,6 +443,10 @@ impl Shell {
     }
 
     /// the library tab on one of its chips, for headless snapshots
+    pub fn open_import(&mut self, input: Option<&str>) {
+        import_sheet::open_with(self, input);
+    }
+
     pub fn open_library_filter(&mut self, filter: usize) {
         self.tab = Tab::Library;
         let _ = self.library.handle(LibraryAction::Filter(filter), &self.backend);
@@ -718,6 +725,11 @@ impl Shell {
                     self.lyrics_source = picked;
                     self.lyrics_translated_for = None;
                     self.translate_lyrics_if_wanted();
+                }
+            }
+            Reply::Import(news) => {
+                if let Some(note) = self.import_sheet.accept(news) {
+                    self.toast(note);
                 }
             }
             Reply::LyricsTranslated { song_id, target, result } => {
@@ -1109,7 +1121,7 @@ impl Shell {
 
     // true while something the screen needs is still on its way, like the feed or covers it asked for
     pub fn waiting(&self) -> bool {
-        matches!(self.home.feed, Feed::Loading) || self.images.loading() > 0 || !self.pending_images.is_empty() || matches!(self.lyrics, LyricsState::Finding) || self.lyrics_translation_pending
+        matches!(self.home.feed, Feed::Loading) || self.images.loading() > 0 || !self.pending_images.is_empty() || matches!(self.lyrics, LyricsState::Finding) || self.lyrics_translation_pending || self.import_sheet.busy()
     }
 
     pub fn open_menu_for_current(&mut self) {
@@ -1325,6 +1337,7 @@ impl Shell {
             }
             sheet::draw(self, ui, scene, text, m.width, m.height, scene.scale());
             playlist_form::draw(self, ui, scene, text, m.width, m.height, scene.scale());
+            import_sheet::draw(self, ui, scene, text, m.width, m.height, time);
             lyrics_menu::draw(self, ui, scene, text, m.width, m.height);
             remote::draw(self, ui, scene, text);
             if !m.phone {
@@ -1425,6 +1438,8 @@ impl Shell {
             self.settings_ui.close(&self.backend);
         } else if self.playlist_form.is_open() {
             self.playlist_form.close();
+        } else if self.import_sheet.is_open() {
+            self.import_sheet.close();
         } else if self.sheet.step_back() {
         } else if self.lyrics_menu.is_some() {
             self.lyrics_menu = None;
@@ -1822,6 +1837,7 @@ impl Shell {
                     LibraryAction::Play(songs, i) => self.play_list(songs, i),
                     LibraryAction::Menu(item) => sheet::open_item(self, item, id("pointer-menu"), ui.input.pointer),
                     LibraryAction::NewPlaylist => playlist_form::open_new(self, Vec::new()),
+                    LibraryAction::ImportPlaylist => import_sheet::open(self),
                     other => {
                         if let Some(opened) = self.library.handle(other, &self.backend) {
                             self.open(opened, clicked_rect);

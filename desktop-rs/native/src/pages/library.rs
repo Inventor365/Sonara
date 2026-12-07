@@ -59,6 +59,7 @@ pub enum LibraryAction {
     Menu(YTItem),
     // the new playlist tile, which opens the playlist sheet
     NewPlaylist,
+    ImportPlaylist,
     TogglePin(String),
     Delete(String),
 }
@@ -181,7 +182,7 @@ impl LibraryPage {
             }
             // playing and the song menu are the shell's to do
             // the shell answers these itself
-            LibraryAction::Play(..) | LibraryAction::Menu(_) | LibraryAction::NewPlaylist => None,
+            LibraryAction::Play(..) | LibraryAction::Menu(_) | LibraryAction::NewPlaylist | LibraryAction::ImportPlaylist => None,
         }
     }
 
@@ -195,6 +196,9 @@ impl LibraryPage {
         // the new playlist field is the one thing here that types, so it goes before the page borrows the rest
         if ui.clicked(id("lib-new")) {
             action = LibraryAction::NewPlaylist;
+        }
+        if ui.clicked(id("lib-import")) {
+            action = LibraryAction::ImportPlaylist;
         }
         if ui.clicked(id("lib-stats")) {
             action = LibraryAction::Filter(REPLAY);
@@ -237,7 +241,7 @@ impl LibraryPage {
             }
             1 => {
                 let mut tiles = row().wrap().align_start().gap(TILE_GAP).margin(22.0, 0.0, 0.0, 0.0);
-                tiles = tiles.child(liked_tile(ui, covers, snap, &mut action)).child(new_tile(ui));
+                tiles = tiles.child(liked_tile(ui, covers, snap, &mut action)).child(new_tile(ui)).child(import_tile(ui));
                 for (i, p) in snap.playlists.iter().enumerate() {
                     tiles = tiles.child(this.tile(ui, covers, p, i, &mut action));
                 }
@@ -423,7 +427,15 @@ fn song_list<'a>(ui: &mut Ui, covers: &mut Covers<'_>, songs: &'a [SongItem], ma
 // the first tile of the playlists grid, a name to type and a button to make it
 // a dashed tile with a plus that opens the sheet for making a playlist, like the phone's
 fn new_tile<'a>(ui: &mut Ui) -> El<'a> {
-    let me = id("lib-new");
+    action_tile(ui, id("lib-new"), "plus", "New playlist")
+}
+
+// a playlist from spotify, apple music or a pasted song list
+fn import_tile<'a>(ui: &mut Ui) -> El<'a> {
+    action_tile(ui, id("lib-import"), "link", "Import playlist")
+}
+
+fn action_tile<'a>(ui: &mut Ui, me: crate::ui::Id, glyph: &'static str, label: &'static str) -> El<'a> {
     let lit = hover(ui, me);
     let press = bounce(ui, me, 1.0, 0.97);
     col()
@@ -441,9 +453,9 @@ fn new_tile<'a>(ui: &mut Ui) -> El<'a> {
                 .radius(ART_RADIUS)
                 .center()
                 .stroke(1.5, Color::WHITE.with_alpha(0.16 + 0.1 * lit))
-                .child(row().size(48.0, 48.0).radius(24.0).center().bg(Color::WHITE.with_alpha(0.1 + 0.06 * lit)).child(icon("plus", 18.0, TEXT))),
+                .child(row().size(48.0, 48.0).radius(24.0).center().bg(Color::WHITE.with_alpha(0.1 + 0.06 * lit)).child(icon(glyph, 18.0, TEXT))),
         )
-        .child(text("New playlist", bold(13.5, TEXT).lines(1)))
+        .child(text(label, bold(13.5, TEXT).lines(1)))
 }
 
 fn liked_tile<'a>(ui: &mut Ui, covers: &mut Covers<'_>, snap: &'a LibrarySnapshot, action: &mut LibraryAction) -> El<'a> {

@@ -26,6 +26,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - **YouTube Music sign-in** (`core/src/youtube/account.rs`): reads the cookies of a Firefox or Chromium profile already signed in on the computer (Linux keyring or Chromium's fixed key, macOS Keychain, Windows DPAPI with AES-GCM), or a pasted Cookie, cURL, fetch, PowerShell, cookies.txt, DevTools table or Cookie-Editor export: the same formats the Compose app accepts. music.youtube.com requests are signed with SAPISIDHASH and `X-Goog-AuthUser`. A session is kept only after `account/account_menu` answers for an account; it is saved per profile, owner-only. Settings → Integrations → YouTube Music.
 - **System media controls on Windows and macOS** (`native/src/media_controls.rs`, souvlaki): SMTC (volume flyout, lock screen, media keys) and Now Playing, fed by the same snapshots and commands as Linux's MPRIS.
 - **Replay** (`core/src/library/replay.rs`): listening time in monthly buckets (per song, hour of day, per day) inside the library file; Library → Replay (or tap the stats card) for this month, this year or all time: time, plays, when in the day, busiest day, top songs, artists and albums. Listening from before Replay counts once, for all time.
+- **Playlist import** (`core/src/playlist_import.rs`, `native/src/shell/import_sheet.rs`): Library → Playlists → Import playlist, and the onboarding importer's Spotify and Apple Music cards (which used to say "coming soon"). Spotify reads the embed page, then pages the rest through the web player's query (Web API as fallback); Apple Music reads the page's embedded data, then the catalog API with the web app's token; Amazon links are explained, and a copied track list, `Title - Artist` lines or a CSV are read instead. Songs are found on YouTube Music five at a time with the matcher; a search's first hit stands in only when its title shares a word with the one wanted. Checked live: Today's Top Hits 50/50 with every match the right song, All Out 2000s read to 150 past the embed's 100. Apple's paging past 100 is ported but not yet tried on a playlist that long.
 - **JioSaavn** (`core/src/jiosaavn.rs`, `core/src/matcher.rs`): Settings → Playback → Sources, off by default. A YouTube audio track is looked up in JioSaavn and played from its 320 kbps AAC only when the matcher (a port of DesktopTrackMatcher) says it's the same recording: same core title, same version markers (live, remix, slowed, …), an overlapping artist, within 30 s. Installed modules still go first; a retry after a failed file goes to YouTube. Checked live: "Tum Hi Ho" matched, decrypted to the `_320.mp4` file, and symphonia decoded all 262 s.
 - **Lyrics translation** (`core/src/lyrics/translate.rs`): Sonara's LyricsTranslation ported (batched with numbered markers, split back including the Chinese and Arabic marker quirks, native-script retry for Latin-script Hindi/Urdu, 2 MB cache). Settings → Now playing → Translate lyrics, 16 languages; each line's translation shows under it.
 - **Playback speed** (`native/src/audio/speed.rs`): the Compose app's WSOLA stretcher ported; 0.25×–3× in Settings → Playback, pitch unchanged; Discord shows wall-clock times and listening time counts song time.
@@ -46,7 +47,8 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | Listen Together | to do |
 | Collaborative playlists | to do |
 | Sonara addons, JioSaavn | **ported** (addons install as modules, same protocol; their HLS/DASH streams are skipped) |
-| Spotify import and canvas | to do |
+| Playlist import (Spotify, Apple Music, Amazon / pasted lists) | **ported** |
+| Spotify Canvas | to do (the Apple Music animated covers are in) |
 | AutoMix transitions | to do |
 | Lyrics translation | **ported** |
 
@@ -57,7 +59,7 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | `:desktopApp:test` DesktopLyricsRematchTest | 5/5 |
 | `:app:compileDevDebugKotlin`, `:desktopApp:compileKotlin` | pass |
 | `:app:assembleProdRelease` (release lint) | pass |
-| `desktop-rs/core` cargo test | 72 passed (+2 live, by hand) |
+| `desktop-rs/core` cargo test | 78 passed (+3 live, by hand) |
 | `desktop-rs/native` cargo test | 120 passed |
 
 ## Outstanding
