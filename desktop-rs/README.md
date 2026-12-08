@@ -33,4 +33,4 @@ cargo run -- --snapshot onboarding.png --software --size 1440,900 --scale 1 --on
 
 GitHub Actions → **Sonara Desktop (native)** → Run workflow builds Windows, macOS and Linux packages as downloadable artifacts. It never publishes a release or touches OTA.
 
-Built on Mochy Desktop; see [NOTICE.md](NOTICE.md).
+Sonara's interface, on an engine that began as Mochy Desktop; see [NOTICE.md](NOTICE.md).

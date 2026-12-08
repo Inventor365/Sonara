@@ -41,4 +41,10 @@ Adapted from Mochy
 Sonara keeps its own layout throughout: the Apple Music-style player, the player bar, the tab bar
 and the liquid glass.
 
-The desktop app (desktop-rs) is built on Mochy Desktop; see desktop-rs/NOTICE.md.
+These are enhancements on Sonara's own interface, not a replacement for it: no Mochy screen
+is used whole, and Sonara's Apple Music layout stays the base everywhere.
+
+The native desktop app (desktop-rs) shows Sonara's layout too. Its engine (renderer, YouTube
+Music client, lyrics, audio) began as Mochy Desktop by ryukeicii
+(https://github.com/ryukeicii/Mochy-Desktop, GPL-3.0); see desktop-rs/NOTICE.md for what
+comes from it and what is Sonara's.

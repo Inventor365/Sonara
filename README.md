@@ -421,6 +421,8 @@ Many of 2.2.0's new looks are inspired by and adapted from **[Mochy Music](https
 
 No Mochy name, mascot, icons or other assets are used; the code was written for Sonara after Mochy's designs. The full list is in [`MOCHY-CREDITS.txt`](app/src/main/assets/licenses/MOCHY-CREDITS.txt), also shown in the app.
 
+The experimental native desktop app ([`desktop-rs/`](desktop-rs)) shows Sonara's interface too; its engine (renderer, YouTube Music client, lyrics and audio) began as **[Mochy Desktop](https://github.com/ryukeicii/Mochy-Desktop) by [ryukeicii](https://github.com/ryukeicii)** (GPL-3.0). What comes from it and what is Sonara's is in [`desktop-rs/NOTICE.md`](desktop-rs/NOTICE.md).
+
 ### BitChord and everyone else
 
 - **Original Author & Upstream Creator**: **[Kushagra Singh (`@kushagrasinghx`)](https://bitchord.kushagrasingh.in/)**, creator of [`kushagrasinghx/BitChord`](https://github.com/kushagrasinghx/BitChord), the Liquid Glass UI, the Automix engine, and the Android, TV, Wear and Web foundations Sonara is built on.
