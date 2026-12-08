@@ -915,4 +915,10 @@
     <string name="player_style_lyrics">Сцена текста</string>
     <string name="player_style_bedside">Большие часы</string>
     <string name="player_style_wheel">Колесо</string>
+    <string name="amazon_music_import_title">Импорт плейлиста Amazon Music</string>
+    <string name="amazon_music_import_description">Amazon Music не даёт другим приложениям читать свои плейлисты, поэтому вставьте песни: откройте плейлист на music.amazon.com, выделите список и скопируйте его или вставьте экспорт CSV. Sonara найдёт их на YouTube Music.</string>
+    <string name="amazon_music_import_list_hint">Вставьте сюда список песен</string>
+    <string name="amazon_music_import_default_name">Плейлист Amazon Music</string>
+    <string name="amazon_music_import_link_only">Это ссылка Amazon Music, но Amazon не передаёт содержимое плейлиста другим приложениям. Скопируйте список песен со страницы плейлиста или вставьте экспорт CSV.</string>
+    <string name="amazon_music_import_nothing">В вставленном тексте не найдено песен. Попробуйте по одной песне в строке (Название - Исполнитель), список, скопированный со страницы плейлиста, или CSV со столбцами названия и исполнителя.</string>
 </resources>

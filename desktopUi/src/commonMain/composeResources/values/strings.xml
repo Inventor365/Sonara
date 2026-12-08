@@ -232,4 +232,24 @@
     <string name="search_by">by %1$s</string>
     <string name="search_section_songs">Songs</string>
     <string name="search_section_more">More</string>
+    <string name="library_tab_all">All</string>
+    <string name="library_tab_on_device">On device</string>
+    <string name="library_tab_imported">Imported</string>
+    <string name="library_tab_together">Together</string>
+    <string name="library_import_banner">Bring your music over</string>
+    <string name="library_import_banner_subtitle">Playlists from Spotify, Apple Music and Amazon Music</string>
+    <string name="library_import_from">Import from</string>
+    <string name="library_songs">Songs</string>
+    <string name="library_podcasts">Podcasts</string>
+    <string name="library_your_music">Your music</string>
+    <string name="library_all_music">All music</string>
+    <string name="library_collab_card">Collaborative</string>
+    <string name="library_collab_card_subtitle">Playlists you make with friends</string>
+    <string name="library_recent_imports">Recent imports</string>
+    <string name="library_nothing_imported">Nothing imported yet. Tap the banner to bring a playlist over.</string>
+    <string name="library_liked">Liked songs</string>
+    <string name="library_count_songs">songs</string>
+    <string name="library_count_playlists">playlists</string>
+    <string name="library_recent_activity">Recent activity</string>
+    <string name="library_import_action">Import</string>
 </resources>

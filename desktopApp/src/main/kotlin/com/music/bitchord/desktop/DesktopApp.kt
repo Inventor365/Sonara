@@ -158,6 +158,10 @@ import androidx.compose.material.icons.rounded.NorthWest
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Lyrics
+import androidx.compose.material.icons.rounded.LibraryMusic
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material.icons.rounded.Settings
@@ -644,6 +648,7 @@ fun BitChordDesktopApp() {
     val downloadQueue by DesktopDownloadQueue.active.collectAsState()
     val downloadInProgress = downloadQueue.keys
     var playlists by remember { mutableStateOf(persistence.playlists()) }
+    var importLedger by remember { mutableStateOf(persistence.importLedger()) }
     var statsRevision by remember { mutableStateOf(0L) }
     var replayPeriod by remember { mutableStateOf(DesktopReplayPeriod.ALL_TIME) }
     val replayHolder = remember { DesktopAccounts.active()?.name.orEmpty() }
@@ -1551,11 +1556,17 @@ fun BitChordDesktopApp() {
      * otherwise on this computer, which is also the fallback if the account refuses it. Returns a
      * note only for that fallback.
      */
-    suspend fun importSpotifyPlaylist(title: String, songs: List<Song>): String? {
+    suspend fun importSpotifyPlaylist(title: String, songs: List<Song>, service: String): String? {
         val signedIn = DesktopYouTubeAuth.isSignedIn
+        fun record(browseId: String) {
+            val entry = DesktopImportEntry(service, browseId, title, songs.size, songs.firstOrNull()?.thumbnailUrl, System.currentTimeMillis())
+            importLedger = listOf(entry) + importLedger.filterNot { it.browseId == browseId }
+            persistence.saveImportLedger(importLedger)
+        }
         if (signedIn) {
             val created = DesktopSearchClient.createPlaylist(title, PlaylistPrivacy.PRIVATE, songs.map(Song::videoId))
             created.getOrNull()?.let { playlistId ->
+                record("VL$playlistId")
                 editPlaylistShelf { items ->
                     val card = ShelfItem(
                         title = title,
@@ -1575,6 +1586,7 @@ fun BitChordDesktopApp() {
         val playlist = DesktopPlaylist(title = title, songs = songs)
         playlists = playlists + playlist
         persistence.savePlaylists(playlists)
+        record(LOCAL_PLAYLIST_PREFIX + playlist.id)
         openPlaylist(playlist)
         return if (signedIn) {
             DesktopStrings.format(
@@ -2420,7 +2432,7 @@ fun BitChordDesktopApp() {
     }
 
     /** The Library's folder rows: the two folders this computer has, and Spotify once connected. */
-    val libraryLinks = remember(spotifyCanvasCookie.isNotBlank()) {
+    val libraryLinks = remember(spotifyCanvasCookie.isNotBlank(), downloads.size, localSongs.size) {
         listOfNotNull(
             LibraryLink(
                 item = ShelfItem(
@@ -2431,6 +2443,7 @@ fun BitChordDesktopApp() {
                     browseId = LOCAL_DOWNLOADS_ID,
                 ),
                 icon = Icons.Rounded.Download,
+                count = downloads.size.toString(),
             ),
             LibraryLink(
                 item = ShelfItem(
@@ -2441,6 +2454,8 @@ fun BitChordDesktopApp() {
                     browseId = LOCAL_MUSIC_ID,
                 ),
                 icon = Icons.Rounded.Folder,
+                // Counted once the folder has been read; until then, nothing rather than a 0.
+                count = localSongs.size.takeIf { it > 0 }?.toString(),
             ),
             // Listen Together from Library, as on the phone, not only from Settings and the player.
             LibraryLink(
@@ -2452,6 +2467,7 @@ fun BitChordDesktopApp() {
                     browseId = LISTEN_TOGETHER_LINK_ID,
                 ),
                 icon = Icons.Rounded.Groups,
+                tab = com.music.bitchord.ui.screens.LibraryTab.TOGETHER,
             ),
             // As on the phone, only while signed in to Spotify in Account & integrations.
             LibraryLink(
@@ -2464,6 +2480,7 @@ fun BitChordDesktopApp() {
                 ),
                 icon = Icons.Rounded.Cloud,
                 logo = SharedRes.drawable.spotify_logo,
+                tab = com.music.bitchord.ui.screens.LibraryTab.IMPORTED,
             ).takeIf { spotifyCanvasCookie.isNotBlank() },
         )
     }
@@ -4556,6 +4573,13 @@ fun BitChordDesktopApp() {
                             links = libraryLinks,
                             deviceItems = libraryDeviceItems,
                             showTitle = false,
+                            services = desktopLibraryServices(
+                                ledger = importLedger,
+                                page = (libraryState as? UiState.Success)?.data,
+                                localPlaylistIds = playlists.mapTo(HashSet()) { LOCAL_PLAYLIST_PREFIX + it.id },
+                                signedIn = youtubeSignedIn,
+                                onImport = { spotifyImportOpen = true },
+                            ),
                             collabSection = { queryText ->
                                 CollabLibrarySection(
                                     manager = DesktopCollab.manager,
@@ -5611,7 +5635,7 @@ private const val MESH_SOURCE_PX = 120
 /** The Library's "On device" cards — the phone's ids for the two folders, so their cards draw alike. */
 private const val LOCAL_DOWNLOADS_ID = "local:downloads"
 private const val LOCAL_MUSIC_ID = "local:all"
-private const val LOCAL_PLAYLIST_PREFIX = "desktop-playlist:"
+internal const val LOCAL_PLAYLIST_PREFIX = "desktop-playlist:"
 
 
 
@@ -6148,7 +6172,126 @@ private fun DesktopLibraryGroupingContent(
 }
 
 /** Mobile's section order, with desktop-only groups placed beside their closest mobile counterpart. */
-private enum class DesktopSettingsSection {
+/**
+ * Settings in categories, after Mochy's split of its settings, shown the way macOS System
+ * Settings shows them: each with a coloured squircle, the picked one's rows to its right.
+ */
+internal enum class DesktopSettingsCategory(
+    val key: String,
+    val fallback: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector,
+    val tile: Color,
+    val sections: Set<DesktopSettingsSection>,
+) {
+    PLAYBACK("playback", "Playback", Icons.Rounded.PlayArrow, Color(0xFFFF2D55), setOf(DesktopSettingsSection.PLAYBACK, DesktopSettingsSection.DESKTOP_PLAYBACK)),
+    SOUND(
+        "settings_cat_sound",
+        "Sound & output",
+        Icons.Rounded.GraphicEq,
+        Color(0xFFFF9F0A),
+        setOf(DesktopSettingsSection.AUDIO_QUALITY, DesktopSettingsSection.OUTPUT_PRECISION, DesktopSettingsSection.AUDIO_OUTPUT),
+    ),
+    APPEARANCE("appearance", "Appearance", Icons.Rounded.Palette, Color(0xFFBF5AF2), setOf(DesktopSettingsSection.APPEARANCE)),
+    LYRICS("settings_cat_lyrics", "Lyrics & language", Icons.Rounded.Lyrics, Color(0xFF64D2FF), setOf(DesktopSettingsSection.LYRICS, DesktopSettingsSection.LANGUAGE)),
+    LIBRARY(
+        "settings_cat_library",
+        "Library & sources",
+        Icons.Rounded.LibraryMusic,
+        Color(0xFF30D158),
+        setOf(DesktopSettingsSection.SOURCES, DesktopSettingsSection.DOWNLOADS, DesktopSettingsSection.LOCAL_MUSIC, DesktopSettingsSection.STORAGE),
+    ),
+    ACCOUNT("d_account", "Account", Icons.Rounded.Person, Color(0xFF0A84FF), setOf(DesktopSettingsSection.ACCOUNT, DesktopSettingsSection.LISTEN_TOGETHER)),
+    MORE("settings_cat_more", "More", Icons.Rounded.Tune, Color(0xFF8E8E93), setOf(DesktopSettingsSection.MISCELLANEOUS, DesktopSettingsSection.ADVANCED)),
+    ;
+
+    val title: String get() = DesktopStrings[key, fallback]
+}
+
+/** One suggestion on the Recommended card: something not set up yet, and where it is. */
+internal class DesktopSettingsSuggestion(val text: String, val onClick: () -> Unit)
+
+/**
+ * The categories down the side of Settings, under Android's "Recommended for you" card: the
+ * settings not set up yet that most change how Sonara sounds or feels, each a click from its place.
+ */
+@Composable
+internal fun DesktopSettingsSidebar(
+    selected: DesktopSettingsCategory,
+    onSelect: (DesktopSettingsCategory) -> Unit,
+    suggestions: List<DesktopSettingsSuggestion>,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.verticalScroll(rememberScrollState()).padding(top = 12.dp, bottom = 28.dp)) {
+        if (suggestions.isNotEmpty()) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(Color.White.copy(alpha = 0.06f))
+                    .padding(vertical = 8.dp),
+            ) {
+                Text(
+                    DesktopStrings["settings_recommended", "Recommended for you"],
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                )
+                suggestions.forEach { suggestion ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .desktopRowClickable(onClick = suggestion.onClick)
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            suggestion.text,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = com.music.bitchord.ui.components.SonaraAccent,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Icon(
+                            Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = DesktopSecondary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+        }
+        DesktopSettingsCategory.entries.forEach { category ->
+            val picked = category == selected
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(if (picked) Color.White.copy(alpha = 0.10f) else Color.Transparent)
+                    .desktopRowClickable { onSelect(category) }
+                    .padding(horizontal = 8.dp, vertical = 7.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier.size(26.dp).clip(RoundedCornerShape(7.dp)).background(category.tile),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(category.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
+                }
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    category.title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = if (picked) FontWeight.SemiBold else FontWeight.Normal,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+internal enum class DesktopSettingsSection {
     ACCOUNT,
     LISTEN_TOGETHER,
     SOURCES,
@@ -6265,7 +6408,23 @@ private fun DesktopSettingsScreen(
             .filter { it.kind.needsServer && it.isComplete }
             .forEach(onTestSource)
     }
-    DesktopSettingsPageFrame {
+    var category by remember { mutableStateOf(DesktopSettingsCategory.PLAYBACK) }
+    // A new category opens at its top, not wherever the last one was left.
+    LaunchedEffect(category) { listState.scrollToItem(0) }
+    val eqEnabled by DesktopEqualizerSettings.enabled.collectAsState()
+    // Only what isn't set up, and each goes to where it is set rather than switching it here.
+    val suggestions = listOfNotNull(
+        DesktopSettingsSuggestion(DesktopStrings["rec_crossfade", "Blend one song into the next"]) {
+            category = DesktopSettingsCategory.PLAYBACK
+        }.takeIf { crossfadeSeconds == 0 && !automix },
+        DesktopSettingsSuggestion(DesktopStrings["rec_equalizer", "Tune the sound with the equalizer"], onOpenEqualizer)
+            .takeIf { !eqEnabled },
+        DesktopSettingsSuggestion(DesktopStrings["rec_skip_silence", "Skip silence in songs"]) {
+            category = DesktopSettingsCategory.PLAYBACK
+        }.takeIf { !skipSilence },
+        DesktopSettingsSuggestion(DesktopStrings["rec_listen_together", "Listen together with friends"], onOpenListenTogether),
+    ).take(3)
+    DesktopSettingsPageFrame(maxWidth = 1120.dp) {
             Column(Modifier.fillMaxSize()) {
                 val settingsQuery = query
                 Row(
@@ -6286,13 +6445,33 @@ private fun DesktopSettingsScreen(
                         modifier = Modifier.padding(start = 24.dp).width(280.dp),
                     )
                 }
+                Row(Modifier.weight(1f).fillMaxWidth()) {
+                if (settingsQuery.isBlank()) {
+                    DesktopSettingsSidebar(
+                        selected = category,
+                        onSelect = { category = it },
+                        suggestions = suggestions,
+                        modifier = Modifier.width(250.dp).fillMaxHeight(),
+                    )
+                    Spacer(Modifier.width(32.dp))
+                }
                 CompositionLocalProvider(LocalSettingsQuery provides settingsQuery.trim()) {
                 LazyColumn(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
                     state = listState,
                     contentPadding = PaddingValues(top = 12.dp, bottom = 28.dp),
                 ) {
-            DesktopSettingsSection.entries.forEach { section ->
+            if (settingsQuery.isBlank()) item(key = "category-title") {
+                Text(
+                    category.title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(bottom = 6.dp),
+                )
+            }
+            DesktopSettingsSection.entries
+                .filter { settingsQuery.isNotBlank() || it in category.sections }
+                .forEach { section ->
             if (section == DesktopSettingsSection.PLAYBACK) item {
                     SettingsGroup(DesktopStrings["playback", "Playback"]) {
                     if (!automix) {
@@ -6954,6 +7133,7 @@ private fun DesktopSettingsScreen(
             item {
                 DesktopSettingsFooter(onLicenses = onOpenLicenses)
             }
+        }
         }
         }
             }

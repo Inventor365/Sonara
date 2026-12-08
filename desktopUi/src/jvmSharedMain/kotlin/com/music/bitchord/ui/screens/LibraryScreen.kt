@@ -1,6 +1,7 @@
 package com.music.bitchord.ui.screens
 
 import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -152,10 +153,15 @@ fun LibraryScreen(
     /** The big "Library" heading; the desktop's pages carry none. */
     showTitle: Boolean = true,
     collabSection: (@Composable (query: String) -> Unit)? = null,
+    /** The services the Imported tab counts and the banner's marks drift past; empty hides both. */
+    services: List<LibraryService> = emptyList(),
+    /** The tab the page opens on the first time. */
+    initialTab: LibraryTab = LibraryTab.ALL,
 ) {
     val pinnedPlaylists by AppUi.host.pinnedPlaylists.collectAsStateWithLifecycle()
     val onDevice = stringResource(Res.string.on_device)
     var query by rememberSaveable { mutableStateOf("") }
+    var tab by rememberSaveable { mutableStateOf(initialTab) }
     val searching = query.isNotBlank()
     fun HomeShelf.matching(): HomeShelf =
         if (searching) copy(items = filterPlaylists(items, query) { it.title }) else this
@@ -192,31 +198,96 @@ fun LibraryScreen(
                 }
             }
             if (!searching) {
-                item(key = "replay") { replay() }
-                if (links.isNotEmpty()) {
-                    item(key = "links") {
-                        // Apple Music's list: the folders, then the account's own parts with how many are in each.
-                        val page = (state as? UiState.Success)?.data
-                        val names = mapOf(
-                            PLAYLISTS to stringResource(Res.string.playlists),
-                            "Albums" to stringResource(Res.string.albums),
-                            "Artists" to stringResource(Res.string.artists),
-                            "Subscriptions" to stringResource(Res.string.subscriptions),
+                item(key = "tabs") {
+                    LibraryTabChips(selected = tab, onSelect = { tab = it }, modifier = Modifier.padding(top = 6.dp, bottom = 14.dp))
+                }
+                fun rowsOf(vararg tabs: LibraryTab) = links.filter { it.tab in tabs }.map { link ->
+                    LibraryCategoryRow(link.item.title, link.icon, link.count, link.logo) { onShelfItemClick(link.item) }
+                }
+                val banner: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
+                    if (services.isNotEmpty() && onImportSpotifyPlaylist != null) {
+                        item(key = "import-banner") {
+                            LibraryImportBanner(
+                                services = services,
+                                status = null,
+                                onImport = onImportSpotifyPlaylist,
+                                onOpenStatus = {},
+                                modifier = Modifier.padding(bottom = 28.dp),
+                            )
+                        }
+                    }
+                }
+                when (tab) {
+                    LibraryTab.ALL -> {
+                        item(key = "links") {
+                            // Apple Music's list: liked and the folders, then the account's own parts with how many are in each.
+                            val page = (state as? UiState.Success)?.data
+                            val names = mapOf(
+                                PLAYLISTS to stringResource(Res.string.playlists),
+                                "Albums" to stringResource(Res.string.albums),
+                                "Artists" to stringResource(Res.string.artists),
+                                "Subscriptions" to stringResource(Res.string.subscriptions),
+                            )
+                            LibraryCategoryRows(
+                                rowsOf(LibraryTab.ALL) + libraryFeedRows(page, names, onShowAll) + rowsOf(LibraryTab.ON_DEVICE),
+                                Modifier.padding(top = 4.dp, bottom = 22.dp),
+                            )
+                        }
+                        item(key = "replay") { replay() }
+                        banner()
+                    }
+                    LibraryTab.ON_DEVICE -> {
+                        item(key = "device-rows") { LibraryCategoryRows(rowsOf(LibraryTab.ON_DEVICE), Modifier.padding(bottom = 22.dp)) }
+                        if (deviceItems.isNotEmpty()) {
+                            item(key = "device-title") { LibrarySectionTitle(onDevice, Modifier.padding(bottom = 12.dp)) }
+                            item(key = "device-grid") {
+                                LibraryArtworkGrid(deviceItems, onShelfItemClick, onShelfItemLongPress, modifier = Modifier.padding(bottom = 26.dp))
+                            }
+                        }
+                        return@LazyColumn
+                    }
+                    LibraryTab.IMPORTED -> {
+                        banner()
+                        desktopImportedTab(
+                            services = services,
+                            importedRows = rowsOf(LibraryTab.IMPORTED),
+                            onShelfItemClick = onShelfItemClick,
+                            onImport = onImportSpotifyPlaylist ?: {},
+                            onOpenOwn = {
+                                (state as? UiState.Success)?.data?.shelves?.firstOrNull { it.title == PLAYLISTS }?.let(onShowAll)
+                            },
                         )
-                        val rows = links.map { link ->
-                            LibraryCategoryRow(link.item.title, link.icon, link.count, link.logo) { onShelfItemClick(link.item) }
-                        } + libraryFeedRows(page, names, onShowAll)
-                        LibraryCategoryRows(rows, Modifier.padding(top = 4.dp, bottom = 22.dp))
+                        return@LazyColumn
+                    }
+                    LibraryTab.TOGETHER -> {
+                        links.filter { it.tab == LibraryTab.TOGETHER }.forEach { link ->
+                            item(key = "together:${link.item.browseId}") {
+                                LibraryFeatureCard(
+                                    LibraryCardEntry(
+                                        title = link.item.title,
+                                        count = null,
+                                        covers = emptyList(),
+                                        onClick = { onShelfItemClick(link.item) },
+                                        icon = link.icon,
+                                        subtitle = link.item.subtitle,
+                                    ),
+                                    Modifier.padding(bottom = 24.dp),
+                                )
+                            }
+                        }
+                        if (collabSection != null) item(key = "collab-section") { collabSection(query) }
+                        return@LazyColumn
                     }
                 }
             }
-            if (collabSection != null) {
+            // Searching, the collaborative playlists that match come first; otherwise they live on Together.
+            if (searching && collabSection != null) {
                 item(key = "collab-section") {
                     collabSection(query)
                 }
             }
             val deviceMatches = HomeShelf(title = onDevice, items = deviceItems).matching()
-            if (deviceMatches.items.isNotEmpty()) {
+            if (searching && deviceMatches.items.isNotEmpty()) {
                 item(key = "shelf:$onDevice") {
                     val onDeviceShelf = deviceMatches
                     LibraryGridShelf(
@@ -315,6 +386,8 @@ data class LibraryLink(
     val logo: DrawableResource? = null,
     /** How many are in it, said in grey at the end of its row; null says nothing. */
     val count: String? = null,
+    /** Which of the Library's tabs it belongs on. */
+    val tab: LibraryTab = LibraryTab.ON_DEVICE,
 )
 
 /** One row of the Library's list: what it is, its glyph or mark, how many are in it, and where it goes. */
@@ -616,4 +689,52 @@ private fun HomeShelf.sortedForLibrary(sort: LibrarySort): HomeShelf = when (sor
 }
 
 /** The library feed whose cards are the account's own — see [PlaylistShelf]. */
+/** The Imported tab: each service's tally, then the imports themselves as rows. */
+private fun androidx.compose.foundation.lazy.LazyListScope.desktopImportedTab(
+    services: List<LibraryService>,
+    importedRows: List<LibraryCategoryRow>,
+    onShelfItemClick: (ShelfItem) -> Unit,
+    onImport: () -> Unit,
+    onOpenOwn: () -> Unit,
+) {
+    if (services.isEmpty()) return
+    item(key = "imported-services") {
+        LibraryServiceGrid(services) { service ->
+            val first = service.playlistItems.firstOrNull()
+            when {
+                first != null -> onShelfItemClick(first)
+                service.onImport != null -> service.onImport.invoke()
+                else -> onOpenOwn()
+            }
+        }
+    }
+    if (importedRows.isNotEmpty()) {
+        item(key = "imported-links") { LibraryCategoryRows(importedRows, Modifier.padding(top = 14.dp)) }
+    }
+    val rows = services.flatMap { service -> service.playlistItems.map { it to service } }
+    item(key = "imported-recent-title") {
+        LibrarySectionTitle(stringResource(Res.string.library_recent_imports), Modifier.padding(top = 28.dp, bottom = 8.dp))
+    }
+    if (rows.isEmpty()) {
+        item(key = "imported-none") {
+            Column(Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    stringResource(Res.string.library_nothing_imported),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+                Spacer(Modifier.height(14.dp))
+                LibraryPill(stringResource(Res.string.library_import_action), onClick = onImport)
+            }
+        }
+    } else {
+        rows.forEachIndexed { i, (item, service) ->
+            item(key = "imported:${item.browseId}:$i") {
+                ImportedPlaylistRow(item, service, onClick = { onShelfItemClick(item) })
+            }
+        }
+    }
+}
+
 private const val PLAYLISTS = YtMusicRepository.PLAYLISTS_SHELF

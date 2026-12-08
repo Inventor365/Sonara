@@ -222,4 +222,24 @@
     <string name="search_by">di %1$s</string>
     <string name="search_section_songs">Brani</string>
     <string name="search_section_more">Altro</string>
+    <string name="library_tab_all">Tutto</string>
+    <string name="library_tab_on_device">Sul dispositivo</string>
+    <string name="library_tab_imported">Importati</string>
+    <string name="library_tab_together">Insieme</string>
+    <string name="library_import_banner">Porta qui la tua musica</string>
+    <string name="library_import_banner_subtitle">Playlist da Spotify, Apple Music e Amazon Music</string>
+    <string name="library_import_from">Importa da</string>
+    <string name="library_songs">Brani</string>
+    <string name="library_podcasts">Podcast</string>
+    <string name="library_your_music">La tua musica</string>
+    <string name="library_all_music">Tutta la musica</string>
+    <string name="library_collab_card">Collaborative</string>
+    <string name="library_collab_card_subtitle">Playlist create con gli amici</string>
+    <string name="library_recent_imports">Importazioni recenti</string>
+    <string name="library_nothing_imported">Ancora niente importato. Tocca il banner per portare una playlist.</string>
+    <string name="library_liked">Brani che ti piacciono</string>
+    <string name="library_count_songs">brani</string>
+    <string name="library_count_playlists">playlist</string>
+    <string name="library_recent_activity">Attività recente</string>
+    <string name="library_import_action">Importa</string>
 </resources>

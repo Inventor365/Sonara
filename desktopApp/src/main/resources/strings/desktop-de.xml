@@ -89,4 +89,8 @@
     <string name="d_translation_unavailable">Übersetzung nicht verfügbar</string>
     <string name="d_what_the_translate_button_translates_into">Wonach die Übersetzen-Schaltfläche im Liedtext übersetzt</string>
     <string name="d_off">Aus</string>
+    <string name="settings_cat_sound">Klang &amp; Ausgabe</string>
+    <string name="settings_cat_library">Mediathek &amp; Quellen</string>
+    <string name="settings_cat_lyrics">Songtexte &amp; Sprache</string>
+    <string name="settings_cat_more">Mehr</string>
 </resources>

@@ -89,4 +89,8 @@
     <string name="d_translation_unavailable">Tradução indisponível</string>
     <string name="d_what_the_translate_button_translates_into">Para qual idioma o botão de traduzir converte a letra</string>
     <string name="d_off">Desligado</string>
+    <string name="settings_cat_sound">Som e saída</string>
+    <string name="settings_cat_library">Biblioteca e fontes</string>
+    <string name="settings_cat_lyrics">Letras e idioma</string>
+    <string name="settings_cat_more">Mais</string>
 </resources>

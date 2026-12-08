@@ -222,4 +222,24 @@
     <string name="search_by">%1$s</string>
     <string name="search_section_songs">Utwory</string>
     <string name="search_section_more">Więcej</string>
+    <string name="library_tab_all">Wszystko</string>
+    <string name="library_tab_on_device">Na urządzeniu</string>
+    <string name="library_tab_imported">Zaimportowane</string>
+    <string name="library_tab_together">Razem</string>
+    <string name="library_import_banner">Przenieś swoją muzykę</string>
+    <string name="library_import_banner_subtitle">Playlisty ze Spotify, Apple Music i Amazon Music</string>
+    <string name="library_import_from">Importuj z</string>
+    <string name="library_songs">Utwory</string>
+    <string name="library_podcasts">Podcasty</string>
+    <string name="library_your_music">Twoja muzyka</string>
+    <string name="library_all_music">Cała muzyka</string>
+    <string name="library_collab_card">Wspólne</string>
+    <string name="library_collab_card_subtitle">Playlisty tworzone ze znajomymi</string>
+    <string name="library_recent_imports">Ostatnie importy</string>
+    <string name="library_nothing_imported">Nic jeszcze nie zaimportowano. Dotknij baneru, aby przenieść playlistę.</string>
+    <string name="library_liked">Polubione utwory</string>
+    <string name="library_count_songs">utworów</string>
+    <string name="library_count_playlists">playlist</string>
+    <string name="library_recent_activity">Ostatnia aktywność</string>
+    <string name="library_import_action">Importuj</string>
 </resources>

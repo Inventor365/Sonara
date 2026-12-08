@@ -89,4 +89,8 @@
     <string name="d_translation_unavailable">Terjemahan tidak tersedia</string>
     <string name="d_what_the_translate_button_translates_into">Bahasa tujuan tombol terjemahkan pada lirik</string>
     <string name="d_off">Mati</string>
+    <string name="settings_cat_sound">Suara &amp; output</string>
+    <string name="settings_cat_library">Koleksi &amp; sumber</string>
+    <string name="settings_cat_lyrics">Lirik &amp; bahasa</string>
+    <string name="settings_cat_more">Lainnya</string>
 </resources>

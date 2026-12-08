@@ -897,4 +897,10 @@
     <string name="player_style_lyrics">Lyrics stage</string>
     <string name="player_style_bedside">Big clock</string>
     <string name="player_style_wheel">Click wheel</string>
+    <string name="amazon_music_import_title">Import Amazon Music playlist</string>
+    <string name="amazon_music_import_description">Amazon Music doesn\'t let other apps read its playlists, so paste the songs: open the playlist at music.amazon.com, select the song list and copy it, or paste a CSV export. Sonara matches them on YouTube Music.</string>
+    <string name="amazon_music_import_list_hint">Paste the song list here</string>
+    <string name="amazon_music_import_default_name">Amazon Music playlist</string>
+    <string name="amazon_music_import_link_only">That\'s an Amazon Music link, but Amazon doesn\'t share what\'s in a playlist with other apps. Copy the song list from the playlist page instead, or paste a CSV export.</string>
+    <string name="amazon_music_import_nothing">No songs found in what you pasted. Try one song per line (Title - Artist), the list copied from the playlist page, or a CSV with title and artist columns.</string>
 </resources>

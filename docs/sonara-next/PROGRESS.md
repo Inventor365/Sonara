@@ -95,8 +95,15 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - **Imported tab**: one card per service (Spotify, Apple Music, Amazon Music, and the account's own YouTube Music) with its songs and playlists, then the imports themselves. Imports are recorded from now on in `ImportLedger` (`ImportLedgerTest`); a deleted playlist stops counting.
 - **Collaborative playlists**: the actions as Apple Music rows with accent glyphs, the playlists as square artwork with the members' faces on a dark glass chip (shared with the Compose desktop, files identical).
 - **Sonara Pass**: a glint that crosses it now and then, a breathing soundprint, and a tilt toward the finger, all still when motion is turned down.
-- **Compose desktop**: the Library's folders and feeds as the same Apple Music list with counts, in Sonara's pink; collab section as above. Not done there: the tabs, the import banner and the per-service tally (the desktop imports from Spotify only), and the Settings redesign.
+- **Compose desktop**: the Library's folders and feeds as the same Apple Music list with counts, in Sonara's pink; collab section as above.
 - Renders: `PhoneScreenshotRenderer.renderLibrary` (Sonara theme), `CollabScreenshotRenderer` (`collab-library.png`, `library-folders.png`).
+
+## Sonara x Mochy, round 5: Compose desktop finished (2026-12-08)
+- **Library**: the phone's tabs (All, On device, Imported, Together), the import banner with the drifting marks, the per-service tally (one row of four in a wide window) and "Recent imports". Covers on On device fill as many ~170 dp columns as fit. Downloads and Local Music carry counts.
+- **Imports**: the import dialog takes an Amazon Music song list (copied from the playlist page, or a CSV export) as the phone does, beside Spotify and Apple Music links. Every import is recorded in `DesktopImportEntry` (preferences key `import_ledger`); a deleted playlist stops counting.
+- **Settings**: categories down the side in coloured squircles, macOS-style (Playback, Sound & output, Appearance, Lyrics & language, Library & sources, Account, More), the picked one's groups to the right, under a "Recommended for you" card built from real state (crossfade, equalizer, skip silence, Listen Together). Searching shows every category's matches.
+- Renders: `CollabScreenshotRenderer` adds `settings-sidebar.png` and `desktop-library-{all,on_device,imported,together}.png`.
+- The Rust desktop (`desktop-rs`) is separate and has none of rounds 4–5 yet.
 
 ## Outstanding
 - **On-device check of the Android glow styles** (phone not connected when built).

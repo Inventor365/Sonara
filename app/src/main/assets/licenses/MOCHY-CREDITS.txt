@@ -29,6 +29,8 @@ Adapted from Mochy
     drift past (56 dp marks, 14 dp apart, 2.6 s a mark), and the Imported tab's tally of songs and
     playlists per service. The page itself is Sonara's, in Apple Music's manner, with Sonara's own
     service marks.
+  - Settings in categories, with a "Recommended for you" card of what isn't set up yet (phone and
+    Compose desktop). On the desktop the categories run down the side, macOS-style.
 
 Sonara keeps its own layout throughout: the Apple Music-style player, the player bar, the tab bar
 and the liquid glass.

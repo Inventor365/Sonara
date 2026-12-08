@@ -89,4 +89,8 @@
     <string name="d_translation_unavailable">התרגום אינו זמין</string>
     <string name="d_what_the_translate_button_translates_into">לאיזו שפה כפתור התרגום מתרגם את המילים</string>
     <string name="d_off">כבוי</string>
+    <string name="settings_cat_sound">צליל ופלט</string>
+    <string name="settings_cat_library">ספרייה ומקורות</string>
+    <string name="settings_cat_lyrics">מילים ושפה</string>
+    <string name="settings_cat_more">עוד</string>
 </resources>

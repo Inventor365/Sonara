@@ -482,7 +482,8 @@ private fun DialogHeading(title: String, message: String, isError: Boolean = fal
 @Composable
 internal fun DesktopSpotifyImportDialog(
     signedIn: Boolean,
-    onImported: suspend (title: String, songs: List<Song>) -> String?,
+    /** Makes the playlist; [service] is "SPOTIFY", "APPLE_MUSIC" or "AMAZON_MUSIC", for the Library's tally. */
+    onImported: suspend (title: String, songs: List<Song>, service: String) -> String?,
     onDismiss: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -491,47 +492,31 @@ internal fun DesktopSpotifyImportDialog(
     var status by remember { mutableStateOf<String?>(null) }
     var failed by remember { mutableStateOf(false) }
     var unmatched by remember { mutableStateOf<List<SpotifyImportTrack>?>(null) }
+    // Amazon Music: no link can be read, so its song list is pasted instead, as on the phone.
+    var amazon by remember { mutableStateOf(false) }
+    var playlistName by remember { mutableStateOf("") }
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
-    val title = DesktopStrings["spotify_or_apple_import_title", "Import a Spotify or Apple Music playlist"]
+    LaunchedEffect(amazon) { runCatching { focus.requestFocus() } }
+    val title = if (amazon) {
+        DesktopStrings["amazon_music_import_title", "Import Amazon Music playlist"]
+    } else {
+        DesktopStrings["spotify_or_apple_import_title", "Import a Spotify or Apple Music playlist"]
+    }
 
-    fun start() {
-        if (working) return
-        // Amazon publishes nothing a link can be read with: say so, rather than "not a link".
-        if (com.music.bitchord.data.spotify.AmazonMusicImporter.isAmazonMusicLink(link)) {
-            status = DesktopStrings[
-                "amazon_music_import_link_only",
-                "That's an Amazon Music link, but Amazon doesn't share what's in a playlist with other apps. " +
-                    "On Android, Library → Import Amazon Music takes the copied song list instead.",
-            ]
-            failed = true
-            return
-        }
-        // An Apple Music link is read by its own importer; the matching is shared.
-        val appleUrl = com.music.bitchord.data.spotify.AppleMusicImporter.extractPlaylistUrl(link)
-        val id = if (appleUrl == null) SpotifyImporter.extractPlaylistId(link) else null
-        if (appleUrl == null && id == null) {
-            status = DesktopStrings["apple_music_import_invalid", "That isn't a Spotify or Apple Music playlist link."]
-            failed = true
-            return
-        }
+    /** Reads the playlist's name and songs, matches them on YouTube Music and keeps it; for every service. */
+    fun importTracks(service: String, read: suspend () -> Pair<String, List<SpotifyImportTrack>>) {
         working = true
         failed = false
-        status = DesktopStrings["spotify_import_fetching", "Reading the Spotify playlist…"]
         scope.launch {
             try {
-                val (name, tracks) = if (appleUrl != null) {
-                    com.music.bitchord.data.spotify.AppleMusicImporter.fetchPlaylist(appleUrl).let { it.title to it.tracks }
-                } else {
-                    SpotifyImporter.fetchPlaylistTracks(id!!)
-                }
+                val (name, tracks) = read()
                 val (songs, missed) = SpotifyImporter.resolveToSongs(tracks) { done, total ->
                     status = DesktopStrings.format("spotify_import_matching", done, total, fallback = "Matching songs %1\$d of %2\$d")
                 }
                 if (songs.isEmpty()) {
                     error(DesktopStrings["spotify_import_none", "None of those songs were found on YouTube Music."])
                 }
-                val note = onImported(name, songs)
+                val note = onImported(name, songs, service)
                 if (missed.isEmpty() && note == null) {
                     onDismiss()
                 } else {
@@ -541,7 +526,7 @@ internal fun DesktopSpotifyImportDialog(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
-                DesktopTrackLog.log("spotify import failed: ${failure.message}")
+                DesktopTrackLog.log("$service import failed: ${failure.message}")
                 status = DesktopStrings.format(
                     "spotify_import_failed",
                     failure.message.orEmpty(),
@@ -553,13 +538,66 @@ internal fun DesktopSpotifyImportDialog(
         }
     }
 
+    fun start() {
+        if (working) return
+        val amazonLink = com.music.bitchord.data.spotify.AmazonMusicImporter.isAmazonMusicLink(link)
+        if (amazon || amazonLink) {
+            val tracks = com.music.bitchord.data.spotify.AmazonMusicImporter.parseTracklist(link)
+            if (tracks.isEmpty()) {
+                // Amazon publishes nothing a link can be read with: say so, rather than "not a link".
+                status = if (amazonLink) {
+                    DesktopStrings[
+                        "amazon_music_import_link_only",
+                        "That's an Amazon Music link, but Amazon doesn't share what's in a playlist with other apps. " +
+                            "Copy the song list from the playlist page instead, or paste a CSV export.",
+                    ]
+                } else {
+                    DesktopStrings[
+                        "amazon_music_import_nothing",
+                        "No songs found in what you pasted. Try one song per line (Title - Artist), the list copied " +
+                            "from the playlist page, or a CSV with title and artist columns.",
+                    ]
+                }
+                failed = true
+                amazon = true
+                return
+            }
+            val name = playlistName.trim().ifEmpty { DesktopStrings["amazon_music_import_default_name", "Amazon Music playlist"] }
+            importTracks("AMAZON_MUSIC") { name to tracks }
+            return
+        }
+        // An Apple Music link is read by its own importer; the matching is shared.
+        val appleUrl = com.music.bitchord.data.spotify.AppleMusicImporter.extractPlaylistUrl(link)
+        val id = if (appleUrl == null) SpotifyImporter.extractPlaylistId(link) else null
+        if (appleUrl == null && id == null) {
+            status = DesktopStrings["apple_music_import_invalid", "That isn't a Spotify or Apple Music playlist link."]
+            failed = true
+            return
+        }
+        status = DesktopStrings["spotify_import_fetching", "Reading the Spotify playlist…"]
+        // Read inside the import so the matching and its failures are reported the same way.
+        importTracks(if (appleUrl != null) "APPLE_MUSIC" else "SPOTIFY") {
+            if (appleUrl != null) {
+                com.music.bitchord.data.spotify.AppleMusicImporter.fetchPlaylist(appleUrl).let { it.title to it.tracks }
+            } else {
+                SpotifyImporter.fetchPlaylistTracks(id!!)
+            }
+        }
+    }
+
     // Not dismissed mid-import, which would leave the matching running with nowhere to report.
     DesktopDialogPanel(onDismiss = { if (!working) onDismiss() }, maxWidth = 420, popup = true) {
         val missed = unmatched
         if (missed == null) {
             DialogHeading(
                 title = title,
-                message = if (signedIn) {
+                message = if (amazon) {
+                    DesktopStrings[
+                        "amazon_music_import_description",
+                        "Amazon Music doesn't let other apps read its playlists, so paste the songs: open the playlist at " +
+                            "music.amazon.com, select the song list and copy it, or paste a CSV export. Sonara matches them on YouTube Music.",
+                    ]
+                } else if (signedIn) {
                     DesktopStrings["spotify_import_description", "Paste a public playlist link. Songs are matched on YouTube Music."]
                 } else {
                     DesktopStrings[
@@ -575,11 +613,46 @@ internal fun DesktopSpotifyImportDialog(
                     if (failed) status = null
                     failed = false
                 },
-                placeholder = "open.spotify.com/playlist/… or music.apple.com/…/playlist/…",
+                placeholder = if (amazon) {
+                    DesktopStrings["amazon_music_import_list_hint", "Paste the song list here"]
+                } else {
+                    "open.spotify.com/playlist/… or music.apple.com/…/playlist/…"
+                },
                 enabled = !working,
                 onSubmit = ::start,
+                singleLine = !amazon,
                 modifier = Modifier.focusRequester(focus),
             )
+            if (amazon) {
+                Spacer(Modifier.height(8.dp))
+                DialogField(
+                    value = playlistName,
+                    onValueChange = { playlistName = it },
+                    placeholder = DesktopStrings["amazon_music_import_default_name", "Amazon Music playlist"],
+                    enabled = !working,
+                    onSubmit = ::start,
+                )
+            }
+            TextButton(
+                onClick = {
+                    amazon = !amazon
+                    link = ""
+                    status = null
+                    failed = false
+                },
+                enabled = !working,
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            ) {
+                Text(
+                    if (amazon) {
+                        DesktopStrings["spotify_or_apple_import_title", "Import a Spotify or Apple Music playlist"]
+                    } else {
+                        DesktopStrings["amazon_music_import_title", "Import Amazon Music playlist"]
+                    },
+                    color = DesktopSecondary,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
             status?.let {
                 Text(
                     it,
@@ -650,6 +723,8 @@ private fun DialogField(
     isPassword: Boolean = false,
     imeAction: ImeAction = ImeAction.Done,
     onSubmit: () -> Unit = {},
+    /** Off for a pasted list: lines kept, the field grows to a few of them and then scrolls. */
+    singleLine: Boolean = true,
 ) {
     Row(
         Modifier
@@ -668,7 +743,9 @@ private fun DialogField(
                 value = value,
                 onValueChange = onValueChange,
                 enabled = enabled,
-                singleLine = true,
+                singleLine = singleLine,
+                minLines = if (singleLine) 1 else 5,
+                maxLines = if (singleLine) 1 else 8,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.White),
                 cursorBrush = SolidColor(DesktopAccent),
                 visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,

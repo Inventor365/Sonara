@@ -294,4 +294,24 @@
     <string name="search_by">%1$s</string>
     <string name="search_section_songs">Şarkılar</string>
     <string name="search_section_more">Daha fazla</string>
+    <string name="library_tab_all">Tümü</string>
+    <string name="library_tab_on_device">Cihazda</string>
+    <string name="library_tab_imported">İçe aktarılan</string>
+    <string name="library_tab_together">Birlikte</string>
+    <string name="library_import_banner">Müziğini getir</string>
+    <string name="library_import_banner_subtitle">Spotify, Apple Music ve Amazon Music çalma listeleri</string>
+    <string name="library_import_from">Şuradan içe aktar</string>
+    <string name="library_songs">Şarkılar</string>
+    <string name="library_podcasts">Podcast\'ler</string>
+    <string name="library_your_music">Müziğin</string>
+    <string name="library_all_music">Tüm müzik</string>
+    <string name="library_collab_card">Ortak</string>
+    <string name="library_collab_card_subtitle">Arkadaşlarla yaptığın listeler</string>
+    <string name="library_recent_imports">Son içe aktarılanlar</string>
+    <string name="library_nothing_imported">Henüz bir şey içe aktarılmadı. Bir liste getirmek için afişe dokun.</string>
+    <string name="library_liked">Beğenilen şarkılar</string>
+    <string name="library_count_songs">şarkı</string>
+    <string name="library_count_playlists">liste</string>
+    <string name="library_recent_activity">Son etkinlik</string>
+    <string name="library_import_action">İçe aktar</string>
 </resources>

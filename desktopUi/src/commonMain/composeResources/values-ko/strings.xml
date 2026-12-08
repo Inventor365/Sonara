@@ -222,4 +222,24 @@
     <string name="search_by">%1$s</string>
     <string name="search_section_songs">노래</string>
     <string name="search_section_more">더보기</string>
+    <string name="library_tab_all">전체</string>
+    <string name="library_tab_on_device">기기</string>
+    <string name="library_tab_imported">가져옴</string>
+    <string name="library_tab_together">함께</string>
+    <string name="library_import_banner">음악 가져오기</string>
+    <string name="library_import_banner_subtitle">Spotify, Apple Music, Amazon Music의 플레이리스트</string>
+    <string name="library_import_from">가져올 곳</string>
+    <string name="library_songs">노래</string>
+    <string name="library_podcasts">팟캐스트</string>
+    <string name="library_your_music">내 음악</string>
+    <string name="library_all_music">모든 음악</string>
+    <string name="library_collab_card">공동 작업</string>
+    <string name="library_collab_card_subtitle">친구와 함께 만드는 플레이리스트</string>
+    <string name="library_recent_imports">최근 가져온 항목</string>
+    <string name="library_nothing_imported">아직 가져온 항목이 없습니다. 배너를 눌러 플레이리스트를 가져오세요.</string>
+    <string name="library_liked">좋아요 표시한 노래</string>
+    <string name="library_count_songs">곡</string>
+    <string name="library_count_playlists">플레이리스트</string>
+    <string name="library_recent_activity">최근 활동</string>
+    <string name="library_import_action">가져오기</string>
 </resources>

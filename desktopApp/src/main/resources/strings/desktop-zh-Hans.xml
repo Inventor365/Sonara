@@ -89,4 +89,8 @@
     <string name="d_translation_unavailable">无法翻译</string>
     <string name="d_what_the_translate_button_translates_into">歌词翻译按钮翻译成的语言</string>
     <string name="d_off">关闭</string>
+    <string name="settings_cat_sound">声音与输出</string>
+    <string name="settings_cat_library">资料库与来源</string>
+    <string name="settings_cat_lyrics">歌词与语言</string>
+    <string name="settings_cat_more">更多</string>
 </resources>

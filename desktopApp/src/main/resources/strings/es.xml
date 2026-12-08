@@ -893,4 +893,10 @@
     <string name="player_style_lyrics">Escenario de letras</string>
     <string name="player_style_bedside">Reloj grande</string>
     <string name="player_style_wheel">Rueda táctil</string>
+    <string name="amazon_music_import_title">Importar playlist de Amazon Music</string>
+    <string name="amazon_music_import_description">Amazon Music no deja que otras apps lean sus playlists, así que pega las canciones: abre la playlist en music.amazon.com, selecciona la lista y cópiala, o pega una exportación CSV. Sonara las busca en YouTube Music.</string>
+    <string name="amazon_music_import_list_hint">Pega aquí la lista de canciones</string>
+    <string name="amazon_music_import_default_name">Playlist de Amazon Music</string>
+    <string name="amazon_music_import_link_only">Es un enlace de Amazon Music, pero Amazon no comparte el contenido de una playlist con otras apps. Copia la lista de canciones de la página de la playlist o pega una exportación CSV.</string>
+    <string name="amazon_music_import_nothing">No se encontraron canciones en lo que pegaste. Prueba con una canción por línea (Título - Artista), la lista copiada de la página de la playlist o un CSV con columnas de título y artista.</string>
 </resources>

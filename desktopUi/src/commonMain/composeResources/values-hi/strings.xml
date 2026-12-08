@@ -222,4 +222,24 @@
     <string name="search_by">%1$s का</string>
     <string name="search_section_songs">गाने</string>
     <string name="search_section_more">और</string>
+    <string name="library_tab_all">सभी</string>
+    <string name="library_tab_on_device">डिवाइस पर</string>
+    <string name="library_tab_imported">आयात किए गए</string>
+    <string name="library_tab_together">साथ में</string>
+    <string name="library_import_banner">अपना संगीत ले आएँ</string>
+    <string name="library_import_banner_subtitle">Spotify, Apple Music और Amazon Music से प्लेलिस्ट</string>
+    <string name="library_import_from">यहाँ से आयात करें</string>
+    <string name="library_songs">गाने</string>
+    <string name="library_podcasts">पॉडकास्ट</string>
+    <string name="library_your_music">आपका संगीत</string>
+    <string name="library_all_music">सारा संगीत</string>
+    <string name="library_collab_card">साझा</string>
+    <string name="library_collab_card_subtitle">दोस्तों के साथ बनाई प्लेलिस्ट</string>
+    <string name="library_recent_imports">हाल के आयात</string>
+    <string name="library_nothing_imported">अभी तक कुछ आयात नहीं हुआ। प्लेलिस्ट लाने के लिए बैनर पर टैप करें।</string>
+    <string name="library_liked">पसंद किए गाने</string>
+    <string name="library_count_songs">गाने</string>
+    <string name="library_count_playlists">प्लेलिस्ट</string>
+    <string name="library_recent_activity">हाल की गतिविधि</string>
+    <string name="library_import_action">आयात करें</string>
 </resources>

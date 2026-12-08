@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <!-- A note over a smile-shaped arrow: Amazon Music's look, drawn in white for its tile. -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M25.2,9.5 L27.4,9.5 L27.4,24.6 L25.2,24.6 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M27.4,9.5 C29.6,11.6 32.6,12.4 32.8,15.6 C31.4,14.2 29.6,13.6 27.4,13.3 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M19.6,24.6 A3.9,3.1 -18 1,0 27.4,24.6 A3.9,3.1 -18 1,0 19.6,24.6 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M11.5,30.5 Q24,38.5 35.5,30.8" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M31.2,29.6 L35.8,30.6 L34.6,35" />
+</vector>

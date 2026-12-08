@@ -893,4 +893,10 @@
     <string name="player_style_lyrics">लिरिक्स स्टेज</string>
     <string name="player_style_bedside">बड़ी घड़ी</string>
     <string name="player_style_wheel">क्लिक व्हील</string>
+    <string name="amazon_music_import_title">Amazon Music प्लेलिस्ट इम्पोर्ट करें</string>
+    <string name="amazon_music_import_description">Amazon Music दूसरे ऐप्स को अपनी प्लेलिस्ट पढ़ने नहीं देता, इसलिए गाने पेस्ट करें: music.amazon.com पर प्लेलिस्ट खोलें, गानों की सूची चुनकर कॉपी करें, या CSV एक्सपोर्ट पेस्ट करें। Sonara उन्हें YouTube Music पर ढूँढेगा।</string>
+    <string name="amazon_music_import_list_hint">गानों की सूची यहाँ पेस्ट करें</string>
+    <string name="amazon_music_import_default_name">Amazon Music प्लेलिस्ट</string>
+    <string name="amazon_music_import_link_only">यह Amazon Music लिंक है, लेकिन Amazon प्लेलिस्ट की सामग्री दूसरे ऐप्स से साझा नहीं करता। इसके बजाय प्लेलिस्ट पेज से गानों की सूची कॉपी करें, या CSV एक्सपोर्ट पेस्ट करें।</string>
+    <string name="amazon_music_import_nothing">पेस्ट किए गए टेक्स्ट में कोई गाना नहीं मिला। हर पंक्ति में एक गाना (शीर्षक - कलाकार), प्लेलिस्ट पेज से कॉपी की गई सूची, या शीर्षक और कलाकार कॉलम वाली CSV आज़माएँ।</string>
 </resources>

@@ -89,4 +89,8 @@
     <string name="d_translation_unavailable">Çeviri kullanılamıyor</string>
     <string name="d_what_the_translate_button_translates_into">Şarkı sözlerindeki çevir düğmesinin çevirdiği dil</string>
     <string name="d_off">Kapalı</string>
+    <string name="settings_cat_sound">Ses ve çıkış</string>
+    <string name="settings_cat_library">Kitaplık ve kaynaklar</string>
+    <string name="settings_cat_lyrics">Şarkı sözleri ve dil</string>
+    <string name="settings_cat_more">Daha fazla</string>
 </resources>

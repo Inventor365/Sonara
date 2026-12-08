@@ -3,6 +3,10 @@ package com.music.bitchord.desktop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import com.music.bitchord.sharedui.resources.service_apple_music
+import com.music.bitchord.sharedui.resources.service_youtube_music
+import com.music.bitchord.sharedui.resources.spotify_logo
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Group
@@ -52,6 +56,7 @@ class CollabScreenshotRenderer {
         val outDir = System.getProperty("bitchord.renderScreenshots")?.takeIf { it.isNotBlank() }?.let(::File) ?: return
         val target = if (outDir.isAbsolute) outDir else File("..", outDir.path)
         target.mkdirs()
+        com.music.bitchord.ui.AppUi.install(DesktopAppUiHost)
 
         val art = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
         art.createContext("/art/") { exchange ->
@@ -116,6 +121,23 @@ class CollabScreenshotRenderer {
                     onJoinInvite = {},
                     onOpenAuthSettings = {},
                 )
+            }
+            shoot(File(target, "settings-sidebar.png"), 300, 600) {
+                DesktopSettingsSidebar(
+                    selected = DesktopSettingsCategory.SOUND,
+                    onSelect = {},
+                    suggestions = listOf(
+                        DesktopSettingsSuggestion("Blend one song into the next") {},
+                        DesktopSettingsSuggestion("Tune the sound with the equalizer") {},
+                        DesktopSettingsSuggestion("Listen together with friends") {},
+                    ),
+                    modifier = Modifier.padding(16.dpValue()),
+                )
+            }
+            for (tab in com.music.bitchord.ui.screens.LibraryTab.entries) {
+                shoot(File(target, "desktop-library-${tab.name.lowercase()}.png"), 1100, 760) {
+                    DesktopLibrarySample(tab, origin, manager)
+                }
             }
             shoot(File(target, "collab-members.png"), 430, 932) {
                 CollabInviteAndManageDialog(detail = detail, manager = manager, initialTab = 1, onDismiss = {}, onDeletedOrLeft = {}, onEditDetails = {})
@@ -209,3 +231,77 @@ class CollabScreenshotRenderer {
         const val PLAYLIST_ID = "cpl_sample_roadtrip"
     }
 }
+
+/** The desktop Library with sample feeds, on [tab]. */
+@Composable
+private fun DesktopLibrarySample(tab: com.music.bitchord.ui.screens.LibraryTab, origin: String, manager: CollabManager) {
+    fun items(vararg titles: String) = titles.mapIndexed { i, t ->
+        com.music.bitchord.data.model.ShelfItem(title = t, subtitle = "Sample", thumbnailUrl = "$origin/art/$t$i.png", videoId = null, browseId = "b$i$t")
+    }
+    val page = com.music.bitchord.data.model.LibraryPage(
+        likedSongs = emptyList(),
+        librarySongs = emptyList(),
+        shelves = listOf(
+            com.music.bitchord.data.model.HomeShelf("Playlists", items("Road Trip", "Late Night", "Focus")),
+            com.music.bitchord.data.model.HomeShelf("Albums", items("Afterglow", "Hollow Coast")),
+            com.music.bitchord.data.model.HomeShelf("Artists", items("Paper Kites", "Marlowe", "Nova Reyes", "Wren")),
+        ),
+    )
+    val services = listOf(
+        com.music.bitchord.ui.screens.LibraryService(
+            "SPOTIFY", "Spotify", com.music.bitchord.sharedui.resources.Res.drawable.spotify_logo,
+            androidx.compose.ui.graphics.SolidColor(Color(0xFF121212)), Color(0xFF1ED760), 214, 2, emptyList(),
+            listOf(com.music.bitchord.data.model.ShelfItem(title = "Gym Bangers", subtitle = "120 songs", thumbnailUrl = "$origin/art/gym.png", videoId = null, browseId = "VLx")),
+            onImport = {},
+        ),
+        com.music.bitchord.ui.screens.LibraryService(
+            "APPLE_MUSIC", "Apple Music", com.music.bitchord.sharedui.resources.Res.drawable.service_apple_music,
+            androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color(0xFFFA5C70), Color(0xFFFA2D48))), null, 48, 1, emptyList(), emptyList(), onImport = {},
+        ),
+        com.music.bitchord.ui.screens.LibraryService(
+            "YOUTUBE_MUSIC", "YouTube Music", com.music.bitchord.sharedui.resources.Res.drawable.service_youtube_music,
+            androidx.compose.ui.graphics.SolidColor(Color(0xFFFF0000)), null, 312, 3, emptyList(), emptyList(), onImport = null,
+        ),
+    )
+    fun link(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, tab: com.music.bitchord.ui.screens.LibraryTab, count: String?) =
+        com.music.bitchord.ui.screens.LibraryLink(
+            com.music.bitchord.data.model.ShelfItem(title = title, subtitle = "Share a code and play the same music, in time", thumbnailUrl = null, videoId = null, browseId = title),
+            icon,
+            count = count,
+            tab = tab,
+        )
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+        com.music.bitchord.ui.screens.LibraryScreen(
+            signedIn = true,
+            state = com.music.bitchord.data.model.UiState.Success(page),
+            listState = listState,
+            onShelfItemClick = {},
+            onShelfItemLongPress = {},
+            onNewPlaylist = {},
+            onImportSpotifyPlaylist = {},
+            onShowAll = {},
+            replay = {},
+            onSignIn = {},
+            onRetry = {},
+            refreshing = false,
+            onRefresh = {},
+            pullState = androidx.compose.material3.pulltorefresh.rememberPullToRefreshState(),
+            contentPadding = PaddingValues(top = 16.dpValue2(), bottom = 24.dpValue2()),
+            links = listOf(
+                link("Downloads", androidx.compose.material.icons.Icons.Rounded.Check, com.music.bitchord.ui.screens.LibraryTab.ON_DEVICE, "42"),
+                link("Local Music", androidx.compose.material.icons.Icons.Rounded.MusicNote, com.music.bitchord.ui.screens.LibraryTab.ON_DEVICE, "310"),
+                link("Listen together", androidx.compose.material.icons.Icons.Rounded.Group, com.music.bitchord.ui.screens.LibraryTab.TOGETHER, null),
+            ),
+            deviceItems = items("Kept Offline", "Train Mix"),
+            showTitle = false,
+            collabSection = { q ->
+                com.music.bitchord.ui.collab.CollabLibrarySection(
+                    manager = manager, query = q, onOpenPlaylist = {}, onNewCollaborative = {}, onJoinInvite = {}, onOpenAuthSettings = {},
+                )
+            },
+            services = services,
+            initialTab = tab,
+        )
+}
+
+private fun Int.dpValue2() = androidx.compose.ui.unit.Dp(this.toFloat())

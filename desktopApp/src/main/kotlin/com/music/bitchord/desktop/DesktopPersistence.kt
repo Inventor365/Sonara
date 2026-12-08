@@ -86,6 +86,13 @@ class DesktopPersistence {
 
     fun savePlaylists(playlists: List<DesktopPlaylist>) = writeLines(KEY_PLAYLISTS, playlists.map(DesktopPlaylist::toPreferenceLine))
 
+    /** Every playlist brought in from another service, newest first; see [DesktopImportEntry]. */
+    internal fun importLedger(): List<DesktopImportEntry> =
+        readLines(KEY_IMPORT_LEDGER).mapNotNull { runCatching { sourceJson.decodeFromString<DesktopImportEntry>(it) }.getOrNull() }
+
+    internal fun saveImportLedger(entries: List<DesktopImportEntry>) =
+        writeLines(KEY_IMPORT_LEDGER, entries.map { sourceJson.encodeToString(it) })
+
     fun boolean(key: String, default: Boolean): Boolean = preferences.getBoolean(key, default)
 
     fun saveBoolean(key: String, value: Boolean) = preferences.putBoolean(key, value)
@@ -300,6 +307,7 @@ class DesktopPersistence {
         const val KEY_QUEUE = "queue"
         const val KEY_DOWNLOADS = "downloads"
         const val KEY_PLAYLISTS = "playlists"
+        private const val KEY_IMPORT_LEDGER = "import_ledger"
         const val KEY_MODULE_INDEX_URL = "module_index_url"
         private const val KEY_ORIGINAL_VERSIONS = "original_versions"
         private const val KEY_AUDIO_QUALITY = "audio_quality"
@@ -348,3 +356,17 @@ private fun DesktopPlaylist.toPreferenceLine(): String = listOf(
         })
     },
 ).joinToString("#")
+
+/**
+ * A playlist imported from another service ("SPOTIFY", "APPLE_MUSIC" or "AMAZON_MUSIC"): what the Library's
+ * Imported tab counts, as the phone's ImportLedger does.
+ */
+@kotlinx.serialization.Serializable
+internal data class DesktopImportEntry(
+    val service: String,
+    val browseId: String,
+    val title: String,
+    val songs: Int,
+    val cover: String? = null,
+    val atMs: Long = 0L,
+)

@@ -91,4 +91,8 @@
     <string name="d_translation_unavailable">Translation unavailable</string>
     <string name="d_what_the_translate_button_translates_into">What the translate button on the lyrics translates into</string>
     <string name="d_off">Off</string>
+    <string name="settings_cat_sound">Sound &amp; output</string>
+    <string name="settings_cat_library">Library &amp; sources</string>
+    <string name="settings_cat_lyrics">Lyrics &amp; language</string>
+    <string name="settings_cat_more">More</string>
 </resources>

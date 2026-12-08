@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <!-- A ring around a play triangle: YouTube Music's mark, drawn in white for its red tile. -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.4"
+        android:pathData="M24,11.5 A12.5,12.5 0 1,1 23.99,11.5 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M20.5,17.8 L30.6,24 L20.5,30.2 Z" />
+</vector>

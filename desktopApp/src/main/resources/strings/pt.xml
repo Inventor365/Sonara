@@ -901,4 +901,10 @@
     <string name="player_style_lyrics">Palco da letra</string>
     <string name="player_style_bedside">Relógio grande</string>
     <string name="player_style_wheel">Roda de clique</string>
+    <string name="amazon_music_import_title">Importar playlist do Amazon Music</string>
+    <string name="amazon_music_import_description">O Amazon Music não deixa outros apps lerem suas playlists, então cole as músicas: abra a playlist em music.amazon.com, selecione a lista e copie, ou cole uma exportação CSV. O Sonara as encontra no YouTube Music.</string>
+    <string name="amazon_music_import_list_hint">Cole a lista de músicas aqui</string>
+    <string name="amazon_music_import_default_name">Playlist do Amazon Music</string>
+    <string name="amazon_music_import_link_only">É um link do Amazon Music, mas a Amazon não compartilha o conteúdo de uma playlist com outros apps. Copie a lista de músicas da página da playlist ou cole uma exportação CSV.</string>
+    <string name="amazon_music_import_nothing">Nenhuma música encontrada no que você colou. Tente uma música por linha (Título - Artista), a lista copiada da página da playlist ou um CSV com colunas de título e artista.</string>
 </resources>

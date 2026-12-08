@@ -222,4 +222,24 @@
     <string name="search_by">%1$s</string>
     <string name="search_section_songs">歌曲</string>
     <string name="search_section_more">更多</string>
+    <string name="library_tab_all">全部</string>
+    <string name="library_tab_on_device">裝置上</string>
+    <string name="library_tab_imported">已匯入</string>
+    <string name="library_tab_together">一起</string>
+    <string name="library_import_banner">把你的音樂帶過來</string>
+    <string name="library_import_banner_subtitle">來自 Spotify、Apple Music 和 Amazon Music 的播放清單</string>
+    <string name="library_import_from">匯入自</string>
+    <string name="library_songs">歌曲</string>
+    <string name="library_podcasts">Podcast</string>
+    <string name="library_your_music">你的音樂</string>
+    <string name="library_all_music">所有音樂</string>
+    <string name="library_collab_card">協作</string>
+    <string name="library_collab_card_subtitle">和朋友一起做的播放清單</string>
+    <string name="library_recent_imports">最近匯入</string>
+    <string name="library_nothing_imported">尚未匯入任何內容。輕觸橫幅即可匯入播放清單。</string>
+    <string name="library_liked">喜歡的歌曲</string>
+    <string name="library_count_songs">首歌曲</string>
+    <string name="library_count_playlists">個播放清單</string>
+    <string name="library_recent_activity">最近動態</string>
+    <string name="library_import_action">匯入</string>
 </resources>

@@ -222,4 +222,24 @@
     <string name="search_by">โดย %1$s</string>
     <string name="search_section_songs">เพลง</string>
     <string name="search_section_more">เพิ่มเติม</string>
+    <string name="library_tab_all">ทั้งหมด</string>
+    <string name="library_tab_on_device">ในอุปกรณ์</string>
+    <string name="library_tab_imported">นำเข้าแล้ว</string>
+    <string name="library_tab_together">ด้วยกัน</string>
+    <string name="library_import_banner">ย้ายเพลงของคุณมา</string>
+    <string name="library_import_banner_subtitle">เพลย์ลิสต์จาก Spotify, Apple Music และ Amazon Music</string>
+    <string name="library_import_from">นำเข้าจาก</string>
+    <string name="library_songs">เพลง</string>
+    <string name="library_podcasts">พอดแคสต์</string>
+    <string name="library_your_music">เพลงของคุณ</string>
+    <string name="library_all_music">เพลงทั้งหมด</string>
+    <string name="library_collab_card">ทำร่วมกัน</string>
+    <string name="library_collab_card_subtitle">เพลย์ลิสต์ที่ทำกับเพื่อน</string>
+    <string name="library_recent_imports">นำเข้าล่าสุด</string>
+    <string name="library_nothing_imported">ยังไม่มีการนำเข้า แตะแบนเนอร์เพื่อนำเพลย์ลิสต์มา</string>
+    <string name="library_liked">เพลงที่ชอบ</string>
+    <string name="library_count_songs">เพลง</string>
+    <string name="library_count_playlists">เพลย์ลิสต์</string>
+    <string name="library_recent_activity">กิจกรรมล่าสุด</string>
+    <string name="library_import_action">นำเข้า</string>
 </resources>
