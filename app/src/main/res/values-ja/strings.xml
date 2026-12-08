@@ -1673,6 +1673,8 @@
     <string name="winter_night_after_sunset_subtitle">ライトモードでは 18 時以降は極夜、6 時に昼へ戻ります</string>
     <string name="theme_space">スペース</string>
     <string name="theme_space_line">虚空</string>
+    <string name="theme_mono">モノ</string>
+    <string name="theme_mono_line">白と黒</string>
     <string name="space_effects">スペースのエフェクト</string>
     <string name="space_effect_black_hole">ブラックホールのアニメーション</string>
     <string name="space_effect_infall">落ちる星と潮汐フレア</string>

@@ -1675,6 +1675,8 @@
     <string name="winter_night_after_sunset_subtitle">在浅色模式下，18:00 后切换为极夜，6:00 后恢复白天</string>
     <string name="theme_space">太空</string>
     <string name="theme_space_line">虚空</string>
+    <string name="theme_mono">黑白</string>
+    <string name="theme_mono_line">黑与白</string>
     <string name="space_effects">太空效果</string>
     <string name="space_effect_black_hole">黑洞动画</string>
     <string name="space_effect_infall">坠落的星星与潮汐闪焰</string>

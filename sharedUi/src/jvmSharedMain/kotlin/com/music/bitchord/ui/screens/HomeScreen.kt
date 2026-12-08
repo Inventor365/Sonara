@@ -101,6 +101,7 @@ import com.music.bitchord.ui.player.MeshPalette
 import com.music.bitchord.ui.components.pressScale
 import androidx.compose.ui.text.font.FontWeight
 import com.music.bitchord.ui.components.revealOnAppear
+import com.music.bitchord.ui.components.reveal
 import com.music.bitchord.ui.components.topGlow
 import com.music.bitchord.ui.theme.themedShape
 import org.jetbrains.compose.resources.stringArrayResource
@@ -182,6 +183,7 @@ fun HomeScreen(
 ) {
     // Top Picks' pictures and motion wait for the feed — see LocalArtworkImages.
     val feedReady = state !is UiState.Loading
+    val reveal = remember { com.music.bitchord.ui.components.RevealMemory.of("home") }
     CompositionLocalProvider(
         LocalArtworkMotion provides (artworkMotion && feedReady),
         LocalArtworkImages provides feedReady,
@@ -215,12 +217,14 @@ fun HomeScreen(
         ) {
             if (title != null) {
                 item {
-                    HomeTitle(
-                        title,
-                        replayYear = replayYear,
-                        listenerName = listenerName,
-                        seed = greetingSeed,
-                    )
+                    Box(Modifier.reveal(reveal, "title")) {
+                        HomeTitle(
+                            title,
+                            replayYear = replayYear,
+                            listenerName = listenerName,
+                            seed = greetingSeed,
+                        )
+                    }
                 }
             }
             if (!signedIn && onSignIn != null) {
@@ -229,7 +233,7 @@ fun HomeScreen(
                     // recomposes the banner alone.
                     SignInBanner(
                         onSignIn = onSignIn,
-                        modifier = Modifier.padding(bottom = 8.dp),
+                        modifier = Modifier.padding(bottom = 8.dp).reveal(reveal, "sign-in"),
                         motion = LocalArtworkMotion.current && !listState.isScrollInProgress,
                     )
                 }
@@ -237,12 +241,14 @@ fun HomeScreen(
             if (onTopPickClick != null) {
                 when {
                     !topPicks.isNullOrEmpty() -> item(key = "top-picks") {
-                        TopPicksShelf(
-                            picks = topPicks,
-                            listenerName = listenerName,
-                            onClick = onTopPickClick,
-                            onLongPress = onTopPickLongPress,
-                        )
+                        Box(Modifier.reveal(reveal, "top-picks")) {
+                            TopPicksShelf(
+                                picks = topPicks,
+                                listenerName = listenerName,
+                                onClick = onTopPickClick,
+                                onLongPress = onTopPickLongPress,
+                            )
+                        }
                     }
                     topPicks == null && topPicksLoading -> topPicksSkeleton()
                 }
@@ -262,6 +268,7 @@ fun HomeScreen(
                         recentlyPlayedSkeleton()
                     }
                     itemsIndexedShelves(
+                        reveal = reveal,
                         shelves = state.data,
                         onMoodClick = onMoodClick,
                         onMoodsShowAll = onMoodsShowAll,
@@ -303,6 +310,7 @@ fun HomeScreen(
 
 /** Recents mirrors the artist page's top-tracks pager; other shelves use square cards. */
 private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
+    reveal: com.music.bitchord.ui.components.RevealMemory,
     shelves: List<HomeShelf>,
     onItemClick: (ShelfItem, String) -> Unit,
     onPlayShelf: ((HomeShelf, ShelfItem?) -> Unit)?,
@@ -318,7 +326,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
     val moodAt = (1 until shelves.size).firstOrNull { !shelves[it].leading } ?: shelves.size
     shelves.forEachIndexed { index, shelf ->
         if (index == moodAt && onMoodClick != null) {
-            item(key = "find-your-mood") { FindYourMoodShelf(onMoodClick, onMoodsShowAll) }
+            item(key = "find-your-mood") { Box(Modifier.reveal(reveal, "find-your-mood")) { FindYourMoodShelf(onMoodClick, onMoodsShowAll) } }
         }
         item(key = shelf.title + index) {
             val openItem: (ShelfItem) -> Unit = { item ->
@@ -335,6 +343,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
             }
             // Listen again and Quick picks are lists on the web player, as
             // Recents is here: one pager for all three.
+            Box(Modifier.reveal(reveal, "shelf:" + shelf.title)) {
             if (shelf.layout == ShelfLayout.LIST ||
                 (index == 0 && shelf.title.equals(RECENTS_TITLE, ignoreCase = true))
             ) {
@@ -357,11 +366,12 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
                     onShowAll = onShelfShowAll?.takeIf { shelf.showAll }?.let { open -> { open(shelf) } },
                 )
             }
+            }
         }
     }
     // Every row after the lead was one of this app's own: Find Your Mood goes last.
     if (moodAt == shelves.size && shelves.size > 1 && onMoodClick != null) {
-        item(key = "find-your-mood") { FindYourMoodShelf(onMoodClick, onMoodsShowAll) }
+        item(key = "find-your-mood") { Box(Modifier.reveal(reveal, "find-your-mood")) { FindYourMoodShelf(onMoodClick, onMoodsShowAll) } }
     }
 }
 

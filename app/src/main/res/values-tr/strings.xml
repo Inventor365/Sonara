@@ -1678,6 +1678,8 @@
     <string name="winter_night_after_sunset_subtitle">Açık modda 18.00\'den sonra kutup gecesi, 06.00\'da yeniden gündüz</string>
     <string name="theme_space">Uzay</string>
     <string name="theme_space_line">Boşluk</string>
+    <string name="theme_mono">Mono</string>
+    <string name="theme_mono_line">Siyah beyaz</string>
     <string name="space_effects">Uzay efektleri</string>
     <string name="space_effect_black_hole">Kara delik animasyonu</string>
     <string name="space_effect_infall">Düşen yıldızlar ve gelgit parlamaları</string>

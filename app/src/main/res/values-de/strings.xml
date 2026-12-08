@@ -1695,6 +1695,8 @@
     <string name="winter_night_after_sunset_subtitle">Im hellen Modus ab 18 Uhr Polarnacht, ab 6 Uhr wieder Tag</string>
     <string name="theme_space">Weltraum</string>
     <string name="theme_space_line">Die Leere</string>
+    <string name="theme_mono">Mono</string>
+    <string name="theme_mono_line">Schwarz-Weiß</string>
     <string name="space_effects">Weltraum-Effekte</string>
     <string name="space_effect_black_hole">Schwarzes-Loch-Animation</string>
     <string name="space_effect_infall">Einfallende Sterne und Gezeitenblitze</string>

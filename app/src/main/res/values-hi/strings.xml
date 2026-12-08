@@ -1695,6 +1695,8 @@
     <string name="winter_night_after_sunset_subtitle">लाइट मोड में शाम 6 बजे के बाद ध्रुवीय रात, सुबह 6 बजे फिर दिन</string>
     <string name="theme_space">स्पेस</string>
     <string name="theme_space_line">शून्य</string>
+    <string name="theme_mono">मोनो</string>
+    <string name="theme_mono_line">श्वेत-श्याम</string>
     <string name="space_effects">स्पेस इफ़ेक्ट्स</string>
     <string name="space_effect_black_hole">ब्लैक होल एनिमेशन</string>
     <string name="space_effect_infall">गिरते तारे और टाइडल फ्लेयर</string>

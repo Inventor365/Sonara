@@ -1703,6 +1703,8 @@
     <string name="winter_night_after_sunset_subtitle">No modo claro, noite polar após as 18h e volta após as 6h</string>
     <string name="theme_space">Espaço</string>
     <string name="theme_space_line">O vazio</string>
+    <string name="theme_mono">Mono</string>
+    <string name="theme_mono_line">Preto e branco</string>
     <string name="space_effects">Efeitos espaciais</string>
     <string name="space_effect_black_hole">Animação do buraco negro</string>
     <string name="space_effect_infall">Estrelas caindo e clarões de maré</string>

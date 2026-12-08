@@ -1549,6 +1549,8 @@
     <string name="winter_night_after_sunset_subtitle">라이트 모드에서 오후 6시 이후 극야로, 오전 6시에 다시 낮으로</string>
     <string name="theme_space">우주</string>
     <string name="theme_space_line">공허</string>
+    <string name="theme_mono">모노</string>
+    <string name="theme_mono_line">흑백</string>
     <string name="space_effects">우주 효과</string>
     <string name="space_effect_black_hole">블랙홀 애니메이션</string>
     <string name="space_effect_infall">빨려드는 별과 조석 플레어</string>

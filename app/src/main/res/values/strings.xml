@@ -1599,6 +1599,8 @@
     <string name="winter_night_after_sunset_subtitle">In light mode, switch to the polar night after 6 pm and back after 6 am</string>
     <string name="theme_space">Space</string>
     <string name="theme_space_line">The void</string>
+    <string name="theme_mono">Mono</string>
+    <string name="theme_mono_line">Black &amp; white</string>
     <string name="space_effects">Space effects</string>
     <string name="space_effect_black_hole">Black hole animation</string>
     <string name="space_effect_infall">Infalling stars and tidal flares</string>

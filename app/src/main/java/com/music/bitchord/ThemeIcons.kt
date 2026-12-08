@@ -33,6 +33,8 @@ object ThemeIcons {
         // Winter has a polar-night icon and a snow-day one, following the app's light or dark.
         ThemeId.WINTER -> if (dark) AppIcon.ThemeWinter else AppIcon.ThemeWinterLight
         ThemeId.SPACE -> AppIcon.ThemeSpace
+        // Mono keeps whichever icon the listener chose.
+        ThemeId.MONO -> null
     }
 
     private val themeIcons = setOf(AppIcon.ThemeVice, AppIcon.ThemeDoom, AppIcon.ThemeWinter, AppIcon.ThemeWinterLight, AppIcon.ThemeSpace)

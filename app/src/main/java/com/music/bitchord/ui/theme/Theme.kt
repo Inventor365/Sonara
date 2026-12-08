@@ -240,6 +240,46 @@ private val DoomScheme = darkColorScheme(
     surfaceContainerHighest = DoomColors.Plate,
 )
 
+/** Mono: black pages, Mochy's greys for every surface, light grey where another theme puts its colour. */
+private val MonoScheme = darkColorScheme(
+    primary = MonoColors.Light,
+    onPrimary = Color.Black,
+    primaryContainer = MonoColors.Raised,
+    onPrimaryContainer = Color.White,
+    inversePrimary = Color(0xFF3A3A3A),
+    secondary = MonoColors.Mid,
+    onSecondary = Color.Black,
+    secondaryContainer = MonoColors.Edge,
+    onSecondaryContainer = MonoColors.Light,
+    tertiary = MonoColors.Dim,
+    onTertiary = Color.Black,
+    tertiaryContainer = MonoColors.Raised,
+    onTertiaryContainer = MonoColors.Light,
+    background = Color.Black,
+    onBackground = Color.White,
+    surface = Color(0xFF0E0E0E),
+    onSurface = Color.White,
+    surfaceVariant = MonoColors.Card,
+    onSurfaceVariant = Color(0xFF9E9E9E),
+    surfaceTint = MonoColors.Light,
+    inverseSurface = MonoColors.Light,
+    inverseOnSurface = Color.Black,
+    error = Color(0xFFFF6B6B),
+    onError = Color.Black,
+    errorContainer = Color(0xFF4A1616),
+    onErrorContainer = Color(0xFFFFDAD6),
+    outline = MonoColors.Edge,
+    outlineVariant = Color(0xFF222222),
+    scrim = Color.Black,
+    surfaceBright = MonoColors.Raised,
+    surfaceDim = Color.Black,
+    surfaceContainerLowest = Color.Black,
+    surfaceContainerLow = Color(0xFF0D0D0D),
+    surfaceContainer = MonoColors.Card,
+    surfaceContainerHigh = Color(0xFF222222),
+    surfaceContainerHighest = MonoColors.Raised,
+)
+
 /** Winter, polar night: navy to black surfaces, ice-blue primary, aurora green and violet. */
 private val WinterNightScheme = darkColorScheme(
     primary = WinterColors.Ice,
@@ -393,6 +433,7 @@ fun themeColorScheme(id: ThemeId, dark: Boolean): ColorScheme = when (id) {
     ThemeId.DOOM -> DoomScheme
     ThemeId.WINTER -> if (dark) WinterNightScheme else WinterDayScheme
     ThemeId.SPACE -> SpaceScheme
+    ThemeId.MONO -> MonoScheme
 }
 
 /** The tokens for [id] in a dark or light app, with the heading face only this module can load. */
@@ -402,6 +443,7 @@ fun themeTokensFor(id: ThemeId, dark: Boolean = true): ThemeTokens = when (id) {
     ThemeId.DOOM -> ThemeTokens.Doom.copy(headingFamily = OswaldFamily)
     ThemeId.WINTER -> id.tokens(dark).copy(headingFamily = QuicksandFamily)
     ThemeId.SPACE -> id.tokens(dark).copy(headingFamily = SFProDisplay)
+    ThemeId.MONO -> ThemeTokens.Mono
 }
 
 

@@ -117,6 +117,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.music.bitchord.ui.components.reveal
 import androidx.compose.ui.draw.alpha
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -3831,6 +3832,9 @@ internal fun SettingsGroup(
     topSpacing: Dp = 26.dp,
     content: @Composable () -> Unit,
 ) {
+    // Each card settles in the first time it shows, as Home's shelves do.
+    val revealKey = androidx.compose.runtime.currentCompositeKeyHash
+    Column(Modifier.reveal(settingsReveal, revealKey)) {
     if (header != null) {
         // Ticket print rather than iOS's small caps: see [com.music.bitchord.ui.sonara.MonoLabel].
         Text(
@@ -3869,7 +3873,11 @@ internal fun SettingsGroup(
             ),
         )
     }
+    }
 }
+
+/** What Settings has already revealed, for the app's run. */
+private val settingsReveal = com.music.bitchord.ui.components.RevealMemory.of("settings")
 
 @Composable
 internal fun RowDivider() {
@@ -4325,7 +4333,7 @@ private fun SettingsCategoryGrid(onOpen: (SettingsCategory) -> Unit) {
                     SettingsCategoryTile(
                         category = category,
                         onClick = { onOpen(category) },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).reveal(settingsReveal, "tile:" + category.name),
                     )
                 }
                 if (pair.size == 1) Spacer(Modifier.weight(1f))

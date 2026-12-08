@@ -1696,6 +1696,8 @@
     <string name="winter_night_after_sunset_subtitle">En mode clair, nuit polaire après 18 h et retour après 6 h</string>
     <string name="theme_space">Espace</string>
     <string name="theme_space_line">Le vide</string>
+    <string name="theme_mono">Mono</string>
+    <string name="theme_mono_line">Noir et blanc</string>
     <string name="space_effects">Effets spatiaux</string>
     <string name="space_effect_black_hole">Animation du trou noir</string>
     <string name="space_effect_infall">Étoiles englouties et éruptions de marée</string>

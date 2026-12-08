@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import com.music.bitchord.ui.components.revealItem
 import androidx.compose.foundation.lazy.LazyListState
 import com.music.bitchord.ui.components.ShelfRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -160,6 +161,7 @@ fun LibraryScreen(
     val searching = query.isNotBlank()
     fun HomeShelf.matching(): HomeShelf =
         if (searching) copy(items = filterPlaylists(items, query) { it.title }) else this
+    val reveal = remember { com.music.bitchord.ui.components.RevealMemory.of("library") }
     PullToRefresh(
         refreshing = refreshing,
         onRefresh = onRefresh,
@@ -172,7 +174,7 @@ fun LibraryScreen(
             contentPadding = contentPadding,
         ) {
             if (header != null) {
-                if (!searching) item(key = "profile-header") { header() }
+                if (!searching) revealItem(reveal, "profile-header") { header() }
             } else if (showTitle) {
                 item {
                     Text(
@@ -195,19 +197,19 @@ fun LibraryScreen(
                 }
             }
             if (!searching) {
-                item(key = "replay") { replay() }
+                revealItem(reveal, "replay") { replay() }
                 if (links.isNotEmpty()) {
-                    item(key = "links") { LibraryLinkGrid(links = links, onClick = onShelfItemClick) }
+                    revealItem(reveal, "links") { LibraryLinkGrid(links = links, onClick = onShelfItemClick) }
                 }
             }
             if (collabSection != null) {
-                item(key = "collab-section") {
+                revealItem(reveal, "collab-section") {
                     collabSection(query)
                 }
             }
             val deviceMatches = HomeShelf(title = onDevice, items = deviceItems).matching()
             if (deviceMatches.items.isNotEmpty()) {
-                item(key = "shelf:$onDevice") {
+                revealItem(reveal, "shelf:$onDevice") {
                     val onDeviceShelf = deviceMatches
                     LibraryGridShelf(
                         shelf = onDeviceShelf,
@@ -218,7 +220,7 @@ fun LibraryScreen(
                 }
             }
             if (!signedIn) {
-                item(key = "shelf:$PLAYLISTS") {
+                revealItem(reveal, "shelf:$PLAYLISTS") {
                     val emptyPlaylists = HomeShelf(PLAYLISTS, emptyList())
                     PlaylistShelf(
                         shelf = emptyPlaylists,
@@ -258,7 +260,7 @@ fun LibraryScreen(
                         }
                     }
                     if (!searching && shelves.none { it.title == PLAYLISTS }) {
-                        item(key = "shelf:$PLAYLISTS") {
+                        revealItem(reveal, "shelf:$PLAYLISTS") {
                             val emptyPlaylists = HomeShelf(PLAYLISTS, emptyList())
                             PlaylistShelf(
                                 shelf = emptyPlaylists,
@@ -273,7 +275,7 @@ fun LibraryScreen(
                         }
                     }
                     shelves.forEach { shelf ->
-                        item(key = "shelf:${shelf.title}") {
+                        revealItem(reveal, "shelf:${shelf.title}") {
                             if (shelf.title == PLAYLISTS) {
                                 val pinnedFirst = shelf.pinnedFirst(pinnedPlaylists)
                                 PlaylistShelf(

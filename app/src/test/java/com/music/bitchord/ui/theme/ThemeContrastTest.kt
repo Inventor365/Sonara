@@ -104,7 +104,7 @@ class ThemeContrastTest {
 
     @Test
     fun storedKeysAreStable_andAnUnknownOneFallsBackToSonara() {
-        assertEquals(listOf("sonara", "vice", "doom", "winter", "space"), ThemeId.entries.map { it.key })
+        assertEquals(listOf("sonara", "vice", "doom", "winter", "space", "mono"), ThemeId.entries.map { it.key })
         assertEquals(ThemeId.VICE, ThemeId.fromKey("vice"))
         assertEquals(ThemeId.SONARA, ThemeId.fromKey(null))
         assertEquals(ThemeId.SONARA, ThemeId.fromKey("removed-theme"))

@@ -22,6 +22,7 @@ enum class ThemeId(val key: String) {
     DOOM("doom"),
     WINTER("winter"),
     SPACE("space"),
+    MONO("mono"),
     ;
 
     /** The theme's main look: its only one, or for Winter the polar night. */
@@ -36,6 +37,7 @@ enum class ThemeId(val key: String) {
         WINTER -> if (dark) ThemeTokens.WinterNight else ThemeTokens.WinterDay
         // Space is the void: dark whatever the system says (a lit sky would lose the black shadow).
         SPACE -> ThemeTokens.Space
+        MONO -> ThemeTokens.Mono
     }
 
     companion object {
@@ -164,6 +166,37 @@ data class ThemeTokens(
         val Space: ThemeTokens get() = SpaceTokens
         val WinterDay: ThemeTokens get() = WinterDayTokens
 
+        /**
+         * Mono: black, white and four greys, after Mochy's monochrome look (GPL-3.0, credited in
+         * the licences). No accent colour at all: the light grey stands in for it, and colour only
+         * ever comes from the artwork.
+         */
+        val Mono = ThemeTokens(
+            id = ThemeId.MONO,
+            darkOnly = true,
+            accent = MonoColors.Light,
+            accent2 = MonoColors.Mid,
+            accent3 = MonoColors.Dim,
+            accentDeep = MonoColors.Raised,
+            onAccent = Color.Black,
+            ink = Color.Black,
+            passGradient = listOf(MonoColors.Edge, MonoColors.Card, Color(0xFF0A0A0A)),
+            backdropGradient = emptyList(),
+            heroGlow = null,
+            motif = ThemeMotif.NONE,
+            texture = ThemeTexture.DOTS,
+            // A grey veil over the sleeve's colours, darker at the foot where the controls sit.
+            playerTint = listOf(Color.Black.copy(alpha = 0.18f), Color.Transparent, Color.Black.copy(alpha = 0.34f)),
+            progressColors = listOf(MonoColors.Light, Color.White),
+            lyricGlow = null,
+            glow = null,
+            heroTitle = Color.White,
+            heroSubtitle = MonoColors.Mid,
+            cardShape = RoundedCornerShape(22.dp),
+            controlShape = CircleShape,
+            chipShape = CircleShape,
+        )
+
         val Sonara = ThemeTokens(
             id = ThemeId.SONARA,
             darkOnly = false,
@@ -286,6 +319,16 @@ object ViceColors {
     val Cyan = Color(0xFF2DE2E6)
     val Violet = Color(0xFF8B5CF6)
     val Lilac = Color(0xFFB9A7D9)
+}
+
+/** Mono's palette: Mochy's greys. */
+object MonoColors {
+    val Card = Color(0xFF1A1A1A)
+    val Raised = Color(0xFF2C2C2C)
+    val Edge = Color(0xFF333333)
+    val Dim = Color(0xFF8A8A8A)
+    val Mid = Color(0xFFB0B0B0)
+    val Light = Color(0xFFE0E0E0)
 }
 
 /** Doom's palette. */

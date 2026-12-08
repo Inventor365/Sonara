@@ -34,11 +34,13 @@ import kotlinx.coroutines.delay
 object Motion {
     /** Out fast, settle slow: what a thing entering the screen uses. */
     val Emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f)
-    const val REVEAL_MS = 420
-    const val STAGGER_MS = 45L
+
+    /** Mochy's reveal (GPL-3.0, credited in the licences): a half-second settle, a beat apart. */
+    const val REVEAL_MS = 520
+    const val STAGGER_MS = 60L
 
     /** Past this many, items arriving together stop queueing up behind one another. */
-    const val STAGGER_CAP = 8
+    const val STAGGER_CAP = 6
 
     // ---- Navigation: one set of numbers for every page and tab change ----
 
@@ -104,6 +106,7 @@ fun Modifier.pressScale(pressed: Float = 0.96f): Modifier = composed {
  * [Motion.STAGGER_CAP] so the last row is not still arriving a second later.
  */
 fun Modifier.revealOnAppear(order: Int = 0, rise: Dp = 16.dp): Modifier = composed {
+    if (!LocalRevealMotion.current) return@composed Modifier
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         delay(order.coerceIn(0, Motion.STAGGER_CAP) * Motion.STAGGER_MS)

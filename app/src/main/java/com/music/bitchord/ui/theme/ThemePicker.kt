@@ -81,6 +81,7 @@ fun themeName(id: ThemeId): String = stringResource(
         ThemeId.DOOM -> R.string.theme_doom
         ThemeId.WINTER -> R.string.theme_winter
         ThemeId.SPACE -> R.string.theme_space
+        ThemeId.MONO -> R.string.theme_mono
     },
 )
 
@@ -92,6 +93,7 @@ private fun themeLine(id: ThemeId): String = stringResource(
         ThemeId.DOOM -> R.string.theme_doom_line
         ThemeId.WINTER -> R.string.theme_winter_line
         ThemeId.SPACE -> R.string.theme_space_line
+        ThemeId.MONO -> R.string.theme_mono_line
     },
 )
 

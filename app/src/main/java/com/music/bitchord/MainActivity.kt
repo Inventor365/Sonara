@@ -4698,7 +4698,13 @@ private fun BitChordApp(
                     // the background, or this page on its way out: each frame of
                     // them redraws the page under the glass, for nobody.
                     val barsMotion = artworkMotion && transition.targetState == EnterExitState.Visible
-                    CompositionLocalProvider(LocalPlayingBarsMotion provides barsMotion) {
+                    // Rows settling in as they first show (Mochy's reveal) hold still in Low Power Mode.
+                    val revealMotion = com.music.bitchord.data.modes.ModeController.policy.collectAsStateWithLifecycle().value.effects !=
+                        com.music.bitchord.data.modes.EffectsLevel.REDUCED
+                    CompositionLocalProvider(
+                        LocalPlayingBarsMotion provides barsMotion,
+                        com.music.bitchord.ui.components.LocalRevealMotion provides revealMotion,
+                    ) {
                         if (destination is AppDestination.Tab) {
                             pageContent()
                         } else {

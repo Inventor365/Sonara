@@ -1634,6 +1634,8 @@
     <string name="winter_night_after_sunset_subtitle">In modalità chiara, notte polare dopo le 18 e di nuovo giorno dopo le 6</string>
     <string name="theme_space">Spazio</string>
     <string name="theme_space_line">Il vuoto</string>
+    <string name="theme_mono">Mono</string>
+    <string name="theme_mono_line">Bianco e nero</string>
     <string name="space_effects">Effetti spaziali</string>
     <string name="space_effect_black_hole">Animazione del buco nero</string>
     <string name="space_effect_infall">Stelle che cadono e lampi mareali</string>

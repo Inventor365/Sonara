@@ -1,0 +1,20 @@
+Sonara x Mochy: design credits
+==============================
+
+Parts of Sonara's look and motion are adapted from Mochy Music by realidkroo
+(https://github.com/realidkroo/Mochy-Music), licensed under the GNU General Public License v3.0
+(https://www.gnu.org/licenses/gpl-3.0.html). No Mochy name, mascot, icons or other assets are
+used; the code was written for Sonara after Mochy's designs.
+
+Adapted from Mochy
+  - The Mono theme: black, white and Mochy's greys (#1A1A1A, #2C2C2C, #333333, #B0B0B0, #E0E0E0),
+    with no accent colour.
+  - Reveal on appear: rows and shelves fading in and rising into place the first time they show,
+    a beat apart (520 ms, 20 dp, easing 0.2/0/0/1, 60 ms steps).
+  - The Flow player style and its raised lyrics.
+  - The welcome's extra steps: new or returning, bringing your music, and the gesture tour.
+
+Sonara keeps its own layout throughout: the Apple Music-style player, the player bar, the tab bar
+and the liquid glass.
+
+The desktop app (desktop-rs) is built on Mochy Desktop; see desktop-rs/NOTICE.md.
