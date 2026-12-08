@@ -69,6 +69,51 @@
   </tr>
 </table>
 
+<br/><br/>
+
+<h3>Eight player styles</h3>
+<sub>Coming in the next release. Switch from the player's <b>⋯ → Player style</b>, or in Settings → Appearance.</sub>
+
+<br/><br/>
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-classic.jpg" alt="The Classic player style" width="100%" /><br/><sub><b>Classic</b><br/>controls under the cover</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-flow.jpg" alt="The Flow player style" width="100%" /><br/><sub><b>Flow</b><br/>lyrics large over the cover</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-turntable.jpg" alt="The Turntable player style" width="100%" /><br/><sub><b>Turntable</b><br/>the arm is the seek bar</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-poster.jpg" alt="The Poster player style" width="100%" /><br/><sub><b>Poster</b><br/>seek along the circle</sub></td>
+  </tr>
+</table>
+
+<br/>
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-timeline.jpg" alt="The Timeline player style" width="100%" /><br/><sub><b>Timeline</b><br/>played and left, split</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-lyrics-stage.jpg" alt="The Lyrics stage player style" width="100%" /><br/><sub><b>Lyrics stage</b><br/>the line sung through</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-big-clock.jpg" alt="The Big clock player style" width="100%" /><br/><sub><b>Big clock</b><br/>for the nightstand</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-click-wheel.jpg" alt="The Click wheel player style" width="100%" /><br/><sub><b>Click wheel</b><br/>run a finger round it</sub></td>
+  </tr>
+</table>
+
+<br/><br/>
+
+<h3>Your library, wherever it came from</h3>
+<sub>Coming in the next release. All, On device, Imported and Together, with a tally for Spotify, Apple Music, Amazon Music and YouTube Music, on the phone and the desktop.</sub>
+
+<br/><br/>
+
+<table>
+  <tr>
+    <td width="20%" align="center"><img src="docs/screenshots/2.1.9/library-tabs.jpg" alt="Library with the Sonara Pass and its four tabs" width="100%" /><br/><sub><b>Library</b><br/>four tabs</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/2.1.9/library-imported.jpg" alt="The Imported tab" width="100%" /><br/><sub><b>Imported</b><br/>a tally per service</sub></td>
+    <td width="45%" align="center"><img src="docs/screenshots/2.1.9/desktop-library-imported.jpg" alt="The desktop Library's Imported tab" width="100%" /><br/><sub><b>Desktop Library</b><br/>the same tabs on a big screen</sub></td>
+    <td width="15%" align="center"><img src="docs/screenshots/2.1.9/desktop-settings-sidebar.jpg" alt="Desktop Settings in categories" width="100%" /><br/><sub><b>Desktop Settings</b><br/>in categories</sub></td>
+  </tr>
+</table>
+
+<br/>
+
 <sub>What changed in each version: <a href="docs/RELEASE_NOTES.md">release notes</a>. Every screen, in every theme: <a href="https://inventor365.github.io/Sonara/">inventor365.github.io/Sonara</a>.</sub>
 
 <br/><br/>
