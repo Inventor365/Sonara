@@ -2060,4 +2060,16 @@
     <string name="rec_scrobble">Скробблить прослушанное в Last.fm</string>
     <string name="rec_listen_together">Слушать вместе с друзьями</string>
     <string name="rec_skip_silence">Пропускать тишину в треках</string>
+    <string name="player_style_turntable">Проигрыватель</string>
+    <string name="player_style_poster">Постер</string>
+    <string name="player_style_timeline">Шкала времени</string>
+    <string name="player_style_lyrics">Сцена текста</string>
+    <string name="player_style_bedside">Большие часы</string>
+    <string name="player_style_wheel">Колесо</string>
+    <string name="player_style_turntable_subtitle">Обложка — яблоко пластинки, тонарм — полоса перемотки; тяните пластинку, чтобы перемотать</string>
+    <string name="player_style_poster_subtitle">Обложка вырезана большим кругом, текст крупно под ней; перематывайте по краю</string>
+    <string name="player_style_timeline_subtitle">Экран делится на сыгранное и оставшееся, время у линии; тяните, чтобы перемотать</string>
+    <string name="player_style_lyrics_subtitle">Текущая строка буква за буквой над шкалой времени</string>
+    <string name="player_style_bedside_subtitle">Большие тихие часы для тумбочки, песня мелко внизу</string>
+    <string name="player_style_wheel_subtitle">Ведите пальцем по колесу, чтобы перематывать; его края играют, листают и открывают меню</string>
 </resources>

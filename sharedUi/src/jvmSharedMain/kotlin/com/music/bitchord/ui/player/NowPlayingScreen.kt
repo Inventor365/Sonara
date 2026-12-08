@@ -2370,7 +2370,7 @@ fun NowPlayingScreen(
     // player: lyrics and the queue are the classic player's panels, and a
     // music video keeps its own picture. See [FlowPlayerLayout].
     val playerStyle by PlayerSettings.playerStyle.collectAsStateWithLifecycle()
-    val flowFace = playerStyle == PlayerStyle.FLOW && !landscape && !tabletArtworkBackdrop &&
+    val flowFace = playerStyle != PlayerStyle.CLASSIC && !landscape && !tabletArtworkBackdrop &&
         !videoMode && !videoFullscreen && !lyricsOpen && !queueOpen
     val reportLiveCanvas by rememberUpdatedState(onLiveCanvasChanged)
     LaunchedEffect(spotifyCanvasPresentation) { reportLiveCanvas(spotifyCanvasPresentation) }
@@ -2437,6 +2437,42 @@ fun NowPlayingScreen(
                             compact = true,
                         )
                     },
+                )
+            }
+        } else if (flowFace && playerStyle != PlayerStyle.FLOW) {
+            // Mochy's other styles, each a face of its own; lyrics and the queue open the
+            // classic player's panels, and closing them comes back here.
+            Box(modifier = Modifier.fillMaxSize().then(dockHost)) {
+                MochyStylePlayer(
+                    style = playerStyle,
+                    deck = StyleDeck(
+                        song = song,
+                        artRequest = art.request,
+                        isPlaying = isPlaying,
+                        isLoading = isLoading || audioVersionSwitching,
+                        shown = shown,
+                        durationMs = durationMs,
+                        onScrub = onScrub,
+                        onScrubFinished = onScrubFinished,
+                        lyrics = lyrics,
+                        lyricsLooking = !lyricsUnavailable,
+                        playhead = lyricsPlayhead,
+                        liked = (likeStatus == LikeStatus.LIKE).takeIf {
+                            signedIn || song.localUri != null &&
+                                (song.videoId.startsWith("content://") || song.videoId.startsWith("file://"))
+                        },
+                        onToggleLike = onToggleLike,
+                        previousEnabled = !controlsLocked && (hasPrevious || pastRestartPoint),
+                        nextEnabled = !controlsLocked && hasNext,
+                        onPrevious = onPrevious,
+                        onPlayPause = onPlayPause,
+                        onNext = onNext,
+                        onOpenLyrics = toggleLyrics,
+                        onOpenQueue = toggleQueue,
+                        onOpenMenu = onOpenMenu,
+                        onOpenArtist = { onOpenArtist(song.artistId, song.artist) },
+                        showHandle = !hidePlayerHandle,
+                    ),
                 )
             }
         } else if (flowFace) {

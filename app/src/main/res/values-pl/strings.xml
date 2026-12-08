@@ -2068,4 +2068,16 @@
     <string name="rec_scrobble">Scrobbluj słuchane utwory do Last.fm</string>
     <string name="rec_listen_together">Słuchaj razem ze znajomymi</string>
     <string name="rec_skip_silence">Pomijaj ciszę w utworach</string>
+    <string name="player_style_turntable">Gramofon</string>
+    <string name="player_style_poster">Plakat</string>
+    <string name="player_style_timeline">Oś czasu</string>
+    <string name="player_style_lyrics">Scena tekstu</string>
+    <string name="player_style_bedside">Duży zegar</string>
+    <string name="player_style_wheel">Kółko</string>
+    <string name="player_style_turntable_subtitle">Okładka to etykieta płyty, a ramię to pasek przewijania; przeciągnij płytę, by przewinąć</string>
+    <string name="player_style_poster_subtitle">Okładka wycięta w wielkie koło, tekst duży pod nią; przewijaj wzdłuż krawędzi</string>
+    <string name="player_style_timeline_subtitle">Ekran podzielony na odtworzone i pozostałe, czasy przy linii; przeciągnij, by przewinąć</string>
+    <string name="player_style_lyrics_subtitle">Bieżący wers śpiewany litera po literze nad osią czasu</string>
+    <string name="player_style_bedside_subtitle">Duży, spokojny zegar na szafkę nocną, utwór mały pod nim</string>
+    <string name="player_style_wheel_subtitle">Wodź palcem po kółku, by przewijać; jego boki odtwarzają, przeskakują i otwierają menu</string>
 </resources>

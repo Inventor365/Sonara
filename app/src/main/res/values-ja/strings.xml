@@ -1988,4 +1988,16 @@
     <string name="rec_scrobble">再生した曲をLast.fmにScrobble</string>
     <string name="rec_listen_together">友だちと一緒に聴く</string>
     <string name="rec_skip_silence">曲の無音部分をスキップ</string>
+    <string name="player_style_turntable">ターンテーブル</string>
+    <string name="player_style_poster">ポスター</string>
+    <string name="player_style_timeline">タイムライン</string>
+    <string name="player_style_lyrics">歌詞ステージ</string>
+    <string name="player_style_bedside">大きな時計</string>
+    <string name="player_style_wheel">クリックホイール</string>
+    <string name="player_style_turntable_subtitle">ジャケットがレコードのラベルに、アームがシークバーに。レコードをドラッグして移動</string>
+    <string name="player_style_poster_subtitle">ジャケットを大きな円に切り抜き、その下に歌詞を大きく。円の縁に沿ってシーク</string>
+    <string name="player_style_timeline_subtitle">画面を再生済みと残りに分け、時間が線に沿って動きます。ドラッグでシーク</string>
+    <string name="player_style_lyrics_subtitle">タイムラインの上で、今の行を一文字ずつ</string>
+    <string name="player_style_bedside_subtitle">枕元に置く大きく静かな時計。曲は下に小さく</string>
+    <string name="player_style_wheel_subtitle">ホイールを指でなぞってシーク。四辺で再生・スキップ・メニュー</string>
 </resources>

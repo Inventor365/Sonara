@@ -1997,4 +1997,16 @@
     <string name="rec_scrobble">สครอบเบิลเพลงที่ฟังไปยัง Last.fm</string>
     <string name="rec_listen_together">ฟังเพลงพร้อมเพื่อน</string>
     <string name="rec_skip_silence">ข้ามช่วงเงียบในเพลง</string>
+    <string name="player_style_turntable">เครื่องเล่นแผ่นเสียง</string>
+    <string name="player_style_poster">โปสเตอร์</string>
+    <string name="player_style_timeline">ไทม์ไลน์</string>
+    <string name="player_style_lyrics">เวทีเนื้อเพลง</string>
+    <string name="player_style_bedside">นาฬิกาใหญ่</string>
+    <string name="player_style_wheel">วงล้อคลิก</string>
+    <string name="player_style_turntable_subtitle">ปกเป็นฉลากแผ่นเสียง แขนเข็มเป็นแถบเลื่อน ลากแผ่นเพื่อเลื่อน</string>
+    <string name="player_style_poster_subtitle">ปกตัดเป็นวงกลมใหญ่ เนื้อเพลงตัวใหญ่ด้านล่าง เลื่อนไปตามขอบวง</string>
+    <string name="player_style_timeline_subtitle">หน้าจอแบ่งส่วนที่เล่นแล้วกับที่เหลือ เวลาอยู่ตามเส้น ลากเพื่อเลื่อน</string>
+    <string name="player_style_lyrics_subtitle">บรรทัดปัจจุบันขึ้นทีละตัวอักษรเหนือไทม์ไลน์</string>
+    <string name="player_style_bedside_subtitle">นาฬิกาใหญ่เงียบๆ สำหรับข้างเตียง เพลงตัวเล็กด้านล่าง</string>
+    <string name="player_style_wheel_subtitle">หมุนนิ้วรอบวงล้อเพื่อเลื่อน ขอบทั้งสี่ใช้เล่น ข้าม และเปิดเมนู</string>
 </resources>

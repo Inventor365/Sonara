@@ -1955,4 +1955,16 @@
     <string name="rec_scrobble">Fai lo scrobbling su Last.fm</string>
     <string name="rec_listen_together">Ascolta insieme agli amici</string>
     <string name="rec_skip_silence">Salta i silenzi nei brani</string>
+    <string name="player_style_turntable">Giradischi</string>
+    <string name="player_style_poster">Poster</string>
+    <string name="player_style_timeline">Timeline</string>
+    <string name="player_style_lyrics">Palco dei testi</string>
+    <string name="player_style_bedside">Orologio grande</string>
+    <string name="player_style_wheel">Ghiera</string>
+    <string name="player_style_turntable_subtitle">La copertina è l’etichetta del disco e il braccio la barra; trascina il disco per spostarti</string>
+    <string name="player_style_poster_subtitle">La copertina ritagliata in un grande cerchio, il testo grande sotto; scorri lungo il bordo</string>
+    <string name="player_style_timeline_subtitle">Lo schermo diviso tra ascoltato e rimanente, i tempi sulla linea; trascina per spostarti</string>
+    <string name="player_style_lyrics_subtitle">La riga attuale cantata lettera per lettera sopra la timeline</string>
+    <string name="player_style_bedside_subtitle">Un grande orologio discreto per il comodino, il brano piccolo sotto</string>
+    <string name="player_style_wheel_subtitle">Fai girare il dito sulla ghiera per spostarti; i suoi lati riproducono, saltano e aprono il menu</string>
 </resources>

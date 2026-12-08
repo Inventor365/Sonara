@@ -2016,4 +2016,16 @@
     <string name="rec_scrobble">Gehörtes an Last.fm scrobbeln</string>
     <string name="rec_listen_together">Mit Freunden zusammen hören</string>
     <string name="rec_skip_silence">Stille in Songs überspringen</string>
+    <string name="player_style_turntable">Plattenspieler</string>
+    <string name="player_style_poster">Poster</string>
+    <string name="player_style_timeline">Zeitleiste</string>
+    <string name="player_style_lyrics">Songtext-Bühne</string>
+    <string name="player_style_bedside">Große Uhr</string>
+    <string name="player_style_wheel">Klickrad</string>
+    <string name="player_style_turntable_subtitle">Das Cover ist das Plattenetikett, der Tonarm die Zeitleiste; zieh die Platte, um zu springen</string>
+    <string name="player_style_poster_subtitle">Das Cover als großer Kreis, der Text groß darunter; spule am Rand entlang</string>
+    <string name="player_style_timeline_subtitle">Der Bildschirm geteilt in Gespieltes und Restzeit, die Zeiten an der Linie; ziehen zum Spulen</string>
+    <string name="player_style_lyrics_subtitle">Die aktuelle Zeile Buchstabe für Buchstabe über der Zeitleiste</string>
+    <string name="player_style_bedside_subtitle">Eine große, ruhige Uhr für den Nachttisch, der Song klein darunter</string>
+    <string name="player_style_wheel_subtitle">Fahr mit dem Finger ums Rad zum Spulen; seine Seiten spielen, springen und öffnen das Menü</string>
 </resources>

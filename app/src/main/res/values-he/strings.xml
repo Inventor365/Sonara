@@ -2021,4 +2021,16 @@
     <string name="rec_scrobble">שליחת ההאזנות ל-Last.fm</string>
     <string name="rec_listen_together">להאזין יחד עם חברים</string>
     <string name="rec_skip_silence">דילוג על שקט בשירים</string>
+    <string name="player_style_turntable">פטיפון</string>
+    <string name="player_style_poster">פוסטר</string>
+    <string name="player_style_timeline">ציר זמן</string>
+    <string name="player_style_lyrics">במת מילים</string>
+    <string name="player_style_bedside">שעון גדול</string>
+    <string name="player_style_wheel">גלגל לחיצה</string>
+    <string name="player_style_turntable_subtitle">העטיפה היא תווית התקליט והזרוע היא פס ההתקדמות; גררו את התקליט כדי לדלג</string>
+    <string name="player_style_poster_subtitle">העטיפה חתוכה לעיגול גדול והמילים גדולות מתחתיה; דלגו לאורך השפה</string>
+    <string name="player_style_timeline_subtitle">המסך מחולק בין מה שהתנגן למה שנותר, והזמנים על הקו; גררו כדי לדלג</string>
+    <string name="player_style_lyrics_subtitle">השורה הנוכחית מושרת אות אחר אות מעל ציר הזמן</string>
+    <string name="player_style_bedside_subtitle">שעון גדול ושקט לשידה, והשיר קטן מתחתיו</string>
+    <string name="player_style_wheel_subtitle">סובבו אצבע סביב הגלגל כדי לדלג; צדדיו מנגנים, מדלגים ופותחים את התפריט</string>
 </resources>

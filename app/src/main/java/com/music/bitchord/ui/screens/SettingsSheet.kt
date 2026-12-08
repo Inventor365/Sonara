@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -1710,20 +1711,17 @@ fun SettingsScreen(
                 )
             }
             val playerStyleTitle = stringResource(R.string.player_style)
-            row(playerStyleTitle, "player", "style", "flow", "classic", "lyrics", "cover", "layout", "mochy") {
+            val styleNames = com.music.bitchord.data.settings.PlayerStyle.entries.map { stringResource(it.nameRes) }
+            row(playerStyleTitle, "player", "style", "cover", "layout", "mochy", *styleNames.toTypedArray()) {
                 SettingsRow(
                     icon = SfIcons.Fullscreen,
                     title = playerStyleTitle,
-                    subtitle = stringResource(
-                        if (playerStyle == com.music.bitchord.data.settings.PlayerStyle.FLOW) R.string.player_style_flow_subtitle
-                        else R.string.player_style_classic_subtitle,
-                    ),
+                    subtitle = stringResource(playerStyle.subtitleRes),
                 )
-                SegmentedControl(
-                    options = listOf(stringResource(R.string.player_style_classic), stringResource(R.string.player_style_flow)),
-                    selectedIndex = com.music.bitchord.data.settings.PlayerStyle.entries.indexOf(playerStyle),
-                    onSelect = { AppSettings.setPlayerStyle(com.music.bitchord.data.settings.PlayerStyle.entries[it]) },
-                    modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
+                PlayerStylePicker(
+                    selected = playerStyle,
+                    onSelect = AppSettings::setPlayerStyle,
+                    modifier = Modifier.padding(bottom = 14.dp),
                 )
             }
             val animatedCoverArtTitle = stringResource(R.string.animated_cover_art)
@@ -4342,6 +4340,160 @@ enum class SettingsCategory(@param:StringRes val title: Int) {
             MISCELLANEOUS -> TileColors.Gray
             LANGUAGE -> TileColors.Blue
         }
+}
+
+private val com.music.bitchord.data.settings.PlayerStyle.nameRes: Int
+    get() = when (this) {
+        com.music.bitchord.data.settings.PlayerStyle.CLASSIC -> R.string.player_style_classic
+        com.music.bitchord.data.settings.PlayerStyle.FLOW -> R.string.player_style_flow
+        com.music.bitchord.data.settings.PlayerStyle.TURNTABLE -> R.string.player_style_turntable
+        com.music.bitchord.data.settings.PlayerStyle.POSTER -> R.string.player_style_poster
+        com.music.bitchord.data.settings.PlayerStyle.TIMELINE -> R.string.player_style_timeline
+        com.music.bitchord.data.settings.PlayerStyle.LYRICS -> R.string.player_style_lyrics
+        com.music.bitchord.data.settings.PlayerStyle.BEDSIDE -> R.string.player_style_bedside
+        com.music.bitchord.data.settings.PlayerStyle.WHEEL -> R.string.player_style_wheel
+    }
+
+private val com.music.bitchord.data.settings.PlayerStyle.subtitleRes: Int
+    get() = when (this) {
+        com.music.bitchord.data.settings.PlayerStyle.CLASSIC -> R.string.player_style_classic_subtitle
+        com.music.bitchord.data.settings.PlayerStyle.FLOW -> R.string.player_style_flow_subtitle
+        com.music.bitchord.data.settings.PlayerStyle.TURNTABLE -> R.string.player_style_turntable_subtitle
+        com.music.bitchord.data.settings.PlayerStyle.POSTER -> R.string.player_style_poster_subtitle
+        com.music.bitchord.data.settings.PlayerStyle.TIMELINE -> R.string.player_style_timeline_subtitle
+        com.music.bitchord.data.settings.PlayerStyle.LYRICS -> R.string.player_style_lyrics_subtitle
+        com.music.bitchord.data.settings.PlayerStyle.BEDSIDE -> R.string.player_style_bedside_subtitle
+        com.music.bitchord.data.settings.PlayerStyle.WHEEL -> R.string.player_style_wheel_subtitle
+    }
+
+/**
+ * The player styles as Mochy's selector shows them: a row of small cards, each a sketch of
+ * its layout with its name under it, the chosen one ringed. Swipe along, tap one to use it.
+ */
+@Composable
+private fun PlayerStylePicker(
+    selected: com.music.bitchord.data.settings.PlayerStyle,
+    onSelect: (com.music.bitchord.data.settings.PlayerStyle) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState(
+        initialFirstVisibleItemIndex = (selected.ordinal - 1).coerceAtLeast(0),
+    )
+    androidx.compose.foundation.lazy.LazyRow(
+        state = listState,
+        contentPadding = PaddingValues(horizontal = ROW_INSET),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        items(com.music.bitchord.data.settings.PlayerStyle.entries.size) { i ->
+            val style = com.music.bitchord.data.settings.PlayerStyle.entries[i]
+            val chosen = style == selected
+            val ink = MaterialTheme.colorScheme.onBackground
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .width(84.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable { onSelect(style) }
+                    .padding(vertical = 4.dp),
+            ) {
+                Box(
+                    Modifier
+                        .size(width = 76.dp, height = 132.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(Color(0xFF1A1A1A))
+                        .border(
+                            width = if (chosen) 2.dp else 1.dp,
+                            color = if (chosen) ink else ink.copy(alpha = 0.14f),
+                            shape = RoundedCornerShape(14.dp),
+                        ),
+                ) {
+                    androidx.compose.foundation.Canvas(Modifier.fillMaxSize().padding(8.dp)) { drawStyleSketch(style) }
+                }
+                Text(
+                    text = stringResource(style.nameRes),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = if (chosen) FontWeight.Bold else FontWeight.Medium,
+                    color = if (chosen) ink else MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+            }
+        }
+    }
+}
+
+/** A few strokes of each style's layout, in Mochy's greys. */
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawStyleSketch(style: com.music.bitchord.data.settings.PlayerStyle) {
+    val w = size.width
+    val h = size.height
+    val cover = Color(0xFF8A8A8A)
+    val line = Color(0xFFB0B0B0)
+    val faint = Color(0xFF333333)
+    val r = androidx.compose.ui.geometry.CornerRadius(3.dp.toPx())
+    fun bar(x: Float, y: Float, width: Float, height: Float = 3.dp.toPx(), color: Color = line) =
+        drawRoundRect(color, Offset(x, y), androidx.compose.ui.geometry.Size(width, height), r)
+    fun dots(y: Float, n: Int = 3) {
+        for (k in 0 until n) drawCircle(if (k == n / 2) Color.White else line, if (k == n / 2) 5.dp.toPx() else 3.5.dp.toPx(), Offset(w * (k + 1) / (n + 1), y))
+    }
+    when (style) {
+        com.music.bitchord.data.settings.PlayerStyle.CLASSIC -> {
+            drawRoundRect(cover, Offset(0f, h * 0.06f), androidx.compose.ui.geometry.Size(w, w), androidx.compose.ui.geometry.CornerRadius(8.dp.toPx()))
+            bar(0f, h * 0.62f, w * 0.7f); bar(0f, h * 0.69f, w * 0.45f, color = faint)
+            bar(0f, h * 0.78f, w, 2.dp.toPx(), faint)
+            dots(h * 0.9f)
+        }
+        com.music.bitchord.data.settings.PlayerStyle.FLOW -> {
+            drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(cover, Color(0xFF2C2C2C))), Offset(-8.dp.toPx(), -8.dp.toPx()), androidx.compose.ui.geometry.Size(w + 16.dp.toPx(), h + 16.dp.toPx()))
+            bar(0f, h * 0.6f, w * 0.6f, 5.dp.toPx(), Color.White); bar(0f, h * 0.68f, w * 0.5f, 5.dp.toPx(), line)
+            for (k in 0 until 3) drawCircle(if (k == 1) Color.White else line, if (k == 1) 5.dp.toPx() else 3.5.dp.toPx(), Offset(w * 0.9f, h * (0.66f + k * 0.1f)))
+        }
+        com.music.bitchord.data.settings.PlayerStyle.TURNTABLE -> {
+            val c = Offset(w * 0.45f, h * 0.34f)
+            drawCircle(Color(0xFF0C0C0C), w * 0.44f, c)
+            drawCircle(faint, w * 0.44f, c, style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+            drawCircle(cover, w * 0.17f, c)
+            drawLine(Color(0xFFE0E0E0), Offset(w * 0.95f, h * 0.1f), Offset(w * 0.62f, h * 0.44f), 2.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round)
+            bar(0f, h * 0.7f, w * 0.65f); bar(0f, h * 0.76f, w * 0.4f, color = faint)
+            dots(h * 0.9f, 4)
+        }
+        com.music.bitchord.data.settings.PlayerStyle.POSTER -> {
+            drawCircle(cover, w * 1.1f, Offset(w * 0.1f, -h * 0.1f))
+            bar(0f, h * 0.66f, w * 0.68f, 6.dp.toPx(), Color.White); bar(0f, h * 0.74f, w * 0.5f, 6.dp.toPx(), Color.White)
+            bar(0f, h * 0.86f, w * 0.4f, color = faint)
+            for (k in 0 until 3) drawCircle(line, 3.5.dp.toPx(), Offset(w * 0.92f, h * (0.7f + k * 0.1f)))
+        }
+        com.music.bitchord.data.settings.PlayerStyle.TIMELINE, com.music.bitchord.data.settings.PlayerStyle.LYRICS -> {
+            val split = h * 0.52f
+            drawRect(Color(0xFF2C2C2C), Offset(-8.dp.toPx(), -8.dp.toPx()), androidx.compose.ui.geometry.Size(w + 16.dp.toPx(), split + 8.dp.toPx()))
+            drawLine(Color.White, Offset(-8.dp.toPx(), split), Offset(w + 8.dp.toPx(), split), 1.5.dp.toPx())
+            if (style == com.music.bitchord.data.settings.PlayerStyle.LYRICS) {
+                bar(0f, h * 0.06f, w * 0.8f, 6.dp.toPx(), Color.White); bar(0f, h * 0.14f, w * 0.55f, 6.dp.toPx(), line)
+            } else {
+                drawRoundRect(cover, Offset(0f, h * 0.05f), androidx.compose.ui.geometry.Size(w * 0.24f, w * 0.24f), r)
+                bar(w * 0.32f, h * 0.07f, w * 0.5f); bar(w * 0.32f, h * 0.12f, w * 0.34f, color = faint)
+            }
+            bar(0f, split - 12.dp.toPx(), w * 0.55f, 9.dp.toPx(), Color.White)
+            bar(0f, split + 4.dp.toPx(), w * 0.55f, 9.dp.toPx(), line)
+            dots(h * 0.92f)
+        }
+        com.music.bitchord.data.settings.PlayerStyle.BEDSIDE -> {
+            drawRect(Color.Black, Offset(-8.dp.toPx(), -8.dp.toPx()), androidx.compose.ui.geometry.Size(w + 16.dp.toPx(), h + 16.dp.toPx()))
+            bar(w * 0.1f, h * 0.36f, w * 0.8f, 14.dp.toPx(), Color(0xFF9A9A9A))
+            bar(w * 0.25f, h * 0.5f, w * 0.5f, 3.dp.toPx(), Color(0xFF6A6A6A))
+            drawRoundRect(Color(0xFF6A6A6A), Offset(0f, h * 0.86f), androidx.compose.ui.geometry.Size(w * 0.2f, w * 0.2f), r)
+            bar(w * 0.28f, h * 0.88f, w * 0.4f, color = Color(0xFF6A6A6A))
+        }
+        com.music.bitchord.data.settings.PlayerStyle.WHEEL -> {
+            drawRoundRect(Color(0xFF2C2C2C), Offset(0f, h * 0.04f), androidx.compose.ui.geometry.Size(w, h * 0.4f), androidx.compose.ui.geometry.CornerRadius(6.dp.toPx()))
+            drawRoundRect(cover, Offset(w * 0.08f, h * 0.08f), androidx.compose.ui.geometry.Size(w * 0.36f, w * 0.36f), r)
+            bar(w * 0.52f, h * 0.1f, w * 0.38f); bar(w * 0.52f, h * 0.16f, w * 0.28f, color = Color(0xFF6A6A6A))
+            bar(w * 0.08f, h * 0.36f, w * 0.84f, 2.dp.toPx(), Color(0xFFE0E0E0))
+            drawCircle(Color(0xFF2C2C2C), w * 0.42f, Offset(w / 2, h * 0.72f))
+            drawCircle(Color(0xFF1A1A1A), w * 0.15f, Offset(w / 2, h * 0.72f))
+        }
+    }
 }
 
 /** The settings whose options are a page of their own — see [SettingsChoicePage]. */

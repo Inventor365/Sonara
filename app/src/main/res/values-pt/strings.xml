@@ -2024,4 +2024,16 @@
     <string name="rec_scrobble">Faça scrobble do que ouve no Last.fm</string>
     <string name="rec_listen_together">Ouça junto com amigos</string>
     <string name="rec_skip_silence">Pule silêncios nas músicas</string>
+    <string name="player_style_turntable">Toca-discos</string>
+    <string name="player_style_poster">Pôster</string>
+    <string name="player_style_timeline">Linha do tempo</string>
+    <string name="player_style_lyrics">Palco da letra</string>
+    <string name="player_style_bedside">Relógio grande</string>
+    <string name="player_style_wheel">Roda de clique</string>
+    <string name="player_style_turntable_subtitle">A capa é o rótulo do disco e o braço é a barra; arraste o disco para avançar</string>
+    <string name="player_style_poster_subtitle">A capa recortada num grande círculo, a letra grande embaixo; avance pela borda</string>
+    <string name="player_style_timeline_subtitle">A tela dividida entre o que tocou e o que falta, os tempos na linha; arraste para avançar</string>
+    <string name="player_style_lyrics_subtitle">A linha atual cantada letra por letra sobre a linha do tempo</string>
+    <string name="player_style_bedside_subtitle">Um relógio grande e discreto para a mesa de cabeceira, a música pequena embaixo</string>
+    <string name="player_style_wheel_subtitle">Gire o dedo na roda para avançar; os lados tocam, pulam e abrem o menu</string>
 </resources>

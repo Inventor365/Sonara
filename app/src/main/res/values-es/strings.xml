@@ -1988,4 +1988,16 @@
     <string name="rec_scrobble">Haz scrobbling de lo que escuchas en Last.fm</string>
     <string name="rec_listen_together">Escucha junto a tus amigos</string>
     <string name="rec_skip_silence">Salta los silencios de las canciones</string>
+    <string name="player_style_turntable">Tocadiscos</string>
+    <string name="player_style_poster">Póster</string>
+    <string name="player_style_timeline">Línea de tiempo</string>
+    <string name="player_style_lyrics">Escenario de letras</string>
+    <string name="player_style_bedside">Reloj grande</string>
+    <string name="player_style_wheel">Rueda táctil</string>
+    <string name="player_style_turntable_subtitle">La portada es la etiqueta del disco y el brazo es la barra; arrastra el disco para moverte</string>
+    <string name="player_style_poster_subtitle">La portada recortada en un gran círculo y la letra grande debajo; avanza por su borde</string>
+    <string name="player_style_timeline_subtitle">La pantalla dividida entre lo escuchado y lo que queda, con los tiempos en la línea; arrastra para avanzar</string>
+    <string name="player_style_lyrics_subtitle">La línea actual cantada letra a letra sobre la línea de tiempo</string>
+    <string name="player_style_bedside_subtitle">Un reloj grande y tranquilo para la mesilla, con la canción pequeña debajo</string>
+    <string name="player_style_wheel_subtitle">Gira el dedo por la rueda para avanzar; sus lados reproducen, saltan y abren el menú</string>
 </resources>

@@ -2017,4 +2017,16 @@
     <string name="rec_scrobble">Scrobbler vos écoutes sur Last.fm</string>
     <string name="rec_listen_together">Écouter ensemble avec vos amis</string>
     <string name="rec_skip_silence">Passer les silences des morceaux</string>
+    <string name="player_style_turntable">Platine</string>
+    <string name="player_style_poster">Affiche</string>
+    <string name="player_style_timeline">Chronologie</string>
+    <string name="player_style_lyrics">Scène des paroles</string>
+    <string name="player_style_bedside">Grande horloge</string>
+    <string name="player_style_wheel">Molette</string>
+    <string name="player_style_turntable_subtitle">La pochette devient l’étiquette du disque et le bras la barre de lecture ; faites glisser le disque</string>
+    <string name="player_style_poster_subtitle">La pochette découpée en grand cercle, les paroles en grand dessous ; avancez le long du bord</string>
+    <string name="player_style_timeline_subtitle">L’écran partagé entre écoulé et restant, les durées sur la ligne ; glissez pour avancer</string>
+    <string name="player_style_lyrics_subtitle">La ligne en cours chantée lettre par lettre au-dessus de la chronologie</string>
+    <string name="player_style_bedside_subtitle">Une grande horloge discrète pour la table de nuit, le morceau en petit dessous</string>
+    <string name="player_style_wheel_subtitle">Tournez le doigt sur la molette pour avancer ; ses côtés lisent, passent et ouvrent le menu</string>
 </resources>

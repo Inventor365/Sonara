@@ -1987,4 +1987,16 @@
     <string name="rec_scrobble">Scrobble yang kamu putar ke Last.fm</string>
     <string name="rec_listen_together">Dengarkan bersama teman</string>
     <string name="rec_skip_silence">Lewati jeda hening di lagu</string>
+    <string name="player_style_turntable">Turntable</string>
+    <string name="player_style_poster">Poster</string>
+    <string name="player_style_timeline">Linimasa</string>
+    <string name="player_style_lyrics">Panggung lirik</string>
+    <string name="player_style_bedside">Jam besar</string>
+    <string name="player_style_wheel">Roda klik</string>
+    <string name="player_style_turntable_subtitle">Sampul jadi label piringan dan lengan jadi bilah putar; seret piringan untuk berpindah</string>
+    <string name="player_style_poster_subtitle">Sampul dipotong jadi lingkaran besar, liriknya besar di bawah; geser di sepanjang tepinya</string>
+    <string name="player_style_timeline_subtitle">Layar terbagi antara yang sudah diputar dan sisanya, waktunya di garis; seret untuk berpindah</string>
+    <string name="player_style_lyrics_subtitle">Baris saat ini dinyanyikan huruf demi huruf di atas linimasa</string>
+    <string name="player_style_bedside_subtitle">Jam besar yang tenang untuk meja samping tempat tidur, lagunya kecil di bawah</string>
+    <string name="player_style_wheel_subtitle">Putar jari di roda untuk berpindah; sisinya memutar, melewati, dan membuka menu</string>
 </resources>

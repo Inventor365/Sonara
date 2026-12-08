@@ -1864,4 +1864,16 @@
     <string name="rec_scrobble">들은 곡을 Last.fm에 스크로블</string>
     <string name="rec_listen_together">친구와 함께 듣기</string>
     <string name="rec_skip_silence">곡 속 무음 건너뛰기</string>
+    <string name="player_style_turntable">턴테이블</string>
+    <string name="player_style_poster">포스터</string>
+    <string name="player_style_timeline">타임라인</string>
+    <string name="player_style_lyrics">가사 무대</string>
+    <string name="player_style_bedside">큰 시계</string>
+    <string name="player_style_wheel">클릭 휠</string>
+    <string name="player_style_turntable_subtitle">커버는 레코드 라벨, 톤암은 탐색 막대예요. 레코드를 끌어 이동하세요</string>
+    <string name="player_style_poster_subtitle">커버를 큰 원으로 잘라 아래에 가사를 크게. 원의 가장자리를 따라 탐색하세요</string>
+    <string name="player_style_timeline_subtitle">화면을 재생한 부분과 남은 부분으로 나누고 시간이 선을 따라가요. 끌어서 탐색</string>
+    <string name="player_style_lyrics_subtitle">타임라인 위에서 지금 가사를 한 글자씩</string>
+    <string name="player_style_bedside_subtitle">침대 옆에 둘 크고 조용한 시계, 곡은 아래에 작게</string>
+    <string name="player_style_wheel_subtitle">휠을 따라 손가락을 돌려 탐색하세요. 네 면으로 재생, 건너뛰기, 메뉴</string>
 </resources>

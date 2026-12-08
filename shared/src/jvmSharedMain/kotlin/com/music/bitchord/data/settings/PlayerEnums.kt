@@ -63,7 +63,22 @@ enum class LyricsGlowStyle { HELD_NOTES, WHOLE_LINE, OFF }
  * large over its lower half and the controls in a column on the right (after Mochy's
  * flow-lyrics skin). Landscape, tablets and music videos keep the classic layouts.
  */
-enum class PlayerStyle { CLASSIC, FLOW }
+enum class PlayerStyle {
+    CLASSIC,
+    FLOW,
+    /** Mochy's record player: the cover is the label, the arm the seek bar. */
+    TURNTABLE,
+    /** Mochy's poster: the cover cut into a great circle, the words big beneath it. */
+    POSTER,
+    /** Mochy's timeline: the screen split into played and left, the times riding the line. */
+    TIMELINE,
+    /** Mochy's lyrics stage: the timeline with the current line sung through at the top. */
+    LYRICS,
+    /** Mochy's bedside clock: a big quiet clock, the song small under it. */
+    BEDSIDE,
+    /** A pocket player's click wheel. */
+    WHEEL,
+}
 
 /** The bloom strength the glow starts at: the alpha the original held-note bloom always used. */
 const val DEFAULT_LYRICS_BLOOM = 0.62f

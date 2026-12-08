@@ -16,6 +16,8 @@ Adapted from Mochy
   - Explore's mood and genre tiles: the category's colour, its name, and two of its playlists'
     covers fanned at the end.
   - The Flow player style and its raised lyrics.
+  - The Turntable, Poster, Timeline, Lyrics stage and Big clock player styles, the Click wheel
+    after Mochy's pocket-player style, and the style picker's sketch cards.
   - The welcome's extra steps: new or returning, bringing your music, and the gesture tour.
 
 Sonara keeps its own layout throughout: the Apple Music-style player, the player bar, the tab bar

@@ -1905,4 +1905,16 @@
     <string name="rec_scrobble">Scrobble what you play to Last.fm</string>
     <string name="rec_listen_together">Listen together with friends</string>
     <string name="rec_skip_silence">Skip silence in songs</string>
+    <string name="player_style_turntable">Turntable</string>
+    <string name="player_style_poster">Poster</string>
+    <string name="player_style_timeline">Timeline</string>
+    <string name="player_style_lyrics">Lyrics stage</string>
+    <string name="player_style_bedside">Big clock</string>
+    <string name="player_style_wheel">Click wheel</string>
+    <string name="player_style_turntable_subtitle">The cover is a record\'s label and the arm is the seek bar; drag the record to move it</string>
+    <string name="player_style_poster_subtitle">The cover cut into a great circle, the words big beneath it; seek along its rim</string>
+    <string name="player_style_timeline_subtitle">The screen split into played and left, the times riding the line; drag to seek</string>
+    <string name="player_style_lyrics_subtitle">The current line sung through letter by letter over the timeline</string>
+    <string name="player_style_bedside_subtitle">A big quiet clock for the nightstand, the song small under it</string>
+    <string name="player_style_wheel_subtitle">Run a finger round the wheel to seek; its sides play, skip and open the menu</string>
 </resources>

@@ -2005,4 +2005,16 @@
     <string name="rec_scrobble">將播放記錄同步到 Last.fm</string>
     <string name="rec_listen_together">和朋友一齊聽</string>
     <string name="rec_skip_silence">跳過歌曲中的靜音</string>
+    <string name="player_style_turntable">唱盤</string>
+    <string name="player_style_poster">海報</string>
+    <string name="player_style_timeline">時間軸</string>
+    <string name="player_style_lyrics">歌詞舞台</string>
+    <string name="player_style_bedside">大時鐘</string>
+    <string name="player_style_wheel">點按轉盤</string>
+    <string name="player_style_turntable_subtitle">封面成為唱片標籤，唱臂就是進度列；拖動唱片即可跳轉</string>
+    <string name="player_style_poster_subtitle">封面裁成一個大圓，歌詞大字排在下方；沿圓邊拖動跳轉</string>
+    <string name="player_style_timeline_subtitle">畫面分成已播放與剩餘兩部分，時間隨分界線移動；拖動即可跳轉</string>
+    <string name="player_style_lyrics_subtitle">在時間軸上方逐字唱出目前歌詞</string>
+    <string name="player_style_bedside_subtitle">適合床頭的大型安靜時鐘，歌曲小字顯示在下方</string>
+    <string name="player_style_wheel_subtitle">手指沿轉盤滑動即可跳轉；四邊可播放、切歌和開啟選單</string>
 </resources>

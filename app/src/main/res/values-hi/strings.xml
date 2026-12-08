@@ -2016,4 +2016,16 @@
     <string name="rec_scrobble">जो सुनें उसे Last.fm पर स्क्रॉबल करें</string>
     <string name="rec_listen_together">दोस्तों के साथ सुनें</string>
     <string name="rec_skip_silence">गानों में चुप्पी छोड़ें</string>
+    <string name="player_style_turntable">टर्नटेबल</string>
+    <string name="player_style_poster">पोस्टर</string>
+    <string name="player_style_timeline">टाइमलाइन</string>
+    <string name="player_style_lyrics">लिरिक्स स्टेज</string>
+    <string name="player_style_bedside">बड़ी घड़ी</string>
+    <string name="player_style_wheel">क्लिक व्हील</string>
+    <string name="player_style_turntable_subtitle">कवर रिकॉर्ड का लेबल है और आर्म सीक बार; आगे-पीछे जाने के लिए रिकॉर्ड खींचें</string>
+    <string name="player_style_poster_subtitle">कवर एक बड़े घेरे में, नीचे बड़े बोल; किनारे पर चलकर सीक करें</string>
+    <string name="player_style_timeline_subtitle">स्क्रीन बजे और बचे हिस्से में बँटी, समय रेखा के साथ; सीक करने के लिए खींचें</string>
+    <string name="player_style_lyrics_subtitle">टाइमलाइन के ऊपर मौजूदा पंक्ति अक्षर-दर-अक्षर</string>
+    <string name="player_style_bedside_subtitle">रात के लिए एक बड़ी, शांत घड़ी, नीचे छोटा सा गाना</string>
+    <string name="player_style_wheel_subtitle">सीक करने के लिए व्हील पर उँगली घुमाएँ; इसके किनारे चलाते, स्किप करते और मेन्यू खोलते हैं</string>
 </resources>

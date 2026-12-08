@@ -1929,4 +1929,16 @@
     <string name="rec_scrobble">Scrobble bài đã nghe lên Last.fm</string>
     <string name="rec_listen_together">Nghe cùng bạn bè</string>
     <string name="rec_skip_silence">Bỏ qua khoảng lặng trong bài</string>
+    <string name="player_style_turntable">Mâm đĩa</string>
+    <string name="player_style_poster">Áp phích</string>
+    <string name="player_style_timeline">Dòng thời gian</string>
+    <string name="player_style_lyrics">Sân khấu lời bài hát</string>
+    <string name="player_style_bedside">Đồng hồ lớn</string>
+    <string name="player_style_wheel">Bánh xe bấm</string>
+    <string name="player_style_turntable_subtitle">Ảnh bìa là nhãn đĩa và cần đĩa là thanh tua; kéo đĩa để tua</string>
+    <string name="player_style_poster_subtitle">Ảnh bìa cắt thành vòng tròn lớn, lời bài hát to bên dưới; tua dọc mép vòng</string>
+    <string name="player_style_timeline_subtitle">Màn hình chia phần đã phát và còn lại, thời gian chạy theo đường kẻ; kéo để tua</string>
+    <string name="player_style_lyrics_subtitle">Dòng hiện tại hát qua từng chữ trên dòng thời gian</string>
+    <string name="player_style_bedside_subtitle">Đồng hồ lớn, dịu cho đầu giường, bài hát nhỏ bên dưới</string>
+    <string name="player_style_wheel_subtitle">Xoay ngón tay quanh bánh xe để tua; bốn cạnh để phát, chuyển bài và mở menu</string>
 </resources>
