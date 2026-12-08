@@ -7937,6 +7937,7 @@ private fun YtMusicSignInOverlay(
     // request rather than a value that was already true.
     var captureRequest by remember(mode) { mutableIntStateOf(0) }
     var captureFailed by remember(mode) { mutableStateOf(false) }
+    var knownAccount by remember(mode) { mutableStateOf(false) }
     var pageReady by remember(mode) { mutableStateOf(false) }
     var confirmingProfile by remember(mode) { mutableStateOf(false) }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -7967,7 +7968,7 @@ private fun YtMusicSignInOverlay(
                     if (pageReady) {
                         Text(
                             text = if (captureFailed) {
-                                 stringResource(R.string.profile_unavailable)
+                                 stringResource(if (knownAccount) R.string.sign_in_known_account else R.string.profile_unavailable)
                              } else {
                                  stringResource(R.string.switch_profile_hint)
                             },
@@ -8010,6 +8011,7 @@ private fun YtMusicSignInOverlay(
                 onCaptured = { session ->
                     viewModel.onWebSession(session, mode) { accepted ->
                         confirmingProfile = false
+                        knownAccount = !accepted && viewModel.signInLandedOnKnownAccount
                         if (accepted) {
                             onClose()
                             if (mode == WebSessionMode.SIGN_IN) onSignedIn()

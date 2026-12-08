@@ -2025,4 +2025,5 @@
     <string name="home_line_loyal">這週只聽了 %1$d 位歌手。是專一，還是走不出來？</string>
     <string name="car_nothing_here">這裡還沒有內容</string>
     <string name="car_no_lyrics">這首歌沒有歌詞</string>
+    <string name="sign_in_known_account">此帳戶已在 Sonara 中。請透過頭像切換帳戶，然後輕按「使用此個人檔案」。</string>
 </resources>

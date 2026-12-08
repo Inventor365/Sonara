@@ -2036,4 +2036,5 @@
     <string name="home_line_loyal">Nur %1$d Künstler diese Woche. Treu oder festgefahren?</string>
     <string name="car_nothing_here">Hier ist noch nichts</string>
     <string name="car_no_lyrics">Keine Songtexte für diesen Song</string>
+    <string name="sign_in_known_account">Dieses Konto ist schon in Sonara. Wechsle über den Avatar und tippe dann auf „Dieses Profil verwenden“.</string>
 </resources>

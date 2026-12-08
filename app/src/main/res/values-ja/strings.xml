@@ -2008,4 +2008,5 @@
     <string name="home_line_loyal">今週はたった%1$d組のアーティスト。一途？それとも抜け出せない？</string>
     <string name="car_nothing_here">まだ何もありません</string>
     <string name="car_no_lyrics">この曲の歌詞はありません</string>
+    <string name="sign_in_known_account">このアカウントはすでに Sonara にあります。アバターから切り替えて、「このプロフィールを使用」をタップしてください。</string>
 </resources>

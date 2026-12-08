@@ -2036,4 +2036,5 @@
     <string name="home_line_loyal">इस हफ़्ते सिर्फ़ %1$d आर्टिस्ट। वफ़ादारी, या अटक गए?</string>
     <string name="car_nothing_here">यहाँ अभी कुछ नहीं है</string>
     <string name="car_no_lyrics">इस गाने के बोल नहीं हैं</string>
+    <string name="sign_in_known_account">यह खाता पहले से Sonara में है। अवतार से खाता बदलें, फिर इस प्रोफ़ाइल का उपयोग करें पर टैप करें।</string>
 </resources>

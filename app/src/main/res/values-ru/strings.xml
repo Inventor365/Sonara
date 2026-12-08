@@ -2080,4 +2080,5 @@
     <string name="home_line_loyal">Исполнителей за неделю: всего %1$d. Верность или застой?</string>
     <string name="car_nothing_here">Здесь пока ничего нет</string>
     <string name="car_no_lyrics">Для этой песни нет текста</string>
+    <string name="sign_in_known_account">Этот аккаунт уже есть в Sonara. Переключитесь через аватар и нажмите «Использовать этот профиль».</string>
 </resources>

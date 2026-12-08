@@ -2044,4 +2044,5 @@
     <string name="home_line_loyal">这周只听了 %1$d 位歌手。是专一，还是走不出来？</string>
     <string name="car_nothing_here">这里还没有内容</string>
     <string name="car_no_lyrics">这首歌没有歌词</string>
+    <string name="sign_in_known_account">该帐号已在 Sonara 中。请通过头像切换帐号，然后点按“使用此个人资料”。</string>
 </resources>

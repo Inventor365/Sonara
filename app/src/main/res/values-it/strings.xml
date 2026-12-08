@@ -1975,4 +1975,5 @@
     <string name="home_line_loyal">Solo %1$d artisti questa settimana. Fedeltà o stallo?</string>
     <string name="car_nothing_here">Ancora niente qui</string>
     <string name="car_no_lyrics">Nessun testo per questo brano</string>
+    <string name="sign_in_known_account">Questo account è già in Sonara. Cambia dall’avatar, poi tocca Usa questo profilo.</string>
 </resources>

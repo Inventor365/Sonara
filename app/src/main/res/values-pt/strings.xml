@@ -2044,4 +2044,5 @@
     <string name="home_line_loyal">Só %1$d artistas esta semana. Fidelidade ou estagnação?</string>
     <string name="car_nothing_here">Ainda não há nada aqui</string>
     <string name="car_no_lyrics">Sem letra para esta música</string>
+    <string name="sign_in_known_account">Essa conta já está no Sonara. Troque pelo avatar e toque em Usar este perfil.</string>
 </resources>

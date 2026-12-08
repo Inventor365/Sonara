@@ -1949,4 +1949,5 @@
     <string name="home_line_loyal">Chỉ %1$d nghệ sĩ tuần này. Chung thủy, hay mắc kẹt?</string>
     <string name="car_nothing_here">Chưa có gì ở đây</string>
     <string name="car_no_lyrics">Không có lời cho bài hát này</string>
+    <string name="sign_in_known_account">Tài khoản này đã có trong Sonara. Hãy đổi tài khoản qua ảnh đại diện rồi chạm vào Dùng hồ sơ này.</string>
 </resources>

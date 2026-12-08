@@ -2008,4 +2008,5 @@
     <string name="home_line_loyal">Solo %1$d artistas esta semana. ¿Fidelidad o estancamiento?</string>
     <string name="car_nothing_here">Aún no hay nada aquí</string>
     <string name="car_no_lyrics">No hay letra para esta canción</string>
+    <string name="sign_in_known_account">Esa cuenta ya está en Sonara. Cambia desde el avatar y toca Usar este perfil.</string>
 </resources>

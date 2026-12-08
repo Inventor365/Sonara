@@ -2007,4 +2007,5 @@
     <string name="home_line_loyal">Cuma %1$d artis minggu ini. Setia, atau terjebak?</string>
     <string name="car_nothing_here">Belum ada apa-apa di sini</string>
     <string name="car_no_lyrics">Tidak ada lirik untuk lagu ini</string>
+    <string name="sign_in_known_account">Akun itu sudah ada di Sonara. Ganti lewat avatar, lalu ketuk Gunakan profil ini.</string>
 </resources>

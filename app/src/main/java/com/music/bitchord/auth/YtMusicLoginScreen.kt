@@ -203,6 +203,12 @@ fun YtMusicLoginScreen(
                                 probing = false
                                 when (step) {
                                     ChosenSession.Here -> Unit
+                                    ChosenSession.Unknown -> {
+                                        // Left to the listener: switch on the page, then "Use this profile".
+                                        Log.w(TAG, "sign-in: could not tell which account the page is; waiting for the listener")
+                                        autoAnswered = true
+                                        return@launch
+                                    }
                                     is ChosenSession.Load -> {
                                         if (steering < MAX_STEERING) {
                                             steering++
@@ -339,8 +345,13 @@ private const val AUTO_CONTINUE = """
 private const val MAX_STEERING = 3
 
 private sealed interface ChosenSession {
-    /** The page is the chosen account (or Google couldn't say): take it. */
+    /** The page is the chosen account: take it. */
     data object Here : ChosenSession
+    /**
+     * Google couldn't say which account the page is. Nothing is taken for the listener then: a
+     * guess here is how the account already signed in got saved again in place of the chosen one.
+     */
+    data object Unknown : ChosenSession
     /** Load [url] first: the chosen account's own session, or Google's sign-in to add it. */
     data class Load(val url: String, val why: String) : ChosenSession
 }
@@ -362,13 +373,14 @@ private suspend fun chosenSessionStep(view: WebView, chosen: String): ChosenSess
             }
         }.getOrNull()
     }?.let(DeviceGoogleAccounts::parseListAccounts)
-    if (sessions.isNullOrEmpty()) return ChosenSession.Here
+    if (sessions.isNullOrEmpty()) return ChosenSession.Unknown
     val index = DeviceGoogleAccounts.sessionIndexOf(sessions, chosen)
         ?: return ChosenSession.Load(DeviceGoogleAccounts.addSessionUrl(chosen), "adding its session")
     val shown = view.evaluate("(function(){try{return String(ytcfg.get('SESSION_INDEX'))}catch(e){return ''}})()")
         ?.let { runCatching { json.decodeFromString<String>(it) }.getOrNull() }
         ?.toIntOrNull()
-    return if (shown == null || shown == index) ChosenSession.Here
+    return if (shown == null) ChosenSession.Unknown
+    else if (shown == index) ChosenSession.Here
     else ChosenSession.Load("$MUSIC_ORIGIN/?authuser=$index", "switching from session $shown to $index")
 }
 

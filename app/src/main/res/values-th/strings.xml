@@ -2017,4 +2017,5 @@
     <string name="home_line_loyal">สัปดาห์นี้ฟังศิลปินแค่ %1$d คน ภักดี หรือติดอยู่</string>
     <string name="car_nothing_here">ยังไม่มีอะไรที่นี่</string>
     <string name="car_no_lyrics">ไม่มีเนื้อเพลงสำหรับเพลงนี้</string>
+    <string name="sign_in_known_account">บัญชีนี้อยู่ใน Sonara แล้ว สลับบัญชีจากรูปโปรไฟล์ แล้วแตะใช้โปรไฟล์นี้</string>
 </resources>

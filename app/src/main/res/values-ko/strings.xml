@@ -1884,4 +1884,5 @@
     <string name="home_line_loyal">이번 주 아티스트는 단 %1$d명. 의리일까요, 갇힌 걸까요?</string>
     <string name="car_nothing_here">아직 아무것도 없어요</string>
     <string name="car_no_lyrics">이 노래의 가사가 없어요</string>
+    <string name="sign_in_known_account">이미 Sonara에 있는 계정입니다. 아바타에서 계정을 바꾼 뒤 이 프로필 사용을 탭하세요.</string>
 </resources>

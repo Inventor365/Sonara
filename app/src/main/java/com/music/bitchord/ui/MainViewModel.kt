@@ -4062,11 +4062,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * reported, remember it, and refetch everything that belongs to a listener
      * — is the same work either way.
      */
+    /** The last sign-in was refused because the page was an account already signed in here. */
+    var signInLandedOnKnownAccount = false
+        private set
+
     fun onWebSession(
         session: CapturedSession,
         mode: WebSessionMode,
         onComplete: (Boolean) -> Unit = {},
     ) {
+        signInLandedOnKnownAccount = false
         if (!session.loggedIn) {
             onComplete(false)
             return
@@ -4112,6 +4117,26 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 restoreActiveSession(oldAccountId, oldProfileId)
                 onComplete(false)
                 return@launch
+            }
+            // YouTube may name the account by its @handle rather than its address, which the check
+            // above can't compare. So a session that is an account already signed in here, while
+            // another address was picked on the phone, is the browser's old login and not the new
+            // account: it is never saved in the new one's place.
+            if (mode == WebSessionMode.SIGN_IN && !session.expectedEmail.isNullOrBlank()) {
+                val already = authStore.sessions.firstOrNull { known ->
+                    (account.email.isNotBlank() && known.email.equals(account.email, ignoreCase = true)) ||
+                        known.profiles.any { p ->
+                            (session.dataSyncId != null && p.dataSyncId == session.dataSyncId) ||
+                                (session.pageId != null && p.pageId == session.pageId)
+                        }
+                }
+                if (already != null && !already.email.equals(session.expectedEmail, ignoreCase = true)) {
+                    signInLandedOnKnownAccount = true
+                    Log.w("BitChord", "sign-in landed on an account already signed in, not the one chosen; not saved")
+                    restoreActiveSession(oldAccountId, oldProfileId)
+                    onComplete(false)
+                    return@launch
+                }
             }
 
             // A channel switch is another identity under the same Google

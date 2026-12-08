@@ -1925,4 +1925,5 @@
     <string name="home_line_loyal">Only %1$d artists this week. Loyal, or stuck?</string>
     <string name="car_nothing_here">Nothing here yet</string>
     <string name="car_no_lyrics">No lyrics for this song</string>
+    <string name="sign_in_known_account">That account is already in Sonara. Switch with the avatar, then tap Use this profile.</string>
 </resources>

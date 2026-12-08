@@ -2041,4 +2041,5 @@
     <string name="home_line_loyal">רק %1$d אמנים השבוע. נאמנות, או תקיעות?</string>
     <string name="car_nothing_here">אין כאן עדיין כלום</string>
     <string name="car_no_lyrics">אין מילים לשיר הזה</string>
+    <string name="sign_in_known_account">החשבון הזה כבר נמצא ב-Sonara. החליפו דרך תמונת הפרופיל ואז הקישו על השתמש בפרופיל הזה.</string>
 </resources>
