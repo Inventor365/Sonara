@@ -28,11 +28,6 @@ import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.playback.PlaybackService
 import com.music.bitchord.playback.SonaraCarFeed
-import com.music.bitchord.sharedui.resources.Res
-import com.music.bitchord.sharedui.resources.greetings_afternoon
-import com.music.bitchord.sharedui.resources.greetings_evening
-import com.music.bitchord.sharedui.resources.greetings_morning
-import com.music.bitchord.sharedui.resources.greetings_night
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -42,8 +37,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import org.jetbrains.compose.resources.getStringArray
-import java.time.LocalTime
 
 // ---- What every list is made of, so a song looks the same wherever it shows up ----
 
@@ -107,15 +100,7 @@ internal suspend fun SonaraCar.folderSections(parentId: String): List<Section<*>
 }
 
 /** The phone's greeting for this hour, from the same lines. */
-internal suspend fun SonaraCar.greeting(): String {
-    val lines = when (LocalTime.now().hour) {
-        in 5..11 -> Res.array.greetings_morning
-        in 12..16 -> Res.array.greetings_afternoon
-        in 17..21 -> Res.array.greetings_evening
-        else -> Res.array.greetings_night
-    }
-    return runCatching { getStringArray(lines).random() }.getOrDefault(string(R.string.home))
-}
+internal suspend fun SonaraCar.greeting(): String = SonaraCarFeed.greeting() ?: string(R.string.home)
 
 /**
  * Home, Sonara's way: the greeting over Quick picks as big covers to play straight away, then the

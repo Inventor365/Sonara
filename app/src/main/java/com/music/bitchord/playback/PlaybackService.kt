@@ -1213,6 +1213,10 @@ class PlaybackService : MediaLibraryService() {
     private var lyricsTabLines: List<LyricLine>? = null
     /** Which sung line the Android Auto Lyrics tab starts at. lyricsTabItems reads it on the IO thread. */
     @Volatile private var lyricsTabStart = 0
+    /** Whether a synced line is being sung, so the Lyrics tab marks its first row. */
+    @Volatile private var lyricsTabSinging = false
+    /** When the Lyrics tab was last reloaded (elapsedRealtime). */
+    private var lyricsTabRefreshedAt = 0L
     /** The line the home-screen lyrics widget last showed; see LyricsWidget. */
     private var lastWidgetLyric: String? = null
     /** The song [serviceLyrics] belong to: the previous track's lines never time against the next one. */
@@ -9762,21 +9766,30 @@ class PlaybackService : MediaLibraryService() {
     private fun sungLines(lines: List<LyricLine>?) = lines?.filter { !it.isGap && it.text.isNotBlank() }.orEmpty()
 
     /**
-     * Rows for the Android Auto Lyrics tab: 11 sung lines, starting at [lyricsTabStart].
-     * Android Auto cannot scroll a list by itself, so [updateLyricSubtitle] moves the start.
+     * Rows for the Android Auto Lyrics tab. Synced lyrics start at the line being sung, marked
+     * with Sonara's pink dot, and [updateLyricSubtitle] moves the start as the song goes on, since
+     * Android Auto cannot scroll a list by itself. Unsynced lyrics read from the top. A line too
+     * long for one row carries on in the row's second line rather than being cut off.
      */
     private fun lyricsTabItems(): List<MediaItem> {
         val lines = sungLines(serviceLyrics)
-        if (lines.isEmpty()) return listOf(createInfoItem("msg:no_lyrics", "No lyrics for this song"))
-        return lines.drop(lyricsTabStart).take(11).map { line ->
+        if (lines.isEmpty()) return listOf(createInfoItem("msg:no_lyrics", getString(R.string.car_no_lyrics)))
+        val synced = EmbeddedLyrics.isSynced(lines)
+        val start = if (synced) lyricsTabStart else 0
+        val marker = Uri.parse("android.resource://$packageName/${R.drawable.ic_car_now}")
+        return lines.drop(start).take(LYRICS_TAB_ROWS).mapIndexed { index, line ->
+            val (title, rest) = if (line.text.length > LYRIC_ROW_MAX_CHARS) splitInHalf(line.text) else line.text to null
             MediaItem.Builder()
                 .setMediaId("$LYRIC_ITEM_PREFIX${line.timeMs}")
                 .setMediaMetadata(
                     MediaMetadata.Builder()
-                        .setTitle(line.text)
+                        .setTitle(title)
+                        .setSubtitle(rest)
+                        .apply { if (synced && index == 0 && lyricsTabSinging) setArtworkUri(marker) }
                         .setIsBrowsable(false)
                         // The row is playable, so that a tap on it reaches onSetMediaItems, which seeks to the line.
                         .setIsPlayable(true)
+                        .setExtras(Bundle().apply { putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_SINGLE_ITEM, CONTENT_STYLE_LIST_ITEM_HINT_VALUE) })
                         .build(),
                 )
                 .build()
@@ -9837,9 +9850,20 @@ class PlaybackService : MediaLibraryService() {
         // The Lyrics tab stays still while the line being sung is one of the rows on screen.
         // When the line being sung moves past those rows, the tab starts again at that line.
         // Android Auto reloads a list only after notifyChildrenChanged.
-        if (lines !== lyricsTabLines || cur < lyricsTabStart || cur >= lyricsTabStart + LYRICS_TAB_ROWS_ON_SCREEN) {
+        // The Lyrics tab starts at the line being sung, so it moves on with every line; unsynced
+        // lyrics have no times and stay at the top. Android Auto reloads a list only after
+        // notifyChildrenChanged, and a list reloaded too often flickers, so not faster than
+        // LYRICS_TAB_MIN_REFRESH_MS unless the song changed.
+        val synced = EmbeddedLyrics.isSynced(sung)
+        val start = if (synced) cur.coerceAtLeast(0) else 0
+        val singing = synced && cur >= 0
+        val clock = android.os.SystemClock.elapsedRealtime()
+        val songChanged = lines !== lyricsTabLines
+        if (songChanged || ((start != lyricsTabStart || singing != lyricsTabSinging) && clock - lyricsTabRefreshedAt >= LYRICS_TAB_MIN_REFRESH_MS)) {
             lyricsTabLines = lines
-            lyricsTabStart = cur.coerceAtLeast(0)
+            lyricsTabStart = start
+            lyricsTabSinging = singing
+            lyricsTabRefreshedAt = clock
             mediaSession?.notifyChildrenChanged(MEDIA_LYRICS_ID, Int.MAX_VALUE, null)
         }
         // Only where the listener asked for it and nothing that reads AVRCP or Android Auto
@@ -10853,7 +10877,7 @@ class PlaybackService : MediaLibraryService() {
             params: LibraryParams?,
         ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = scope.future(Dispatchers.IO) {
             val isGridFolder = parentId == MEDIA_ROOT_ID || parentId == MEDIA_PLAYLISTS_ID || parentId == MEDIA_PARTY_ID ||
-                parentId == MEDIA_HOME_SHELVES_ID ||
+                parentId == MEDIA_HOME_SHELVES_ID || parentId == MEDIA_HOME_ID ||
                 parseMoodMediaId(parentId) != null
             val items: List<MediaItem> = when (parentId) {
                 // vivo's card: what's queued, liked songs and downloads, each as one page.
@@ -10879,7 +10903,7 @@ class PlaybackService : MediaLibraryService() {
                 // every child past KEY_ROOT_CHILDREN_LIMIT (4): a fifth tab took
                 // Downloads, the one folder that plays with no signal, with it.
                 MEDIA_ROOT_ID -> listOf(
-                    createFolderItem(MEDIA_QUICK_PICKS_ID, getString(R.string.shelf_quick_picks), mediaType = MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS),
+                    createFolderItem(MEDIA_HOME_ID, getString(R.string.home), mediaType = MediaMetadata.MEDIA_TYPE_FOLDER_MIXED, isGrid = true),
                     createFolderItem(MEDIA_RECENTS_ID, getString(R.string.shelf_recents), mediaType = MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS),
                     // Android Auto shows at most 4 tabs: Sonara's synced Lyrics tab is the third,
                     // and Liked songs sits at the top of Library.
@@ -10887,18 +10911,7 @@ class PlaybackService : MediaLibraryService() {
                     createFolderItem(MEDIA_MORE_ID, getString(R.string.library), mediaType = MediaMetadata.MEDIA_TYPE_FOLDER_MIXED),
                 )
                 MEDIA_LYRICS_ID -> lyricsTabItems()
-                MEDIA_HOME_SHELVES_ID -> {
-                    val feed = snapshotHome() ?: withTimeoutOrNull(4_000L) { cachedHomeFeed() }
-                    // What opens rather than plays: the mixes, playlists and albums. Songs are Quick picks.
-                    val rows = feed?.shelves?.flatMap { shelf ->
-                        shelf.items.filter { it.browseId != null && !it.isLikedMusic() }.take(MAX_HOME_SHELF_TILES)
-                            .map { shelfToGridPlaylistItem(it).inGroup(shelf.title) }
-                    }
-                    when {
-                        rows == null -> listOf(loadFailedItem(parentId))
-                        else -> rows
-                    }
-                }
+                MEDIA_HOME_SHELVES_ID -> homeShelfTiles(4_000L) ?: listOf(loadFailedItem(parentId))
                 MEDIA_MORE_ID -> listOfNotNull(
                     // Only while a party is on, and first: its QR to scan and who's listening.
                     partyFolderItem(),
@@ -10957,7 +10970,7 @@ class PlaybackService : MediaLibraryService() {
                         ),
                     )
                 }
-                MEDIA_QUICK_PICKS_ID -> {
+                MEDIA_QUICK_PICKS_ID, MEDIA_HOME_ID -> {
                     val snapshot = snapshotQuickPicks()
                     val songs = if (snapshot.isNotEmpty()) {
                         if (!isQuickPicksFresh()) {
@@ -10991,7 +11004,18 @@ class PlaybackService : MediaLibraryService() {
                     songs.forEach { songCache[it.videoId] = it }
                     // A real home feed is never empty, so nothing here means nothing loaded
                     // and nothing is downloaded either.
-                    if (songs.isNotEmpty()) autoBrowseItems(songs, QueueSource(getString(R.string.shelf_quick_picks), PlaybackSourceType.BROWSE, parentId)) else listOf(loadFailedItem(parentId))
+                    val picks = if (songs.isNotEmpty()) {
+                        autoBrowseItems(songs, QueueSource(getString(R.string.shelf_quick_picks), PlaybackSourceType.BROWSE, MEDIA_QUICK_PICKS_ID))
+                    } else {
+                        listOf(loadFailedItem(parentId))
+                    }
+                    if (parentId != MEDIA_HOME_ID || songs.isEmpty()) {
+                        picks
+                    } else {
+                        // Home: the phone's greeting heads the picks, the shelves follow under their own titles.
+                        val greeting = SonaraCarFeed.greeting() ?: getString(R.string.shelf_quick_picks)
+                        picks.take(MAX_HOME_PICKS).map { it.inGroup(greeting) } + homeShelfTiles(2_500L).orEmpty()
+                    }
                 }
                 MEDIA_LIKED_ID -> {
                     if (com.music.bitchord.data.innertube.Innertube.identity == null) {
@@ -11231,6 +11255,7 @@ class PlaybackService : MediaLibraryService() {
                 // only when onGetItem returns the folder as browsable.
                 MEDIA_LYRICS_ID -> createFolderItem(MEDIA_LYRICS_ID, getString(R.string.lyrics_tab))
                 MEDIA_HOME_SHELVES_ID -> createFolderItem(MEDIA_HOME_SHELVES_ID, getString(R.string.home), isGrid = true)
+                MEDIA_HOME_ID -> createFolderItem(MEDIA_HOME_ID, getString(R.string.home), mediaType = MediaMetadata.MEDIA_TYPE_FOLDER_MIXED, isGrid = true)
                 MEDIA_DOWNLOADS_ID -> createFolderItem(MEDIA_DOWNLOADS_ID, getString(R.string.downloads))
                 MEDIA_LOCAL_MUSIC_ID -> createFolderItem(MEDIA_LOCAL_MUSIC_ID, getString(R.string.local_music))
                 MEDIA_ALBUMS_ID -> createFolderItem(MEDIA_ALBUMS_ID, getString(R.string.albums), mediaType = MediaMetadata.MEDIA_TYPE_FOLDER_ALBUMS, isGrid = true)
@@ -11664,7 +11689,7 @@ class PlaybackService : MediaLibraryService() {
                         val songs = cachedRecentsSongs().orEmpty()
                         resolved.addAll(songs.map { it.toMediaItem() })
                     }
-                    id == MEDIA_QUICK_PICKS_ID -> {
+                    id == MEDIA_QUICK_PICKS_ID || id == MEDIA_HOME_ID -> {
                         val songs = cachedQuickPicksSongs().orEmpty()
                         resolved.addAll(songs.map { it.toMediaItem() })
                     }
@@ -11891,6 +11916,18 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
+    /**
+     * The home feed's mixes, playlists and albums as cover tiles, each shelf under its own title;
+     * songs are Quick picks. Null when the feed could not load within [waitMs].
+     */
+    private suspend fun homeShelfTiles(waitMs: Long): List<MediaItem>? {
+        val feed = snapshotHome() ?: withTimeoutOrNull(waitMs) { cachedHomeFeed() } ?: return null
+        return feed.shelves.flatMap { shelf ->
+            shelf.items.filter { it.browseId != null && !it.isLikedMusic() }.take(MAX_HOME_SHELF_TILES)
+                .map { shelfToGridPlaylistItem(it).inGroup(shelf.title) }
+        }
+    }
+
     /** Android Auto's section header for consecutive rows sharing [title]. */
     private fun MediaItem.inGroup(title: String): MediaItem = buildUpon().setMediaMetadata(
         mediaMetadata.buildUpon().setExtras(
@@ -11997,7 +12034,7 @@ class PlaybackService : MediaLibraryService() {
      * stays a list, which reads and scrolls better past a screenful.
      */
     private fun playableStyleFor(folderId: String): Int =
-        if (folderId == MEDIA_QUICK_PICKS_ID || folderId == MEDIA_RECENTS_ID) CONTENT_STYLE_GRID_ITEM_HINT_VALUE
+        if (folderId == MEDIA_QUICK_PICKS_ID || folderId == MEDIA_RECENTS_ID || folderId == MEDIA_HOME_ID) CONTENT_STYLE_GRID_ITEM_HINT_VALUE
         else CONTENT_STYLE_LIST_ITEM_HINT_VALUE
 
     private fun createFolderItem(
@@ -12012,6 +12049,7 @@ class PlaybackService : MediaLibraryService() {
         // Root tabs and Library's rows draw an icon beside their label on the head unit.
         val icon = when (mediaId) {
             MEDIA_QUICK_PICKS_ID -> R.drawable.ic_auto_tab_quick_picks
+            MEDIA_HOME_ID -> R.drawable.ic_car_home
             MEDIA_RECENTS_ID -> R.drawable.ic_auto_tab_recent
             MEDIA_LIKED_ID -> R.drawable.ic_auto_tab_liked
             MEDIA_MORE_ID -> R.drawable.ic_auto_tab_library
@@ -12346,6 +12384,10 @@ class PlaybackService : MediaLibraryService() {
         const val MEDIA_ROOT_ID = "root"
         /** The home feed's mixes, playlists and albums under their shelves' headings; Sonara's car Home. */
         const val MEDIA_HOME_SHELVES_ID = "home_shelves"
+        /** Android Auto's first tab: the greeting over Quick picks, then the home feed's shelves. */
+        const val MEDIA_HOME_ID = "home"
+        /** How many Quick picks Home shows under the greeting before the shelves begin. */
+        const val MAX_HOME_PICKS = 12
         const val MEDIA_RECENTS_ID = "recents"
         const val MEDIA_QUICK_PICKS_ID = "quick_picks"
         const val MEDIA_PLAYLISTS_ID = "playlists"
@@ -12356,8 +12398,12 @@ class PlaybackService : MediaLibraryService() {
         const val MEDIA_ARTISTS_ID = "library_artists"
         /** Lyric rows have ids like "lyric:12000", where the number is the line's start time in ms. */
         const val LYRIC_ITEM_PREFIX = "lyric:"
-        /** How many lyric rows fit on the car screen. The 800x480 Android Auto simulator shows 4, and a bigger screen shows more. */
-        const val LYRICS_TAB_ROWS_ON_SCREEN = 4
+        /** Lines the Lyrics tab lists from the one being sung. */
+        const val LYRICS_TAB_ROWS = 12
+        /** About what fits in one lyric row on a car screen before it would be cut off. */
+        const val LYRIC_ROW_MAX_CHARS = 42
+        /** The Lyrics tab reloads at most this often while a song plays. */
+        const val LYRICS_TAB_MIN_REFRESH_MS = 1_500L
         /** Roughly how many characters fit in the 2-line title on the small split-screen card. Longer lines get cut off there. */
         const val LYRIC_TITLE_MAX_CHARS = 36
         const val MEDIA_RESUME_ID = "resume"
