@@ -21,6 +21,14 @@ class MediaSessionAuthorizationTest {
     }
 
     @Test
+    fun `vendor island and lock-screen players are allowed`() {
+        // vivo / iQOO's music card, turned away before, so OriginOS's Atomic Island never showed the song.
+        assertTrue(isControllerAllowed("com.vivo.musicwidgetmix", "com.music.bitchord", false, false, false))
+        // Any other preinstalled player surface, by what it is rather than its name.
+        assertTrue(isControllerAllowed("com.vendor.island", "com.music.bitchord", false, false, false, preinstalled = true))
+    }
+
+    @Test
     fun `an unknown third-party app is rejected`() {
         assertFalse(isControllerAllowed("com.example.malware", "com.music.bitchord", false, false, false))
     }

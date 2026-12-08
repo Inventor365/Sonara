@@ -51,6 +51,8 @@ internal class StableSessionPlayer(
      * past the end.
      */
     private val reportOwnJumps: () -> Boolean = { true },
+    /** The playing song's metadata as controllers see it, on top of [artwork]; see VivoMusicCard. */
+    private val nowPlaying: (MediaMetadata) -> MediaMetadata = { it },
 ) : SimpleBasePlayer(looper) {
 
     @Volatile private var delegate: Player = initial
@@ -110,6 +112,11 @@ internal class StableSessionPlayer(
         delegate.addListener(relay)
     }
 
+    /** Republishes the state when something [nowPlaying] reads has changed, such as a like. Main thread. */
+    fun refreshShown() {
+        if (!released) invalidateState()
+    }
+
     fun switchTo(next: Player) {
         if (released || next === delegate) return
         delegate.removeListener(relay)
@@ -155,7 +162,7 @@ internal class StableSessionPlayer(
             .setPlaylist(
                 if (timeline.isEmpty) timeline else QueueOrderTimeline(timeline, artwork, p.currentMediaItemIndex),
                 p.currentTracks,
-                artwork(p.mediaMetadata),
+                nowPlaying(artwork(p.mediaMetadata)),
             )
             .setPlaylistMetadata(p.playlistMetadata)
             .setCurrentMediaItemIndex(p.currentMediaItemIndex)

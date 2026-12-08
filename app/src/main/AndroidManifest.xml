@@ -91,6 +91,11 @@
         <provider android:authorities="androidx.car.app.connection" />
     </queries>
 
+    <!-- vivo / iQOO's music card (OriginOS lock screen and Atomic Island): whether the phone has one. See VivoMusicCard. -->
+    <queries>
+        <package android:name="com.vivo.musicwidgetmix" />
+    </queries>
+
     <application
         android:name=".BitChordApplication"
         android:allowBackup="true"
@@ -824,6 +829,10 @@
                 <action android:name="androidx.media3.session.MediaLibraryService" />
                 <action android:name="androidx.media3.session.MediaSessionService" />
                 <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <!-- vivo's music card looks for this before it offers the heart, loop, lyrics and its lists. -->
+            <intent-filter>
+                <action android:name="com.vivo.musicwidgetmix.support.service" />
             </intent-filter>
         </service>
 

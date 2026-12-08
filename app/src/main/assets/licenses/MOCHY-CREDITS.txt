@@ -29,6 +29,9 @@ Adapted from Mochy
     drift past (56 dp marks, 14 dp apart, 2.6 s a mark), and the Imported tab's tally of songs and
     playlists per service. The page itself is Sonara's, in Apple Music's manner, with Sonara's own
     service marks.
+  - vivo / iQOO's OriginOS music card (lock screen and Atomic Island): its package, the keys it
+    reads for the heart, loop button, synced lyrics and lists, and the support-service action, as
+    Mochy's OriginCard found them (via the Origin Island patches project).
   - Settings in categories, with a "Recommended for you" card of what isn't set up yet (phone and
     Compose desktop). On the desktop the categories run down the side, macOS-style.
 

@@ -76,6 +76,7 @@ import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionError
+import androidx.media3.common.HeartRating
 import androidx.media3.session.SessionResult
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
@@ -1757,6 +1758,7 @@ class PlaybackService : MediaLibraryService() {
                 .collectLatest { enabled ->
                     refreshCustomLayouts()
                     publishWidgetState()
+                    refreshVivoCard()
                     activeSessionPlayer?.onShuffleChanged(enabled)
                 }
         }
@@ -1798,6 +1800,7 @@ class PlaybackService : MediaLibraryService() {
                 .collectLatest {
                     refreshCustomLayouts()
                     publishWidgetState()
+                    refreshVivoCard()
                 }
         }
         // A device file's heart, liked from the app, the notification or a widget.
@@ -2354,7 +2357,7 @@ class PlaybackService : MediaLibraryService() {
         controller.start()
 
         val initialSessionPlayer = newSessionPlayer(exoPlayer, controller)
-        val facade = StableSessionPlayer(initialSessionPlayer, artwork = ::squareStills, shownParameters = ::carSpeed, reportOwnJumps = { !inCar })
+        val facade = StableSessionPlayer(initialSessionPlayer, artwork = ::squareStills, shownParameters = ::carSpeed, reportOwnJumps = { !inCar }, nowPlaying = ::vivoCardKeys)
         sessionFacade = facade
         StableSessionPlayer.running = facade
         mediaSession = MediaLibrarySession.Builder(
@@ -2432,7 +2435,7 @@ class PlaybackService : MediaLibraryService() {
         if (facade != null) {
             facade.switchTo(next)
         } else {
-            val replacement = StableSessionPlayer(next, artwork = ::squareStills, shownParameters = ::carSpeed, reportOwnJumps = { !inCar })
+            val replacement = StableSessionPlayer(next, artwork = ::squareStills, shownParameters = ::carSpeed, reportOwnJumps = { !inCar }, nowPlaying = ::vivoCardKeys)
             sessionFacade = replacement
             StableSessionPlayer.running = replacement
             mediaSession?.player = replacement
@@ -9649,6 +9652,52 @@ class PlaybackService : MediaLibraryService() {
         super.onDestroy()
     }
 
+    /** vivo's music card, while it is connected: see [VivoMusicCard]. */
+    @Volatile private var vivoCardConnections = 0
+
+    /** The card's heart and loop button, on the playing song's metadata; only where the card exists. */
+    private fun vivoCardKeys(metadata: MediaMetadata): MediaMetadata {
+        if (!VivoMusicCard.isPresent(this)) return metadata
+        val item = player?.currentMediaItem ?: return metadata
+        val loop = when {
+            QueueShuffle.enabled.value -> VivoMusicCard.LOOP_RANDOM
+            player?.repeatMode == Player.REPEAT_MODE_ONE -> VivoMusicCard.LOOP_SINGLE
+            else -> VivoMusicCard.LOOP_LIST
+        }
+        return VivoMusicCard.withCardKeys(metadata, isLiked(item), loop)
+    }
+
+    /** Re-sends the playing song's metadata after a like or Shuffle, which the player itself never reports. */
+    private fun refreshVivoCard() {
+        if (VivoMusicCard.isPresent(this)) sessionFacade?.refreshShown()
+    }
+
+    /** The loop button's next mode: Sonara's own Shuffle, and Repeat One. */
+    private fun setVivoLoopMode(mode: Int) {
+        val shuffled = QueueShuffle.enabled.value
+        when (mode) {
+            VivoMusicCard.LOOP_SINGLE -> {
+                if (shuffled) toggleShuffleFromSession()
+                player?.repeatMode = Player.REPEAT_MODE_ONE
+            }
+            VivoMusicCard.LOOP_LIST, VivoMusicCard.LOOP_RANDOM -> {
+                if (player?.repeatMode == Player.REPEAT_MODE_ONE) player?.repeatMode = Player.REPEAT_MODE_OFF
+                if (shuffled != (mode == VivoMusicCard.LOOP_RANDOM)) toggleShuffleFromSession()
+            }
+        }
+        refreshVivoCard()
+    }
+
+    /** The playing song's synced lines, as the card's lyrics; nothing for plain lyrics. Main thread. */
+    private fun publishVivoCardLyrics(videoId: String, lines: List<LyricLine>?) {
+        if (vivoCardConnections == 0) return
+        val session = mediaSession ?: return
+        val synced = lines?.takeIf(EmbeddedLyrics::isSynced)?.let(::sungLines).orEmpty()
+        val offset = AppSettings.lyricsOffsetMs.value
+        val lrc = VivoMusicCard.lrc(synced.map { (it.timeMs + offset) to it.text })
+        session.setSessionExtras(VivoMusicCard.withLyrics(session.sessionExtras, videoId, lrc))
+    }
+
     private fun loadLyricsForCurrentTrack() {
         val currentSong = player?.currentMediaItem?.toSong() ?: run {
             serviceLyrics = null
@@ -9692,6 +9741,7 @@ class PlaybackService : MediaLibraryService() {
             }
             withContext(Dispatchers.Main) {
                 serviceLyrics = lines
+                publishVivoCardLyrics(currentSong.videoId, lines)
                 WearLyricsSync.publish(applicationContext, currentSong.videoId, currentSong.title, currentSong.artist, trackDurationMs, lines, album = currentSong.albumName)
                 serviceLyricsFor = currentSong.videoId
                 // Paused too: a track chosen while paused shows its own first line now, not on Play.
@@ -10536,12 +10586,25 @@ class PlaybackService : MediaLibraryService() {
                     trusted = controller.isTrusted,
                     automotive = session.isAutomotiveController(controller),
                     autoCompanion = session.isAutoCompanionController(controller),
+                    preinstalled = isPreinstalledController(this@PlaybackService, controller.uid, controller.packageName),
                 )
             ) {
                 return MediaSession.ConnectionResult.reject()
             }
+            val vivoCard = controller.packageName == VivoMusicCard.PACKAGE
+            if (vivoCard) {
+                vivoCardConnections++
+                // The card listens for lyrics a moment after it connects.
+                scope.launch(Dispatchers.Main) {
+                    delay(1_500L)
+                    player?.currentMediaItem?.mediaId?.let { id ->
+                        if (serviceLyricsFor == id) publishVivoCardLyrics(id, serviceLyrics)
+                    }
+                }
+            }
             val sessionCommands = MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS
                 .buildUpon()
+                .apply { if (vivoCard) add(VivoMusicCard.playModeCommand) }
                 .add(favoriteCommand)
                 .add(boundedContextCommand)
                 .add(clearBoundedContextCommand)
@@ -10568,6 +10631,42 @@ class PlaybackService : MediaLibraryService() {
                 .setAvailablePlayerCommands(MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS)
                 .setAvailableSessionCommands(sessionCommands)
                 .build()
+        }
+
+        override fun onDisconnected(session: MediaSession, controller: MediaSession.ControllerInfo) {
+            if (controller.packageName == VivoMusicCard.PACKAGE) vivoCardConnections = (vivoCardConnections - 1).coerceAtLeast(0)
+        }
+
+        /** vivo's card subscribes to its three lists, which have no folder item of their own. */
+        override fun onSubscribe(
+            session: MediaLibrarySession,
+            browser: MediaSession.ControllerInfo,
+            parentId: String,
+            params: LibraryParams?,
+        ): ListenableFuture<LibraryResult<Void>> =
+            if (parentId in VivoMusicCard.lists) Futures.immediateFuture(LibraryResult.ofVoid())
+            else super.onSubscribe(session, browser, parentId, params)
+
+        /** The heart on vivo's card, or any controller rating the song: liked or not, by the same path as the heart button. */
+        override fun onSetRating(
+            session: MediaSession,
+            controller: MediaSession.ControllerInfo,
+            rating: androidx.media3.common.Rating,
+        ): ListenableFuture<SessionResult> {
+            if (rating !is HeartRating || !rating.isRated) {
+                return Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
+            }
+            val item = session.player.currentMediaItem?.takeIf(::canLike)
+                ?: return Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
+            if (rating.isHeart != isLiked(item)) {
+                val song = item.toSong()
+                if (song.localUri != null && (song.videoId.startsWith("content://") || song.videoId.startsWith("file://"))) {
+                    OfflinePlaylists.toggleLike(song)
+                } else {
+                    toggleFavoriteFromNotification(item.mediaId)
+                }
+            }
+            return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
         }
 
         override fun onPostConnect(session: MediaSession, controller: MediaSession.ControllerInfo) {
@@ -10629,6 +10728,7 @@ class PlaybackService : MediaLibraryService() {
                 ACTION_CLEAR_BOUNDED_CONTEXT -> clearBoundedContext()
                 ACTION_TOGGLE_AUTOPLAY -> toggleAutoplayFromNotification()
                 ACTION_TOGGLE_SHUFFLE -> toggleShuffleFromSession()
+                VivoMusicCard.playModeCommand.customAction -> setVivoLoopMode(VivoMusicCard.loopModeAsked(args))
                 ACTION_START_STATION -> startStationFromSession()
                 ACTION_PARTY_START -> startPartyFromCar()
                 ACTION_PARTY_LEAVE -> leavePartyFromCar()
@@ -10747,6 +10847,25 @@ class PlaybackService : MediaLibraryService() {
             val isGridFolder = parentId == MEDIA_ROOT_ID || parentId == MEDIA_PLAYLISTS_ID || parentId == MEDIA_PARTY_ID ||
                 parseMoodMediaId(parentId) != null
             val items: List<MediaItem> = when (parentId) {
+                // vivo's card: what's queued, liked songs and downloads, each as one page.
+                VivoMusicCard.LIST_QUEUE -> VivoMusicCard.onePage(
+                    withContext(Dispatchers.Main) { VivoMusicCard.queue(session.player) },
+                    getString(R.string.auto_empty_recents_title),
+                )
+                VivoMusicCard.LIST_LIKED -> VivoMusicCard.onePage(
+                    autoBrowseItems(
+                        snapshotLiked().ifEmpty { cachedLikedSongs().orEmpty() }.take(VivoMusicCard.MAX_LIST_SIZE),
+                        QueueSource(getString(R.string.auto_liked), PlaybackSourceType.BROWSE, YtMusicRepository.LIKED_MUSIC),
+                    ),
+                    getString(R.string.auto_empty_liked_title),
+                )
+                VivoMusicCard.LIST_LOCAL -> VivoMusicCard.onePage(
+                    autoBrowseItems(
+                        Downloads.getDownloadedSongs(this@PlaybackService).take(VivoMusicCard.MAX_LIST_SIZE),
+                        QueueSource(getString(R.string.downloads), PlaybackSourceType.BROWSE, MEDIA_DOWNLOADS_ID),
+                    ),
+                    getString(R.string.downloads),
+                )
                 // Four, because Android Auto draws the root as tabs and drops
                 // every child past KEY_ROOT_CHILDREN_LIMIT (4): a fifth tab took
                 // Downloads, the one folder that plays with no signal, with it.
@@ -11248,6 +11367,20 @@ class PlaybackService : MediaLibraryService() {
             startIndex: Int,
             startPositionMs: Long,
         ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
+            // vivo's card: a queued song plays where it already is in the queue, and its "empty" row
+            // does nothing. The failed future stops media3 from building a new queue round it.
+            if (controller.packageName == VivoMusicCard.PACKAGE) {
+                val id = mediaItems.singleOrNull()?.mediaId
+                if (id == VivoMusicCard.EMPTY_ID) return Futures.immediateFailedFuture(UnsupportedOperationException("empty row"))
+                val queued = id?.let { wanted ->
+                    (0 until mediaSession.player.mediaItemCount).firstOrNull { mediaSession.player.getMediaItemAt(it).mediaId == wanted }
+                }
+                if (queued != null) {
+                    mediaSession.player.seekToDefaultPosition(queued)
+                    mediaSession.player.play()
+                    return Futures.immediateFailedFuture(UnsupportedOperationException("queued row: seek only"))
+                }
+            }
             // A tap on a Lyrics tab row seeks inside the current song. The failed future stops
             // media3 from replacing the queue with that row.
             val lyricMs = mediaItems.singleOrNull()?.mediaId
@@ -12697,6 +12830,8 @@ private val TRUSTED_CONTROLLER_PACKAGES = setOf(
     "com.google.android.googlequicksearchbox",
     "com.google.android.projection.gearhead",
     "com.google.android.wearable.app",
+    // vivo / iQOO: OriginOS's music card, the source of the lock-screen player and Atomic Island.
+    VivoMusicCard.PACKAGE,
 )
 
 private const val MOOD_PREFIX = "mood:"
@@ -12813,9 +12948,15 @@ internal fun isControllerAllowed(
     trusted: Boolean,
     automotive: Boolean,
     autoCompanion: Boolean,
+    /**
+     * Part of the phone's own software (see [isPreinstalledController]): the island, lock-screen
+     * and always-on players vendors build connect as their own apps, vivo's music card among them.
+     */
+    preinstalled: Boolean = false,
 ): Boolean = packageName == ownPackage ||
     trusted ||
     automotive ||
     autoCompanion ||
+    preinstalled ||
     packageName in TRUSTED_CONTROLLER_PACKAGES
 
