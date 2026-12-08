@@ -28,6 +28,16 @@ object DeviceGoogleAccounts {
             "?ltmpl=music&service=youtube&prompt=select_account" +
             "&continue=https%3A%2F%2Fmusic.youtube.com%2F"
 
+    /**
+     * Google's account chooser: every login the in-app browser holds, plus "Use another account".
+     * Unlike [LOGIN_URL], whose `prompt=select_account` Google skips when it already holds a login,
+     * this page always waits for a choice.
+     */
+    const val ACCOUNT_CHOOSER_URL =
+        "https://accounts.google.com/AccountChooser" +
+            "?service=youtube&ltmpl=music" +
+            "&continue=https%3A%2F%2Fmusic.youtube.com%2F"
+
     /** Whether this device signs in to Google at all (Play services present). */
     fun available(context: Context): Boolean =
         runCatching {

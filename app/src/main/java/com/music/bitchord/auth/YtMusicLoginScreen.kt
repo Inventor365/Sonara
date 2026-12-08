@@ -83,8 +83,14 @@ fun YtMusicLoginScreen(
      * afterwards in the app (see MainViewModel.profileChoice).
      */
     onAutoConfirming: () -> Unit = {},
+    /**
+     * The app already holds a signed-in account, so this sign-in adds another one. The in-app
+     * browser keeps the logins it has seen, and Google goes straight through with the first of
+     * them, so the page opens on Google's account chooser instead, and the session is taken only
+     * from "Use this profile", unless an account was picked on the phone.
+     */
+    addingAccount: Boolean = false,
 ) {
-    val autoConfirm = mode == WebSessionMode.SIGN_IN
     var webView by remember { mutableStateOf<WebView?>(null) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     // Once a probe has given a real answer, the page is the listener's to confirm from then on.
@@ -103,6 +109,7 @@ fun YtMusicLoginScreen(
             when {
                 mode != WebSessionMode.SIGN_IN -> "$MUSIC_ORIGIN/"
                 viaDevice -> null
+                addingAccount -> DeviceGoogleAccounts.ACCOUNT_CHOOSER_URL
                 else -> LOGIN_URL
             },
         )
@@ -115,12 +122,13 @@ fun YtMusicLoginScreen(
         // So the chosen account goes straight into Google's own sign-in, already filled in, where
         // Google can confirm it with a prompt to this phone instead of a password.
         val email = DeviceGoogleAccounts.chosenAccount(result.data)
-        startUrl = email?.let(DeviceGoogleAccounts::prefilledLoginUrl) ?: LOGIN_URL
+        startUrl = email?.let(DeviceGoogleAccounts::prefilledLoginUrl)
+            ?: if (addingAccount) DeviceGoogleAccounts.ACCOUNT_CHOOSER_URL else LOGIN_URL
     }
     LaunchedEffect(Unit) {
         if (startUrl == null) {
             runCatching { chooser.launch(DeviceGoogleAccounts.chooserIntent()) }
-                .onFailure { startUrl = LOGIN_URL }
+                .onFailure { startUrl = if (addingAccount) DeviceGoogleAccounts.ACCOUNT_CHOOSER_URL else LOGIN_URL }
         }
     }
     val currentOnCaptured by rememberUpdatedState(onCaptured)
@@ -174,6 +182,10 @@ fun YtMusicLoginScreen(
                         // on this page, where a capture racing the choice used to take the wrong
                         // one. The page's own readiness is asked of YouTube (accounts_list), not
                         // guessed from the address: a redirect that hasn't signed in yet waits.
+                        // Adding another account with none picked on the phone: the listener chooses
+                        // on Google's page and confirms with "Use this profile"; nothing is taken for them.
+                        val autoConfirm = mode == WebSessionMode.SIGN_IN &&
+                            (!addingAccount || DeviceGoogleAccounts.hintedEmail(startUrl) != null)
                         if (ready && autoConfirm && !autoAnswered && !probing && view != null) {
                             probing = true
                             scope.launch {

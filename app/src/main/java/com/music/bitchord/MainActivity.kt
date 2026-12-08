@@ -7996,6 +7996,7 @@ private fun YtMusicSignInOverlay(
                     viewModel.googleAccounts.value.firstOrNull { it.accountId == viewModel.activeAccountId.value }?.cookie
                 } else null,
                 captureRequest = captureRequest,
+                addingAccount = mode == WebSessionMode.SIGN_IN && viewModel.googleAccounts.value.isNotEmpty(),
                 onPageReady = { pageReady = it },
                 // A single-channel account is taken as soon as it lands: no "Use this profile".
                 onAutoConfirming = {

@@ -588,6 +588,10 @@ val replacedByTv: Set<String> = fileTree(tvJava) { include("**/*.kt") }.files
     .toSet()
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
     exclude { el ->
-        el.file.startsWith(phoneJava) && el.relativePath.pathString in replacedByTv
+        el.file.startsWith(phoneJava) && (
+            el.relativePath.pathString in replacedByTv ||
+                // The phone's Android Auto app needs androidx.car.app, which a TV has no use for.
+                el.relativePath.pathString.startsWith("com/music/bitchord/car/")
+            )
     }
 }
