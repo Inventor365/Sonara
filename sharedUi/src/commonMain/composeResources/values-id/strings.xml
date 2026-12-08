@@ -438,4 +438,20 @@
     <string name="search_section_songs">Lagu</string>
     <string name="search_section_more">Lainnya</string>
     <string name="back">Kembali</string>
+    <string name="library_tab_all">Semua</string>
+    <string name="library_tab_on_device">Di perangkat</string>
+    <string name="library_tab_imported">Diimpor</string>
+    <string name="library_tab_together">Bersama</string>
+    <string name="library_import_banner">Bawa musikmu ke sini</string>
+    <string name="library_import_banner_subtitle">Playlist dari Spotify, Apple Music, dan Amazon Music</string>
+    <string name="library_import_from">Impor dari</string>
+    <string name="library_songs">Lagu</string>
+    <string name="library_podcasts">Podcast</string>
+    <string name="library_your_music">Musikmu</string>
+    <string name="library_all_music">Semua musik</string>
+    <string name="library_collab_card">Kolaboratif</string>
+    <string name="library_collab_card_subtitle">Playlist yang kamu buat bersama teman</string>
+    <string name="library_recent_imports">Impor terbaru</string>
+    <string name="library_nothing_imported">Belum ada yang diimpor. Ketuk banner untuk membawa playlist.</string>
+    <string name="library_liked">Lagu yang disukai</string>
 </resources>

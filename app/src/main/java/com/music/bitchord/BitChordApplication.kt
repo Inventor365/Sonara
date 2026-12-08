@@ -209,6 +209,8 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         // of live files — still sees a fully loaded one.
         val recordInit = thread(name = "startup-records") {
             Downloads.init(this)
+            // Which playlists came from which service, for the Library's Imported tab.
+            com.music.bitchord.data.spotify.ImportLedger.init(this)
         }
         // Data Saver, Low Power and High Performance: read the device and apply the policy before
         // anything starts streaming or scheduling. After AppSettings, whose flows it layers over.

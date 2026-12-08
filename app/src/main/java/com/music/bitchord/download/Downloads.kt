@@ -148,6 +148,14 @@ object Downloads {
      */
     val collections: StateFlow<Map<String, SavedCollection>> = _collections.asStateFlow()
 
+    /** Covers of the most recently saved songs, newest first: what the Library's Downloads card fans out. */
+    fun recentCovers(limit: Int = 4): List<String> =
+        _savedMetadata.value.values
+            .sortedByDescending { it.dateAddedSeconds ?: 0L }
+            .mapNotNull { it.thumbnailUrl?.takeIf(String::isNotBlank) }
+            .distinct()
+            .take(limit)
+
     /** Waiting, in the order asked for. Guarded by [lock]. */
     private val pending = LinkedHashMap<String, Song>()
 

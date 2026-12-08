@@ -90,6 +90,13 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - **Home**: more greetings and lines, and a third of the time a line about this week's listening (`HomeLines`).
 - Not done: the settings redesign on the Compose desktop (its Settings is one long page, not categories); desktop-rs already has Mochy Desktop's search.
 
+## Sonara x Mochy, round 4 (2026-12-08)
+- **Library** (phone): Mochy's library. Tabs (All, On device, Imported, Together) as pills; count cards with real covers tucked in the corner; a wide Liked songs card; caps labels; the import banner with the services' marks drifting past, which turns into the running import's progress. The coloured folder cards are gone (on the Compose desktop too, where they are now monochrome).
+- **Imported tab**: songs and playlists per service (Spotify, Apple Music, Amazon Music, and the account's own YouTube Music), then the imports themselves. Imports are recorded from now on in `ImportLedger` (`ImportLedgerTest`); a deleted playlist stops counting.
+- **Collaborative playlists**: the section and its cards redrawn in the same language (shared with the Compose desktop, files kept identical). Rendered by `CollabScreenshotRenderer` (`collab-library.png`).
+- **Sonara Pass**: a glint that crosses it now and then, a breathing soundprint, and a tilt toward the finger, all still when motion is turned down.
+- Not done: the tabbed Library on the Compose desktop (only its folder cards changed).
+
 ## Outstanding
 - **On-device check of the Android glow styles** (phone not connected when built).
 - **Desktop (Rust) feature parity** before it replaces the Compose app: the "to do" rows above. Windows and macOS code (DPAPI, SMTC, Now Playing) is compile-checked only by the workflow; sign-in needs a check on a real Windows machine with Chrome and Firefox.

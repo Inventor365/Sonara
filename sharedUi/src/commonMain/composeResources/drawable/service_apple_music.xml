@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <!-- Two beamed notes: Apple Music's mark, drawn in white for its red-pink tile. -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M19,13.2 L34.4,10 L34.4,14 L19,17.2 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M19,13.2 L21.2,12.8 L21.2,31.5 L19,31.5 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M32.2,10.4 L34.4,10 L34.4,28.5 L32.2,28.5 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12.4,31.6 A4.4,3.5 -18 1,0 21.2,31.6 A4.4,3.5 -18 1,0 12.4,31.6 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M25.6,28.6 A4.4,3.5 -18 1,0 34.4,28.6 A4.4,3.5 -18 1,0 25.6,28.6 Z" />
+</vector>

@@ -438,4 +438,20 @@
     <string name="search_section_songs">曲</string>
     <string name="search_section_more">その他</string>
     <string name="back">戻る</string>
+    <string name="library_tab_all">すべて</string>
+    <string name="library_tab_on_device">デバイス内</string>
+    <string name="library_tab_imported">インポート済み</string>
+    <string name="library_tab_together">いっしょに</string>
+    <string name="library_import_banner">音楽を持ってこよう</string>
+    <string name="library_import_banner_subtitle">Spotify、Apple Music、Amazon Music のプレイリスト</string>
+    <string name="library_import_from">インポート元</string>
+    <string name="library_songs">曲</string>
+    <string name="library_podcasts">ポッドキャスト</string>
+    <string name="library_your_music">あなたの音楽</string>
+    <string name="library_all_music">すべての音楽</string>
+    <string name="library_collab_card">コラボ</string>
+    <string name="library_collab_card_subtitle">友だちと作るプレイリスト</string>
+    <string name="library_recent_imports">最近のインポート</string>
+    <string name="library_nothing_imported">まだ何もインポートしていません。バナーをタップしてプレイリストを取り込みましょう。</string>
+    <string name="library_liked">高く評価した曲</string>
 </resources>

@@ -8,6 +8,10 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -255,11 +259,65 @@ fun SonaraPassCard(
     val shape = if (tokens.angular) tokens.cardShape else RoundedCornerShape(24.dp)
     val bars = remember(passId) { soundprint(passId, 38) }
     val arcColors = themedArcColors()
+    // Motion, Mochy's way of making a card feel like an object: a glint that crosses the
+    // laminate now and then, a soundprint that breathes, and a tilt toward wherever the finger
+    // is pressed, the glint sliding with it. All still where motion is turned down.
+    val moving = com.music.bitchord.ui.components.LocalRevealMotion.current
+    val glint = if (moving) {
+        rememberInfiniteTransition(label = "passGlint").animateFloat(
+            initialValue = -0.5f,
+            targetValue = 1.5f,
+            animationSpec = infiniteRepeatable(tween(2600, delayMillis = 4200, easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f))),
+            label = "passGlintAt",
+        )
+    } else {
+        null
+    }
+    val breath = if (moving) {
+        rememberInfiniteTransition(label = "passBreath").animateFloat(
+            initialValue = 0f,
+            targetValue = (2 * PI).toFloat(),
+            animationSpec = infiniteRepeatable(tween(3200, easing = LinearEasing)),
+            label = "passBreathPhase",
+        )
+    } else {
+        null
+    }
+    val tiltX = remember { Animatable(0f) }
+    val tiltY = remember { Animatable(0f) }
+    val tiltScope = androidx.compose.runtime.rememberCoroutineScope()
     Box(
         modifier
             .then(if (onClick != null) Modifier.pressScale(0.97f) else Modifier)
             .fillMaxWidth()
             .aspectRatio(1.62f)
+            .then(
+                if (moving) {
+                    Modifier.pointerInput(Unit) {
+                        // Watches the press without taking it, so taps and the page's scroll still work.
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            val fx = (down.position.x / size.width - 0.5f).coerceIn(-0.5f, 0.5f)
+                            val fy = (down.position.y / size.height - 0.5f).coerceIn(-0.5f, 0.5f)
+                            val spring = androidx.compose.animation.core.spring<Float>(dampingRatio = 0.55f, stiffness = 260f)
+                            tiltScope.launch { tiltY.animateTo(fx * 14f, spring) }
+                            tiltScope.launch { tiltX.animateTo(-fy * 12f, spring) }
+                            do {
+                                val event = awaitPointerEvent()
+                            } while (event.changes.any { it.pressed })
+                            tiltScope.launch { tiltY.animateTo(0f, spring) }
+                            tiltScope.launch { tiltX.animateTo(0f, spring) }
+                        }
+                    }
+                } else {
+                    Modifier
+                },
+            )
+            .graphicsLayer {
+                rotationX = tiltX.value
+                rotationY = tiltY.value
+                cameraDistance = 14f * density
+            }
             .clip(shape)
             .background(Brush.linearGradient(tokens.passGradient))
             .drawBehind {
@@ -273,18 +331,31 @@ fun SonaraPassCard(
                     radius = size.width * 0.72f,
                     center = Offset(size.width * 0.96f, size.height * 0.02f),
                 )
-                // A sheen across the card, as on a laminated face.
+                // A sheen across the card, as on a laminated face; it slides as the card tilts.
+                val lean = tiltY.value / 14f * 0.35f
                 drawRect(
                     Brush.linearGradient(
                         0f to Color.Transparent,
                         0.42f to Color.Transparent,
-                        0.5f to Color.White.copy(alpha = 0.07f),
+                        0.5f to Color.White.copy(alpha = 0.07f + abs(lean) * 0.12f),
                         0.58f to Color.Transparent,
                         1f to Color.Transparent,
-                        start = Offset.Zero,
-                        end = Offset(size.width, size.height),
+                        start = Offset(size.width * lean, 0f),
+                        end = Offset(size.width * (1f + lean), size.height),
                     ),
                 )
+                // Now and then a glint crosses it, the way light catches a card turned in the hand.
+                glint?.value?.let { at ->
+                    val band = size.width * 0.22f
+                    val x = size.width * at
+                    drawRect(
+                        Brush.linearGradient(
+                            listOf(Color.Transparent, Color.White.copy(alpha = 0.16f), Color.Transparent),
+                            start = Offset(x - band, 0f),
+                            end = Offset(x + band, size.height * 0.6f),
+                        ),
+                    )
+                }
             }
             // The theme's material: Sonara's dots, Vice's grid, Doom's brushed steel and rivets.
             .drawBehind { drawThemeTexture(tokens, effects) }
@@ -361,8 +432,10 @@ fun SonaraPassCard(
                 Canvas(Modifier.weight(1f).height(26.dp)) {
                     val gap = size.width / bars.size
                     val w = gap * 0.46f
+                    val phase = breath?.value
                     bars.forEachIndexed { i, h ->
-                        val barH = size.height * (0.22f + 0.78f * h)
+                        val pulse = if (phase != null) 0.84f + 0.16f * sin(phase + i * 0.55f) else 1f
+                        val barH = size.height * (0.22f + 0.78f * h) * pulse
                         drawRoundRect(
                             color = if (i % 9 == 4) tokens.accent2 else Color.White.copy(alpha = 0.72f),
                             topLeft = Offset(i * gap, size.height - barH),

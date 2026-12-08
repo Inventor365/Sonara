@@ -438,4 +438,20 @@
     <string name="search_section_songs">歌曲</string>
     <string name="search_section_more">更多</string>
     <string name="back">返回</string>
+    <string name="library_tab_all">全部</string>
+    <string name="library_tab_on_device">设备上</string>
+    <string name="library_tab_imported">已导入</string>
+    <string name="library_tab_together">一起</string>
+    <string name="library_import_banner">把你的音乐带过来</string>
+    <string name="library_import_banner_subtitle">来自 Spotify、Apple Music 和 Amazon Music 的歌单</string>
+    <string name="library_import_from">导入自</string>
+    <string name="library_songs">歌曲</string>
+    <string name="library_podcasts">播客</string>
+    <string name="library_your_music">你的音乐</string>
+    <string name="library_all_music">所有音乐</string>
+    <string name="library_collab_card">协作</string>
+    <string name="library_collab_card_subtitle">和朋友一起做的歌单</string>
+    <string name="library_recent_imports">最近导入</string>
+    <string name="library_nothing_imported">还没有导入任何内容。点按横幅即可导入歌单。</string>
+    <string name="library_liked">喜欢的歌曲</string>
 </resources>

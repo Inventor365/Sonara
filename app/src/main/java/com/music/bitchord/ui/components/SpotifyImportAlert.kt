@@ -100,17 +100,7 @@ fun SpotifyImportAlert(
     val working = job.working
     val failed = inputError != null || job.phase == PlaylistImport.Phase.FAILED
     val finished = job.phase == PlaylistImport.Phase.DONE
-    val status: String? = inputError ?: when (job.phase) {
-        PlaylistImport.Phase.IDLE, PlaylistImport.Phase.DONE -> null
-        PlaylistImport.Phase.FETCHING -> when {
-            job.fetched == 0 -> stringResource(R.string.import_reading)
-            job.fetchTotal != null -> stringResource(R.string.import_reading_of, job.fetched, job.fetchTotal!!)
-            else -> stringResource(R.string.import_reading_count, job.fetched)
-        }
-        PlaylistImport.Phase.MATCHING -> stringResource(R.string.spotify_import_matching, job.matchDone, job.fetched)
-        PlaylistImport.Phase.ADDING -> stringResource(R.string.import_adding, job.added, job.toAdd)
-        PlaylistImport.Phase.FAILED -> stringResource(R.string.spotify_import_failed, job.error.orEmpty())
-    }
+    val status: String? = inputError ?: importStatusLine(job)
     val dismiss = {
         // A finished or failed import is cleared on the way out; a running one carries on.
         PlaylistImport.reset()
@@ -135,6 +125,7 @@ fun SpotifyImportAlert(
                 language = language,
                 privacy = privacy,
                 signedIn = signedIn,
+                service = com.music.bitchord.data.spotify.ImportLedger.Service.AMAZON_MUSIC,
             )
             return
         }
@@ -153,6 +144,11 @@ fun SpotifyImportAlert(
             language = language,
             privacy = privacy,
             signedIn = signedIn,
+            service = if (appleUrl != null) {
+                com.music.bitchord.data.spotify.ImportLedger.Service.APPLE_MUSIC
+            } else {
+                com.music.bitchord.data.spotify.ImportLedger.Service.SPOTIFY
+            },
         )
     }
 
@@ -397,6 +393,20 @@ fun SpotifyImportAlert(
 }
 
 /** Which service an import dialog was opened for. */
+/** What an import is doing, in a line: the dialog's status, and the Library banner's while it runs. */
+@Composable
+fun importStatusLine(job: PlaylistImport.State): String? = when (job.phase) {
+    PlaylistImport.Phase.IDLE, PlaylistImport.Phase.DONE -> null
+    PlaylistImport.Phase.FETCHING -> when {
+        job.fetched == 0 -> stringResource(R.string.import_reading)
+        job.fetchTotal != null -> stringResource(R.string.import_reading_of, job.fetched, job.fetchTotal!!)
+        else -> stringResource(R.string.import_reading_count, job.fetched)
+    }
+    PlaylistImport.Phase.MATCHING -> stringResource(R.string.spotify_import_matching, job.matchDone, job.fetched)
+    PlaylistImport.Phase.ADDING -> stringResource(R.string.import_adding, job.added, job.toAdd)
+    PlaylistImport.Phase.FAILED -> stringResource(R.string.spotify_import_failed, job.error.orEmpty())
+}
+
 enum class ImportSource { SPOTIFY, APPLE_MUSIC, AMAZON_MUSIC }
 
 /**

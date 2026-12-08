@@ -79,6 +79,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.Brush
@@ -154,14 +156,33 @@ fun LibraryScreen(
      * their listening time. Hidden while the page is being searched, like the Replay row.
      */
     header: (@Composable () -> Unit)? = null,
+    /** The services the Imported tab counts and the banner's marks drift past; empty hides both. */
+    services: List<LibraryService> = emptyList(),
+    /** An import running now, shown on the banner in place of its invitation. */
+    importStatus: LibraryImportStatus? = null,
+    onOpenImportStatus: () -> Unit = {},
 ) {
     val pinnedPlaylists by AppUi.host.pinnedPlaylists.collectAsStateWithLifecycle()
     val onDevice = stringResource(Res.string.on_device)
     var query by rememberSaveable { mutableStateOf("") }
+    var tab by rememberSaveable { mutableStateOf(LibraryTab.ALL) }
+    var choosingImport by remember { mutableStateOf(false) }
     val searching = query.isNotBlank()
     fun HomeShelf.matching(): HomeShelf =
         if (searching) copy(items = filterPlaylists(items, query) { it.title }) else this
     val reveal = remember { com.music.bitchord.ui.components.RevealMemory.of("library") }
+    val page = (state as? UiState.Success)?.data
+    val shelfNames = LibraryShelfNames(
+        songs = stringResource(Res.string.library_songs),
+        playlists = stringResource(Res.string.playlists),
+        albums = stringResource(Res.string.albums),
+        artists = stringResource(Res.string.artists),
+        subscriptions = stringResource(Res.string.subscriptions),
+        podcasts = stringResource(Res.string.library_podcasts),
+    )
+    val togetherTitle = stringResource(Res.string.library_collab_card)
+    val togetherSubtitle = stringResource(Res.string.library_collab_card_subtitle)
+    if (choosingImport) ImportChooserDialog(services, onDismiss = { choosingImport = false })
     PullToRefresh(
         refreshing = refreshing,
         onRefresh = onRefresh,
@@ -196,70 +217,90 @@ fun LibraryScreen(
                     )
                 }
             }
-            if (!searching) {
-                revealItem(reveal, "replay") { replay() }
-                if (links.isNotEmpty()) {
-                    revealItem(reveal, "links") { LibraryLinkGrid(links = links, onClick = onShelfItemClick) }
-                }
-            }
-            if (collabSection != null) {
-                revealItem(reveal, "collab-section") {
-                    collabSection(query)
-                }
-            }
-            val deviceMatches = HomeShelf(title = onDevice, items = deviceItems).matching()
-            if (deviceMatches.items.isNotEmpty()) {
-                revealItem(reveal, "shelf:$onDevice") {
-                    val onDeviceShelf = deviceMatches
-                    LibraryGridShelf(
-                        shelf = onDeviceShelf,
-                        onItemClick = onShelfItemClick,
-                        onItemLongPress = onShelfItemLongPress,
-                        onShowAll = { onShowAll(onDeviceShelf) },
-                    )
-                }
-            }
-            if (!signedIn) {
-                revealItem(reveal, "shelf:$PLAYLISTS") {
-                    val emptyPlaylists = HomeShelf(PLAYLISTS, emptyList())
-                    PlaylistShelf(
-                        shelf = emptyPlaylists,
-                        onItemClick = onShelfItemClick,
-                        onItemLongPress = onShelfItemLongPress,
-                        onNewPlaylist = onNewPlaylist,
-                        onImportSpotifyPlaylist = onImportSpotifyPlaylist,
-                                onImportAppleMusicPlaylist = onImportAppleMusicPlaylist,
-                                onImportAmazonMusicPlaylist = onImportAmazonMusicPlaylist,
-                        onShowAll = { onShowAll(emptyPlaylists) },
-                    )
-                }
-                item {
-                    MessageState(
-                        message = stringResource(Res.string.library_sign_in_description),
-                        actionLabel = stringResource(Res.string.sign_in),
-                        onAction = onSignIn,
-                    )
-                }
+            if (searching) {
+                librarySearchResults(
+                    signedIn = signedIn,
+                    state = state,
+                    query = query,
+                    deviceShelf = HomeShelf(title = onDevice, items = deviceItems).matching(),
+                    matching = { it.matching() },
+                    collabSection = collabSection,
+                    onShelfItemClick = onShelfItemClick,
+                    onShelfItemLongPress = onShelfItemLongPress,
+                    onShowAll = onShowAll,
+                    pinnedPlaylists = pinnedPlaylists,
+                )
                 return@LazyColumn
             }
-            when (state) {
-                is UiState.Loading -> librarySkeleton()
-                is UiState.Error -> item {
-                    MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry)
+            item(key = "tabs") {
+                Box(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 16.dp), contentAlignment = Alignment.Center) {
+                    LibraryTabChips(selected = tab, onSelect = { tab = it })
                 }
-                is UiState.Success -> {
-                    // A fresh account has no Playlists shelf at all, and that
-                    // is exactly the account most in need of the button that
-                    // makes one — so the row is drawn either way, empty but
-                    // for the tile that creates the first playlist.
-                    val shelves = state.data.shelves.map { it.matching() }
-                        .filter { !searching || it.items.isNotEmpty() }
-                    if (searching && shelves.isEmpty() && deviceMatches.items.isEmpty()) {
-                        item(key = "no-matches") {
-                            MessageState(stringResource(Res.string.library_no_matches, query.trim()))
+            }
+            val banner: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
+                if (services.isNotEmpty()) {
+                    revealItem(reveal, "import-banner") {
+                        LibraryImportBanner(
+                            services = services,
+                            status = importStatus,
+                            onImport = { choosingImport = true },
+                            onOpenStatus = onOpenImportStatus,
+                            modifier = Modifier.padding(bottom = 22.dp),
+                        )
+                    }
+                }
+            }
+            when (tab) {
+                LibraryTab.ALL -> {
+                    revealItem(reveal, "replay") { replay() }
+                    links.filter { it.tab == LibraryTab.ALL }.forEach { link ->
+                        revealItem(reveal, "wide:${link.item.browseId}") {
+                            LibraryWideCard(
+                                link.entry(onShelfItemClick, onShelfItemLongPress),
+                                modifier = Modifier.padding(bottom = 10.dp),
+                            )
                         }
                     }
-                    if (!searching && shelves.none { it.title == PLAYLISTS }) {
+                    if (signedIn && page != null) {
+                        val cards = libraryCards(page, shelfNames, onShowAll)
+                        if (cards.isNotEmpty()) {
+                            item(key = "your-music") { LibraryCapsLabel(stringResource(Res.string.library_your_music), Modifier.padding(top = 14.dp, bottom = 10.dp)) }
+                            revealItem(reveal, "your-music-grid") { LibraryCardGrid(cards) }
+                        }
+                    } else if (signedIn && state is UiState.Loading) {
+                        librarySkeleton()
+                    } else if (signedIn && state is UiState.Error) {
+                        item { MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry) }
+                    }
+                    val folders = links.filter { it.tab == LibraryTab.ON_DEVICE }
+                    if (folders.isNotEmpty()) {
+                        item(key = "device-label") { LibraryCapsLabel(onDevice, Modifier.padding(top = 26.dp, bottom = 10.dp)) }
+                        revealItem(reveal, "device-grid") {
+                            LibraryCardGrid(folders.map { it.entry(onShelfItemClick, onShelfItemLongPress) })
+                        }
+                    }
+                    val together = links.filter { it.tab == LibraryTab.TOGETHER }.map { it.entry(onShelfItemClick, onShelfItemLongPress) } +
+                        listOfNotNull(
+                            if (collabSection != null) {
+                                LibraryCardEntry(
+                                    title = togetherTitle,
+                                    count = null,
+                                    covers = emptyList(),
+                                    onClick = { tab = LibraryTab.TOGETHER },
+                                    icon = androidx.compose.material.icons.Icons.Rounded.Groups,
+                                    subtitle = togetherSubtitle,
+                                )
+                            } else {
+                                null
+                            },
+                        )
+                    if (together.isNotEmpty()) {
+                        item(key = "together-label") { LibraryCapsLabel(stringResource(Res.string.library_tab_together), Modifier.padding(top = 26.dp, bottom = 10.dp)) }
+                        revealItem(reveal, "together-grid") { LibraryCardGrid(together) }
+                    }
+                    item(key = "all-gap") { Spacer(Modifier.height(26.dp)) }
+                    banner()
+                    if (!signedIn) {
                         revealItem(reveal, "shelf:$PLAYLISTS") {
                             val emptyPlaylists = HomeShelf(PLAYLISTS, emptyList())
                             PlaylistShelf(
@@ -267,172 +308,299 @@ fun LibraryScreen(
                                 onItemClick = onShelfItemClick,
                                 onItemLongPress = onShelfItemLongPress,
                                 onNewPlaylist = onNewPlaylist,
-                                onImportSpotifyPlaylist = onImportSpotifyPlaylist,
-                                onImportAppleMusicPlaylist = onImportAppleMusicPlaylist,
-                                onImportAmazonMusicPlaylist = onImportAmazonMusicPlaylist,
+                                onImportSpotifyPlaylist = onImportSpotifyPlaylist.takeIf { services.isEmpty() },
+                                onImportAppleMusicPlaylist = onImportAppleMusicPlaylist.takeIf { services.isEmpty() },
+                                onImportAmazonMusicPlaylist = onImportAmazonMusicPlaylist.takeIf { services.isEmpty() },
                                 onShowAll = { onShowAll(emptyPlaylists) },
                             )
                         }
-                    }
-                    shelves.forEach { shelf ->
-                        revealItem(reveal, "shelf:${shelf.title}") {
-                            if (shelf.title == PLAYLISTS) {
-                                val pinnedFirst = shelf.pinnedFirst(pinnedPlaylists)
-                                PlaylistShelf(
-                                    shelf = pinnedFirst,
-                                    onItemClick = onShelfItemClick,
-                                    onItemLongPress = onShelfItemLongPress,
-                                    onNewPlaylist = onNewPlaylist,
-                                    onImportSpotifyPlaylist = onImportSpotifyPlaylist,
-                                onImportAppleMusicPlaylist = onImportAppleMusicPlaylist,
-                                onImportAmazonMusicPlaylist = onImportAmazonMusicPlaylist,
-                                    onShowAll = { onShowAll(pinnedFirst) },
-                                    pinnedPlaylists = pinnedPlaylists,
-                                )
-                            } else {
-                                LibraryGridShelf(
-                                    shelf = shelf,
-                                    onItemClick = onShelfItemClick,
-                                    onItemLongPress = onShelfItemLongPress,
-                                    onShowAll = { onShowAll(shelf) },
-                                )
-                            }
+                        item {
+                            MessageState(
+                                message = stringResource(Res.string.library_sign_in_description),
+                                actionLabel = stringResource(Res.string.sign_in),
+                                onAction = onSignIn,
+                            )
+                        }
+                    } else if (page != null) {
+                        val playlists = page.shelves.firstOrNull { it.title == PLAYLISTS } ?: HomeShelf(PLAYLISTS, emptyList())
+                        revealItem(reveal, "shelf:$PLAYLISTS") {
+                            val pinnedFirst = playlists.pinnedFirst(pinnedPlaylists)
+                            PlaylistShelf(
+                                shelf = pinnedFirst.copy(title = shelfNames.playlists),
+                                onItemClick = onShelfItemClick,
+                                onItemLongPress = onShelfItemLongPress,
+                                onNewPlaylist = onNewPlaylist,
+                                onImportSpotifyPlaylist = onImportSpotifyPlaylist.takeIf { services.isEmpty() },
+                                onImportAppleMusicPlaylist = onImportAppleMusicPlaylist.takeIf { services.isEmpty() },
+                                onImportAmazonMusicPlaylist = onImportAmazonMusicPlaylist.takeIf { services.isEmpty() },
+                                onShowAll = { onShowAll(pinnedFirst) },
+                                pinnedPlaylists = pinnedPlaylists,
+                            )
                         }
                     }
                 }
-            }
-        }
-    }
-}
-
-/** One of the Library's folder rows: the page [item] opens, behind [icon]. */
-/** [logo], when set, is drawn in place of [icon] — a service's own mark. */
-data class LibraryLink(val item: ShelfItem, val icon: ImageVector, val logo: DrawableResource? = null)
-
-/**
- * The folders as a grid of cards, each in a colour of its own.
- *
- * These were once a plain list, on the argument that cards with no artwork all look alike.
- * They do — unless something else tells them apart. Here that is colour: every folder keeps
- * the same soft tint each time the page opens, so "Downloads is the green one" becomes how it
- * is found. The cards ease in one after another the first time they appear and give a little
- * under the finger, because a page that only ever snaps reads as unfinished.
- */
-@Composable
-fun LibraryLinkGrid(links: List<LibraryLink>, onClick: (ShelfItem) -> Unit) {
-    Column(
-        modifier = Modifier.padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = 6.dp, bottom = 22.dp),
-        verticalArrangement = Arrangement.spacedBy(LINK_CARD_GAP),
-    ) {
-        links.chunked(2).forEachIndexed { rowIndex, row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(LINK_CARD_GAP)) {
-                row.forEachIndexed { column, link ->
-                    val index = rowIndex * 2 + column
-                    LibraryLinkCard(
-                        link = link,
-                        tint = LINK_TINTS[index % LINK_TINTS.size],
-                        order = index,
-                        onClick = { onClick(link.item) },
-                        // An odd one out takes the whole row rather than half of it and a hole.
-                        modifier = Modifier.weight(1f),
+                LibraryTab.ON_DEVICE -> {
+                    val folders = links.filter { it.tab == LibraryTab.ON_DEVICE }
+                    val downloads = folders.firstOrNull { it.item.browseId == DOWNLOADS_ID }
+                    if (downloads != null) {
+                        revealItem(reveal, "device-wide") {
+                            LibraryWideCard(downloads.entry(onShelfItemClick, onShelfItemLongPress), Modifier.padding(bottom = 10.dp))
+                        }
+                    }
+                    val rest = folders.filter { it !== downloads }
+                    if (rest.isNotEmpty()) {
+                        revealItem(reveal, "device-tab-grid") {
+                            LibraryCardGrid(rest.map { it.entry(onShelfItemClick, onShelfItemLongPress) })
+                        }
+                    }
+                    item(key = "device-gap") { Spacer(Modifier.height(26.dp)) }
+                    if (deviceItems.isNotEmpty()) {
+                        revealItem(reveal, "shelf:$onDevice") {
+                            val shelf = HomeShelf(title = onDevice, items = deviceItems)
+                            LibraryGridShelf(
+                                shelf = shelf,
+                                onItemClick = onShelfItemClick,
+                                onItemLongPress = onShelfItemLongPress,
+                                onShowAll = { onShowAll(shelf) },
+                            )
+                        }
+                    }
+                }
+                LibraryTab.IMPORTED -> {
+                    banner()
+                    importedTab(
+                        services = services,
+                        importedLinks = links.filter { it.tab == LibraryTab.IMPORTED },
+                        onShelfItemClick = onShelfItemClick,
+                        onShelfItemLongPress = onShelfItemLongPress,
+                        onImport = { choosingImport = true },
+                        // The account's own library has nothing to import: its cards open what it holds.
+                        onOpenOwn = { playlists ->
+                            if (playlists) {
+                                page?.shelves?.firstOrNull { it.title == PLAYLISTS }?.let { onShowAll(it.copy(title = shelfNames.playlists)) }
+                            } else {
+                                links.firstOrNull { it.tab == LibraryTab.ALL }?.let { onShelfItemClick(it.item) }
+                            }
+                        },
                     )
+                }
+                LibraryTab.TOGETHER -> {
+                    links.filter { it.tab == LibraryTab.TOGETHER }.forEach { link ->
+                        revealItem(reveal, "together:${link.item.browseId}") {
+                            LibraryWideCard(link.entry(onShelfItemClick, onShelfItemLongPress), Modifier.padding(bottom = 22.dp))
+                        }
+                    }
+                    if (collabSection != null) {
+                        revealItem(reveal, "collab-section") { collabSection(query) }
+                    }
                 }
             }
         }
     }
 }
 
-@Composable
-private fun LibraryLinkCard(
-    link: LibraryLink,
-    tint: Color,
-    order: Int,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (pressed) 0.96f else 1f,
-        animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
-        label = "link-press",
-    )
-    // Eased in once, a beat after the card before it.
-    val entrance = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        delay(order * 45L)
-        entrance.animateTo(1f, tween(durationMillis = 360, easing = FastOutSlowInEasing))
+/** The library feeds' names in the listener's language; the feeds themselves are named in English. */
+private class LibraryShelfNames(
+    val songs: String,
+    val playlists: String,
+    val albums: String,
+    val artists: String,
+    val subscriptions: String,
+    val podcasts: String,
+)
+
+/** Songs and each saved feed as a count card, in Mochy's order; empty feeds are left out. */
+private fun libraryCards(page: LibraryPage, names: LibraryShelfNames, onShowAll: (HomeShelf) -> Unit): List<LibraryCardEntry> {
+    val songs = page.librarySongs
+    val cards = mutableListOf<LibraryCardEntry>()
+    if (songs.isNotEmpty()) {
+        val shelf = HomeShelf(
+            names.songs,
+            songs.map { ShelfItem(title = it.title, subtitle = it.artist, thumbnailUrl = it.thumbnailUrl, videoId = it.videoId, browseId = null) },
+        )
+        cards += LibraryCardEntry(
+            title = names.songs,
+            count = songs.size.toString(),
+            covers = songs.take(2).map { it.thumbnailUrl },
+            onClick = { onShowAll(shelf) },
+        )
     }
-    val shape = RoundedCornerShape(20.dp)
-    val surface = MaterialTheme.colorScheme.surfaceVariant
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
-            .graphicsLayer {
-                alpha = entrance.value
-                translationY = (1f - entrance.value) * 18.dp.toPx()
-                scaleX = scale
-                scaleY = scale
-            }
-            .heightIn(min = 72.dp)
-            .clip(shape)
-            .background(
-                Brush.linearGradient(
-                    listOf(tint.copy(alpha = 0.30f).compositeOver(surface), tint.copy(alpha = 0.08f).compositeOver(surface)),
-                ),
+    val order = listOf(PLAYLISTS, "Albums", "Artists", "Subscriptions", "Podcasts")
+    page.shelves.sortedBy { order.indexOf(it.title).let { i -> if (i < 0) order.size else i } }.forEach { shelf ->
+        val title = when (shelf.title) {
+            PLAYLISTS -> names.playlists
+            "Albums" -> names.albums
+            "Artists" -> names.artists
+            "Subscriptions" -> names.subscriptions
+            "Podcasts" -> names.podcasts
+            else -> shelf.title
+        }
+        cards += LibraryCardEntry(
+            title = title,
+            count = shelf.items.size.toString(),
+            covers = shelf.items.take(2).map { it.thumbnailUrl },
+            onClick = { onShowAll(shelf.copy(title = title)) },
+            roundCovers = shelf.title == "Artists" || shelf.title == "Subscriptions",
+        )
+    }
+    return cards
+}
+
+/** What a search of the Library finds: the matching shelves and device releases, as before the tabs. */
+private fun androidx.compose.foundation.lazy.LazyListScope.librarySearchResults(
+    signedIn: Boolean,
+    state: UiState<LibraryPage>,
+    query: String,
+    deviceShelf: HomeShelf,
+    matching: (HomeShelf) -> HomeShelf,
+    collabSection: (@Composable (query: String) -> Unit)?,
+    onShelfItemClick: (ShelfItem) -> Unit,
+    onShelfItemLongPress: (ShelfItem) -> Unit,
+    onShowAll: (HomeShelf) -> Unit,
+    pinnedPlaylists: List<String>,
+) {
+    if (collabSection != null) item(key = "collab-section") { collabSection(query) }
+    if (deviceShelf.items.isNotEmpty()) {
+        item(key = "shelf:device") {
+            LibraryGridShelf(
+                shelf = deviceShelf,
+                onItemClick = onShelfItemClick,
+                onItemLongPress = onShelfItemLongPress,
+                onShowAll = { onShowAll(deviceShelf) },
             )
-            .border(0.5.dp, tint.copy(alpha = 0.28f), shape)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-    ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(40.dp)
-                .clip(themedShape(12.dp))
-                .background(tint.copy(alpha = 0.26f)),
-        ) {
-            if (link.logo != null) {
-                // A mark, not a glyph: white on dark, black on light, with its cut-outs left clear.
-                Icon(
-                    painter = painterResource(link.logo),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.size(22.dp),
+        }
+    }
+    val shelves = (state as? UiState.Success)?.data?.shelves.orEmpty().takeIf { signedIn }.orEmpty()
+        .map(matching)
+        .filter { it.items.isNotEmpty() }
+    if (shelves.isEmpty() && deviceShelf.items.isEmpty()) {
+        item(key = "no-matches") {
+            MessageState(stringResource(Res.string.library_no_matches, query.trim()))
+        }
+    }
+    shelves.forEach { shelf ->
+        item(key = "shelf:${shelf.title}") {
+            LibraryGridShelf(
+                shelf = if (shelf.title == PLAYLISTS) shelf.pinnedFirst(pinnedPlaylists) else shelf,
+                onItemClick = onShelfItemClick,
+                onItemLongPress = onShelfItemLongPress,
+                onShowAll = { onShowAll(shelf) },
+                pinnedPlaylists = pinnedPlaylists,
+            )
+        }
+    }
+}
+
+/**
+ * Mochy's Imported tab, with Sonara's own account beside the services: under ALL MUSIC each
+ * service's song count, under PLAYLISTS its playlist count, then the imports themselves.
+ */
+private fun androidx.compose.foundation.lazy.LazyListScope.importedTab(
+    services: List<LibraryService>,
+    importedLinks: List<LibraryLink>,
+    onShelfItemClick: (ShelfItem) -> Unit,
+    onShelfItemLongPress: (ShelfItem) -> Unit,
+    onImport: () -> Unit,
+    onOpenOwn: (playlists: Boolean) -> Unit,
+) {
+    if (services.isEmpty()) return
+    fun open(service: LibraryService, playlists: Boolean) {
+        val first = service.playlistItems.firstOrNull()
+        when {
+            first != null -> onShelfItemClick(first)
+            service.onImport != null -> service.onImport.invoke()
+            else -> onOpenOwn(playlists)
+        }
+    }
+    item(key = "imported-music-label") {
+        LibraryCapsLabel(stringResource(Res.string.library_all_music), Modifier.padding(bottom = 10.dp))
+    }
+    item(key = "imported-music") {
+        LibraryCardGrid(
+            services.map { service ->
+                LibraryCardEntry(
+                    title = service.name,
+                    count = service.songs.toString(),
+                    covers = service.covers,
+                    service = service,
+                    onClick = { open(service, playlists = false) },
                 )
-            } else {
-                Icon(imageVector = link.icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
+            },
+        )
+    }
+    item(key = "imported-playlists-label") {
+        LibraryCapsLabel(stringResource(Res.string.playlists), Modifier.padding(top = 26.dp, bottom = 10.dp))
+    }
+    item(key = "imported-playlists") {
+        LibraryCardGrid(
+            services.map { service ->
+                LibraryCardEntry(
+                    title = service.name,
+                    count = service.playlists.toString(),
+                    covers = service.playlistItems.take(2).map { it.thumbnailUrl },
+                    service = service,
+                    onClick = { open(service, playlists = true) },
+                )
+            },
+        )
+    }
+    if (importedLinks.isNotEmpty()) {
+        item(key = "imported-links") {
+            Spacer(Modifier.height(16.dp))
+            LibraryCardGrid(importedLinks.map { it.entry(onShelfItemClick, onShelfItemLongPress) })
+        }
+    }
+    val rows = services.flatMap { service -> service.playlistItems.map { it to service } }
+    item(key = "imported-recent-label") {
+        LibraryCapsLabel(stringResource(Res.string.library_recent_imports), Modifier.padding(top = 26.dp, bottom = 6.dp))
+    }
+    if (rows.isEmpty()) {
+        item(key = "imported-none") {
+            Column(Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    stringResource(Res.string.library_nothing_imported),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+                Spacer(Modifier.height(14.dp))
+                LibraryPill(stringResource(Res.string.library_import_from), onClick = onImport)
             }
         }
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = link.item.title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onBackground,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            link.item.subtitle?.takeIf { it.isNotBlank() }?.let { subtitle ->
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+    } else {
+        rows.forEachIndexed { i, (item, service) ->
+            item(key = "imported:${item.browseId}:$i") {
+                ImportedPlaylistRow(item, service, onClick = { onShelfItemClick(item) })
             }
         }
     }
 }
 
-private val LINK_CARD_GAP = 10.dp
+private const val DOWNLOADS_ID = "local:downloads"
 
-/** Soft, distinct, and legible on the dark page; in the order the folders are listed. */
-private val LINK_TINTS = listOf(
-    Color(0xFF7C9CFF), Color(0xFF5FD4A6), Color(0xFFFFB86B),
-    Color(0xFFFF8FB1), Color(0xFFB79CFF), Color(0xFF6FD3F2),
+/** A folder as a card: its name, its count (or what it is, when there's nothing to count), its covers. */
+private fun LibraryLink.entry(onClick: (ShelfItem) -> Unit, onLongClick: (ShelfItem) -> Unit) = LibraryCardEntry(
+    title = item.title,
+    count = count,
+    covers = covers,
+    onClick = { onClick(item) },
+    icon = if (logo == null) icon else null,
+    live = live,
+    subtitle = item.subtitle,
+)
+
+/** One of the Library's folder rows: the page [item] opens, behind [icon]. */
+/** [logo], when set, is drawn in place of [icon] — a service's own mark. */
+data class LibraryLink(
+    val item: ShelfItem,
+    val icon: ImageVector,
+    val logo: DrawableResource? = null,
+    /** What the card says in big grey figures; null says the subtitle instead. */
+    val count: String? = null,
+    val covers: List<String?> = emptyList(),
+    /** Which of the Library's tabs the card belongs on. */
+    val tab: LibraryTab = LibraryTab.ON_DEVICE,
+    val live: Boolean = false,
 )
 
 /**

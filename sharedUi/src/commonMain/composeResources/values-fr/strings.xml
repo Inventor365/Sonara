@@ -438,4 +438,20 @@
     <string name="search_section_songs">Titres</string>
     <string name="search_section_more">Plus</string>
     <string name="back">Retour</string>
+    <string name="library_tab_all">Tout</string>
+    <string name="library_tab_on_device">Sur l’appareil</string>
+    <string name="library_tab_imported">Importé</string>
+    <string name="library_tab_together">Ensemble</string>
+    <string name="library_import_banner">Ramenez votre musique</string>
+    <string name="library_import_banner_subtitle">Playlists de Spotify, Apple Music et Amazon Music</string>
+    <string name="library_import_from">Importer depuis</string>
+    <string name="library_songs">Titres</string>
+    <string name="library_podcasts">Podcasts</string>
+    <string name="library_your_music">Votre musique</string>
+    <string name="library_all_music">Toute la musique</string>
+    <string name="library_collab_card">Collaboratives</string>
+    <string name="library_collab_card_subtitle">Les playlists faites entre amis</string>
+    <string name="library_recent_imports">Imports récents</string>
+    <string name="library_nothing_imported">Rien d’importé pour l’instant. Touchez la bannière pour importer une playlist.</string>
+    <string name="library_liked">Titres likés</string>
 </resources>

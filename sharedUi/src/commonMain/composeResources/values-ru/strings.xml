@@ -438,4 +438,20 @@
     <string name="search_section_songs">Треки</string>
     <string name="search_section_more">Ещё</string>
     <string name="back">Назад</string>
+    <string name="library_tab_all">Все</string>
+    <string name="library_tab_on_device">На устройстве</string>
+    <string name="library_tab_imported">Импорт</string>
+    <string name="library_tab_together">Вместе</string>
+    <string name="library_import_banner">Перенесите свою музыку</string>
+    <string name="library_import_banner_subtitle">Плейлисты из Spotify, Apple Music и Amazon Music</string>
+    <string name="library_import_from">Импорт из</string>
+    <string name="library_songs">Треки</string>
+    <string name="library_podcasts">Подкасты</string>
+    <string name="library_your_music">Ваша музыка</string>
+    <string name="library_all_music">Вся музыка</string>
+    <string name="library_collab_card">Совместные</string>
+    <string name="library_collab_card_subtitle">Плейлисты, которые вы делаете с друзьями</string>
+    <string name="library_recent_imports">Недавний импорт</string>
+    <string name="library_nothing_imported">Пока ничего не импортировано. Нажмите на баннер, чтобы перенести плейлист.</string>
+    <string name="library_liked">Понравившиеся треки</string>
 </resources>

@@ -288,13 +288,10 @@ fun LibraryScreen(
 data class LibraryLink(val item: ShelfItem, val icon: ImageVector, val logo: DrawableResource? = null)
 
 /**
- * The folders as a grid of cards, each in a colour of its own.
- *
- * These were once a plain list, on the argument that cards with no artwork all look alike.
- * They do — unless something else tells them apart. Here that is colour: every folder keeps
- * the same soft tint each time the page opens, so "Downloads is the green one" becomes how it
- * is found. The cards ease in one after another the first time they appear and give a little
- * under the finger, because a page that only ever snaps reads as unfinished.
+ * The folders as a grid of quiet cards, in the Library's Mochy-and-Nothing language: the
+ * theme's own greys, an ink disc with the folder's glyph, its name in bold. No folder wears a
+ * colour of its own any more; only a service's mark does. The cards ease in one after another
+ * the first time they appear and give a little under the pointer.
  */
 @Composable
 fun LibraryLinkGrid(links: List<LibraryLink>, onClick: (ShelfItem) -> Unit) {
@@ -308,7 +305,7 @@ fun LibraryLinkGrid(links: List<LibraryLink>, onClick: (ShelfItem) -> Unit) {
                     val index = rowIndex * 2 + column
                     LibraryLinkCard(
                         link = link,
-                        tint = LINK_TINTS[index % LINK_TINTS.size],
+                        tint = MaterialTheme.colorScheme.onBackground,
                         order = index,
                         onClick = { onClick(link.item) },
                         // An odd one out takes the whole row rather than half of it and a hole.
@@ -341,8 +338,7 @@ private fun LibraryLinkCard(
         delay(order * 45L)
         entrance.animateTo(1f, tween(durationMillis = 360, easing = FastOutSlowInEasing))
     }
-    val shape = RoundedCornerShape(20.dp)
-    val surface = MaterialTheme.colorScheme.surfaceVariant
+    val shape = RoundedCornerShape(16.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
@@ -354,32 +350,27 @@ private fun LibraryLinkCard(
             }
             .heightIn(min = 72.dp)
             .clip(shape)
-            .background(
-                Brush.linearGradient(
-                    listOf(tint.copy(alpha = 0.30f).compositeOver(surface), tint.copy(alpha = 0.08f).compositeOver(surface)),
-                ),
-            )
-            .border(0.5.dp, tint.copy(alpha = 0.28f), shape)
+            .background(tint.copy(alpha = 0.06f).compositeOver(MaterialTheme.colorScheme.background))
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(40.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(tint.copy(alpha = 0.26f)),
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(tint),
         ) {
             if (link.logo != null) {
                 // A mark, not a glyph: white on dark, black on light, with its cut-outs left clear.
                 Icon(
                     painter = painterResource(link.logo),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.size(22.dp),
+                    tint = MaterialTheme.colorScheme.background,
+                    modifier = Modifier.size(20.dp),
                 )
             } else {
-                Icon(imageVector = link.icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
+                Icon(imageVector = link.icon, contentDescription = null, tint = MaterialTheme.colorScheme.background, modifier = Modifier.size(18.dp))
             }
         }
         Spacer(Modifier.width(12.dp))
@@ -387,7 +378,7 @@ private fun LibraryLinkCard(
             Text(
                 text = link.item.title,
                 style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -407,11 +398,6 @@ private fun LibraryLinkCard(
 
 private val LINK_CARD_GAP = 10.dp
 
-/** Soft, distinct, and legible on the dark page; in the order the folders are listed. */
-private val LINK_TINTS = listOf(
-    Color(0xFF7C9CFF), Color(0xFF5FD4A6), Color(0xFFFFB86B),
-    Color(0xFFFF8FB1), Color(0xFFB79CFF), Color(0xFF6FD3F2),
-)
 
 /**
  * The one shelf on this page that can be written to: it leads with the tile

@@ -438,4 +438,20 @@
     <string name="search_section_songs">Bài hát</string>
     <string name="search_section_more">Thêm</string>
     <string name="back">Quay lại</string>
+    <string name="library_tab_all">Tất cả</string>
+    <string name="library_tab_on_device">Trên thiết bị</string>
+    <string name="library_tab_imported">Đã nhập</string>
+    <string name="library_tab_together">Cùng nhau</string>
+    <string name="library_import_banner">Mang nhạc của bạn sang</string>
+    <string name="library_import_banner_subtitle">Danh sách phát từ Spotify, Apple Music và Amazon Music</string>
+    <string name="library_import_from">Nhập từ</string>
+    <string name="library_songs">Bài hát</string>
+    <string name="library_podcasts">Podcast</string>
+    <string name="library_your_music">Nhạc của bạn</string>
+    <string name="library_all_music">Tất cả nhạc</string>
+    <string name="library_collab_card">Cộng tác</string>
+    <string name="library_collab_card_subtitle">Danh sách bạn tạo cùng bạn bè</string>
+    <string name="library_recent_imports">Đã nhập gần đây</string>
+    <string name="library_nothing_imported">Chưa nhập gì. Chạm vào biểu ngữ để mang danh sách phát sang.</string>
+    <string name="library_liked">Bài hát đã thích</string>
 </resources>

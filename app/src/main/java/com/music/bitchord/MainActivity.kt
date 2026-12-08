@@ -221,6 +221,8 @@ import com.music.bitchord.ui.screens.libraryDeviceItems
 import com.music.bitchord.ui.screens.IMPORT_SPOTIFY_BROWSE_ID
 import com.music.bitchord.ui.screens.SPOTIFY_BROWSE_ID
 import com.music.bitchord.ui.screens.libraryLinks
+import com.music.bitchord.ui.screens.libraryServices
+import com.music.bitchord.ui.screens.libraryImportStatus
 import com.music.bitchord.ui.screens.CACHE_FOLDER_BROWSE_ID
 import com.music.bitchord.ui.screens.ListenTogetherScreen
 import com.music.bitchord.ui.screens.PartyServerEditor
@@ -4595,7 +4597,10 @@ private fun BitChordApp(
                                 // does nothing; see [onBrowseLongPress].
                                 onShelfItemLongPress = onBrowseLongPress,
                                 onNewPlaylist = { creatingPlaylist = true },
-                                onImportSpotifyPlaylist = { showSpotifyImportDialog = true },
+                                onImportSpotifyPlaylist = {
+                                    importSource = ImportSource.SPOTIFY
+                                    showSpotifyImportDialog = true
+                                },
                                 onImportAppleMusicPlaylist = {
                                     importSource = ImportSource.APPLE_MUSIC
                                     showSpotifyImportDialog = true
@@ -4642,7 +4647,13 @@ private fun BitChordApp(
                                 onRefresh = { viewModel.refresh(MainViewModel.Feed.LIBRARY) },
                                 pullState = libraryPull,
                                 contentPadding = listPadding,
-                                links = libraryLinks(signedIn),
+                                links = libraryLinks(signedIn, (libraryState as? UiState.Success)?.data),
+                                services = libraryServices(signedIn, (libraryState as? UiState.Success)?.data) { source ->
+                                    importSource = source
+                                    showSpotifyImportDialog = true
+                                },
+                                importStatus = libraryImportStatus(),
+                                onOpenImportStatus = { showSpotifyImportDialog = true },
                                 deviceItems = libraryDeviceItems(downloadedReleases) + localPlaylistItems,
                                 collabSection = { queryText ->
                                     var ytmLinksDefault by remember {

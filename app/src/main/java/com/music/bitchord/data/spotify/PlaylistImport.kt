@@ -93,6 +93,8 @@ object PlaylistImport {
         privacy: PlaylistPrivacy,
         signedIn: Boolean,
         name: String? = null,
+        /** The service the playlist comes from, recorded in [ImportLedger] when it lands. */
+        service: ImportLedger.Service = ImportLedger.Service.SPOTIFY,
     ) {
         if (job?.isActive == true) return
         this.language = language
@@ -144,6 +146,9 @@ object PlaylistImport {
                     )
                 }
                 _finished.tryEmit(Finished(outcome.browseId, title, outcome.report.added.size, outcome.local, songs.firstOrNull()?.thumbnailUrl))
+                if (outcome.report.added.isNotEmpty()) {
+                    ImportLedger.record(service, outcome.browseId, title, outcome.report.added.size, songs.firstOrNull()?.thumbnailUrl)
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {

@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Density
 import com.music.bitchord.data.collab.CollabManager
+import com.music.bitchord.ui.collab.CollabLibrarySection
 import com.music.bitchord.ui.collab.CollabEditDetailsDialog
 import com.music.bitchord.ui.collab.CollabInviteAndManageDialog
 import com.music.bitchord.ui.collab.CollabPlaylistDetailScreen
@@ -104,6 +105,16 @@ class CollabScreenshotRenderer {
                         )
                     },
                     onClick = {},
+                )
+            }
+            shoot(File(target, "collab-library.png"), 430, 760) {
+                CollabLibrarySection(
+                    manager = manager,
+                    query = "",
+                    onOpenPlaylist = {},
+                    onNewCollaborative = {},
+                    onJoinInvite = {},
+                    onOpenAuthSettings = {},
                 )
             }
             shoot(File(target, "collab-members.png"), 430, 932) {

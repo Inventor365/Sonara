@@ -438,4 +438,20 @@
     <string name="search_section_songs">שירים</string>
     <string name="search_section_more">עוד</string>
     <string name="back">חזרה</string>
+    <string name="library_tab_all">הכול</string>
+    <string name="library_tab_on_device">במכשיר</string>
+    <string name="library_tab_imported">מיובא</string>
+    <string name="library_tab_together">ביחד</string>
+    <string name="library_import_banner">הביאו את המוזיקה שלכם</string>
+    <string name="library_import_banner_subtitle">פלייליסטים מ-Spotify,‏ Apple Music ו-Amazon Music</string>
+    <string name="library_import_from">ייבוא מ</string>
+    <string name="library_songs">שירים</string>
+    <string name="library_podcasts">פודקאסטים</string>
+    <string name="library_your_music">המוזיקה שלך</string>
+    <string name="library_all_music">כל המוזיקה</string>
+    <string name="library_collab_card">שיתופי</string>
+    <string name="library_collab_card_subtitle">פלייליסטים שיוצרים עם חברים</string>
+    <string name="library_recent_imports">ייבואים אחרונים</string>
+    <string name="library_nothing_imported">עדיין לא יובא כלום. הקישו על הבאנר כדי להביא פלייליסט.</string>
+    <string name="library_liked">שירים שאהבת</string>
 </resources>
