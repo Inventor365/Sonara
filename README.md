@@ -186,6 +186,7 @@ What that means in practice:
 
 - **Nothing is lost.** Sonara installs over BitChord PlusPC `v1.10.x` in place on Android, Windows and Linux: same application id, same signing certificate, same data. Your library, downloads, settings and sign-in carry over.
 - **The foundation is BitChord's.** The player core, lyrics, streaming and much of the interface are the work of Kushagra Singh and the BitChord contributors, used under the GPL-3.0 and credited in full in [Credits and License](#19-credits-and-license). Sonara would not exist without it.
+- **Design inspiration from Mochy.** 2.2.0's player styles, Library tally, Search and Settings rows are adapted from [Mochy Music](https://github.com/realidkroo/Mochy-Music) by realidkroo, credited in [Credits and License](#19-credits-and-license).
 - **What Sonara adds**: native macOS, Windows and Linux apps built and install-tested on those systems; collaborative playlists on real YouTube Music playlists (create, convert, invite, join, edit title and cover); a refreshed look with consistent motion; and continued maintenance.
 
 ## 3. Supported Platforms
@@ -400,8 +401,29 @@ See [`docs/COLLABORATIVE_PLAYLISTS.md`](docs/COLLABORATIVE_PLAYLISTS.md) and [`b
 
 ## 19. Credits and License
 
-- **Sonara Engineering & Maintenance**: **Pranav × [`@Inventor365`](https://github.com/Inventor365)** — native Desktop restoration & packaging (`macOS`, `Windows`, `Linux`), Collaborative Playlists & Google OIDC architecture, deterministic signing/verification pipeline, and upstream PR curation.
-- **Original Author & Upstream Creator**: **[Kushagra Singh (`@kushagrasinghx`)](https://bitchord.kushagrasingh.in/)** — creator of [`kushagrasinghx/BitChord`](https://github.com/kushagrasinghx/BitChord), Liquid Glass UI, Automix engine, and Android/TV/Wear/Web foundations.
+### Sonara
+
+**Sonara is designed, built and maintained independently by Pranav ([`@Inventor365`](https://github.com/Inventor365))** as a solo project. Since the fork from BitChord, that work includes:
+
+- **Sonara's identity and design**: the Apple-Music-style player and Library, the Sonara Pass, Replay, the welcome, the Sonara, Vice, Doom, Winter, Space and Mono themes with their own app icons, and this site.
+- **The eight player styles** and the Player style picker in the player's menu; the Library tabs with the import tally; Settings in categories.
+- **Sonara's own Android Auto app**, the vendor island and lock-screen fixes, and Google account sign-in and switching.
+- **Imports** from Spotify, Apple Music and Amazon Music, **Collaborative Playlists** on YouTube Music, and Listen Together.
+- **The native desktop apps** for Windows, macOS and Linux, the deterministic signing and verification pipeline, OTA updates, and curating upstream BitChord work and community pull requests.
+
+### Design inspiration: Mochy
+
+Many of 2.2.0's new looks are inspired by and adapted from **[Mochy Music](https://github.com/realidkroo/Mochy-Music) by [realidkroo](https://github.com/realidkroo)** (GPL-3.0). Thank you for the ideas. Sonara's Apple Music layout stays the base; Mochy's designs enhance it:
+
+- The Flow, Turntable, Poster, Timeline, Lyrics stage, Big clock and Click wheel player styles, and the style picker.
+- The Library's import banner and per-service tally, Settings' *Recommended for you* card and category rows, the Search page, and Explore's mood and genre tiles.
+- The Mono theme, reveal-on-appear motion, the longer welcome with its gesture tour, the shape of the Android Auto app, and vivo / iQOO's music card.
+
+No Mochy name, mascot, icons or other assets are used; the code was written for Sonara after Mochy's designs. The full list is in [`MOCHY-CREDITS.txt`](app/src/main/assets/licenses/MOCHY-CREDITS.txt), also shown in the app.
+
+### BitChord and everyone else
+
+- **Original Author & Upstream Creator**: **[Kushagra Singh (`@kushagrasinghx`)](https://bitchord.kushagrasingh.in/)**, creator of [`kushagrasinghx/BitChord`](https://github.com/kushagrasinghx/BitChord), the Liquid Glass UI, the Automix engine, and the Android, TV, Wear and Web foundations Sonara is built on.
 - **Lyrics & Ecosystem Acknowledgements**: **[binimum (`am-lyrics`)](https://github.com/binimum/am-lyrics)** and all upstream open-source contributors credited in [`CHANGELOG.md`](CHANGELOG.md).
 
 Licensed under the **GNU General Public License v3.0 (GPLv3)** — see [`LICENSE`](LICENSE).
