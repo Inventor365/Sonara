@@ -36,10 +36,15 @@ pub const RADIUS_CARD: f32 = 14.0;
 pub const RADIUS_PANEL: f32 = 22.0;
 pub const RADIUS_COVER: f32 = 16.0;
 
-pub const RAIL_X: f32 = 10.0;
-pub const RAIL_W: f32 = 52.0;
-pub const CONTENT_X: f32 = 88.0;
-pub const CONTENT_X_RAIL_HIDDEN: f32 = 52.0;
+// sonara's sidebar, a floating glass panel with labelled rows the way apple music lays its library out, and the page starts past it
+pub const RAIL_X: f32 = 8.0;
+pub const RAIL_W: f32 = 216.0;
+pub const CONTENT_X: f32 = RAIL_X + RAIL_W + 28.0;
+pub const CONTENT_X_RAIL_HIDDEN: f32 = 32.0;
+// the player bar across the top, glass the page scrolls under, with the transport, the song's display and the volume
+pub const BAR_Y: f32 = 8.0;
+pub const BAR_H: f32 = 52.0;
+pub const BAR_BOTTOM: f32 = BAR_Y + BAR_H;
 pub const RIGHT_PANE_W: f32 = 340.0;
 pub const GUTTER: f32 = 32.0;
 

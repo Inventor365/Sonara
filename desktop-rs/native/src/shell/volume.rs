@@ -38,6 +38,8 @@ pub(crate) struct VolumeUi {
     wanted_until: f32,
     // the device output page's bar moved in this drag, kept apart from the pill so neither settles the other's drag
     bar_unsaved: bool,
+    // the player bar's slider, kept apart the same way
+    mini_unsaved: bool,
 }
 
 impl Shell {
@@ -187,6 +189,42 @@ pub(super) fn bar<'a>(shell: &mut Shell, ui: &mut Ui) -> El<'a> {
                 .child(div().absolute(Some(0.0), None, Some(0.0), Some(0.0)).w_pct(level).bg(Color::WHITE.with_alpha(0.85))),
         )
         .child(text(format!("{}%", (level * 100.0).round() as i32), bold(12.5, Color::WHITE.with_alpha(0.7))).w(38.0))
+}
+
+// the player bar's slider, a speaker and a short line the level follows under the pointer, apple music's toolbar volume
+pub(super) fn mini<'a>(shell: &mut Shell, ui: &mut Ui, width: f32) -> El<'a> {
+    let me = id("bar-volume");
+    let now = ui.time();
+    if ui.dragging(me) {
+        let spot = ui.rect(me).zip(ui.input.pointer).map(|(r, (x, _))| ((x - r.x) / r.w.max(1.0)).clamp(0.0, 1.0));
+        if let Some(level) = spot.filter(|l| (l - shell.shown_volume()).abs() > 0.001) {
+            shell.move_volume(level, now);
+            shell.volume.mini_unsaved = true;
+        }
+    } else if shell.volume.mini_unsaved {
+        shell.volume.mini_unsaved = false;
+        shell.settle_volume(now);
+    }
+    let level = shell.shown_volume();
+    let lit = hover(ui, me);
+    let thick = 4.0 + 2.0 * lit;
+    let speaker = if level <= 0.001 { "mute" } else { "volume" };
+    row()
+        .gap(8.0)
+        .align_center()
+        .no_shrink()
+        .child(icon(speaker, 14.0, Color::WHITE.with_alpha(0.72)))
+        .child(
+            div().id(me).w(width).h(18.0).child(
+                div()
+                    .absolute(Some((18.0 - thick) * 0.5), Some(0.0), None, Some(0.0))
+                    .h(thick)
+                    .radius(thick * 0.5)
+                    .clip()
+                    .bg(Color::WHITE.with_alpha(0.18 + 0.06 * lit))
+                    .child(div().absolute(Some(0.0), None, Some(0.0), Some(0.0)).w_pct(level).bg(Color::WHITE.with_alpha(0.88))),
+            ),
+        )
 }
 
 // true while the pill is open, so the corner buttons stay up around it

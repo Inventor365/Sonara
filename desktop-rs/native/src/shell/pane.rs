@@ -3,7 +3,7 @@
 use super::settings_prefs::{animations_enabled, element_blur_enabled, high_bloom_enabled, romanize_enabled};
 use super::{lyrics, Metrics, PaneTab, Shell};
 use crate::gfx::{Backdrop, Color, Rect, Scene, TextSystem};
-use crate::theme::{bold, font, HOVER, PANEL, SURFACE, SWITCH_ON, TEXT, TEXT_SECONDARY};
+use crate::theme::{bold, font, BAR_BOTTOM, GLASS_BLUR, GLASS_SATURATION, HOVER, PANEL, SURFACE, SWITCH_ON, TEXT, TEXT_SECONDARY};
 use crate::ui::{col, div, icon, id, id_at, image, row, sub, text, Curve, El, Id, Ui};
 use crate::widgets::{bounce, hover};
 
@@ -18,15 +18,17 @@ pub(super) fn draw(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_syste
         scene.fill(full, 0.0, Color::BLACK.with_alpha(0.52 * open));
         ui.render(scene, text_system, div().id(id("pane-scrim")), full);
     }
-    let rect = Rect::new(m.width - m.pane_w * open, 0.0, m.pane_w, m.height);
+    // a glass panel under the player bar, the way apple music's lyrics and up next sit beside the page
+    let top = BAR_BOTTOM + 8.0;
+    let rect = Rect::new(m.width - (m.pane_w + 8.0) * open, top, m.pane_w, m.height - top - 8.0);
     if !m.pane_beside {
-        scene.soft(rect.translate(-20.0, 0.0), 0.0, 30.0, Color::BLACK.with_alpha(0.72 * open));
+        scene.soft(rect.translate(-20.0, 0.0), 18.0, 30.0, Color::BLACK.with_alpha(0.72 * open));
     }
 
     let tab = shell.shown_pane;
     let header = row()
         .justify_between()
-        .pad(header_top(shell.mac), 14.0, 10.0, 14.0)
+        .pad(12.0, 14.0, 10.0, 14.0)
         .child(
             row()
                 .gap(3.0)
@@ -71,8 +73,12 @@ pub(super) fn draw(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_syste
         )
         .child(body);
     let pane = col()
-        .bg(PANEL)
-        .child(div().absolute(Some(0.0), None, Some(0.0), Some(0.0)).w(1.0).bg(Color::WHITE.with_alpha(0.04)))
+        .radius(18.0)
+        .glass(GLASS_BLUR, GLASS_SATURATION)
+        .bg(PANEL.with_alpha(0.78))
+        .stroke(0.75, Color::WHITE.with_alpha(0.07))
+        .shadow(12.0, 32.0, Color::BLACK.with_alpha(0.4 * open))
+        .clip()
         .child(inner);
     ui.render(scene, text_system, pane, rect);
 }
@@ -204,20 +210,4 @@ fn queue<'a>(shell: &mut Shell, ui: &mut Ui, scale: f32) -> El<'a> {
         list = list.child(r.offset(0.0, shift));
     }
     list
-}
-
-// windows and linux place their window controls in the top-right corner, so keep the pane header below them
-fn header_top(mac: bool) -> f32 {
-    if mac || crate::system::MOBILE { 16.0 } else { super::window_controls::BOTTOM + 8.0 }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn non_mac_pane_header_clears_window_controls() {
-        assert_eq!(header_top(true), 16.0);
-        assert!(header_top(false) > super::super::window_controls::BOTTOM);
-    }
 }

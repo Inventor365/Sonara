@@ -1,150 +1,171 @@
-// the floating player pill with the song, the transport, the modes and the panes, and the progress along its bottom edge
+// sonara's player bar across the top, the apple music toolbar: the sidebar toggle and the transport on the left, the
+// song's display in the middle (its cover, title and artist, and the progress along its foot), and the volume, lyrics and
+// queue on the right. it's glass, so the page scrolling under it shows through
 
 use super::{Metrics, PaneTab, Shell};
 use crate::gfx::{Color, Rect, Scene, TextSystem};
-use crate::theme::{font, GLASS_BLUR, GLASS_SATURATION, GLASS_TINT, SURFACE, SWITCH_ON, TEXT, TEXT_SECONDARY};
-use crate::ui::{col, div, icon, id, image, row, text, El, Id, Ui};
+use crate::theme::{font, ACCENT, GLASS_BLUR, GLASS_SATURATION, GLASS_TINT, SURFACE, TEXT, TEXT_SECONDARY};
 use crate::transport::{play_glyph, skip_glyph};
+use crate::ui::{col, div, icon, id, image, row, text, El, Id, Ui};
 use crate::widgets::{bounce, hover};
 
-pub(super) fn draw(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_system: &mut TextSystem, main: Rect, m: &Metrics) {
-    let (height, button, play) = if m.compact { (42.0, 26.0, 28.0) } else { (46.0, 30.0, 32.0) };
+const LCD_H: f32 = 40.0;
+const BUTTON: f32 = 30.0;
+
+pub(super) fn draw(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_system: &mut TextSystem, bar: Rect, m: &Metrics) {
+    // narrow windows keep the transport and the display, and leave shuffle, repeat and the volume to the full player
+    let roomy = bar.w >= 760.0;
+    let glass = div().radius(16.0).glass(GLASS_BLUR, GLASS_SATURATION).bg(GLASS_TINT).stroke(0.75, Color::WHITE.with_alpha(0.07)).shadow(10.0, 28.0, Color::BLACK.with_alpha(0.4));
+    ui.render(scene, text_system, glass, bar);
+
+    // the left: the sidebar toggle, then shuffle, back, play, forward and repeat
+    let toggle = id("corner-toggle");
+    let toggle_lit = hover(ui, toggle);
+    let toggle_btn = row()
+        .id(toggle)
+        .size(BUTTON, BUTTON)
+        .radius(BUTTON * 0.5)
+        .center()
+        .no_shrink()
+        .margin(0.0, 6.0, 0.0, 0.0)
+        .bg(Color::WHITE.with_alpha(0.1 * toggle_lit))
+        .scale(bounce(ui, toggle, 1.0, 0.9))
+        .child(icon(if shell.sidebar_open { "sidebar" } else { "sidebarExpand" }, 16.0, Color::WHITE.with_alpha(0.72 + 0.28 * toggle_lit)));
+    let play_id = id("pill-play");
+    let play_lit = hover(ui, play_id);
+    let play_button = row()
+        .id(play_id)
+        .size(34.0, 34.0)
+        .radius(17.0)
+        .center()
+        .no_shrink()
+        .bg(Color::WHITE.with_alpha(0.11 * play_lit))
+        .scale(bounce(ui, play_id, 1.06, 0.88))
+        .child(play_glyph(ui, play_id, shell.playing(), (14.0, 16.0), Color::WHITE));
+    let mut left = row().gap(2.0).align_center().no_shrink().child(toggle_btn);
+    if roomy {
+        left = left.child(mode_button(ui, id("pill-shuffle"), "shuffle", shell.shuffle, false));
+    }
+    left = left.child(skip_button(ui, id("pill-prev"), true)).child(play_button).child(skip_button(ui, id("pill-next"), false));
+    if roomy {
+        left = left.child(mode_button(ui, id("pill-repeat"), "repeat", shell.repeat, false));
+    }
+    let left_w = if roomy { 6.0 + BUTTON + 6.0 + BUTTON * 4.0 + 34.0 + 2.0 * 5.0 } else { 6.0 + BUTTON + 6.0 + BUTTON * 2.0 + 34.0 + 2.0 * 3.0 };
+    ui.render(scene, text_system, left.pad(0.0, 0.0, 0.0, 8.0), Rect::new(bar.x, bar.y, left_w + 8.0, bar.h));
+
+    // the right: the volume, then the lyrics and the queue, lit while their pane is open
+    let pane = shell.pane;
+    let pane_on = |tab: PaneTab| pane == Some(tab);
+    let mut right = row().gap(2.0).align_center().justify_end().no_shrink();
+    let vol_w = if bar.w >= 1000.0 { 92.0 } else { 64.0 };
+    if roomy {
+        right = right.child(super::volume::mini(shell, ui, vol_w).margin(0.0, 10.0, 0.0, 0.0));
+    }
+    right = right
+        .child(mode_button(ui, id("pill-lyrics"), "lyrics", false, pane_on(PaneTab::Lyrics)))
+        .child(mode_button(ui, id("pill-queue"), "queue", false, pane_on(PaneTab::Queue)));
+    let right_w = if roomy { 14.0 + 8.0 + vol_w + 10.0 + BUTTON * 2.0 + 2.0 * 2.0 } else { BUTTON * 2.0 + 2.0 };
+    ui.render(scene, text_system, right.pad(0.0, 10.0, 0.0, 0.0), Rect::new(bar.right() - right_w - 10.0, bar.y, right_w + 10.0, bar.h));
+
+    // the display sits in the middle of the bar, narrower when the window is
+    let room = bar.w - left_w - right_w - 8.0 - 10.0 - 32.0;
+    let lcd_w = room.min(560.0).max(160.0);
+    let lcd_x = (bar.x + (bar.w - lcd_w) * 0.5).max(bar.x + left_w + 8.0 + 16.0).min(bar.right() - right_w - 10.0 - 16.0 - lcd_w);
+    let lcd = Rect::new(lcd_x, bar.y + (bar.h - LCD_H) * 0.5, lcd_w, LCD_H);
+    let display = display(shell, ui, scene.scale(), m);
+    ui.render(scene, text_system, display, lcd);
+}
+
+// the song's display, its cover at the left edge, the title and artist centred, and the progress line along its foot
+fn display<'a>(shell: &mut Shell, ui: &mut Ui, scale: f32, _m: &Metrics) -> El<'a> {
     let song = shell.current.clone();
-    let cover = song.as_ref().and_then(|s| shell.covers(scene.scale()).get(&s.thumbnail, 30.0, 30.0));
-    // what an empty pill says
+    let cover = song.as_ref().and_then(|s| shell.covers(scale).get(&s.thumbnail, LCD_H, LCD_H));
     let (title, artist, title_color) = match &song {
-        Some(s) => (s.title.clone(), s.artist_names(), TEXT),
-        None => ("Nothing playing".to_string(), "Pick a song".to_string(), TEXT_SECONDARY),
+        Some(s) => {
+            let album = s.album.as_ref().map(|a| a.name.clone()).unwrap_or_default();
+            let artists = s.artist_names();
+            (s.title.clone(), if album.is_empty() { artists } else { format!("{artists} — {album}") }, TEXT)
+        }
+        None => ("Sonara".to_string(), "Nothing playing".to_string(), TEXT_SECONDARY),
     };
     let art = match cover {
-        Some(c) => image(c).size(30.0, 30.0).radius(9.0),
-        None => row().size(30.0, 30.0).radius(9.0).center().no_shrink().bg(SURFACE).child(icon("music", 15.0, TEXT_SECONDARY)),
+        Some(c) => image(c).size(LCD_H, LCD_H),
+        None => row().size(LCD_H, LCD_H).center().no_shrink().bg(SURFACE).child(icon("music", 16.0, TEXT_SECONDARY)),
     };
     // while the song is still arriving the cover dims and breathes instead of showing a spinner
-    let buffering = shell.buffering();
-    let breath = ui.flag(id("pill-buffering"), buffering, 0.3);
+    let breath = ui.flag(id("pill-buffering"), shell.buffering(), 0.3);
     let pulse = 0.5 + 0.5 * (ui.time() * 4.0).sin();
     let art = div()
-        .size(30.0, 30.0)
+        .size(LCD_H, LCD_H)
         .no_shrink()
-        .radius(9.0)
         .clip()
         .child(art)
         .child(div().absolute(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).bg(Color::BLACK.with_alpha(breath * (0.3 + 0.25 * pulse))));
-    let duration = shell.duration();
-    let progress = if duration > 0.0 { (shell.position() / duration) as f32 } else { 0.0 };
 
     let chip_id = id("pill-chip");
-    let chip_glow = hover(ui, chip_id);
-    let chip_press = bounce(ui, chip_id, 1.0, 0.97);
+    let chip_lit = hover(ui, chip_id);
     let chip = row()
         .id(chip_id)
-        .gap(9.0)
-        .pad(3.0, 8.0, 3.0, 3.0)
-        .radius(999.0)
+        .grow(1.0)
         .min_w(0.0)
-        .bg(Color::WHITE.with_alpha(0.08 * chip_glow))
-        .scale(chip_press)
+        .h_full()
+        .align_center()
         .child(art)
         .child(
             col()
-                .gap(1.0)
+                .grow(1.0)
                 .min_w(0.0)
-                .max_w(m.np_text)
-                .child(text(title, font(12.0, title_color).lines(1)))
-                .child(text(artist, font(10.5, TEXT_SECONDARY).lines(1))),
+                .align_center()
+                .gap(1.0)
+                .pad(0.0, 10.0, 3.0, 10.0)
+                .child(text(title, font(12.5, title_color).lines(1)).min_w(0.0))
+                .child(text(artist, font(11.0, Color::WHITE.with_alpha(0.56 + 0.12 * chip_lit)).lines(1)).min_w(0.0)),
         );
 
-    let play_id = id("pill-play");
-    let play_glow = hover(ui, play_id);
-    let play_scale = bounce(ui, play_id, 1.08, 0.88);
-    let play_button = row()
-        .id(play_id)
-        .size(play, play)
-        .radius(play * 0.5)
-        .center()
-        .no_shrink()
-        .margin(0.0, 1.0, 0.0, 1.0)
-        .bg(Color::WHITE.with_alpha(0.11 * play_glow))
-        .scale(play_scale)
-        .child(play_glyph(ui, play_id, shell.playing(), (14.0, 16.0), Color::WHITE.with_alpha(0.94 + 0.06 * play_glow)));
-
-    let transport = row()
-        .gap(3.0)
-        .no_shrink()
-        .child(skip_button(ui, id("pill-prev"), true, button))
-        .child(play_button)
-        .child(skip_button(ui, id("pill-next"), false, button));
-
-    let pane_on = |tab: PaneTab| shell.pane == Some(tab);
-    let modes = row()
-        .gap(3.0)
-        .no_shrink()
-        .child(mode_button(ui, id("pill-shuffle"), "shuffle", button, shell.shuffle, false))
-        .child(mode_button(ui, id("pill-repeat"), "repeat", button, shell.repeat, false))
-        .child(mode_button(ui, id("pill-queue"), "queue", button, false, pane_on(PaneTab::Queue)))
-        .child(mode_button(ui, id("pill-lyrics"), "lyrics", button, false, pane_on(PaneTab::Lyrics)));
-
-    // the line is two pixels, the box around it is taller so it's easy to hit, and it thickens under the pointer
+    // the line is thin until the pointer comes near, and a click on it jumps there
+    let duration = shell.duration();
+    let progress = if duration > 0.0 { (shell.position() / duration) as f32 } else { 0.0 };
     let seek = id("pill-seek");
-    let thick = 2.0 + 1.5 * hover(ui, seek);
-    let rail = div().absolute(None, Some(0.0), Some(0.0), Some(0.0)).h(thick).radius(thick * 0.5).bg(Color::WHITE.with_alpha(0.12)).clip().child(
-        div().absolute(Some(0.0), None, Some(0.0), Some(0.0)).w_pct(progress.clamp(0.0, 1.0)).bg(Color::WHITE.with_alpha(0.92)),
+    let thick = 2.5 + 1.5 * hover(ui, seek);
+    let line = div().absolute(None, Some(0.0), Some(0.0), Some(0.0)).h(thick).bg(Color::WHITE.with_alpha(0.1)).child(
+        div().absolute(Some(0.0), None, Some(0.0), Some(0.0)).w_pct(progress.clamp(0.0, 1.0)).bg(Color::WHITE.with_alpha(0.8)),
     );
-    let progress = div().id(seek).absolute(None, Some(20.0), Some(0.0), Some(20.0)).h(8.0).child(rail);
+    let foot = div().id(seek).absolute(None, Some(0.0), Some(0.0), Some(LCD_H)).h(8.0).child(line);
 
-    let (gap, pad) = if m.compact { (4.0, (4.0, 7.0, 4.0, 5.0)) } else { (8.0, (5.0, 10.0, 5.0, 7.0)) };
-    let pill = row()
+    row()
         .id(id("pill-body"))
-        .h(height)
-        .min_w(0.0)
-        .gap(gap)
-        .pad(pad.0, pad.1, pad.2, pad.3)
-        .radius(height * 0.5)
-        .glass(GLASS_BLUR, GLASS_SATURATION)
-        .bg(GLASS_TINT)
-        .stroke(0.75, Color::WHITE.with_alpha(0.055))
-        .shadow(12.0, 32.0, Color::BLACK.with_alpha(0.48))
+        .h(LCD_H)
+        .w_full()
+        .radius(9.0)
+        .bg(Color::BLACK.with_alpha(0.22 - 0.06 * chip_lit))
+        .stroke(0.75, Color::WHITE.with_alpha(0.08))
         .clip()
+        .scale(bounce(ui, chip_id, 1.0, 0.985))
         .child(chip)
-        .child(transport)
-        .child(div().size(1.0, 18.0).no_shrink().margin(0.0, 3.0, 0.0, 3.0).bg(Color::WHITE.with_alpha(0.16)))
-        .child(modes)
-        .child(progress);
-
-    // narrow windows keep the pill clear of the traffic lights, corner nav and custom window buttons
-    let (left, right) = match (m.compact, shell.mac || crate::system::MOBILE) {
-        (true, true) => (96.0, 16.0),
-        (true, false) => (58.0, 124.0),
-        _ => (24.0, 24.0),
-    };
-    let bar = row().w_full().justify_center().pad(0.0, right, 0.0, left).child(pill);
-    ui.render(scene, text_system, bar, Rect::new(main.x, 24.0, main.w, height));
+        .child(foot)
 }
 
-// shuffle, repeat and the pane buttons, a dot under the ones that are on and a filled disc for the open pane
-fn mode_button<'a>(ui: &mut Ui, me: Id, name: &'static str, size: f32, on: bool, pane: bool) -> El<'a> {
+// shuffle, repeat, lyrics and queue: red while they're on, a soft disc while their pane is open, a lighter one under the pointer
+fn mode_button<'a>(ui: &mut Ui, me: Id, name: &'static str, on: bool, pane: bool) -> El<'a> {
     let h = hover(ui, me);
     let press = bounce(ui, me, 1.0, 0.88);
-    let lit = if on || pane { 1.0 } else { h };
-    let bg = if pane { SWITCH_ON } else { Color::WHITE.with_alpha(0.11 * h) };
+    let tint = if on { ACCENT } else { Color::WHITE.with_alpha(if pane { 1.0 } else { 0.7 + 0.3 * h }) };
     row()
         .id(me)
-        .size(size, size)
-        .radius(size * 0.5)
+        .size(BUTTON, BUTTON)
+        .radius(BUTTON * 0.5)
         .center()
         .no_shrink()
-        .bg(bg)
+        .bg(Color::WHITE.with_alpha(if pane { 0.16 } else { 0.1 * h }))
         .scale(press)
-        .child(icon(name, 14.0, Color::WHITE.with_alpha(0.72 + 0.28 * lit)))
-        .child_if(on, || div().absolute(None, None, Some(2.0), Some((size - 3.5) * 0.5)).size(3.5, 3.5).radius(1.75).bg(Color::WHITE))
+        .child(icon(name, 14.0, tint))
 }
 
-// the phone's skip, its triangles run one step per press on a disc that lights under the pointer
-fn skip_button<'a>(ui: &mut Ui, me: Id, backwards: bool, size: f32) -> El<'a> {
+// back and forward, the triangles run one step per press on a disc that lights under the pointer
+fn skip_button<'a>(ui: &mut Ui, me: Id, backwards: bool) -> El<'a> {
     let lit = hover(ui, me);
     let press = bounce(ui, me, 1.0, 0.88);
     let pressed = ui.clicked(me);
-    let glyph = skip_glyph(ui, me, backwards, pressed, (17.0, 12.0), Color::WHITE.with_alpha(0.72 + 0.28 * lit));
-    row().id(me).size(size, size).radius(size * 0.5).center().no_shrink().bg(Color::WHITE.with_alpha(0.11 * lit)).scale(press).child(glyph)
+    let glyph = skip_glyph(ui, me, backwards, pressed, (17.0, 12.0), Color::WHITE.with_alpha(0.78 + 0.22 * lit));
+    row().id(me).size(BUTTON, BUTTON).radius(BUTTON * 0.5).center().no_shrink().bg(Color::WHITE.with_alpha(0.1 * lit)).scale(press).child(glyph)
 }

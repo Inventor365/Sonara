@@ -364,7 +364,7 @@ fn disc<'a>(ui: &mut Ui, me: Id, glyph: &'static str, on: bool) -> El<'a> {
 }
 
 // the heart flips at once and the library's next snapshot settles it
-fn like(shell: &mut Shell) {
+pub(super) fn like(shell: &mut Shell) {
     let Some(song) = shell.current.clone().filter(|_| shell.steer.is_none()) else { return };
     if !shell.liked_ids.remove(&song.id) {
         shell.liked_ids.insert(song.id.clone());

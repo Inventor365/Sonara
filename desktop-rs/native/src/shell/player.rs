@@ -2,8 +2,8 @@
 
 use super::settings_prefs::{animations_enabled, element_blur_enabled, high_bloom_enabled, romanize_enabled};
 use super::{lyrics, queue, volume, Shell};
-use crate::gfx::{Backdrop, Color, Edge, Fill, ImageId, Layer, Mask, Rect, Scene, TextSystem};
-use crate::theme::{bold, display, font, TEXT};
+use crate::gfx::{Color, Fill, Rect, Scene, TextSystem};
+use crate::theme::{bold, font, ACCENT, TEXT};
 use crate::transport::{play_glyph, skip_glyph};
 use crate::ui::{col, div, icon, id, row, sub, text, Curve, El, Id, Ui};
 use crate::video::VideoEdgeColors;
@@ -127,29 +127,26 @@ pub(super) const CLOSE_SECS: f32 = 0.48;
 
 // the cover takes this much of the width, its last stretch fading and blurring into the wash
 const COVER_FRAC: f32 = 0.475;
-const DISSOLVE: f32 = 280.0;
 
 // the phone's backdrop, the soft cover warped over the screen at 1.6x so its edges never show, under a 22% shade
 pub(super) const WARP_ZOOM: f32 = 1.6;
 pub(super) const WARP_SHADE: f32 = 0.22;
 
 // an animated cover's blurred copy, flipped across the cover's right edge and gone by 85% of the way across (HorizontalCoverReflection)
-const MIRROR_STRENGTH: f32 = 0.9;
-const MIRROR_FADE_END: f32 = 0.85;
 
 // the lyrics column starts here, with generous right padding inside so 1.06x active scale and blur never clip a glyph
 const LYRICS_FROM: f32 = 0.545;
 
 // the phone's landscape shades (FlagshipLandscape.kt), 22% more black from the dissolve on and up to 26% more again when the cover is white
 const PANEL_SHADE: f32 = 0.22;
-const GLARE_SHADE: f32 = 0.26;
-const TITLE_GLARE: f32 = 0.30;
 
 // seconds after leaving the player controls area while playing before the buttons tuck away and the seek bar settles down
 const CONTROLS_IDLE_SECS: f32 = 1.6;
 
 // the bottom right stack's room, tall enough for the sleep badge, the open volume pill and the three buttons under it
 const CORNER_HEIGHT: f32 = 360.0;
+// the song, the line and the transport under the cover
+const INFO_H: f32 = 160.0;
 
 // tells the event loop when the player controls should wake up to auto-hide
 pub(super) fn controls_hide_in(shell: &Shell, time: f32) -> Option<f32> {
@@ -199,6 +196,9 @@ fn content(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_system: &mut 
     let full = Rect::new(0.0, 0.0, w, h);
     let url = shell.current.as_ref().map(|song| song.thumbnail.clone()).unwrap_or_default();
     let anim = animations_enabled(&shell.settings);
+    if ui.clicked(id("fp-heart")) {
+        super::phone_player::like(shell);
+    }
 
     // auto-hide transport buttons until hovered over the bottom-left player area (or paused/menu open), gliding the title & seek bar down cleanly when hidden
     let cw = w * COVER_FRAC;
@@ -222,12 +222,6 @@ fn content(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_system: &mut 
         shell.fp_controls_at = time;
     }
     let controls_wanted = keep_shown || (time - shell.fp_controls_at) < CONTROLS_IDLE_SECS;
-    let controls_vis = ui.anim(
-        id("fp-controls-vis"),
-        if controls_wanted { 1.0 } else { 0.0 },
-        if !anim { 0.0 } else if controls_wanted { 0.30 } else { 0.48 },
-        if controls_wanted { Curve::Ios } else { Curve::FastOutSlowIn },
-    );
     let corner_wanted = controls_wanted || hovering_corners || volume::is_open(shell);
     let corner_vis = ui.anim(
         id("fp-corners-vis"),
@@ -278,96 +272,38 @@ fn content(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_system: &mut 
         );
     }
 
-    // the artwork column, a sharp square cover (or live video) dissolving smoothly into the backdrop
-    let glare = shell.images.glare(&url);
+    // sonara's apple music player: the cover large and rounded on the left with its shadow, the song, the line and the
+    // transport under it, and the lyrics or the queue on the right over the moving wash
     let static_cover = shell.images.get(&shell.backend, &url, cw, cw, s);
     let live_canvas = shell.yt_video_image.or(shell.canvas_image);
     let canvas_fade = ui.flag(sub(id("fp-canvas-fade"), id(song_key)), live_canvas.is_some(), if anim { 0.45 } else { 0.0 });
-    let active_cover = live_canvas.or(static_cover);
-    let sq = cw.min(h * 0.74);
-    if yt_fade < 0.999 {
-        if let Some(soft) = shell.canvas_bg {
-            draw_mirror(scene, soft, cw, sq, w, h, MIRROR_STRENGTH * canvas_fade * (1.0 - yt_fade));
+    let side = (cw * 0.12).max(48.0);
+    let sq = (cw - side * 2.0).min(h - INFO_H - 120.0).clamp(160.0, 640.0);
+    let block = sq + 30.0 + INFO_H;
+    let top = ((h - block) * 0.5).max(64.0);
+    let cover_rect = Rect::new((cw - sq) * 0.5, top, sq, sq);
+    // the cover sinks back a little while paused, the way apple music's does
+    let paused = ui.anim(id("fp-cover-rest"), if shell.playing() { 0.0 } else { 1.0 }, if anim { 0.5 } else { 0.0 }, Curve::Ios);
+    let shrink = 1.0 - 0.06 * paused;
+    let cover_rect = Rect::new(cover_rect.x + sq * (1.0 - shrink) * 0.5, cover_rect.y + sq * (1.0 - shrink) * 0.5, sq * shrink, sq * shrink);
+    scene.soft(cover_rect.translate(0.0, 18.0 - 8.0 * paused), 18.0, 46.0, Color::BLACK.with_alpha(0.5 - 0.15 * paused));
+    match (static_cover, live_canvas) {
+        (Some(st), _) if canvas_fade < 0.999 => scene.image(st, cover_rect, 14.0, 1.0),
+        (None, None) => scene.fill(cover_rect, 14.0, Color::hex(0x1c1c20)),
+        _ => {}
+    }
+    if let Some(cv) = live_canvas {
+        if canvas_fade > 0.001 {
+            scene.image(cv, cover_rect, 14.0, canvas_fade);
         }
     }
 
-    if let Some(cover) = active_cover {
-        let col_rect = Rect::new(0.0, 0.0, cw, h);
-        let overlap = (sq * 0.14).clamp(48.0, 88.0);
-        let top_rect = Rect::new(0.0, 0.0, cw, sq);
-        let bot_y = (sq - overlap).max(0.0);
-        let bot_rect = Rect::new(0.0, bot_y, cw, h - bot_y);
+    // a soft shade on the lyrics side keeps the words readable over a bright cover's wash
+    let from = cw * 0.9;
+    scene.fill(Rect::new(from, 0.0, w - from, h), 0.0, Fill::Linear { from: (from, 0.0), to: (cw * 1.15, 0.0), start: Color::TRANSPARENT, end: Color::BLACK.with_alpha(PANEL_SHADE) });
 
-        scene.push_layer(Layer::new(col_rect).mask(Mask::linear((cw - DISSOLVE, 0.0), (cw, 0.0), 1.0, 0.0).eased()));
-
-        // below youtube video, melt into its calm bottom edge color instead of a moving blurred reflection
-        if yt_active {
-            scene.fill(
-                bot_rect,
-                0.0,
-                Fill::Linear {
-                    from: (0.0, bot_rect.y),
-                    to: (0.0, h),
-                    start: edge_bottom,
-                    end: edge_left.lerp(edge_bottom, 0.55),
-                },
-            );
-        } else {
-            scene.push_layer(Layer::new(bot_rect).blur(32.0));
-            scene.image_uv(cover, bot_rect, [0.0, 1.0, 1.0, 0.22], 0.0, 1.0);
-            scene.pop_layer();
-        }
-
-        // the sharp square cover or video on top, its bottom edge eased gently into what's below
-        scene.push_layer(Layer::new(top_rect).mask(Mask::linear((0.0, sq - overlap), (0.0, sq), 1.0, 0.0).eased()));
-        if let Some(st) = static_cover {
-            if canvas_fade < 0.999 {
-                scene.image(st, top_rect, 0.0, 1.0);
-            }
-        }
-        if let Some(cv) = live_canvas {
-            if canvas_fade > 0.001 {
-                scene.image(cv, top_rect, 0.0, canvas_fade);
-            }
-        }
-        scene.pop_layer();
-
-        // progressive blur across the lower transition so artwork dissolves silkily behind the controls
-        let seam_h = (sq * 0.30).clamp(96.0, 175.0);
-        if !yt_active {
-            let prog_y = (sq - seam_h).max(0.0);
-            let prog_rect = Rect::new(0.0, prog_y, cw, h - prog_y);
-            scene.backdrop(Backdrop::progressive(prog_rect, 38.0, Edge::Bottom).ramp(0.62));
-        }
-
-        // subtle readability shade over the lower controls region
-        let foot = Rect::new(0.0, (sq - seam_h * 0.5).max(0.0), cw, h - (sq - seam_h * 0.5).max(0.0));
-        scene.fill(
-            foot,
-            0.0,
-            Fill::Linear { from: (0.0, foot.y), to: (0.0, h), start: Color::TRANSPARENT, end: Color::BLACK.with_alpha(if yt_active { 0.44 } else { 0.56 }) },
-        );
-        if !yt_active && glare > 0.004 {
-            let dark = Color::BLACK.with_alpha(TITLE_GLARE * glare);
-            scene.fill(foot, 0.0, Fill::Linear { from: (0.0, foot.y), to: (0.0, h * 0.72), start: Color::TRANSPARENT, end: dark });
-        }
-        scene.pop_layer();
-
-        // soft right edge progressive blur melting the cover into the lyrics backdrop
-        if !yt_active {
-            let band = Backdrop::progressive(Rect::new(cw - DISSOLVE - 50.0, 0.0, DISSOLVE + 110.0, h), 54.0, Edge::Right);
-            scene.backdrop(band.mask(Mask::linear((cw, 0.0), (cw + 60.0, 0.0), 1.0, 0.0)));
-        }
-    }
-
-    // the panel shade and the glare guard as one gradient, clear where the dissolve starts and held from the cover's edge to the window's
-    let cover_panel = 1.0 - (1.0 - PANEL_SHADE) * (1.0 - GLARE_SHADE * glare);
-    let panel = cover_panel * (1.0 - yt_fade) + 0.12 * yt_fade;
-    let from = cw - DISSOLVE;
-    scene.fill(Rect::new(from, 0.0, w - from, h), 0.0, Fill::Linear { from: (from, 0.0), to: (cw, 0.0), start: Color::TRANSPARENT, end: Color::BLACK.with_alpha(panel) });
-
-    let info = info_block(shell, ui, cw, h, controls_vis);
-    ui.render(scene, text_system, info, Rect::new(0.0, 0.0, cw, h));
+    let info = info_block(shell, ui, sq);
+    ui.render(scene, text_system, info, Rect::new((cw - sq) * 0.5, top + sq + 30.0, sq, INFO_H));
 
     // the right side, big airy lyrics with romanisation, or the queue when it's toggled
     let swap = ui.flag(id("fp-queue-open"), shell.queue_open, if anim { 0.3 } else { 0.0 });
@@ -452,36 +388,25 @@ fn top_disc<'a>(ui: &mut Ui, me: Id, glyph: &'static str, active: bool) -> El<'a
 }
 
 // the moving cover's soft copy flipped across the cover's right edge, laid out like the column (square over a flipped stretch), one ramped quad each and no layer
-fn draw_mirror(scene: &mut Scene, soft: ImageId, cw: f32, sq: f32, w: f32, h: f32, alpha: f32) {
-    if alpha <= 0.002 {
-        return;
-    }
-    // the fold sits where the cover starts to dissolve, so the cover fades out over its own reflection
-    let x0 = cw - DISSOLVE;
-    let reach = cw.min((w - x0) * MIRROR_FADE_END);
-    let fade = Some(((x0 + reach, 0.0), (x0, 0.0)));
-    scene.image_uv_ramped(soft, Rect::new(x0, 0.0, cw, sq), [1.0, 0.0, 0.0, 1.0], alpha, [fade, None]);
-    scene.image_uv_ramped(soft, Rect::new(x0, sq, cw, h - sq), [1.0, 1.0, 0.0, 0.22], alpha, [fade, None]);
-}
 
 // song title, progress bar with times, and auto-hiding modern transport ([Shuffle] [Prev] [Play] [Next] [Repeat])
-fn info_block<'a>(shell: &mut Shell, ui: &mut Ui, cw: f32, h: f32, controls_vis: f32) -> El<'a> {
+// the song, a heart and more beside it, the line with the times, then shuffle, back, play, forward and repeat
+fn info_block<'a>(shell: &mut Shell, ui: &mut Ui, width: f32) -> El<'a> {
     let song = shell.current.clone();
     let (title, from) = match &song {
         Some(s) => {
             let album = s.album.as_ref().map(|a| a.name.clone()).unwrap_or_default();
             let artists = s.artist_names();
-            (s.title.clone(), if album.is_empty() { artists } else { format!("{album} - {artists}") })
+            (s.title.clone(), if album.is_empty() { artists } else { format!("{artists} — {album}") })
         }
         None => ("Nothing playing".to_string(), "Pick a song".to_string()),
     };
-    let pad_x = (cw * 0.11).clamp(36.0, 96.0);
-    let title_size = (cw * 0.042).clamp(22.0, 34.0);
+    let title_size = (width * 0.05).clamp(19.0, 26.0);
     let (position, duration) = (shell.position(), shell.duration());
     let progress = if duration > 0.0 { (position / duration) as f32 } else { 0.0 };
 
     let seek = id("fp-seek");
-    let thick = 4.0 + 2.0 * hover(ui, seek);
+    let thick = 5.0 + 2.0 * hover(ui, seek);
     // automix's planned mix, lit on the track so the blend's place shows before it comes
     let window = shell.mix_window.filter(|_| shell.steered().is_none());
     let marker = window.map(|w| {
@@ -492,77 +417,76 @@ fn info_block<'a>(shell: &mut Shell, ui: &mut Ui, cw: f32, h: f32, controls_vis:
             .child(div().grow(span.max(0.0001)).min_w(0.0).h_full().bg(Color::WHITE.with_alpha(0.45)))
             .child(div().grow((1.0 - start - span).max(0.0001)).min_w(0.0).h_full())
     });
-    let mut track = div().absolute(None, Some(0.0), Some(6.0), Some(0.0)).h(thick).radius(thick * 0.5).bg(Color::WHITE.with_alpha(0.28)).clip();
+    let mut track = div().absolute(None, Some(0.0), Some(5.0), Some(0.0)).h(thick).radius(thick * 0.5).bg(Color::WHITE.with_alpha(0.24)).clip();
     if let Some(m) = marker {
         track = track.child(m);
     }
-    let line = div().id(seek).h(16.0).w_full().child(track.child(div().absolute(Some(0.0), None, Some(0.0), Some(0.0)).w_pct(progress.clamp(0.0, 1.0)).bg(Color::WHITE)));
-    let mut times = row().justify_between().align_center().gap(10.0).child(text(clock(position), font(12.5, Color::WHITE.with_alpha(0.72))));
+    let line = div().id(seek).h(16.0).w_full().child(track.child(div().absolute(Some(0.0), None, Some(0.0), Some(0.0)).w_pct(progress.clamp(0.0, 1.0)).bg(Color::WHITE.with_alpha(0.9))));
+    let mut times = row().justify_between().align_center().gap(10.0).child(text(clock(position), font(11.5, Color::WHITE.with_alpha(0.6))));
     if let Some(status) = shell.automix_status().filter(|_| shell.steered().is_none()) {
-        times = times.child(text(status, font(12.0, Color::WHITE.with_alpha(0.5)).lines(1)).min_w(0.0));
+        times = times.child(text(status, font(11.5, Color::WHITE.with_alpha(0.5)).lines(1)).min_w(0.0));
     }
-    let times = times.child(text(clock(duration), font(12.5, Color::WHITE.with_alpha(0.72))));
-
-    let shuf_btn = mode_pill_button(ui, id("fp-shuffle"), "shuffle", shell.shuffle);
-    let rep_btn = mode_pill_button(ui, id("fp-repeat"), "repeat", shell.repeat);
+    let left = (duration - position).max(0.0);
+    let times = times.child(text(format!("-{}", clock(left)), font(11.5, Color::WHITE.with_alpha(0.6))));
 
     let prev_id = id("fp-prev");
     let next_id = id("fp-next");
     let play_id = id("fp-play");
     let (went_back, went_on) = (ui.clicked(prev_id), ui.clicked(next_id));
-    let prev_glyph = skip_glyph(ui, prev_id, true, went_back, (24.0, 17.0), Color::WHITE);
-    let prev = round_button(ui, prev_id, prev_glyph, 44.0);
-    let next_glyph = skip_glyph(ui, next_id, false, went_on, (24.0, 17.0), Color::WHITE);
-    let next = round_button(ui, next_id, next_glyph, 44.0);
-    let play_glyph = play_glyph(ui, play_id, shell.playing(), (20.0, 24.0), Color::WHITE);
-    let play = round_button(ui, play_id, play_glyph, 54.0);
-
-    // move both title/seek and transport down in lockstep so the seek bar can never overlap the buttons mid-transition
-    let idle_settle = 58.0 * (1.0 - controls_vis);
-    let transport_alpha = (controls_vis * controls_vis).clamp(0.0, 1.0);
+    let prev_glyph = skip_glyph(ui, prev_id, true, went_back, (30.0, 21.0), Color::WHITE);
+    let prev = round_button(ui, prev_id, prev_glyph, 54.0);
+    let next_glyph = skip_glyph(ui, next_id, false, went_on, (30.0, 21.0), Color::WHITE);
+    let next = round_button(ui, next_id, next_glyph, 54.0);
+    let play_glyph = play_glyph(ui, play_id, shell.playing(), (26.0, 30.0), Color::WHITE);
+    let play = round_button(ui, play_id, play_glyph, 64.0);
     let transport = row()
-        .justify_center()
+        .w_full()
+        .justify_between()
         .align_center()
-        .gap(18.0)
-        .margin(8.0, 0.0, 0.0, 0.0)
-        .opacity(transport_alpha)
-        .offset(0.0, idle_settle + 10.0 * (1.0 - controls_vis))
-        .child(shuf_btn)
+        .margin(10.0, 0.0, 0.0, 0.0)
+        .child(mode_pill_button(ui, id("fp-shuffle"), "shuffle", shell.shuffle))
         .child(prev)
         .child(play)
         .child(next)
-        .child(rep_btn);
+        .child(mode_pill_button(ui, id("fp-repeat"), "repeat", shell.repeat));
 
     let info_id = id("fp-song-info");
     let info_lit = if song.is_some() { hover(ui, info_id) } else { 0.0 };
-    let info_press = if song.is_some() { bounce(ui, info_id, 1.0, 0.985) } else { 1.0 };
+    let liked = shell.current_liked();
+    let heart = id("fp-heart");
+    let small_disc = |ui: &mut Ui, me: Id, glyph: &'static str, on: bool| {
+        let lit = hover(ui, me);
+        row()
+            .id(me)
+            .size(30.0, 30.0)
+            .radius(15.0)
+            .center()
+            .no_shrink()
+            .bg(Color::WHITE.with_alpha(0.16 + 0.1 * lit))
+            .scale(bounce(ui, me, 1.08, 0.88))
+            .child(icon(glyph, 14.0, if on { ACCENT } else { Color::WHITE }))
+    };
+    let head = row()
+        .w_full()
+        .align_center()
+        .gap(8.0)
+        .child(
+            col()
+                .id(info_id)
+                .grow(1.0)
+                .min_w(0.0)
+                .gap(2.0)
+                .child(text(title, bold(title_size, TEXT).tracking(-0.02).lines(1)).min_w(0.0))
+                .child(text(from, font(title_size * 0.72, Color::WHITE.with_alpha(0.6 + 0.2 * info_lit)).lines(1)).min_w(0.0)),
+        )
+        .child(small_disc(ui, heart, if liked { "heartFilled" } else { "heart" }, liked))
+        .child(small_disc(ui, id("fp-more"), "more", shell.sheet.is_open()));
 
     col()
         .w_full()
-        .h_full()
-        .justify_end()
-        .pad(0.0, pad_x, h * 0.055, pad_x)
-        .child(
-            col()
-                .w_full()
-                .offset(0.0, idle_settle)
-                .child(
-                    row()
-                        .id(info_id)
-                        .align_end()
-                        .gap(10.0)
-                        .min_w(0.0)
-                        .pad(4.0, 8.0, 4.0, 8.0)
-                        .margin(-4.0, -8.0, -4.0, -8.0)
-                        .radius(12.0)
-                        .bg(Color::WHITE.with_alpha(0.09 * info_lit))
-                        .scale(info_press)
-                        .child(text(title, display(title_size, TEXT).tracking(-0.03).lines(1)).min_w(0.0))
-                        .child(text(from, font(14.0, Color::WHITE.with_alpha(0.65)).lines(1)).min_w(0.0).margin(0.0, 0.0, title_size * 0.14, 0.0)),
-                )
-                .child(line.margin(14.0, 0.0, 0.0, 0.0))
-                .child(times.margin(4.0, 0.0, 0.0, 0.0)),
-        )
+        .child(head)
+        .child(line.margin(14.0, 0.0, 0.0, 0.0))
+        .child(times.margin(2.0, 0.0, 0.0, 0.0))
         .child(transport)
 }
 
@@ -592,7 +516,6 @@ pub(super) fn round_button<'a>(ui: &mut Ui, me: Id, glyph: El<'a>, size: f32) ->
 
 // the volume on top, then the lyrics source and more buttons, and the queue button below, in the bottom right corner
 fn corner_buttons<'a>(shell: &Shell, ui: &mut Ui, speaker: Option<El<'a>>) -> El<'a> {
-    let more = id("fp-more");
     let queue = id("fp-queue");
     let source = id("fp-lyrics-src");
     let disc = |ui: &mut Ui, me, name: &'static str, on: bool| {
@@ -636,7 +559,6 @@ fn corner_buttons<'a>(shell: &Shell, ui: &mut Ui, speaker: Option<El<'a>>) -> El
     }
     buttons
         .child(disc(ui, source, "lyrics", shell.lyrics_menu.is_some()))
-        .child(disc(ui, more, "more", shell.sheet.is_open()))
         .child(row().gap(10.0).align_center().child(text("Queue", bold(15.0, Color::WHITE.with_alpha(0.7)))).child(disc(ui, queue, "queue", shell.queue_open)))
 }
 

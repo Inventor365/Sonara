@@ -10,7 +10,8 @@ const BUTTON: f32 = 28.0;
 const GAP: f32 = 3.0;
 const PAD_X: f32 = 4.0;
 const PAD_Y: f32 = 3.0;
-const TOP: f32 = 14.0;
+// centred in the player bar's height, so the bar ends just before them
+const TOP: f32 = crate::theme::BAR_Y + (crate::theme::BAR_H - CAPSULE_H) * 0.5;
 const RIGHT: f32 = 16.0;
 const CAPSULE_W: f32 = BUTTON * 3.0 + GAP * 2.0 + PAD_X * 2.0;
 const CAPSULE_H: f32 = BUTTON + PAD_Y * 2.0;
@@ -35,6 +36,11 @@ pub enum WindowRequest {
 
 // where the pill ends at the top, so the queue pane's header can sit just below it
 pub(crate) const BOTTOM: f32 = TOP + CAPSULE_H;
+
+// how much of the window's right edge the controls keep, so the player bar stops short of them
+pub(super) fn reserved(shell: &Shell) -> f32 {
+    if shown(shell) { CAPSULE_W + RIGHT + 8.0 } else { 8.0 }
+}
 
 fn shown(shell: &Shell) -> bool {
     !shell.mac && !crate::system::MOBILE

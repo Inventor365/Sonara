@@ -271,7 +271,7 @@ pub(crate) struct Metrics {
 }
 
 impl Metrics {
-    fn new(width: f32, height: f32, mac: bool, phone: bool, insets: Insets) -> Self {
+    fn new(width: f32, height: f32, _mac: bool, phone: bool, insets: Insets) -> Self {
         if phone {
             return Self {
                 width,
@@ -307,7 +307,8 @@ impl Metrics {
             },
             compact: width <= 760.0,
             // on the mac the finder-style unified toolbar traffic lights sit in the corner, so nav starts cleanly under them
-            corner_top: if mac { 52.0 } else { 12.0 },
+            // pages start under the player bar
+            corner_top: crate::theme::BAR_BOTTOM + 8.0,
             rail_allowed: width >= 560.0,
             phone: false,
             safe_top: 0.0,
@@ -1338,7 +1339,7 @@ impl Shell {
         }
         // the page moves in closer to the edge with the rail away, which is the push people see when it opens
         let content_x = CONTENT_X_RAIL_HIDDEN + (CONTENT_X - CONTENT_X_RAIL_HIDDEN) * rail;
-        let pane_space = if m.pane_beside { m.pane_w * pane } else { 0.0 };
+        let pane_space = if m.pane_beside { (m.pane_w + 8.0) * pane } else { 0.0 };
         let main = Rect::new(0.0, 0.0, m.width - pane_space, m.height);
         let full = ui.flag(id("full-player"), self.full_open, if self.full_open { player::OPEN_SECS } else { player::CLOSE_SECS });
         let full = self.full_progress.unwrap_or(full);
@@ -1360,13 +1361,16 @@ impl Shell {
                 if m.pane_beside && pane > 0.001 {
                     pane::draw(self, ui, scene, text, &m, pane);
                 }
-                pill::draw(self, ui, scene, text, main, &m);
-                if let Some(r) = ui.rect(id("pill-body")) {
-                    self.pill_rect = Some(r);
-                }
-                rail::corner_nav(self, ui, scene, text, &m);
                 if !m.pane_beside && pane > 0.001 {
                     pane::draw(self, ui, scene, text, &m, pane);
+                }
+                // the player bar runs from the sidebar to the window controls, and past the traffic lights on a mac with the sidebar away
+                let shut_left = if self.mac { 84.0 } else { 8.0 };
+                let bar_left = shut_left + (crate::theme::RAIL_X + crate::theme::RAIL_W + 8.0 - shut_left) * rail;
+                let bar = Rect::new(bar_left, crate::theme::BAR_Y, m.width - window_controls::reserved(self) - bar_left, crate::theme::BAR_H);
+                pill::draw(self, ui, scene, text, bar, &m);
+                if let Some(r) = ui.rect(id("pill-body")) {
+                    self.pill_rect = Some(r);
                 }
             }
             if full > 0.001 {
@@ -1530,13 +1534,22 @@ impl Shell {
             self.close_artist();
             self.backend.local_tracks();
         }
-        let library_shortcut = if ui.clicked(id("rail-liked")) {
-            Some((2, false))
-        } else if ui.clicked(id("rail-new")) {
-            Some((1, true))
-        } else {
-            None
-        };
+        if ui.clicked(id("rail-new")) {
+            playlist_form::open_new(self, Vec::new());
+        }
+        // one of your playlists in the sidebar opens its page over the library
+        let side_pick = self.library.snapshot().and_then(|snap| {
+            let order = rail::playlist_order(snap);
+            let n = (0..order.len()).find(|n| ui.clicked(id_at("side-pl", *n)))?;
+            let p = &snap.playlists[order[n]];
+            Some(Opened { id: CollectionId::Playlist(p.id.clone()), title: p.name.clone(), cover: p.covers.first().cloned() })
+        });
+        if let Some(opened) = side_pick {
+            self.tab = Tab::Library;
+            self.close_artist();
+            self.open(opened, None);
+        }
+        let library_shortcut = if ui.clicked(id("rail-liked")) { Some((2, false)) } else { None };
         if let Some((filter, focus_name)) = library_shortcut {
             self.tab = Tab::Library;
             self.close_route();
