@@ -456,4 +456,8 @@
     <string name="library_recent_imports">Son içe aktarılanlar</string>
     <string name="library_nothing_imported">Henüz bir şey içe aktarılmadı. Bir liste getirmek için afişe dokun.</string>
     <string name="library_liked">Beğenilen şarkılar</string>
+    <string name="library_count_songs">şarkı</string>
+    <string name="library_count_playlists">liste</string>
+    <string name="library_recent_activity">Son etkinlik</string>
+    <string name="library_import_action">İçe aktar</string>
 </resources>

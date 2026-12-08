@@ -4695,6 +4695,7 @@ private fun BitChordApp(
                                         onEnableDefaultYouTubeMusicLinks = {
                                             AndroidCollab.openYouTubeMusicDefaultLinkSettings(context)
                                         },
+                                        accent = com.music.bitchord.ui.theme.LocalThemeTokens.current.accent,
                                     )
                                 },
                             )

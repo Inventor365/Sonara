@@ -454,4 +454,8 @@
     <string name="library_recent_imports">最近匯入</string>
     <string name="library_nothing_imported">尚未匯入任何內容。輕觸橫幅即可匯入播放清單。</string>
     <string name="library_liked">喜歡的歌曲</string>
+    <string name="library_count_songs">首歌曲</string>
+    <string name="library_count_playlists">個播放清單</string>
+    <string name="library_recent_activity">最近動態</string>
+    <string name="library_import_action">匯入</string>
 </resources>

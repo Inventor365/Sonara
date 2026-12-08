@@ -454,4 +454,8 @@
     <string name="library_recent_imports">นำเข้าล่าสุด</string>
     <string name="library_nothing_imported">ยังไม่มีการนำเข้า แตะแบนเนอร์เพื่อนำเพลย์ลิสต์มา</string>
     <string name="library_liked">เพลงที่ชอบ</string>
+    <string name="library_count_songs">เพลง</string>
+    <string name="library_count_playlists">เพลย์ลิสต์</string>
+    <string name="library_recent_activity">กิจกรรมล่าสุด</string>
+    <string name="library_import_action">นำเข้า</string>
 </resources>

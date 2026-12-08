@@ -477,4 +477,8 @@
     <string name="library_recent_imports">Recent imports</string>
     <string name="library_nothing_imported">Nothing imported yet. Tap the banner to bring a playlist over.</string>
     <string name="library_liked">Liked songs</string>
+    <string name="library_count_songs">songs</string>
+    <string name="library_count_playlists">playlists</string>
+    <string name="library_recent_activity">Recent activity</string>
+    <string name="library_import_action">Import</string>
 </resources>

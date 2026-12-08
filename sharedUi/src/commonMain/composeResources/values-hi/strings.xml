@@ -454,4 +454,8 @@
     <string name="library_recent_imports">हाल के आयात</string>
     <string name="library_nothing_imported">अभी तक कुछ आयात नहीं हुआ। प्लेलिस्ट लाने के लिए बैनर पर टैप करें।</string>
     <string name="library_liked">पसंद किए गाने</string>
+    <string name="library_count_songs">गाने</string>
+    <string name="library_count_playlists">प्लेलिस्ट</string>
+    <string name="library_recent_activity">हाल की गतिविधि</string>
+    <string name="library_import_action">आयात करें</string>
 </resources>

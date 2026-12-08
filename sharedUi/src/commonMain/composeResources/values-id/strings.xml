@@ -454,4 +454,8 @@
     <string name="library_recent_imports">Impor terbaru</string>
     <string name="library_nothing_imported">Belum ada yang diimpor. Ketuk banner untuk membawa playlist.</string>
     <string name="library_liked">Lagu yang disukai</string>
+    <string name="library_count_songs">lagu</string>
+    <string name="library_count_playlists">playlist</string>
+    <string name="library_recent_activity">Aktivitas terbaru</string>
+    <string name="library_import_action">Impor</string>
 </resources>

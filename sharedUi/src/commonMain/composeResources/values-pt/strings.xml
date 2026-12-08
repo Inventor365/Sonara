@@ -454,4 +454,8 @@
     <string name="library_recent_imports">Importações recentes</string>
     <string name="library_nothing_imported">Nada importado ainda. Toque no banner para trazer uma playlist.</string>
     <string name="library_liked">Músicas curtidas</string>
+    <string name="library_count_songs">músicas</string>
+    <string name="library_count_playlists">playlists</string>
+    <string name="library_recent_activity">Atividade recente</string>
+    <string name="library_import_action">Importar</string>
 </resources>

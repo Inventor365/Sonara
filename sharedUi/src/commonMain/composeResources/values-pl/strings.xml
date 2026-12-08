@@ -454,4 +454,8 @@
     <string name="library_recent_imports">Ostatnie importy</string>
     <string name="library_nothing_imported">Nic jeszcze nie zaimportowano. Dotknij baneru, aby przenieść playlistę.</string>
     <string name="library_liked">Polubione utwory</string>
+    <string name="library_count_songs">utworów</string>
+    <string name="library_count_playlists">playlist</string>
+    <string name="library_recent_activity">Ostatnia aktywność</string>
+    <string name="library_import_action">Importuj</string>
 </resources>

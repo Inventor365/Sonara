@@ -454,4 +454,8 @@
     <string name="library_recent_imports">Недавний импорт</string>
     <string name="library_nothing_imported">Пока ничего не импортировано. Нажмите на баннер, чтобы перенести плейлист.</string>
     <string name="library_liked">Понравившиеся треки</string>
+    <string name="library_count_songs">треков</string>
+    <string name="library_count_playlists">плейлистов</string>
+    <string name="library_recent_activity">Недавние действия</string>
+    <string name="library_import_action">Импорт</string>
 </resources>

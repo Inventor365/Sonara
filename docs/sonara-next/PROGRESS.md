@@ -91,11 +91,12 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - Not done: the settings redesign on the Compose desktop (its Settings is one long page, not categories); desktop-rs already has Mochy Desktop's search.
 
 ## Sonara x Mochy, round 4 (2026-12-08)
-- **Library** (phone): Mochy's library. Tabs (All, On device, Imported, Together) as pills; count cards with real covers tucked in the corner; a wide Liked songs card; caps labels; the import banner with the services' marks drifting past, which turns into the running import's progress. The coloured folder cards are gone (on the Compose desktop too, where they are now monochrome).
-- **Imported tab**: songs and playlists per service (Spotify, Apple Music, Amazon Music, and the account's own YouTube Music), then the imports themselves. Imports are recorded from now on in `ImportLedger` (`ImportLedgerTest`); a deleted playlist stops counting.
-- **Collaborative playlists**: the section and its cards redrawn in the same language (shared with the Compose desktop, files kept identical). Rendered by `CollabScreenshotRenderer` (`collab-library.png`).
+- **Library** (phone), Sonara first and Apple Music in manner: the library's parts as a list of rows (accent glyph, name, count, chevron, hairlines), filter pills with the picked one in the accent (All, On device, Imported, Together), big artwork under "Recent activity", bold title-case headings. From Mochy: the counts at the ends of the rows, the import banner with the services' marks drifting past (it shows a running import's progress), and the per-service tally. The coloured folder cards are gone.
+- **Imported tab**: one card per service (Spotify, Apple Music, Amazon Music, and the account's own YouTube Music) with its songs and playlists, then the imports themselves. Imports are recorded from now on in `ImportLedger` (`ImportLedgerTest`); a deleted playlist stops counting.
+- **Collaborative playlists**: the actions as Apple Music rows with accent glyphs, the playlists as square artwork with the members' faces on a dark glass chip (shared with the Compose desktop, files identical).
 - **Sonara Pass**: a glint that crosses it now and then, a breathing soundprint, and a tilt toward the finger, all still when motion is turned down.
-- Not done: the tabbed Library on the Compose desktop (only its folder cards changed).
+- **Compose desktop**: the Library's folders and feeds as the same Apple Music list with counts, in Sonara's pink; collab section as above. Not done there: the tabs, the import banner and the per-service tally (the desktop imports from Spotify only), and the Settings redesign.
+- Renders: `PhoneScreenshotRenderer.renderLibrary` (Sonara theme), `CollabScreenshotRenderer` (`collab-library.png`, `library-folders.png`).
 
 ## Outstanding
 - **On-device check of the Android glow styles** (phone not connected when built).

@@ -25,12 +25,10 @@ Adapted from Mochy
     as typed winning outright) on a card over its blurred cover.
   - Mono's type: Inter for the text, as Mochy sets it, with a dot-matrix face for headings
     (Doto, OFL-1.1, see OFL-Doto.txt; Inter's licence is OFL-Inter.txt).
-  - The Library: its tabs as small pills in a dark track; cards with the name over a big grey
-    count and two real covers fanned into the corner (78 dp, 16 dp corners; wide cards 104 dp);
-    small caps labels over each group; the import banner whose service marks drift past
-    (56 dp marks, 14 dp apart, 2.6 s a mark); and the Imported tab counting songs and playlists
-    per service. Sonara draws its own service marks and adds its own groups (On device, Together,
-    collaborative playlists) and the Sonara Pass's motion.
+  - The Library: the count at the end of each of its rows, the import banner whose service marks
+    drift past (56 dp marks, 14 dp apart, 2.6 s a mark), and the Imported tab's tally of songs and
+    playlists per service. The page itself is Sonara's, in Apple Music's manner, with Sonara's own
+    service marks.
 
 Sonara keeps its own layout throughout: the Apple Music-style player, the player bar, the tab bar
 and the liquid glass.

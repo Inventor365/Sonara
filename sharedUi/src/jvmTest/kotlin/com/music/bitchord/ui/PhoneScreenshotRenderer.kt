@@ -5,6 +5,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.Groups
+import com.music.bitchord.sharedui.resources.service_amazon_music
+import com.music.bitchord.sharedui.resources.service_apple_music
+import com.music.bitchord.sharedui.resources.service_youtube_music
+import com.music.bitchord.sharedui.resources.spotify_logo
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalContentColor
@@ -186,6 +195,94 @@ class PhoneScreenshotRenderer {
                 pullState = rememberPullToRefreshState(),
                 contentPadding = PaddingValues(top = 64.dp, bottom = 24.dp),
             )
+        }
+    }
+
+    /** The Library in Sonara's own theme: each tab, with sample feeds and service tallies. */
+    @Test
+    fun renderLibrary() {
+        val outDir = System.getProperty("bitchord.renderScreenshots")?.takeIf { it.isNotBlank() }?.let(::File) ?: return
+        val target = if (outDir.isAbsolute) outDir else File("..", outDir.path)
+        target.mkdirs()
+        AppUi.install(object : AppUiHost {
+            override val swipeToPlayNext = MutableStateFlow(false)
+            override val pinnedPlaylists = MutableStateFlow(emptyList<String>())
+            override val librarySort = MutableStateFlow(LibrarySort.entries.first())
+            override val blockExplicit = MutableStateFlow(false)
+            override val explicitAllowed = MutableStateFlow(emptySet<String>())
+            override fun askExplicitBlocked(prompt: ExplicitPrompt) = Unit
+
+            @Composable
+            override fun downloadedIds(): Set<String> = emptySet()
+        })
+        val art = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        art.createContext("/art/") { exchange ->
+            val bytes = cover(exchange.requestURI.path.substringAfterLast('/').substringBefore('.').hashCode())
+            exchange.responseHeaders.add("Content-Type", "image/png")
+            exchange.sendResponseHeaders(200, bytes.size.toLong())
+            exchange.responseBody.use { it.write(bytes) }
+        }
+        art.start()
+        origin = "http://localhost:${art.address.port}"
+        try {
+            fun withIds(items: List<ShelfItem>) = items.mapIndexed { i, it -> it.copy(videoId = null, browseId = "b$i${it.title}") }
+            val page = com.music.bitchord.data.model.LibraryPage(
+                likedSongs = emptyList(),
+                librarySongs = emptyList(),
+                shelves = listOf(
+                    HomeShelf("Playlists", withIds(sampleItems("Road Trip, Windows Down", "Late Night Drive", "Focus"))),
+                    HomeShelf("Albums", withIds(sampleItems("Afterglow Avenue", "Hollow Coast", "Paper Planes", "Glasshouse"))),
+                    HomeShelf("Artists", withIds(sampleItems("Paper Kites", "Marlowe", "Nova Reyes"))),
+                ),
+            )
+            fun mark(name: String, res: org.jetbrains.compose.resources.DrawableResource, tile: androidx.compose.ui.graphics.Brush, tint: Color?, songs: Int, lists: Int) =
+                com.music.bitchord.ui.screens.LibraryService(name, name, res, tile, tint, songs, lists, emptyList(), emptyList(), onImport = {})
+            val services = listOf(
+                mark("Spotify", com.music.bitchord.sharedui.resources.Res.drawable.spotify_logo, androidx.compose.ui.graphics.SolidColor(Color(0xFF121212)), Color(0xFF1ED760), 214, 3),
+                mark("Apple Music", com.music.bitchord.sharedui.resources.Res.drawable.service_apple_music, androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color(0xFFFA5C70), Color(0xFFFA2D48))), null, 48, 1),
+                mark("Amazon Music", com.music.bitchord.sharedui.resources.Res.drawable.service_amazon_music, androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF0A2540), Color(0xFF1A98FF))), null, 0, 0),
+                mark("YouTube Music", com.music.bitchord.sharedui.resources.Res.drawable.service_youtube_music, androidx.compose.ui.graphics.SolidColor(Color(0xFFFF0000)), null, 312, 3),
+            )
+            fun link(title: String, sub: String, icon: androidx.compose.ui.graphics.vector.ImageVector, tab: com.music.bitchord.ui.screens.LibraryTab, count: String?) =
+                com.music.bitchord.ui.screens.LibraryLink(ShelfItem(title = title, subtitle = sub, thumbnailUrl = null, videoId = null, browseId = title), icon, count = count, tab = tab)
+            val links = listOf(
+                link("Liked songs", "", androidx.compose.material.icons.Icons.Rounded.Favorite, com.music.bitchord.ui.screens.LibraryTab.ALL, "128"),
+                link("Downloads", "", androidx.compose.material.icons.Icons.Rounded.Download, com.music.bitchord.ui.screens.LibraryTab.ON_DEVICE, "42"),
+                link("Local music", "", androidx.compose.material.icons.Icons.Rounded.Folder, com.music.bitchord.ui.screens.LibraryTab.ON_DEVICE, "310"),
+                link("Listen together", "Share a code and play the same music, in time", androidx.compose.material.icons.Icons.Rounded.Groups, com.music.bitchord.ui.screens.LibraryTab.TOGETHER, null),
+            )
+            shoot(File(target, "library.png")) {
+                CompositionLocalProvider(com.music.bitchord.ui.components.LocalRevealMotion provides false) {
+                com.music.bitchord.ui.screens.LibraryScreen(
+                    signedIn = true,
+                    state = UiState.Success(page),
+                    listState = rememberLazyListState(),
+                    onShelfItemClick = {},
+                    onShelfItemLongPress = {},
+                    onNewPlaylist = {},
+                    onShowAll = {},
+                    replay = {},
+                    onSignIn = {},
+                    onRetry = {},
+                    refreshing = false,
+                    onRefresh = {},
+                    pullState = rememberPullToRefreshState(),
+                    contentPadding = PaddingValues(top = 72.dp, bottom = 24.dp),
+                    links = links,
+                    deviceItems = emptyList(),
+                    services = services,
+                )
+                }
+            }
+            shoot(File(target, "library-banner.png")) {
+                androidx.compose.foundation.layout.Column(Modifier.padding(top = 40.dp)) {
+                    com.music.bitchord.ui.screens.LibraryImportBanner(services, null, {}, {})
+                    androidx.compose.foundation.layout.Spacer(Modifier.height(24.dp))
+                    com.music.bitchord.ui.screens.LibraryServiceGrid(services) {}
+                }
+            }
+        } finally {
+            art.stop(0)
         }
     }
 

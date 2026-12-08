@@ -32,6 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ExitToApp
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
@@ -82,6 +83,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -135,12 +137,12 @@ import kotlinx.coroutines.launch
 
 /**
  * First-party Collaborative Playlists section inside LibraryScreen (shared across Android & Desktop).
- * Organizes playlists into "Your collabs" (owned) and "Shared with me" (joined), plus creation
- * and invite-join actions, while leaving Guest mode completely unaffected.
+ * Organizes playlists into "Your Collaborative Playlists" (owned) and "Shared with Me" (joined),
+ * plus creation and invite-join actions, while leaving Guest mode completely unaffected.
  *
- * Drawn in the Library's Mochy-and-Nothing language: quiet tiles of the theme's own greys under
- * small caps labels, big grey figures, real covers tucked into a card's corner, and one red dot
- * that breathes while the playlists are syncing live.
+ * Laid out the way Apple Music lays out a library: a bold heading, the actions as rows with
+ * accent-coloured glyphs and chevrons, and the playlists as big square artwork with the faces
+ * of who's in each one on a dark glass chip.
  */
 @Composable
 fun CollabLibrarySection(
@@ -152,6 +154,8 @@ fun CollabLibrarySection(
     onOpenAuthSettings: () -> Unit,
     showOpenLinksBanner: Boolean = false,
     onEnableDefaultYouTubeMusicLinks: (() -> Unit)? = null,
+    /** The theme's accent, for the glyphs and the refresh button. */
+    accent: Color = Color(0xFFFF2D55),
 ) {
     val scope = rememberCoroutineScope()
     val session by manager.session.collectAsState()
@@ -188,8 +192,14 @@ fun CollabLibrarySection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    CollabCapsLabel("Collaborative playlists")
-                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = "Collaborative Playlists",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (session != null && realtimeConnected) {
                             CollabLiveDot()
@@ -198,137 +208,75 @@ fun CollabLibrarySection(
                         Text(
                             text = when {
                                 session == null -> "Make playlists with friends and see who added every song"
-                                realtimeConnected -> "Live sync · ${owned.size + sharedWithMe.size} " +
-                                    if (owned.size + sharedWithMe.size == 1) "playlist" else "playlists"
-                                else -> "${owned.size + sharedWithMe.size} " +
-                                    if (owned.size + sharedWithMe.size == 1) "playlist" else "playlists"
+                                realtimeConnected -> "Live sync"
+                                else -> "Signed in"
                             },
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
                         )
                     }
                 }
                 if (session != null) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .pressScale(0.92f)
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(collabTile())
-                            .clickable { scope.launch { manager.refreshPlaylists() } },
-                    ) {
-                        Icon(
-                            Icons.Rounded.Refresh,
-                            contentDescription = "Refresh collaborative playlists",
-                            tint = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier.size(18.dp),
-                        )
+                    IconButton(onClick = { scope.launch { manager.refreshPlaylists() } }) {
+                        Icon(Icons.Rounded.Refresh, contentDescription = "Refresh collaborative playlists", tint = accent)
                     }
                 }
             }
-            Spacer(Modifier.height(12.dp))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(androidx.compose.foundation.layout.IntrinsicSize.Min)
-                    .padding(horizontal = PAGE_GUTTER),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                CollabActionTile(
-                    icon = Icons.Rounded.Add,
-                    title = "New collaborative",
-                    subtitle = if (session != null) "Invite friends to add songs" else "Sign in with Google",
-                    onClick = onNewCollaborative,
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                )
-                CollabActionTile(
-                    icon = Icons.Rounded.Link,
-                    title = "Join via invite",
-                    subtitle = "Paste a link or code",
-                    onClick = onJoinInvite,
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                )
-            }
+            Spacer(Modifier.height(6.dp))
+            CollabActionRow(Icons.Rounded.Add, "New Collaborative Playlist", null, accent, onNewCollaborative, divider = true)
+            CollabActionRow(Icons.Rounded.Link, "Join via Invite", "Paste a link or code", accent, onJoinInvite, divider = true)
             if (showOpenLinksBanner && onEnableDefaultYouTubeMusicLinks != null) {
-                Spacer(Modifier.height(10.dp))
-                CollabActionTile(
-                    icon = Icons.Rounded.Link,
-                    title = "Open YT Music links",
-                    subtitle = "Open music.youtube.com playlists in Sonara by default",
-                    onClick = onEnableDefaultYouTubeMusicLinks,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER),
+                CollabActionRow(
+                    Icons.Rounded.Link,
+                    "Open YT Music Links in Sonara",
+                    "music.youtube.com playlists open here by default",
+                    accent,
+                    onEnableDefaultYouTubeMusicLinks,
+                    divider = true,
                 )
             }
-            Spacer(Modifier.height(10.dp))
             CollabAccountRow(
                 name = session?.user?.displayName,
                 avatarUrl = session?.user?.avatarUrl,
+                accent = accent,
                 onClick = onOpenAuthSettings,
             )
-            Spacer(Modifier.height(22.dp))
+            Spacer(Modifier.height(20.dp))
         }
 
         if (owned.isNotEmpty()) {
-            CollabCapsLabel("Your collabs", Modifier.padding(horizontal = PAGE_GUTTER), count = owned.size)
-            Spacer(Modifier.height(10.dp))
-            Column(
-                Modifier.padding(horizontal = PAGE_GUTTER),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                owned.forEach { summary ->
-                    CollabPlaylistCard(summary = summary, onClick = { onOpenPlaylist(summary.id) })
-                }
-            }
-            Spacer(Modifier.height(22.dp))
+            CollabShelf(title = "Your Collaborative Playlists", playlists = owned, onOpenPlaylist = onOpenPlaylist, keyPrefix = "owned")
         }
-
         if (sharedWithMe.isNotEmpty()) {
-            CollabCapsLabel("Shared with me", Modifier.padding(horizontal = PAGE_GUTTER), count = sharedWithMe.size)
-            Spacer(Modifier.height(10.dp))
-            Column(
-                Modifier.padding(horizontal = PAGE_GUTTER),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                sharedWithMe.forEach { summary ->
-                    CollabPlaylistCard(summary = summary, onClick = { onOpenPlaylist(summary.id) })
-                }
-            }
-            Spacer(Modifier.height(22.dp))
+            CollabShelf(title = "Shared with Me", playlists = sharedWithMe, onOpenPlaylist = onOpenPlaylist, keyPrefix = "shared")
         }
     }
 }
 
-/** The Library's card surface: the theme's ink laid faintly over its page, never a hue. */
+/** A heading over a row of playlist artwork that scrolls sideways. */
 @Composable
-private fun collabTile(): Color =
-    MaterialTheme.colorScheme.onBackground.copy(alpha = 0.06f).compositeOver(MaterialTheme.colorScheme.background)
-
-/** "YOUR COLLABS 3": a small caps label, its count in grey after it. */
-@Composable
-private fun CollabCapsLabel(text: String, modifier: Modifier = Modifier, count: Int? = null) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text = text.uppercase(),
-            color = MaterialTheme.colorScheme.onBackground,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.5.sp,
-        )
-        if (count != null) {
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = count.toString(),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
-            )
+private fun CollabShelf(title: String, playlists: List<CollabPlaylistSummary>, onOpenPlaylist: (String) -> Unit, keyPrefix: String) {
+    Text(
+        text = title,
+        style = MaterialTheme.typography.titleLarge,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onBackground,
+        modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+    )
+    Spacer(Modifier.height(10.dp))
+    ShelfRow(
+        contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
+        horizontalArrangement = Arrangement.spacedBy(LIBRARY_GRID_SPACING),
+    ) {
+        items(playlists.size, key = { "collab:$keyPrefix:${playlists[it].id}" }) { index ->
+            CollabPlaylistCard(summary = playlists[index], onClick = { onOpenPlaylist(playlists[index].id) })
         }
     }
+    Spacer(Modifier.height(24.dp))
 }
 
-/** The one spot of colour: a red dot that breathes while the playlists sync live. */
+/** The one spot of red: a dot that breathes while the playlists sync live. */
 @Composable
 private fun CollabLiveDot() {
     val pulse by androidx.compose.animation.core.rememberInfiniteTransition(label = "collabLive").animateFloat(
@@ -345,115 +293,108 @@ private fun CollabLiveDot() {
             .size(7.dp)
             .graphicsLayer { alpha = pulse }
             .clip(CircleShape)
-            .background(Color(0xFFD71921)),
+            .background(Color(0xFFFF3B30)),
     )
 }
 
-/** An action as a Library card: a solid ink disc with its glyph, the name, and a line on what it does. */
+/** An action as an Apple Music list row: accent glyph, name, an optional line, a chevron. */
 @Composable
-private fun CollabActionTile(
+private fun CollabActionRow(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
-    subtitle: String,
+    subtitle: String?,
+    accent: Color,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
+    divider: Boolean,
 ) {
-    Column(
-        modifier = modifier
-            .pressScale(0.97f)
-            .heightIn(min = 104.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(collabTile())
+    val hairline = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.12f)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(start = PAGE_GUTTER)
+            .heightIn(min = 52.dp)
+            .drawBehind {
+                if (divider) {
+                    val x = 44.dp.toPx()
+                    drawLine(hairline, androidx.compose.ui.geometry.Offset(x, size.height), androidx.compose.ui.geometry.Offset(size.width, size.height), strokeWidth = 0.5.dp.toPx())
+                }
+            }
+            .padding(end = PAGE_GUTTER),
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(32.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.onBackground),
-        ) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.background, modifier = Modifier.size(17.dp))
+        Box(Modifier.width(44.dp), contentAlignment = Alignment.CenterStart) {
+            Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(24.dp))
         }
-        Spacer(Modifier.height(10.dp))
-        Text(
-            text = title,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Text(
-            text = subtitle,
-            fontSize = 12.sp,
-            lineHeight = 15.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+        Column(Modifier.weight(1f).padding(vertical = 10.dp)) {
+            Text(
+                text = title,
+                fontSize = 19.sp,
+                color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    fontSize = 13.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        Icon(
+            androidx.compose.material.icons.Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
         )
     }
 }
 
 /** Who the collaborative playlists are signed in as, or the way to sign in; opens the account's settings. */
 @Composable
-private fun CollabAccountRow(name: String?, avatarUrl: String?, onClick: () -> Unit) {
+private fun CollabAccountRow(name: String?, avatarUrl: String?, accent: Color, onClick: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = PAGE_GUTTER)
-            .pressScale(0.98f)
-            .clip(RoundedCornerShape(16.dp))
-            .background(collabTile())
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
     ) {
-        if (name != null) {
-            CollaboratorAvatar(name = name, avatarUrl = avatarUrl, size = 30.dp)
-        } else {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.size(30.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.12f)),
-            ) {
-                Icon(Icons.Rounded.ManageAccounts, contentDescription = null, tint = MaterialTheme.colorScheme.onBackground, modifier = Modifier.size(16.dp))
+        Box(Modifier.width(44.dp), contentAlignment = Alignment.CenterStart) {
+            if (name != null) {
+                CollaboratorAvatar(name = name, avatarUrl = avatarUrl, size = 30.dp)
+            } else {
+                Icon(Icons.Rounded.ManageAccounts, contentDescription = null, tint = accent, modifier = Modifier.size(24.dp))
             }
         }
-        Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                text = name ?: "Collab account",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
+                text = name ?: "Collab Account",
+                fontSize = 19.sp,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = if (name != null) "Google verified" else "Set up server and Google sign-in",
-                fontSize = 12.sp,
+                text = if (name != null) "Google verified · Settings" else "Set up server and Google sign-in",
+                fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
             )
         }
-        Text(
-            text = "Settings",
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.10f))
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+        Icon(
+            androidx.compose.material.icons.Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
         )
     }
 }
 
 /**
- * A collaborative playlist as a Mochy wide card: its name, the song count big and grey, who is
- * in it as overlapping faces with your part in it beside them, and its cover tucked into the
- * corner past the card's edge, a faint second turned behind it.
+ * A collaborative playlist as Apple Music shows a playlist: big square artwork, the title and a
+ * line under it. On the artwork, a dark glass chip with the faces of who's in it and how many.
  */
 @Composable
 fun CollabPlaylistCard(
@@ -461,129 +402,93 @@ fun CollabPlaylistCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Box(
+    Column(
         modifier = modifier
-            .pressScale(0.98f)
-            .fillMaxWidth()
-            .height(118.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(collabTile())
+            .pressScale()
+            .width(SHELF_CARD_WIDTH)
+            .clip(RoundedCornerShape(10.dp))
             .clickable(onClick = onClick),
     ) {
-        val cover = summary.artworkUrl?.takeIf { it.isNotBlank() }
         Box(
-            Modifier
-                .align(Alignment.BottomEnd)
-                .offset(x = 12.dp, y = 16.dp)
-                .size(width = 100.dp, height = 70.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .clip(RoundedCornerShape(10.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant),
         ) {
-            Box(
-                Modifier
-                    .align(Alignment.CenterStart)
-                    .size(64.dp)
-                    .graphicsLayer {
-                        rotationZ = -9f
-                        alpha = 0.5f
-                    }
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.16f)),
-            ) {
-                if (cover != null) {
-                    AsyncImage(cover.artworkAt(240), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                }
+            if (!summary.artworkUrl.isNullOrBlank()) {
+                AsyncImage(
+                    model = summary.artworkUrl.artworkAt(420),
+                    contentDescription = summary.title,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                Icon(
+                    imageVector = Icons.Rounded.Group,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                    modifier = Modifier.align(Alignment.Center).size(44.dp),
+                )
             }
-            Box(
-                contentAlignment = Alignment.Center,
+            Row(
                 modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .size(64.dp)
-                    .graphicsLayer { rotationZ = 7f }
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.12f)),
+                    .align(Alignment.BottomStart)
+                    .padding(8.dp)
+                    .clip(CircleShape)
+                    .background(Color.Black.copy(alpha = 0.55f))
+                    .border(0.5.dp, Color.White.copy(alpha = 0.18f), CircleShape)
+                    .padding(start = 4.dp, end = 9.dp, top = 3.dp, bottom = 3.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (cover != null) {
-                    AsyncImage(cover.artworkAt(240), summary.title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                } else {
-                    Icon(Icons.Rounded.Group, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(26.dp))
-                }
-            }
-        }
-        Column(Modifier.fillMaxSize().padding(start = 14.dp, top = 11.dp, end = 104.dp, bottom = 11.dp)) {
-            Text(
-                text = summary.title,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text(
-                    text = summary.trackCount.toString(),
-                    style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 34.sp),
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = (if (summary.trackCount == 1) "song" else "songs") + " · " + summary.ownerName,
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(bottom = 6.dp),
-                )
-            }
-            Spacer(Modifier.weight(1f))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                val faces = summary.memberAvatars.take(4)
-                if (faces.isNotEmpty()) {
-                    Box(Modifier.width((20 + (faces.size - 1) * 13).dp).height(20.dp)) {
+                val faces = summary.memberAvatars.take(3)
+                if (summary.sharingEnabled && faces.isNotEmpty()) {
+                    Box(Modifier.width((18 + (faces.size - 1) * 11).dp).height(18.dp)) {
                         faces.forEachIndexed { i, url ->
-                            Box(
-                                Modifier
-                                    .offset(x = (i * 13).dp)
-                                    .size(20.dp)
-                                    .clip(CircleShape)
-                                    .background(collabTile())
-                                    .padding(1.5.dp),
-                            ) {
-                                CollaboratorAvatar(name = summary.ownerName, avatarUrl = url, size = 17.dp)
+                            Box(Modifier.offset(x = (i * 11).dp)) {
+                                CollaboratorAvatar(name = summary.ownerName, avatarUrl = url, size = 18.dp)
                             }
                         }
                     }
-                    Spacer(Modifier.width(8.dp))
-                }
-                val role = when {
-                    !summary.sharingEnabled -> "Private"
-                    summary.isOwner -> "Owner"
-                    summary.canEditTracks -> "Editor"
-                    else -> "Viewer"
-                }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.10f))
-                        .padding(horizontal = 8.dp, vertical = 3.dp),
-                ) {
+                    Spacer(Modifier.width(5.dp))
+                } else {
                     Icon(
                         imageVector = if (summary.sharingEnabled) Icons.Rounded.Group else Icons.Rounded.Lock,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.size(11.dp),
+                        tint = Color.White,
+                        modifier = Modifier.padding(start = 4.dp).size(12.dp),
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text(
-                        text = if (summary.sharingEnabled) "$role · ${summary.memberCount}" else role,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
                 }
+                Text(
+                    text = if (summary.sharingEnabled) "${summary.memberCount}" else "Private",
+                    color = Color.White,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
             }
         }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = summary.title,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onBackground,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        val role = when {
+            summary.isOwner -> "Owner"
+            summary.canEditTracks -> "Editor"
+            else -> "Viewer"
+        }
+        Text(
+            text = "$role · ${summary.trackCount} ${if (summary.trackCount == 1) "song" else "songs"}",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

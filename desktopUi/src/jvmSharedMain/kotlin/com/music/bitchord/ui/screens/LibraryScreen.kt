@@ -1,5 +1,16 @@
 package com.music.bitchord.ui.screens
 
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.rounded.Album
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.LibraryMusic
+import androidx.compose.material.icons.automirrored.rounded.QueueMusic
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import com.music.bitchord.sharedui.resources.*
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -183,7 +194,20 @@ fun LibraryScreen(
             if (!searching) {
                 item(key = "replay") { replay() }
                 if (links.isNotEmpty()) {
-                    item(key = "links") { LibraryLinkGrid(links = links, onClick = onShelfItemClick) }
+                    item(key = "links") {
+                        // Apple Music's list: the folders, then the account's own parts with how many are in each.
+                        val page = (state as? UiState.Success)?.data
+                        val names = mapOf(
+                            PLAYLISTS to stringResource(Res.string.playlists),
+                            "Albums" to stringResource(Res.string.albums),
+                            "Artists" to stringResource(Res.string.artists),
+                            "Subscriptions" to stringResource(Res.string.subscriptions),
+                        )
+                        val rows = links.map { link ->
+                            LibraryCategoryRow(link.item.title, link.icon, link.count, link.logo) { onShelfItemClick(link.item) }
+                        } + libraryFeedRows(page, names, onShowAll)
+                        LibraryCategoryRows(rows, Modifier.padding(top = 4.dp, bottom = 22.dp))
+                    }
                 }
             }
             if (collabSection != null) {
@@ -285,119 +309,108 @@ fun LibraryScreen(
 
 /** One of the Library's folder rows: the page [item] opens, behind [icon]. */
 /** [logo], when set, is drawn in place of [icon] — a service's own mark. */
-data class LibraryLink(val item: ShelfItem, val icon: ImageVector, val logo: DrawableResource? = null)
+data class LibraryLink(
+    val item: ShelfItem,
+    val icon: ImageVector,
+    val logo: DrawableResource? = null,
+    /** How many are in it, said in grey at the end of its row; null says nothing. */
+    val count: String? = null,
+)
 
-/**
- * The folders as a grid of quiet cards, in the Library's Mochy-and-Nothing language: the
- * theme's own greys, an ink disc with the folder's glyph, its name in bold. No folder wears a
- * colour of its own any more; only a service's mark does. The cards ease in one after another
- * the first time they appear and give a little under the pointer.
- */
+/** One row of the Library's list: what it is, its glyph or mark, how many are in it, and where it goes. */
+class LibraryCategoryRow(
+    val title: String,
+    val icon: ImageVector,
+    val count: String?,
+    val logo: DrawableResource? = null,
+    val onClick: () -> Unit,
+)
+
+/** The folders as Apple Music's list of rows; kept under this name for the screenshot renderer. */
 @Composable
 fun LibraryLinkGrid(links: List<LibraryLink>, onClick: (ShelfItem) -> Unit) {
-    Column(
-        modifier = Modifier.padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = 6.dp, bottom = 22.dp),
-        verticalArrangement = Arrangement.spacedBy(LINK_CARD_GAP),
-    ) {
-        links.chunked(2).forEachIndexed { rowIndex, row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(LINK_CARD_GAP)) {
-                row.forEachIndexed { column, link ->
-                    val index = rowIndex * 2 + column
-                    LibraryLinkCard(
-                        link = link,
-                        tint = MaterialTheme.colorScheme.onBackground,
-                        order = index,
-                        onClick = { onClick(link.item) },
-                        // An odd one out takes the whole row rather than half of it and a hole.
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            }
-        }
-    }
+    LibraryCategoryRows(links.map { LibraryCategoryRow(it.item.title, it.icon, it.count, it.logo) { onClick(it.item) } })
 }
 
-@Composable
-private fun LibraryLinkCard(
-    link: LibraryLink,
-    tint: Color,
-    order: Int,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (pressed) 0.96f else 1f,
-        animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
-        label = "link-press",
+/** The account's feeds as rows, each with its count, in Apple Music's order. */
+private fun libraryFeedRows(page: LibraryPage?, names: Map<String, String>, onShowAll: (HomeShelf) -> Unit): List<LibraryCategoryRow> {
+    if (page == null) return emptyList()
+    val icons = mapOf(
+        PLAYLISTS to androidx.compose.material.icons.Icons.AutoMirrored.Rounded.QueueMusic,
+        "Artists" to androidx.compose.material.icons.Icons.Rounded.Mic,
+        "Albums" to androidx.compose.material.icons.Icons.Rounded.Album,
+        "Subscriptions" to androidx.compose.material.icons.Icons.Rounded.Person,
     )
-    // Eased in once, a beat after the card before it.
-    val entrance = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        delay(order * 45L)
-        entrance.animateTo(1f, tween(durationMillis = 360, easing = FastOutSlowInEasing))
-    }
-    val shape = RoundedCornerShape(16.dp)
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
-            .graphicsLayer {
-                alpha = entrance.value
-                translationY = (1f - entrance.value) * 18.dp.toPx()
-                scaleX = scale
-                scaleY = scale
-            }
-            .heightIn(min = 72.dp)
-            .clip(shape)
-            .background(tint.copy(alpha = 0.06f).compositeOver(MaterialTheme.colorScheme.background))
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-    ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(36.dp)
-                .clip(CircleShape)
-                .background(tint),
-        ) {
-            if (link.logo != null) {
-                // A mark, not a glyph: white on dark, black on light, with its cut-outs left clear.
-                Icon(
-                    painter = painterResource(link.logo),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.background,
-                    modifier = Modifier.size(20.dp),
-                )
-            } else {
-                Icon(imageVector = link.icon, contentDescription = null, tint = MaterialTheme.colorScheme.background, modifier = Modifier.size(18.dp))
-            }
+    val order = listOf(PLAYLISTS, "Artists", "Albums", "Subscriptions", "Podcasts")
+    return page.shelves
+        .sortedBy { order.indexOf(it.title).let { i -> if (i < 0) order.size else i } }
+        .map { shelf ->
+            val name = names[shelf.title] ?: shelf.title
+            LibraryCategoryRow(
+                title = name,
+                icon = icons[shelf.title] ?: androidx.compose.material.icons.Icons.Rounded.LibraryMusic,
+                count = shelf.items.size.toString(),
+            ) { onShowAll(shelf.copy(title = name)) }
         }
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = link.item.title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            link.item.subtitle?.takeIf { it.isNotBlank() }?.let { subtitle ->
+}
+
+/**
+ * Apple Music's list of a library's parts: the accent-coloured glyph, the name, the count in
+ * grey (Mochy's touch), a chevron, and a hairline under each row from the name on.
+ */
+@Composable
+fun LibraryCategoryRows(rows: List<LibraryCategoryRow>, modifier: Modifier = Modifier) {
+    val accent = com.music.bitchord.ui.components.SonaraAccent
+    val hairline = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.12f)
+    Column(modifier.fillMaxWidth()) {
+        rows.forEachIndexed { i, row ->
+            val interaction = remember { MutableInteractionSource() }
+            val hovered by interaction.collectIsHoveredAsState()
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(if (hovered) MaterialTheme.colorScheme.onBackground.copy(alpha = 0.05f) else Color.Transparent)
+                    .hoverable(interaction)
+                    .clickable(onClick = row.onClick)
+                    .padding(start = PAGE_GUTTER)
+                    .heightIn(min = 48.dp)
+                    .drawBehind {
+                        if (i < rows.lastIndex) {
+                            val x = 40.dp.toPx()
+                            drawLine(hairline, Offset(x, size.height), Offset(size.width, size.height), strokeWidth = 1f)
+                        }
+                    }
+                    .padding(end = PAGE_GUTTER),
+            ) {
+                Box(Modifier.width(40.dp), contentAlignment = Alignment.CenterStart) {
+                    if (row.logo != null) {
+                        Icon(painterResource(row.logo), contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
+                    } else {
+                        Icon(row.icon, contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
+                    }
+                }
                 Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    text = row.title,
+                    fontSize = 17.sp,
+                    color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                row.count?.let {
+                    Text(it, fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 10.dp))
+                }
+                Icon(
+                    androidx.compose.material.icons.Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    modifier = Modifier.padding(start = 4.dp).size(20.dp),
                 )
             }
         }
     }
 }
-
-private val LINK_CARD_GAP = 10.dp
-
 
 /**
  * The one shelf on this page that can be written to: it leads with the tile

@@ -454,4 +454,8 @@
     <string name="library_recent_imports">最近のインポート</string>
     <string name="library_nothing_imported">まだ何もインポートしていません。バナーをタップしてプレイリストを取り込みましょう。</string>
     <string name="library_liked">高く評価した曲</string>
+    <string name="library_count_songs">曲</string>
+    <string name="library_count_playlists">プレイリスト</string>
+    <string name="library_recent_activity">最近のアクティビティ</string>
+    <string name="library_import_action">インポート</string>
 </resources>
