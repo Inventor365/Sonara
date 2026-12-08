@@ -21,7 +21,8 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - **Reveal on appear** (`sharedUi/.../components/Reveal.kt`, numbers in `Motion`): Home's title, Top Picks and shelves, Library's header, replay, links and shelves, and Settings' cards and category tiles fade in and rise 20 dp the first time they show (520 ms on 0.2/0/0/1), rows arriving together 60 ms apart (at most 6 steps). Each page remembers what it has shown for the app's run, so tab changes don't replay it. Held still in Low Power Mode; the older `revealOnAppear` uses the same numbers and switch.
 - Credits for everything adapted from Mochy: `app/src/main/assets/licenses/MOCHY-CREDITS.txt`.
 - **Explore as Mochy's search browse**: "Moods & moments" and "Genres" under ruled headings, each category a short tile in its colour with its name and two of its playlists' covers fanned at the end (`MoodTile`; the repository now keeps two covers per category, Android and the Compose desktop). Checked on the phone.
-- **Not done yet on Android:** the settings tree, Mochy's other player styles. The Android app on this branch is otherwise 2.1.9.
+- **Settings after Mochy's**: a "Recommended for you" card under the search field picks two real settings not yet set up (Data Saver, Low Power Mode, equalizer, crossfade, skip silence, player style, theme, Last.fm, Listen Together), timely ones first (on mobile data, battery at 30% or less, headphones in), never two from one page; each opens its page. The categories are one rounded row each with a round tinted icon and a chevron. Checked on the phone.
+- **Not done yet on Android:** Mochy's other player styles. The Android app on this branch is otherwise 2.1.9.
 
 ### Desktop moved to Rust (`desktop-rs/`)
 - Mochy Desktop imported with its GPL notice and credit ([desktop-rs/NOTICE.md](../../desktop-rs/NOTICE.md)); Android/iOS shells and the onboarding character left out.

@@ -1945,4 +1945,14 @@
     <string name="onboarding_done_start">Inizia ad ascoltare</string>
     <string name="replay_tutorial">Mostra di nuovo le basi</string>
     <string name="replay_tutorial_subtitle">Un breve giro dei gesti del lettore</string>
+    <string name="settings_recommended">Consigliati per te</string>
+    <string name="rec_data_saver">Risparmia dati mobili</string>
+    <string name="rec_low_power">Fai durare di più la batteria</string>
+    <string name="rec_crossfade">Sfuma un brano nel successivo</string>
+    <string name="rec_equalizer">Regola il suono con l’equalizzatore</string>
+    <string name="rec_player_style">Prova un altro stile del player</string>
+    <string name="rec_theme">Dai a Sonara un nuovo look</string>
+    <string name="rec_scrobble">Fai lo scrobbling su Last.fm</string>
+    <string name="rec_listen_together">Ascolta insieme agli amici</string>
+    <string name="rec_skip_silence">Salta i silenzi nei brani</string>
 </resources>

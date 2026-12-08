@@ -1978,4 +1978,14 @@
     <string name="onboarding_done_start">聴きはじめる</string>
     <string name="replay_tutorial">基本操作をもう一度見る</string>
     <string name="replay_tutorial_subtitle">プレーヤーのジェスチャーを短く紹介</string>
+    <string name="settings_recommended">おすすめ</string>
+    <string name="rec_data_saver">モバイルデータを節約</string>
+    <string name="rec_low_power">バッテリーを長持ちさせる</string>
+    <string name="rec_crossfade">曲を次の曲へクロスフェード</string>
+    <string name="rec_equalizer">イコライザで音を調整</string>
+    <string name="rec_player_style">別のプレーヤースタイルを試す</string>
+    <string name="rec_theme">Sonaraの見た目を変える</string>
+    <string name="rec_scrobble">再生した曲をLast.fmにScrobble</string>
+    <string name="rec_listen_together">友だちと一緒に聴く</string>
+    <string name="rec_skip_silence">曲の無音部分をスキップ</string>
 </resources>

@@ -1987,4 +1987,14 @@
     <string name="onboarding_done_start">เริ่มฟัง</string>
     <string name="replay_tutorial">แสดงพื้นฐานอีกครั้ง</string>
     <string name="replay_tutorial_subtitle">ทัวร์สั้น ๆ เรื่องท่าทางของเครื่องเล่น</string>
+    <string name="settings_recommended">แนะนำสำหรับคุณ</string>
+    <string name="rec_data_saver">ประหยัดเน็ตมือถือ</string>
+    <string name="rec_low_power">ใช้แบตเตอรี่ได้นานขึ้น</string>
+    <string name="rec_crossfade">เฟดเพลงต่อเนื่องกัน</string>
+    <string name="rec_equalizer">ปรับเสียงด้วยอีควอไลเซอร์</string>
+    <string name="rec_player_style">ลองสไตล์เพลเยอร์แบบอื่น</string>
+    <string name="rec_theme">เปลี่ยนโฉม Sonara</string>
+    <string name="rec_scrobble">สครอบเบิลเพลงที่ฟังไปยัง Last.fm</string>
+    <string name="rec_listen_together">ฟังเพลงพร้อมเพื่อน</string>
+    <string name="rec_skip_silence">ข้ามช่วงเงียบในเพลง</string>
 </resources>

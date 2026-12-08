@@ -11,6 +11,8 @@ Adapted from Mochy
     with no accent colour.
   - Reveal on appear: rows and shelves fading in and rising into place the first time they show,
     a beat apart (520 ms, 20 dp, easing 0.2/0/0/1, 60 ms steps).
+  - Settings: the "Recommended for you" card (settings not set up yet, the ones that fit the
+    moment first) and each category as its own rounded row with a round icon.
   - Explore's mood and genre tiles: the category's colour, its name, and two of its playlists'
     covers fanned at the end.
   - The Flow player style and its raised lyrics.

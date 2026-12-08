@@ -2014,4 +2014,14 @@
     <string name="onboarding_done_start">Começar a ouvir</string>
     <string name="replay_tutorial">Mostrar o básico de novo</string>
     <string name="replay_tutorial_subtitle">Um tour rápido pelos gestos do player</string>
+    <string name="settings_recommended">Recomendado para você</string>
+    <string name="rec_data_saver">Economize dados móveis</string>
+    <string name="rec_low_power">Faça a bateria durar mais</string>
+    <string name="rec_crossfade">Misture uma música na próxima</string>
+    <string name="rec_equalizer">Ajuste o som com o equalizador</string>
+    <string name="rec_player_style">Experimente outro estilo de player</string>
+    <string name="rec_theme">Dê um novo visual ao Sonara</string>
+    <string name="rec_scrobble">Faça scrobble do que ouve no Last.fm</string>
+    <string name="rec_listen_together">Ouça junto com amigos</string>
+    <string name="rec_skip_silence">Pule silêncios nas músicas</string>
 </resources>

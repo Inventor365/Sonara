@@ -2050,4 +2050,14 @@
     <string name="onboarding_done_start">Начать слушать</string>
     <string name="replay_tutorial">Показать основы снова</string>
     <string name="replay_tutorial_subtitle">Краткий обзор жестов плеера</string>
+    <string name="settings_recommended">Рекомендуем</string>
+    <string name="rec_data_saver">Экономить мобильный трафик</string>
+    <string name="rec_low_power">Продлить работу батареи</string>
+    <string name="rec_crossfade">Плавно сводить треки</string>
+    <string name="rec_equalizer">Настроить звук эквалайзером</string>
+    <string name="rec_player_style">Попробовать другой стиль плеера</string>
+    <string name="rec_theme">Обновить вид Sonara</string>
+    <string name="rec_scrobble">Скробблить прослушанное в Last.fm</string>
+    <string name="rec_listen_together">Слушать вместе с друзьями</string>
+    <string name="rec_skip_silence">Пропускать тишину в треках</string>
 </resources>

@@ -2058,4 +2058,14 @@
     <string name="onboarding_done_start">Zacznij słuchać</string>
     <string name="replay_tutorial">Pokaż podstawy ponownie</string>
     <string name="replay_tutorial_subtitle">Krótki przegląd gestów odtwarzacza</string>
+    <string name="settings_recommended">Polecane dla Ciebie</string>
+    <string name="rec_data_saver">Oszczędzaj dane komórkowe</string>
+    <string name="rec_low_power">Wydłuż czas pracy baterii</string>
+    <string name="rec_crossfade">Płynnie przechodź między utworami</string>
+    <string name="rec_equalizer">Dostrój dźwięk korektorem</string>
+    <string name="rec_player_style">Wypróbuj inny styl odtwarzacza</string>
+    <string name="rec_theme">Nadaj Sonarze nowy wygląd</string>
+    <string name="rec_scrobble">Scrobbluj słuchane utwory do Last.fm</string>
+    <string name="rec_listen_together">Słuchaj razem ze znajomymi</string>
+    <string name="rec_skip_silence">Pomijaj ciszę w utworach</string>
 </resources>

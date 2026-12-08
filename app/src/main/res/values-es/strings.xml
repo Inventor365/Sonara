@@ -1978,4 +1978,14 @@
     <string name="onboarding_done_start">Empezar a escuchar</string>
     <string name="replay_tutorial">Ver lo básico otra vez</string>
     <string name="replay_tutorial_subtitle">Un breve recorrido por los gestos del reproductor</string>
+    <string name="settings_recommended">Recomendado para ti</string>
+    <string name="rec_data_saver">Ahorra datos móviles</string>
+    <string name="rec_low_power">Haz que la batería dure más</string>
+    <string name="rec_crossfade">Funde una canción con la siguiente</string>
+    <string name="rec_equalizer">Ajusta el sonido con el ecualizador</string>
+    <string name="rec_player_style">Prueba otro estilo de reproductor</string>
+    <string name="rec_theme">Dale a Sonara un nuevo aspecto</string>
+    <string name="rec_scrobble">Haz scrobbling de lo que escuchas en Last.fm</string>
+    <string name="rec_listen_together">Escucha junto a tus amigos</string>
+    <string name="rec_skip_silence">Salta los silencios de las canciones</string>
 </resources>

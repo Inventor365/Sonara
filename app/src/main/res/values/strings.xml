@@ -1895,4 +1895,14 @@
     <string name="onboarding_done_start">Start listening</string>
     <string name="replay_tutorial">Show the basics again</string>
     <string name="replay_tutorial_subtitle">A short tour of the player\'s gestures</string>
+    <string name="settings_recommended">Recommended for you</string>
+    <string name="rec_data_saver">Save data on mobile data</string>
+    <string name="rec_low_power">Make the battery last longer</string>
+    <string name="rec_crossfade">Blend one song into the next</string>
+    <string name="rec_equalizer">Tune the sound with the equalizer</string>
+    <string name="rec_player_style">Try another player style</string>
+    <string name="rec_theme">Give Sonara a new look</string>
+    <string name="rec_scrobble">Scrobble what you play to Last.fm</string>
+    <string name="rec_listen_together">Listen together with friends</string>
+    <string name="rec_skip_silence">Skip silence in songs</string>
 </resources>

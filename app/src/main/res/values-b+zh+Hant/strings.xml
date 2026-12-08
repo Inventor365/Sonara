@@ -1995,4 +1995,14 @@
     <string name="onboarding_done_start">開始收聽</string>
     <string name="replay_tutorial">再看一次基本操作</string>
     <string name="replay_tutorial_subtitle">播放器手勢簡短導覽</string>
+    <string name="settings_recommended">為你推薦</string>
+    <string name="rec_data_saver">節省行動數據</string>
+    <string name="rec_low_power">讓電池更耐用</string>
+    <string name="rec_crossfade">歌曲之間淡入淡出</string>
+    <string name="rec_equalizer">用等化器調整音效</string>
+    <string name="rec_player_style">試試其他播放器樣式</string>
+    <string name="rec_theme">給 Sonara 換個新外觀</string>
+    <string name="rec_scrobble">將播放記錄同步到 Last.fm</string>
+    <string name="rec_listen_together">和朋友一起聽</string>
+    <string name="rec_skip_silence">跳過歌曲中的靜音</string>
 </resources>

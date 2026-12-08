@@ -2007,4 +2007,14 @@
     <string name="onboarding_done_start">Commencer l\'écoute</string>
     <string name="replay_tutorial">Revoir les bases</string>
     <string name="replay_tutorial_subtitle">Un petit tour des gestes du lecteur</string>
+    <string name="settings_recommended">Recommandé pour vous</string>
+    <string name="rec_data_saver">Économiser les données mobiles</string>
+    <string name="rec_low_power">Faire durer la batterie plus longtemps</string>
+    <string name="rec_crossfade">Enchaîner les morceaux en fondu</string>
+    <string name="rec_equalizer">Régler le son avec l’égaliseur</string>
+    <string name="rec_player_style">Essayer un autre style de lecteur</string>
+    <string name="rec_theme">Donner un nouveau look à Sonara</string>
+    <string name="rec_scrobble">Scrobbler vos écoutes sur Last.fm</string>
+    <string name="rec_listen_together">Écouter ensemble avec vos amis</string>
+    <string name="rec_skip_silence">Passer les silences des morceaux</string>
 </resources>

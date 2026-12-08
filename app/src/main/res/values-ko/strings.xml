@@ -1854,4 +1854,14 @@
     <string name="onboarding_done_start">듣기 시작</string>
     <string name="replay_tutorial">기본 사용법 다시 보기</string>
     <string name="replay_tutorial_subtitle">플레이어 제스처 짧은 안내</string>
+    <string name="settings_recommended">추천 설정</string>
+    <string name="rec_data_saver">모바일 데이터 절약</string>
+    <string name="rec_low_power">배터리 더 오래 쓰기</string>
+    <string name="rec_crossfade">곡과 곡을 자연스럽게 이어 재생</string>
+    <string name="rec_equalizer">이퀄라이저로 소리 조정</string>
+    <string name="rec_player_style">다른 플레이어 스타일 써 보기</string>
+    <string name="rec_theme">Sonara에 새로운 모습 입히기</string>
+    <string name="rec_scrobble">들은 곡을 Last.fm에 스크로블</string>
+    <string name="rec_listen_together">친구와 함께 듣기</string>
+    <string name="rec_skip_silence">곡 속 무음 건너뛰기</string>
 </resources>

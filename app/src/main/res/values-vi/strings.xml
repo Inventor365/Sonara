@@ -1919,4 +1919,14 @@
     <string name="onboarding_done_start">Bắt đầu nghe</string>
     <string name="replay_tutorial">Xem lại phần cơ bản</string>
     <string name="replay_tutorial_subtitle">Giới thiệu ngắn các cử chỉ của trình phát</string>
+    <string name="settings_recommended">Đề xuất cho bạn</string>
+    <string name="rec_data_saver">Tiết kiệm dữ liệu di động</string>
+    <string name="rec_low_power">Giúp pin dùng lâu hơn</string>
+    <string name="rec_crossfade">Chuyển mượt sang bài tiếp theo</string>
+    <string name="rec_equalizer">Chỉnh âm thanh bằng bộ cân bằng</string>
+    <string name="rec_player_style">Thử kiểu trình phát khác</string>
+    <string name="rec_theme">Đổi diện mạo cho Sonara</string>
+    <string name="rec_scrobble">Scrobble bài đã nghe lên Last.fm</string>
+    <string name="rec_listen_together">Nghe cùng bạn bè</string>
+    <string name="rec_skip_silence">Bỏ qua khoảng lặng trong bài</string>
 </resources>

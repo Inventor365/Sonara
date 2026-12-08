@@ -2014,4 +2014,14 @@
     <string name="onboarding_done_start">开始收听</string>
     <string name="replay_tutorial">再看一遍基本操作</string>
     <string name="replay_tutorial_subtitle">播放器手势简短导览</string>
+    <string name="settings_recommended">为你推荐</string>
+    <string name="rec_data_saver">节省移动数据</string>
+    <string name="rec_low_power">让电池更耐用</string>
+    <string name="rec_crossfade">歌曲之间淡入淡出</string>
+    <string name="rec_equalizer">用均衡器调节音效</string>
+    <string name="rec_player_style">试试其他播放器样式</string>
+    <string name="rec_theme">给 Sonara 换个新外观</string>
+    <string name="rec_scrobble">将播放记录同步到 Last.fm</string>
+    <string name="rec_listen_together">和朋友一起听</string>
+    <string name="rec_skip_silence">跳过歌曲中的静音</string>
 </resources>

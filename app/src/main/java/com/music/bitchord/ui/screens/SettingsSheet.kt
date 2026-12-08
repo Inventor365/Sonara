@@ -411,6 +411,9 @@ fun SettingsScreen(
     // Read here so the row can say "In a party · ABC123" rather than making
     // somebody open the screen to find out whether they are still in one.
     val party by ListenTogether.state.collectAsStateWithLifecycle()
+    val equalizerOn by AppSettings.equalizerEnabled.collectAsStateWithLifecycle()
+    val onMeteredNetwork by AppSettings.meteredConnection.collectAsStateWithLifecycle()
+    val modeDevice by ModeController.device.collectAsStateWithLifecycle()
 
     // Filters the rows below — see [SettingsSearch]. Blank shows everything,
     // exactly as if the field weren't there.
@@ -546,6 +549,53 @@ fun SettingsScreen(
                 placeholder = stringResource(R.string.settings_search_hint),
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 4.dp),
             )
+
+            // Mochy's "Recommended for you": two settings not set up yet, the ones that fit
+            // the moment (on mobile data, battery low, headphones in) ahead of the rest.
+            if (!searching) {
+                val headphones = remember { headphonesConnected(context) }
+                val batteryLow = (modeDevice.batteryPercent ?: 100) <= 30 && !modeDevice.charging
+                RecommendedSettings(
+                    listOf(
+                        SettingTip(
+                            R.string.rec_data_saver, SettingsCategory.PERFORMANCE.title, SfIcons.SignalCellularAlt, TileColors.Green,
+                            applies = modePrefs.dataSaver == DataSaverSetting.OFF, timely = onMeteredNetwork == true,
+                        ) { onOpenSection(SettingsCategory.PERFORMANCE) },
+                        SettingTip(
+                            R.string.rec_low_power, SettingsCategory.PERFORMANCE.title, SfIcons.Performance, TileColors.Yellow,
+                            applies = modePrefs.lowPower == LowPowerSetting.OFF, timely = batteryLow,
+                        ) { onOpenSection(SettingsCategory.PERFORMANCE) },
+                        SettingTip(
+                            R.string.rec_equalizer, SettingsCategory.PLAYBACK.title, SfIcons.GraphicEq, TileColors.Red,
+                            applies = !equalizerOn, timely = headphones,
+                        ) { onEqualizer() },
+                        SettingTip(
+                            R.string.rec_crossfade, SettingsCategory.PLAYBACK.title, SfIcons.Waves, TileColors.Pink,
+                            applies = crossfade == 0 && !smartFade,
+                        ) { onOpenSection(SettingsCategory.PLAYBACK) },
+                        SettingTip(
+                            R.string.rec_skip_silence, SettingsCategory.PLAYBACK.title, SfIcons.VolumeOff, TileColors.Gray,
+                            applies = !skipSilence,
+                        ) { onOpenSection(SettingsCategory.PLAYBACK) },
+                        SettingTip(
+                            R.string.rec_player_style, SettingsCategory.APPEARANCE.title, SfIcons.PlayCircle, TileColors.Indigo,
+                            applies = playerStyle == com.music.bitchord.data.settings.PlayerStyle.CLASSIC,
+                        ) { onOpenSection(SettingsCategory.APPEARANCE) },
+                        SettingTip(
+                            R.string.rec_theme, SettingsCategory.APPEARANCE.title, SfIcons.Appearance, TileColors.Purple,
+                            applies = appTheme == com.music.bitchord.ui.theme.ThemeId.SONARA,
+                        ) { onOpenSection(SettingsCategory.APPEARANCE) },
+                        SettingTip(
+                            R.string.rec_scrobble, R.string.account_integrations, SfIcons.History, TileColors.Red,
+                            applies = lastfmSessionKey.isBlank(),
+                        ) { onAccountScrobbling() },
+                        SettingTip(
+                            R.string.rec_listen_together, R.string.listen_together, SfIcons.Groups, TileColors.Green,
+                            applies = signedIn && !party.inParty,
+                        ) { onListenTogether() },
+                    ),
+                )
+            }
 
             SearchableSettingsGroup(search) {
                 val accountTitle = stringResource(R.string.account_integrations)
@@ -4308,9 +4358,8 @@ enum class SettingsChoiceKind(@param:StringRes val title: Int) {
 }
 
 /**
- * The main page's categories as a grid of tiles, two to a row: each a card with its glyph in
- * a tinted disc, its name at the foot, and the same glyph drawn large and faint, cut off by
- * the corner — so the page is something to look across rather than a list to read down.
+ * The main page's categories as Mochy lists them: each its own rounded row, the glyph in a
+ * round tinted disc, the name, a chevron. A beat apart as they first appear.
  */
 @Composable
 private fun SettingsCategoryGrid(onOpen: (SettingsCategory) -> Unit) {
@@ -4318,26 +4367,15 @@ private fun SettingsCategoryGrid(onOpen: (SettingsCategory) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = GROUP_INSET)
-            .padding(top = 26.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(top = 22.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(
-            text = stringResource(R.string.settings).uppercase(Locale.ROOT),
-            style = MonoStyle.copy(fontSize = 10.5.sp, letterSpacing = 1.5.sp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 6.dp, bottom = 0.dp),
-        )
-        SettingsCategory.entries.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                pair.forEachIndexed { i, category ->
-                    SettingsCategoryTile(
-                        category = category,
-                        onClick = { onOpen(category) },
-                        modifier = Modifier.weight(1f).reveal(settingsReveal, "tile:" + category.name),
-                    )
-                }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
-            }
+        SettingsCategory.entries.forEach { category ->
+            SettingsCategoryTile(
+                category = category,
+                onClick = { onOpen(category) },
+                modifier = Modifier.reveal(settingsReveal, "tile:" + category.name),
+            )
         }
     }
 }
@@ -4348,52 +4386,153 @@ private fun SettingsCategoryTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Box(
+    val shape = com.music.bitchord.ui.theme.themedShape(22.dp)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
-            .height(108.dp)
-            .pressScale(0.96f)
-            .clip(com.music.bitchord.ui.theme.themedShape(24.dp))
+            .fillMaxWidth()
+            .height(64.dp)
+            .pressScale(0.98f)
+            .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceVariant)
-            .themeEdge(com.music.bitchord.ui.theme.themedShape(24.dp))
-            .clickable(onClick = onClick),
+            .themeEdge(shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp),
     ) {
-        Icon(
-            imageVector = category.icon,
-            contentDescription = null,
-            tint = category.tile.copy(alpha = 0.13f),
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .offset(x = 22.dp, y = 22.dp)
-                .size(104.dp)
-                .graphicsLayer { rotationZ = -14f },
-        )
-        Box(
-            modifier = Modifier
-                .padding(14.dp)
-                .size(36.dp)
-                .clip(CircleShape)
-                .background(category.tile.copy(alpha = 0.18f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = category.icon,
-                contentDescription = null,
-                tint = category.tile,
-                modifier = Modifier.size(19.dp),
-            )
-        }
+        TipDisc(category.icon, category.tile)
         Text(
             text = stringResource(category.title),
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onBackground,
-            maxLines = 2,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = 15.dp, end = 15.dp, bottom = 14.dp),
+            modifier = Modifier.weight(1f).padding(start = 14.dp),
+        )
+        Icon(
+            imageVector = SfIcons.ChevronRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            modifier = Modifier.size(18.dp),
         )
     }
+}
+
+/** A glyph in a round disc of its colour, as Mochy's settings draw every row. */
+@Composable
+private fun TipDisc(icon: ImageVector, tint: Color) {
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .background(tint.copy(alpha = 0.18f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
+    }
+}
+
+/** One suggestion for the "Recommended for you" card. */
+private class SettingTip(
+    @param:StringRes val title: Int,
+    /** The page it lives on, shown as "Settings › page". */
+    @param:StringRes val page: Int,
+    val icon: ImageVector,
+    val tint: Color,
+    /** False once there is nothing left to suggest, such as a switch that is already on. */
+    val applies: Boolean,
+    /** Fits what is happening right now, so it goes ahead of the rest. */
+    val timely: Boolean = false,
+    val open: () -> Unit,
+)
+
+/**
+ * Two settings worth a look, timely ones first, never two from the same page. The order of
+ * the rest is shuffled once per visit, so the card changes between visits but not while it
+ * is being read.
+ */
+@Composable
+private fun RecommendedSettings(tips: List<SettingTip>) {
+    val order = remember { tips.indices.shuffled() }
+    val picked = order.mapNotNull(tips::getOrNull)
+        .filter { it.applies }
+        .sortedByDescending { it.timely }
+        .distinctBy { it.page }
+        .take(2)
+    if (picked.isEmpty()) return
+    val settingsTitle = stringResource(R.string.settings)
+    val shape = com.music.bitchord.ui.theme.themedShape(24.dp)
+    Column(
+        modifier = Modifier
+            .padding(horizontal = GROUP_INSET)
+            .padding(top = 14.dp, bottom = 6.dp)
+            .fillMaxWidth()
+            .reveal(settingsReveal, "recommended")
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .themeEdge(shape)
+            .padding(horizontal = 6.dp, vertical = 8.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.settings_recommended),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 12.dp, top = 6.dp, bottom = 2.dp),
+        )
+        picked.forEachIndexed { index, tip ->
+            if (index > 0) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(start = 66.dp, end = 12.dp)
+                        .height(0.8.dp)
+                        .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)),
+                )
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(com.music.bitchord.ui.theme.themedShape(16.dp))
+                    .clickable(onClick = tip.open)
+                    .padding(10.dp),
+            ) {
+                TipDisc(tip.icon, tip.tint)
+                Column(Modifier.weight(1f).padding(start = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = stringResource(tip.title),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = "$settingsTitle › ${stringResource(tip.page)}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Wired, Bluetooth or USB listening is plugged in right now. */
+private fun headphonesConnected(context: android.content.Context): Boolean {
+    val audio = context.getSystemService(android.media.AudioManager::class.java) ?: return false
+    return runCatching {
+        audio.getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS).any {
+            it.type in setOf(
+                android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET,
+                android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+                android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
+                android.media.AudioDeviceInfo.TYPE_USB_HEADSET,
+            )
+        }
+    }.getOrDefault(false)
 }
 
 /**

@@ -1989,4 +1989,14 @@
     <string name="onboarding_done_start">Dinlemeye başla</string>
     <string name="replay_tutorial">Temel bilgileri tekrar göster</string>
     <string name="replay_tutorial_subtitle">Oynatıcı hareketlerinde kısa bir tur</string>
+    <string name="settings_recommended">Senin için önerilenler</string>
+    <string name="rec_data_saver">Mobil veriden tasarruf et</string>
+    <string name="rec_low_power">Pili daha uzun dayandır</string>
+    <string name="rec_crossfade">Şarkıları birbirine geçir</string>
+    <string name="rec_equalizer">Sesi ekolayzerla ayarla</string>
+    <string name="rec_player_style">Başka bir oynatıcı stili dene</string>
+    <string name="rec_theme">Sonara’ya yeni bir görünüm ver</string>
+    <string name="rec_scrobble">Dinlediklerini Last.fm’e scrobble et</string>
+    <string name="rec_listen_together">Arkadaşlarınla birlikte dinle</string>
+    <string name="rec_skip_silence">Şarkılardaki sessizliği atla</string>
 </resources>

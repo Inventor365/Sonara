@@ -1977,4 +1977,14 @@
     <string name="onboarding_done_start">Mulai mendengarkan</string>
     <string name="replay_tutorial">Tampilkan dasar-dasar lagi</string>
     <string name="replay_tutorial_subtitle">Tur singkat gerakan pemutar</string>
+    <string name="settings_recommended">Rekomendasi untukmu</string>
+    <string name="rec_data_saver">Hemat data seluler</string>
+    <string name="rec_low_power">Buat baterai lebih awet</string>
+    <string name="rec_crossfade">Sambungkan lagu dengan crossfade</string>
+    <string name="rec_equalizer">Atur suara dengan equalizer</string>
+    <string name="rec_player_style">Coba gaya pemutar lain</string>
+    <string name="rec_theme">Beri Sonara tampilan baru</string>
+    <string name="rec_scrobble">Scrobble yang kamu putar ke Last.fm</string>
+    <string name="rec_listen_together">Dengarkan bersama teman</string>
+    <string name="rec_skip_silence">Lewati jeda hening di lagu</string>
 </resources>

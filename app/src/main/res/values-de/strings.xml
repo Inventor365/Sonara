@@ -2006,4 +2006,14 @@
     <string name="onboarding_done_start">Los geht\'s</string>
     <string name="replay_tutorial">Grundlagen erneut zeigen</string>
     <string name="replay_tutorial_subtitle">Eine kurze Tour durch die Gesten des Players</string>
+    <string name="settings_recommended">Empfohlen für dich</string>
+    <string name="rec_data_saver">Mobile Daten sparen</string>
+    <string name="rec_low_power">Akku länger durchhalten lassen</string>
+    <string name="rec_crossfade">Songs ineinander überblenden</string>
+    <string name="rec_equalizer">Den Klang mit dem Equalizer anpassen</string>
+    <string name="rec_player_style">Einen anderen Player-Stil ausprobieren</string>
+    <string name="rec_theme">Sonara einen neuen Look geben</string>
+    <string name="rec_scrobble">Gehörtes an Last.fm scrobbeln</string>
+    <string name="rec_listen_together">Mit Freunden zusammen hören</string>
+    <string name="rec_skip_silence">Stille in Songs überspringen</string>
 </resources>

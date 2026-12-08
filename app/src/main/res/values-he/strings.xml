@@ -2011,4 +2011,14 @@
     <string name="onboarding_done_start">להתחיל להאזין</string>
     <string name="replay_tutorial">הצג שוב את היסודות</string>
     <string name="replay_tutorial_subtitle">סיור קצר במחוות הנגן</string>
+    <string name="settings_recommended">מומלץ בשבילך</string>
+    <string name="rec_data_saver">חיסכון בנתונים סלולריים</string>
+    <string name="rec_low_power">להאריך את חיי הסוללה</string>
+    <string name="rec_crossfade">מעבר הדרגתי בין שירים</string>
+    <string name="rec_equalizer">כוונון הצליל באקולייזר</string>
+    <string name="rec_player_style">לנסות סגנון נגן אחר</string>
+    <string name="rec_theme">מראה חדש ל-Sonara</string>
+    <string name="rec_scrobble">שליחת ההאזנות ל-Last.fm</string>
+    <string name="rec_listen_together">להאזין יחד עם חברים</string>
+    <string name="rec_skip_silence">דילוג על שקט בשירים</string>
 </resources>
