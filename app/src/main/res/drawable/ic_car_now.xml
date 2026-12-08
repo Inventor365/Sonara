@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sonara's Android Auto screens (car/). Material Symbols Rounded geometry, Apache-2.0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,20Q4.58,20 4.29,19.71Q4,19.43 4,19V14Q4,13.58 4.29,13.29Q4.58,13 5,13Q5.43,13 5.71,13.29Q6,13.58 6,14V19Q6,19.43 5.71,19.71Q5.43,20 5,20ZM9.67,20Q9.25,20 8.96,19.71Q8.67,19.43 8.67,19V6Q8.67,5.58 8.96,5.29Q9.25,5 9.67,5Q10.1,5 10.38,5.29Q10.67,5.58 10.67,6V19Q10.67,19.43 10.38,19.71Q10.1,20 9.67,20ZM14.33,20Q13.9,20 13.62,19.71Q13.33,19.43 13.33,19V10Q13.33,9.58 13.62,9.29Q13.9,9 14.33,9Q14.75,9 15.04,9.29Q15.33,9.58 15.33,10V19Q15.33,19.43 15.04,19.71Q14.75,20 14.33,20ZM19,20Q18.58,20 18.29,19.71Q18,19.43 18,19V12Q18,11.58 18.29,11.29Q18.58,11 19,11Q19.43,11 19.71,11.29Q20,11.58 20,12V19Q20,19.43 19.71,19.71Q19.43,20 19,20Z" />
+</vector>

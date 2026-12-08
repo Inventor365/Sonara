@@ -32,6 +32,9 @@ Adapted from Mochy
   - vivo / iQOO's OriginOS music card (lock screen and Atomic Island): its package, the keys it
     reads for the heart, loop button, synced lyrics and lists, and the support-service action, as
     Mochy's OriginCard found them (via the Origin Island patches project).
+  - The Android Auto app's shape (car/): Google's car templates over the media session, a tab bar
+    whose tabs take new data only when picked or returned to, big cover grids, the player as a
+    round button on every screen, and a lyrics list whose mark follows the song.
   - Settings in categories, with a "Recommended for you" card of what isn't set up yet (phone and
     Compose desktop). On the desktop the categories run down the side, macOS-style.
 

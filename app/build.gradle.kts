@@ -386,6 +386,10 @@ dependencies {
     // ---- Media playback: Media3 / ExoPlayer ----
     implementation("androidx.media3:media3-exoplayer:1.11.1")
     implementation("androidx.media3:media3-session:1.11.1")
+    // Sonara's own Android Auto screens (see car/): tabs, cover grids, search, the player and lyrics,
+    // drawn by the car from Google's templates. 1.8 for the media playback and sectioned templates.
+    implementation("androidx.car.app:app:1.8.0-rc01")
+    implementation("androidx.car.app:app-projected:1.8.0-rc01")
     implementation("androidx.media3:media3-common:1.11.1")
     implementation("androidx.media3:media3-datasource-okhttp:1.11.1")
     // The lyrics share's video: a canvas clip, blurred, with the card laid over it.

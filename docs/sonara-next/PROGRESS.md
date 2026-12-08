@@ -105,6 +105,10 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 - Renders: `CollabScreenshotRenderer` adds `settings-sidebar.png` and `desktop-library-{all,on_device,imported,together}.png`.
 - The Rust desktop (`desktop-rs`) is separate and has none of rounds 4–5 yet.
 
+## Island and Android Auto (2026-12-08)
+- **Island on every phone**: since 2.1.7 the session turned away controllers off a short allow-list, vivo / iQOO's OriginOS music card (lock-screen player, Atomic Island) among them. Preinstalled apps (uid-checked) may now connect, and vivo's card gets its heart, loop button, synced lyrics and lists (`VivoMusicCard`, after Mochy). Not yet checked on a vivo phone.
+- **Sonara's own Android Auto app** (`car/`, car API 8, androidx.car.app 1.8): Home (the phone's greeting over Quick picks, then the home feed's mixes and playlists as cover grids), Recents, Explore and Library as tabs; collections as artwork rows; search; Android Auto's full-screen player with a Lyrics button; the lyrics with the sung line marked. It reads the same media library as the classic browser, which older cars still get. Tapping the playing card in Android Auto now opens this player (`ACTION_SHOW_MEDIA_PLAYBACK`). Not yet run on a car or the desktop head unit.
+
 ## Outstanding
 - **On-device check of the Android glow styles** (phone not connected when built).
 - **Desktop (Rust) feature parity** before it replaces the Compose app: the "to do" rows above. Windows and macOS code (DPAPI, SMTC, Now Playing) is compile-checked only by the workflow; sign-in needs a check on a real Windows machine with Chrome and Firefox.

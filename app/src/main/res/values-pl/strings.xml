@@ -2086,4 +2086,6 @@
     <string name="home_line_night">W tym tygodniu słuchałeś głównie po północy. Wszystko w porządku?</string>
     <string name="home_line_explorer">Różnych wykonawców w tym tygodniu: %1$d. Twój gust nie ma stałego adresu.</string>
     <string name="home_line_loyal">Wykonawców w tym tygodniu: tylko %1$d. Wierność czy zastój?</string>
+    <string name="car_nothing_here">Na razie nic tu nie ma</string>
+    <string name="car_no_lyrics">Brak tekstu tego utworu</string>
 </resources>

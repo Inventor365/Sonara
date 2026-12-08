@@ -150,6 +150,21 @@
                 android:value="true" />
         </service>
 
+        <!-- Sonara's own Android Auto screens (car/): tabs, covers, search, the player and lyrics. -->
+        <service
+            android:name=".car.SonaraCarAppService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <category android:name="androidx.car.app.category.MEDIA" />
+            </intent-filter>
+        </service>
+        <!-- The media player and sectioned templates need car API 8; older cars get the media browser. -->
+        <meta-data
+            android:name="androidx.car.app.minCarApiLevel"
+            android:value="8" />
+
         <!-- Android Auto support -->
         <meta-data
             android:name="com.google.android.gms.car.application"

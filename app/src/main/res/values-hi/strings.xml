@@ -2034,4 +2034,6 @@
     <string name="home_line_night">इस हफ़्ते आपने ज़्यादातर आधी रात के बाद सुना। सब ठीक है?</string>
     <string name="home_line_explorer">इस हफ़्ते %1$d अलग-अलग आर्टिस्ट। आपके टेस्ट का कोई पक्का पता नहीं।</string>
     <string name="home_line_loyal">इस हफ़्ते सिर्फ़ %1$d आर्टिस्ट। वफ़ादारी, या अटक गए?</string>
+    <string name="car_nothing_here">यहाँ अभी कुछ नहीं है</string>
+    <string name="car_no_lyrics">इस गाने के बोल नहीं हैं</string>
 </resources>

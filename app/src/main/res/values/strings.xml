@@ -1923,4 +1923,6 @@
     <string name="home_line_night">Most of your listening this week happened after midnight. Everything okay?</string>
     <string name="home_line_explorer">%1$d different artists this week. Your taste has no fixed address.</string>
     <string name="home_line_loyal">Only %1$d artists this week. Loyal, or stuck?</string>
+    <string name="car_nothing_here">Nothing here yet</string>
+    <string name="car_no_lyrics">No lyrics for this song</string>
 </resources>

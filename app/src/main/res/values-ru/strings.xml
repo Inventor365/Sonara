@@ -2078,4 +2078,6 @@
     <string name="home_line_night">На этой неделе ты слушал в основном после полуночи. Всё хорошо?</string>
     <string name="home_line_explorer">Разных исполнителей за неделю: %1$d. У твоего вкуса нет постоянного адреса.</string>
     <string name="home_line_loyal">Исполнителей за неделю: всего %1$d. Верность или застой?</string>
+    <string name="car_nothing_here">Здесь пока ничего нет</string>
+    <string name="car_no_lyrics">Для этой песни нет текста</string>
 </resources>

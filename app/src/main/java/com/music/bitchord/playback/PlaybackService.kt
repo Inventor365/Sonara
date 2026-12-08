@@ -2374,6 +2374,7 @@ class PlaybackService : MediaLibraryService() {
             // themselves, and seeks, track changes and pauses still send a fresh one.
             .setPeriodicPositionUpdateEnabled(false)
             .build()
+        SonaraCarFeed.token.value = mediaSession?.platformToken
         refreshCustomLayouts()
 
         // Last, so a receiver that outlived the app is adopted by a service
@@ -9633,6 +9634,8 @@ class PlaybackService : MediaLibraryService() {
         QueueShuffle.isCrossfadeTransitioning = null
         crossfade?.release()
         crossfade = null
+        SonaraCarFeed.token.value = null
+        SonaraCarFeed.lyrics.value = null
         mediaSession?.release()
         mediaSession = null
         if (StableSessionPlayer.running === sessionFacade) StableSessionPlayer.running = null
@@ -9699,6 +9702,8 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private fun loadLyricsForCurrentTrack() {
+        // The car's lyrics screen never shows the last song's lines over this one.
+        SonaraCarFeed.lyrics.value = null
         val currentSong = player?.currentMediaItem?.toSong() ?: run {
             serviceLyrics = null
             stopLyricsTicker()
@@ -9742,6 +9747,9 @@ class PlaybackService : MediaLibraryService() {
             withContext(Dispatchers.Main) {
                 serviceLyrics = lines
                 publishVivoCardLyrics(currentSong.videoId, lines)
+                SonaraCarFeed.lyrics.value = lines?.let {
+                    SonaraCarFeed.Lyrics(currentSong.videoId, it, EmbeddedLyrics.isSynced(it))
+                }
                 WearLyricsSync.publish(applicationContext, currentSong.videoId, currentSong.title, currentSong.artist, trackDurationMs, lines, album = currentSong.albumName)
                 serviceLyricsFor = currentSong.videoId
                 // Paused too: a track chosen while paused shows its own first line now, not on Play.
@@ -10845,6 +10853,7 @@ class PlaybackService : MediaLibraryService() {
             params: LibraryParams?,
         ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = scope.future(Dispatchers.IO) {
             val isGridFolder = parentId == MEDIA_ROOT_ID || parentId == MEDIA_PLAYLISTS_ID || parentId == MEDIA_PARTY_ID ||
+                parentId == MEDIA_HOME_SHELVES_ID ||
                 parseMoodMediaId(parentId) != null
             val items: List<MediaItem> = when (parentId) {
                 // vivo's card: what's queued, liked songs and downloads, each as one page.
@@ -10878,6 +10887,18 @@ class PlaybackService : MediaLibraryService() {
                     createFolderItem(MEDIA_MORE_ID, getString(R.string.library), mediaType = MediaMetadata.MEDIA_TYPE_FOLDER_MIXED),
                 )
                 MEDIA_LYRICS_ID -> lyricsTabItems()
+                MEDIA_HOME_SHELVES_ID -> {
+                    val feed = snapshotHome() ?: withTimeoutOrNull(4_000L) { cachedHomeFeed() }
+                    // What opens rather than plays: the mixes, playlists and albums. Songs are Quick picks.
+                    val rows = feed?.shelves?.flatMap { shelf ->
+                        shelf.items.filter { it.browseId != null && !it.isLikedMusic() }.take(MAX_HOME_SHELF_TILES)
+                            .map { shelfToGridPlaylistItem(it).inGroup(shelf.title) }
+                    }
+                    when {
+                        rows == null -> listOf(loadFailedItem(parentId))
+                        else -> rows
+                    }
+                }
                 MEDIA_MORE_ID -> listOfNotNull(
                     // Only while a party is on, and first: its QR to scan and who's listening.
                     partyFolderItem(),
@@ -11209,6 +11230,7 @@ class PlaybackService : MediaLibraryService() {
                 // Android Auto subscribes to the Lyrics folder, and so hears about changes,
                 // only when onGetItem returns the folder as browsable.
                 MEDIA_LYRICS_ID -> createFolderItem(MEDIA_LYRICS_ID, getString(R.string.lyrics_tab))
+                MEDIA_HOME_SHELVES_ID -> createFolderItem(MEDIA_HOME_SHELVES_ID, getString(R.string.home), isGrid = true)
                 MEDIA_DOWNLOADS_ID -> createFolderItem(MEDIA_DOWNLOADS_ID, getString(R.string.downloads))
                 MEDIA_LOCAL_MUSIC_ID -> createFolderItem(MEDIA_LOCAL_MUSIC_ID, getString(R.string.local_music))
                 MEDIA_ALBUMS_ID -> createFolderItem(MEDIA_ALBUMS_ID, getString(R.string.albums), mediaType = MediaMetadata.MEDIA_TYPE_FOLDER_ALBUMS, isGrid = true)
@@ -12320,8 +12342,10 @@ class PlaybackService : MediaLibraryService() {
         return buildUpon().setMediaMetadata(metadata.build()).build()
     }
 
-    private companion object {
+    internal companion object {
         const val MEDIA_ROOT_ID = "root"
+        /** The home feed's mixes, playlists and albums under their shelves' headings; Sonara's car Home. */
+        const val MEDIA_HOME_SHELVES_ID = "home_shelves"
         const val MEDIA_RECENTS_ID = "recents"
         const val MEDIA_QUICK_PICKS_ID = "quick_picks"
         const val MEDIA_PLAYLISTS_ID = "playlists"
@@ -12835,6 +12859,9 @@ private val TRUSTED_CONTROLLER_PACKAGES = setOf(
 )
 
 private const val MOOD_PREFIX = "mood:"
+
+/** Covers per home shelf on the car: a row of them is all a driver looks at. */
+private const val MAX_HOME_SHELF_TILES = 10
 
 /**
  * [value] when it was cached for the account signed in now ([current]; null is signed out),

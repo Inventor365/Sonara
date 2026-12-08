@@ -2006,4 +2006,6 @@
     <string name="home_line_night">Casi todo lo que escuchaste esta semana fue después de medianoche. ¿Todo bien?</string>
     <string name="home_line_explorer">%1$d artistas distintos esta semana. Tu gusto no tiene domicilio fijo.</string>
     <string name="home_line_loyal">Solo %1$d artistas esta semana. ¿Fidelidad o estancamiento?</string>
+    <string name="car_nothing_here">Aún no hay nada aquí</string>
+    <string name="car_no_lyrics">No hay letra para esta canción</string>
 </resources>

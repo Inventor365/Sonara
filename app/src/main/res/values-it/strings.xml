@@ -1973,4 +1973,6 @@
     <string name="home_line_night">Questa settimana hai ascoltato soprattutto dopo mezzanotte. Tutto bene?</string>
     <string name="home_line_explorer">%1$d artisti diversi questa settimana. Il tuo gusto non ha fissa dimora.</string>
     <string name="home_line_loyal">Solo %1$d artisti questa settimana. Fedeltà o stallo?</string>
+    <string name="car_nothing_here">Ancora niente qui</string>
+    <string name="car_no_lyrics">Nessun testo per questo brano</string>
 </resources>

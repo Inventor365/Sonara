@@ -1882,4 +1882,6 @@
     <string name="home_line_night">이번 주엔 대부분 자정 넘어서 들었어요. 괜찮은 거죠?</string>
     <string name="home_line_explorer">이번 주 서로 다른 아티스트 %1$d명. 당신 취향엔 주소가 없네요.</string>
     <string name="home_line_loyal">이번 주 아티스트는 단 %1$d명. 의리일까요, 갇힌 걸까요?</string>
+    <string name="car_nothing_here">아직 아무것도 없어요</string>
+    <string name="car_no_lyrics">이 노래의 가사가 없어요</string>
 </resources>

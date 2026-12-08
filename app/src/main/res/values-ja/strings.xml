@@ -2006,4 +2006,6 @@
     <string name="home_line_night">今週はほとんど深夜0時過ぎに聴いていました。大丈夫？</string>
     <string name="home_line_explorer">今週は%1$d組のアーティスト。あなたのセンスに定住地はない。</string>
     <string name="home_line_loyal">今週はたった%1$d組のアーティスト。一途？それとも抜け出せない？</string>
+    <string name="car_nothing_here">まだ何もありません</string>
+    <string name="car_no_lyrics">この曲の歌詞はありません</string>
 </resources>

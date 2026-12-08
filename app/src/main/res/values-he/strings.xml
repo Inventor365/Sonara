@@ -2039,4 +2039,6 @@
     <string name="home_line_night">רוב ההאזנה שלך השבוע הייתה אחרי חצות. הכול בסדר?</string>
     <string name="home_line_explorer">%1$d אמנים שונים השבוע. לטעם שלך אין כתובת קבועה.</string>
     <string name="home_line_loyal">רק %1$d אמנים השבוע. נאמנות, או תקיעות?</string>
+    <string name="car_nothing_here">אין כאן עדיין כלום</string>
+    <string name="car_no_lyrics">אין מילים לשיר הזה</string>
 </resources>

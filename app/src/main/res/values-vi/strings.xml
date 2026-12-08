@@ -1947,4 +1947,6 @@
     <string name="home_line_night">Tuần này bạn nghe chủ yếu sau nửa đêm. Mọi chuyện ổn chứ?</string>
     <string name="home_line_explorer">%1$d nghệ sĩ khác nhau tuần này. Gu của bạn không có địa chỉ cố định.</string>
     <string name="home_line_loyal">Chỉ %1$d nghệ sĩ tuần này. Chung thủy, hay mắc kẹt?</string>
+    <string name="car_nothing_here">Chưa có gì ở đây</string>
+    <string name="car_no_lyrics">Không có lời cho bài hát này</string>
 </resources>

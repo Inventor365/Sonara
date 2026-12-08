@@ -2034,4 +2034,6 @@
     <string name="home_line_night">Das meiste hast du diese Woche nach Mitternacht gehört. Alles okay?</string>
     <string name="home_line_explorer">%1$d verschiedene Künstler diese Woche. Dein Geschmack hat keinen festen Wohnsitz.</string>
     <string name="home_line_loyal">Nur %1$d Künstler diese Woche. Treu oder festgefahren?</string>
+    <string name="car_nothing_here">Hier ist noch nichts</string>
+    <string name="car_no_lyrics">Keine Songtexte für diesen Song</string>
 </resources>
