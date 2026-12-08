@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.components
 
+import com.music.bitchord.ui.screens.nameRes
 import com.music.bitchord.ui.icons.BrokenHeart
 import com.music.bitchord.ui.icons.SfIcons
 import com.music.bitchord.ui.components.trackArtSize
@@ -210,6 +211,8 @@ fun SongActionsMenu(
     var showingEditMetadata by remember(song.videoId) { mutableStateOf(false) }
     var pickingSleepTimer by remember { mutableStateOf(false) }
     var pickingPlaybackSpeed by remember { mutableStateOf(false) }
+    var pickingPlayerStyle by remember { mutableStateOf(false) }
+    val playerStyle by AppSettings.playerStyle.collectAsStateWithLifecycle()
     val playbackSpeed by AppSettings.playbackSpeed.collectAsStateWithLifecycle()
     // A menu has no pages to swap, so Song Info opens as a dialog.
     if (showingSongInfo) SongInfoDialog(song) { showingSongInfo = false }
@@ -476,6 +479,13 @@ fun SongActionsMenu(
                     value = "${playbackSpeed}x",
                     accent = palette.accent,
                 ) { pickingPlaybackSpeed = true }
+                // The same choice as Settings > Appearance, from the player it changes.
+                ActionRow(
+                    icon = SfIcons.Fullscreen,
+                    label = stringResource(R.string.player_style),
+                    value = stringResource(playerStyle.nameRes),
+                    accent = palette.accent,
+                ) { pickingPlayerStyle = true }
             }
             // The same popup "Mixing" opens mid-blend, on the transition
             // still to come.
@@ -516,6 +526,8 @@ fun SongActionsMenu(
                 SleepTimerPicker(palette = palette, onBack = { pickingSleepTimer = false })
             } else if (pickingPlaybackSpeed) {
                 PlaybackSpeedPicker(palette = palette, onBack = { pickingPlaybackSpeed = false })
+            } else if (pickingPlayerStyle) {
+                PlayerStyleMenuPicker(palette = palette, onBack = { pickingPlayerStyle = false })
             } else {
                 rows()
             }
@@ -1111,6 +1123,29 @@ internal fun SheetHeading(text: String) {
     )
 }
 
+
+@Composable
+private fun PlayerStyleMenuPicker(palette: ArtworkPalette, onBack: () -> Unit) {
+    val current by AppSettings.playerStyle.collectAsStateWithLifecycle()
+    Column(Modifier.fillMaxWidth()) {
+        SleepTimerHeader(
+            title = stringResource(R.string.player_style),
+            subtitle = stringResource(current.nameRes),
+            onBack = onBack,
+        )
+        HorizontalDivider(thickness = 0.5.dp, color = palette.divider)
+        com.music.bitchord.data.settings.PlayerStyle.entries.forEach { style ->
+            SleepOption(
+                label = stringResource(style.nameRes),
+                selected = style == current,
+                accent = palette.accent,
+            ) {
+                AppSettings.setPlayerStyle(style)
+                onBack()
+            }
+        }
+    }
+}
 
 @Composable
 private fun PlaybackSpeedPicker(palette: ArtworkPalette, onBack: () -> Unit) {

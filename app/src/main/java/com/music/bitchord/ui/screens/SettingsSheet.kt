@@ -4342,7 +4342,8 @@ enum class SettingsCategory(@param:StringRes val title: Int) {
         }
 }
 
-private val com.music.bitchord.data.settings.PlayerStyle.nameRes: Int
+/** The style's name, as Settings and the player's menu show it. */
+internal val com.music.bitchord.data.settings.PlayerStyle.nameRes: Int
     get() = when (this) {
         com.music.bitchord.data.settings.PlayerStyle.CLASSIC -> R.string.player_style_classic
         com.music.bitchord.data.settings.PlayerStyle.FLOW -> R.string.player_style_flow
