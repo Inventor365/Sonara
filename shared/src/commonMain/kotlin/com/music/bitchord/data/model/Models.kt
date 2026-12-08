@@ -699,6 +699,8 @@ data class MoodGenre(
     val thumbnailUrl: String? = null,
     /** YouTube Music's own stripe colour for the button, as ARGB; null when the button carries none. */
     val stripeColor: Long? = null,
+    /** The first two covers of the playlists it opens, fanned on its tile; empty until loaded. */
+    val covers: List<String> = emptyList(),
 )
 
 /**

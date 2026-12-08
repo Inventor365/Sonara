@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -112,128 +114,46 @@ fun ExploreScreen(
                         MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry)
                     }
                     is UiState.Success -> {
-                        // The server's own grouping ("Moods & moments", "Genres") now titles
-                        // each part of the page; the first category of all leads it as a
-                        // wide featured card.
+                        // The server's own grouping ("Moods & moments", "Genres") titles each
+                        // part of the page, a rule under each heading, and the categories follow
+                        // as Mochy's tiles: the colour, the name, two covers fanned at the end.
                         val seen = HashSet<Pair<String, String?>>()
                         val sections = state.data.map { section ->
                             section.title to section.items.filter { seen.add(it.browseId to it.params) }
                         }.filter { it.second.isNotEmpty() }
-                        val featured = sections.firstOrNull()?.second?.firstOrNull()
-                        if (featured != null) {
-                            item(key = "featured") {
-                                FeaturedMoodCard(
-                                    item = featured,
-                                    onClick = { onCategoryClick(featured) },
-                                    modifier = Modifier.padding(horizontal = PAGE_GUTTER).padding(bottom = 18.dp),
-                                )
-                            }
-                        }
-                        var index = 0
                         sections.forEachIndexed { sectionIndex, (title, entries) ->
-                            val rest = if (sectionIndex == 0) entries.drop(1) else entries
-                            if (rest.isEmpty()) return@forEachIndexed
                             if (title.isNotBlank()) {
                                 item(key = "section:$sectionIndex") {
-                                    Row(
-                                        verticalAlignment = Alignment.Bottom,
-                                        modifier = Modifier.padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = 10.dp, bottom = 12.dp),
-                                    ) {
+                                    Column(Modifier.padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = if (sectionIndex == 0) 4.dp else 22.dp, bottom = 10.dp)) {
                                         Text(
                                             text = title,
                                             style = MaterialTheme.typography.titleLarge,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onBackground,
-                                            modifier = Modifier.weight(1f),
                                         )
-                                        Text(
-                                            text = rest.size.toString().padStart(2, '0'),
-                                            style = MONO_LABEL,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
+                                        Spacer(Modifier.height(12.dp))
+                                        Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)))
                                     }
                                 }
                             }
-                            val rows = rest.chunked(columns)
-                            val start = index
+                            val rows = entries.chunked(columns)
                             items(rows, key = { row -> row.first().let { "${it.browseId}|${it.params}" } }) { row ->
-                                MoodGenreRow(
-                                    row = row,
-                                    columns = columns,
-                                    onCategoryClick = onCategoryClick,
-                                    firstIndex = start + rest.indexOf(row.first()) + 1,
-                                )
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(TILE_SPACING),
+                                    modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = TILE_SPACING / 2),
+                                ) {
+                                    row.forEach { item ->
+                                        MoodTile(item = item, onClick = { onCategoryClick(item) }, modifier = Modifier.weight(1f))
+                                    }
+                                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                                }
                             }
-                            index += rest.size
                         }
                     }
                 }
             }
         }
     }
-}
-
-/**
- * The first category, drawn wide across the head of the page: its artwork in its own colours,
- * the title large, and a "FEATURED" line in ticket print.
- */
-@Composable
-private fun FeaturedMoodCard(item: MoodGenre, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    MoodGenreSleeve(
-        item = item,
-        label = "FEATURED",
-        titleStyle = MaterialTheme.typography.headlineLarge,
-        modifier = modifier
-            .pressScale(0.98f)
-            .fillMaxWidth()
-            .aspectRatio(2.1f)
-            .clip(themedShape(26.dp))
-            .themeEdge(themedShape(26.dp))
-            .clickable(onClick = onClick),
-    )
-}
-
-@Composable
-private fun MoodGenreRow(
-    row: List<MoodGenre>,
-    columns: Int,
-    onCategoryClick: (MoodGenre) -> Unit,
-    firstIndex: Int = 0,
-) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(MOOD_SPACING),
-        modifier = Modifier
-            .padding(horizontal = PAGE_GUTTER)
-            .padding(bottom = MOOD_SPACING),
-    ) {
-        row.forEachIndexed { i, item ->
-            MoodGenreCard(
-                item = item,
-                onClick = { onCategoryClick(item) },
-                modifier = Modifier.weight(1f),
-                label = if (firstIndex > 0) (firstIndex + i).toString().padStart(2, '0') else null,
-            )
-        }
-        // Short rows keep their cards the size of a full row's.
-        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
-    }
-}
-
-@Composable
-private fun MoodGenreCard(
-    item: MoodGenre,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    label: String? = null,
-) {
-    MoodGenreSleeve(
-        item = item,
-        label = label,
-        modifier = modifier.pressScale()
-            .aspectRatio(MOOD_CARD_ASPECT)
-            .clip(MOOD_CARD_SHAPE)
-            .clickable(onClick = onClick),
-    )
 }
 
 /**
@@ -306,6 +226,80 @@ fun MoodGenreSleeve(
         )
     }
 }
+
+/**
+ * A category as Mochy draws it (GPL-3.0, credited in the licences): a short tile washed in the
+ * category's colour, its name at the start, and two of its playlists' covers fanned at the end,
+ * one tipped back behind the other. While the covers load, their places show as soft squares.
+ */
+@Composable
+fun MoodTile(item: MoodGenre, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val base = MaterialTheme.colorScheme.surfaceVariant
+    val tint = remember(item.stripeColor, item.title) { tileTint(item) }
+    val start = remember(tint, base) { lerp(base, tint, 0.55f) }
+    val end = remember(tint, base) { lerp(base, tint, 0.16f) }
+    val covers = item.covers.ifEmpty { listOfNotNull(item.thumbnailUrl) }
+    val shape = themedShape(14.dp)
+    Box(
+        modifier = modifier
+            .pressScale(0.97f)
+            .height(TILE_HEIGHT)
+            .clip(shape)
+            .background(Brush.linearGradient(listOf(start, end)))
+            .clickable(onClick = onClick),
+    ) {
+        Box(
+            Modifier
+                .align(Alignment.CenterEnd)
+                .padding(end = 2.dp)
+                .size(width = 84.dp, height = TILE_HEIGHT),
+        ) {
+            FannedCover(covers.getOrNull(1), rotation = -24f, x = (-2).dp, y = 2.dp, size = 44.dp, placeholder = end)
+            FannedCover(covers.getOrNull(0), rotation = -6f, x = 28.dp, y = 13.dp, size = 48.dp, placeholder = end)
+        }
+        Text(
+            text = item.title,
+            style = MaterialTheme.typography.titleMedium.copy(fontSize = androidx.compose.ui.unit.TextUnit(15f, androidx.compose.ui.unit.TextUnitType.Sp)),
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.align(Alignment.CenterStart).padding(start = 14.dp, end = 70.dp),
+        )
+    }
+}
+
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.FannedCover(url: String?, rotation: Float, x: Dp, y: Dp, size: Dp, placeholder: Color) {
+    Box(
+        Modifier
+            .align(Alignment.CenterStart)
+            .size(size)
+            .graphicsLayer {
+                rotationZ = rotation
+                translationX = x.toPx()
+                translationY = y.toPx()
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
+                clip = true
+                shadowElevation = 6.dp.toPx()
+            }
+            .background(lerp(placeholder, Color.White, 0.08f)),
+    ) {
+        if (url != null) {
+            AsyncImage(model = url, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        }
+    }
+}
+
+/** YouTube's stripe colour lifted toward a soft mid-tone, so no tile glows or sinks into black. */
+private fun tileTint(item: MoodGenre): Color {
+    val base = item.stripeColor?.let { Color(it.toInt()) } ?: fallbackMoodColor(item.title)
+    if (base.red == 0f && base.green == 0f && base.blue == 0f) return Color(0xFF3A3A44)
+    return lerp(base, Color(0xFFAAAAAA), 0.45f)
+}
+
+private val TILE_HEIGHT = 76.dp
+private val TILE_SPACING = 10.dp
 
 /** Ticket print: small, spaced, fixed-width — the same labels as the rest of Sonara. */
 private val MONO_LABEL = TextStyle(
@@ -386,7 +380,7 @@ const val MOOD_CARD_ASPECT = 1.72f
  * 1.8 of these), while a tablet or a window lays out as many as fit rather
  * than two cards each half a screen wide.
  */
-private val MOOD_MIN_CARD_WIDTH = 220.dp
+private val MOOD_MIN_CARD_WIDTH = 170.dp
 
 private const val MOOD_MAX_COLUMNS = 6
 
@@ -398,13 +392,13 @@ private fun moodColumns(available: Dp): Int {
 @Composable
 private fun ExploreSkeletonRows(columns: Int) {
     Column(Modifier.padding(horizontal = PAGE_GUTTER)) {
-        repeat(6) {
+        repeat(8) {
             Row(
-                horizontalArrangement = Arrangement.spacedBy(MOOD_SPACING),
-                modifier = Modifier.padding(bottom = MOOD_SPACING),
+                horizontalArrangement = Arrangement.spacedBy(TILE_SPACING),
+                modifier = Modifier.padding(bottom = TILE_SPACING),
             ) {
                 repeat(columns) {
-                    ShimmerBox(Modifier.weight(1f).aspectRatio(MOOD_CARD_ASPECT), MOOD_CARD_SHAPE)
+                    ShimmerBox(Modifier.weight(1f).height(TILE_HEIGHT), themedShape(14.dp))
                 }
             }
         }

@@ -2778,16 +2778,16 @@ fun BitChordDesktopApp() {
                 .filter { it.thumbnailUrl == null }
                 .forEach { item ->
                     launch {
-                        val artwork = limiter.withPermit {
-                            DesktopSearchClient.moodGenreArtwork(item.browseId, item.params).getOrNull()
-                        } ?: return@launch
+                        val covers = limiter.withPermit {
+                            DesktopSearchClient.moodGenreCovers(item.browseId, item.params).getOrNull()
+                        }?.takeIf { it.isNotEmpty() } ?: return@launch
                         val current = (exploreState as? UiState.Success)?.data ?: return@launch
                         exploreState = UiState.Success(
                             current.map { section ->
                                 section.copy(
                                     items = section.items.map { entry ->
                                         if (entry.browseId == item.browseId && entry.params == item.params) {
-                                            entry.copy(thumbnailUrl = artwork)
+                                            entry.copy(thumbnailUrl = covers.first(), covers = covers)
                                         } else {
                                             entry
                                         }

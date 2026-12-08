@@ -338,10 +338,16 @@ object YtMusicRepository {
 
     /** A category card borrows the first real cover from the playlists it opens. */
     suspend fun moodGenreArtwork(browseId: String, params: String?): Result<String?> =
+        moodGenreCovers(browseId, params).map { it.firstOrNull() }
+
+    /** The first [count] different covers from the playlists a category opens, for its tile. */
+    suspend fun moodGenreCovers(browseId: String, params: String?, count: Int = 2): Result<List<String>> =
         moodGenreShelves(browseId, params).map { shelves ->
             shelves.asSequence().flatMap { it.items.asSequence() }
                 .mapNotNull(ShelfItem::thumbnailUrl)
-                .firstOrNull()
+                .distinct()
+                .take(count)
+                .toList()
         }
 
     /** One page of a search response, with the token for its next page if present. */

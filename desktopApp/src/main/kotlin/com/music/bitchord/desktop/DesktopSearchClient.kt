@@ -53,6 +53,9 @@ object DesktopSearchClient {
     suspend fun moodGenreArtwork(browseId: String, params: String?): Result<String?> =
         YtMusicRepository.moodGenreArtwork(browseId, params)
 
+    suspend fun moodGenreCovers(browseId: String, params: String?): Result<List<String>> =
+        YtMusicRepository.moodGenreCovers(browseId, params)
+
     /** An album, playlist or artist song list, in the shape the desktop's collection page draws. */
     suspend fun browse(browseId: String, fallback: BrowseItem? = null): Result<DesktopCollection> =
         YtMusicRepository.browseSongs(browseId).map { page ->
