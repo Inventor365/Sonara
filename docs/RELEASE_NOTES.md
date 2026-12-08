@@ -1,3 +1,70 @@
+# Sonara `v2.2.0` (`versionCode = 59`)
+
+**Eight player styles, a Library that sorts what you imported, and Sonara's own app in the car.**
+
+![Sonara 2.2.0: the Flow, Turntable, Poster and Click wheel player styles, and Library's Imported tab](https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/strip.jpg)
+
+## What's new in 2.2.0
+
+- **Eight player styles.** Classic, Flow, Turntable, Poster, Timeline, Lyrics stage, Big clock and Click wheel. Switch from the player's **⋯ → Player style**, or in Settings → Appearance.
+- **A Library that sorts itself.** All, On device, Imported and Together, with a count of what came over from Spotify, Apple Music, Amazon Music and YouTube Music.
+- **Settings in categories,** with a few picks for you at the top, on the phone and the desktop.
+- **Sonara in the car.** Android Auto gets a Home with a greeting for the time of day, and lyrics that follow the song line by line.
+- **A new search page, Explore tiles, lyrics that glow** the way you like, a Flow lyrics screen and a tour of the player's gestures when you first open Sonara.
+
+## What's fixed
+
+- **Add account lets you choose the account.** It used to press *Use this profile* on its own and add the same account again. Now you pick, and Sonara won't save an account that's already there.
+- **Status-bar islands and lock-screen players** on vivo, iQOO and other phones show Sonara, with vivo's music card in full.
+- **Desktop lyrics** find the right match without turning lyrics off and on.
+
+### The eight player styles
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/player-classic.jpg" alt="Classic" width="100%" /><br/><sub>Classic</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/player-flow.jpg" alt="Flow" width="100%" /><br/><sub>Flow</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/player-turntable.jpg" alt="Turntable" width="100%" /><br/><sub>Turntable</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/player-poster.jpg" alt="Poster" width="100%" /><br/><sub>Poster</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/player-timeline.jpg" alt="Timeline" width="100%" /><br/><sub>Timeline</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/player-lyrics-stage.jpg" alt="Lyrics stage" width="100%" /><br/><sub>Lyrics stage</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/player-big-clock.jpg" alt="Big clock" width="100%" /><br/><sub>Big clock</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/player-click-wheel.jpg" alt="Click wheel" width="100%" /><br/><sub>Click wheel</sub></td>
+  </tr>
+</table>
+
+### Switching from the player, and the new Library
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/player-menu.jpg" alt="⋯ menu: Player style" width="100%" /><br/><sub>⋯ menu: Player style</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/player-style-picker.jpg" alt="Player style list" width="100%" /><br/><sub>Player style list</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/library-tabs.jpg" alt="Library tabs" width="100%" /><br/><sub>Library tabs</sub></td>
+    <td width="25%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/library-imported.jpg" alt="Imported tally" width="100%" /><br/><sub>Imported tally</sub></td>
+  </tr>
+</table>
+
+### On the desktop
+
+<table>
+  <tr>
+    <td width="40%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/desktop-library-imported.jpg" alt="Library: Imported" width="100%" /><br/><sub>Library: Imported</sub></td>
+    <td width="40%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/desktop-library-all.jpg" alt="Library: All" width="100%" /><br/><sub>Library: All</sub></td>
+    <td width="20%" align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/desktop-settings-sidebar.jpg" alt="Settings in categories" width="100%" /><br/><sub>Settings in categories</sub></td>
+  </tr>
+</table>
+
+See every style and screen at **[sonara.yukiverse.in](https://sonara.yukiverse.in/)**.
+
+Installs over 2.1.9 and every earlier Sonara or BitChord PlusPC build in place: same app, same signature, same data.
+
+---
+
 # Sonara `v2.1.9` (`versionCode = 58`)
 
 **Adding a second Google account picks the right one, Android Auto is rebuilt, and your Pass comes back after a reinstall.**

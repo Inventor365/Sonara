@@ -72,16 +72,16 @@
 <br/><br/>
 
 <h3>Eight player styles</h3>
-<sub>Coming in the next release. Switch from the player's <b>⋯ → Player style</b>, or in Settings → Appearance.</sub>
+<sub>New in 2.2.0. Switch from the player's <b>⋯ → Player style</b>, or in Settings → Appearance.</sub>
 
 <br/><br/>
 
 <table>
   <tr>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-classic.jpg" alt="The Classic player style" width="100%" /><br/><sub><b>Classic</b><br/>controls under the cover</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-flow.jpg" alt="The Flow player style" width="100%" /><br/><sub><b>Flow</b><br/>lyrics large over the cover</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-turntable.jpg" alt="The Turntable player style" width="100%" /><br/><sub><b>Turntable</b><br/>the arm is the seek bar</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-poster.jpg" alt="The Poster player style" width="100%" /><br/><sub><b>Poster</b><br/>seek along the circle</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-classic.jpg" alt="The Classic player style" width="100%" /><br/><sub><b>Classic</b><br/>controls under the cover</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-flow.jpg" alt="The Flow player style" width="100%" /><br/><sub><b>Flow</b><br/>lyrics large over the cover</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-turntable.jpg" alt="The Turntable player style" width="100%" /><br/><sub><b>Turntable</b><br/>the arm is the seek bar</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-poster.jpg" alt="The Poster player style" width="100%" /><br/><sub><b>Poster</b><br/>seek along the circle</sub></td>
   </tr>
 </table>
 
@@ -89,26 +89,36 @@
 
 <table>
   <tr>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-timeline.jpg" alt="The Timeline player style" width="100%" /><br/><sub><b>Timeline</b><br/>played and left, split</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-lyrics-stage.jpg" alt="The Lyrics stage player style" width="100%" /><br/><sub><b>Lyrics stage</b><br/>the line sung through</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-big-clock.jpg" alt="The Big clock player style" width="100%" /><br/><sub><b>Big clock</b><br/>for the nightstand</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/2.1.9/player-click-wheel.jpg" alt="The Click wheel player style" width="100%" /><br/><sub><b>Click wheel</b><br/>run a finger round it</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-timeline.jpg" alt="The Timeline player style" width="100%" /><br/><sub><b>Timeline</b><br/>played and left, split</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-lyrics-stage.jpg" alt="The Lyrics stage player style" width="100%" /><br/><sub><b>Lyrics stage</b><br/>the line sung through</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-big-clock.jpg" alt="The Big clock player style" width="100%" /><br/><sub><b>Big clock</b><br/>for the nightstand</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-click-wheel.jpg" alt="The Click wheel player style" width="100%" /><br/><sub><b>Click wheel</b><br/>run a finger round it</sub></td>
+  </tr>
+</table>
+
+<br/><br/>
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-menu.jpg" alt="The player's ⋯ menu with Player style" width="100%" /><br/><sub><b>⋯ menu</b><br/>Player style sits under Playback speed</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-style-picker.jpg" alt="The Player style list" width="100%" /><br/><sub><b>Pick a style</b><br/>the open player changes on the spot</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/2.2.0/strip.jpg" alt="Flow, Turntable, Poster, Library and Click wheel" width="100%" /><br/><sub><b>Sonara 2.2.0</b><br/>Flow, Turntable, Poster, Library, Click wheel</sub></td>
   </tr>
 </table>
 
 <br/><br/>
 
 <h3>Your library, wherever it came from</h3>
-<sub>Coming in the next release. All, On device, Imported and Together, with a tally for Spotify, Apple Music, Amazon Music and YouTube Music, on the phone and the desktop.</sub>
+<sub>New in 2.2.0. All, On device, Imported and Together, with a tally for Spotify, Apple Music, Amazon Music and YouTube Music, on the phone and the desktop.</sub>
 
 <br/><br/>
 
 <table>
   <tr>
-    <td width="20%" align="center"><img src="docs/screenshots/2.1.9/library-tabs.jpg" alt="Library with the Sonara Pass and its four tabs" width="100%" /><br/><sub><b>Library</b><br/>four tabs</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/2.1.9/library-imported.jpg" alt="The Imported tab" width="100%" /><br/><sub><b>Imported</b><br/>a tally per service</sub></td>
-    <td width="45%" align="center"><img src="docs/screenshots/2.1.9/desktop-library-imported.jpg" alt="The desktop Library's Imported tab" width="100%" /><br/><sub><b>Desktop Library</b><br/>the same tabs on a big screen</sub></td>
-    <td width="15%" align="center"><img src="docs/screenshots/2.1.9/desktop-settings-sidebar.jpg" alt="Desktop Settings in categories" width="100%" /><br/><sub><b>Desktop Settings</b><br/>in categories</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/2.2.0/library-tabs.jpg" alt="Library with the Sonara Pass and its four tabs" width="100%" /><br/><sub><b>Library</b><br/>four tabs</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/2.2.0/library-imported.jpg" alt="The Imported tab" width="100%" /><br/><sub><b>Imported</b><br/>a tally per service</sub></td>
+    <td width="45%" align="center"><img src="docs/screenshots/2.2.0/desktop-library-imported.jpg" alt="The desktop Library's Imported tab" width="100%" /><br/><sub><b>Desktop Library</b><br/>the same tabs on a big screen</sub></td>
+    <td width="15%" align="center"><img src="docs/screenshots/2.2.0/desktop-settings-sidebar.jpg" alt="Desktop Settings in categories" width="100%" /><br/><sub><b>Desktop Settings</b><br/>in categories</sub></td>
   </tr>
 </table>
 
@@ -180,14 +190,14 @@ What that means in practice:
 
 ## 3. Supported Platforms
 
-| Platform | Architectures | Artifacts on [GitHub Releases (latest: `v2.1.9`)](https://github.com/Inventor365/Sonara/releases/latest) |
+| Platform | Architectures | Artifacts on [GitHub Releases (latest: `v2.2.0`)](https://github.com/Inventor365/Sonara/releases/latest) |
 | :--- | :--- | :--- |
-| **Android Phone, Tablet & Auto** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `Sonara-v2.1.9.apk`, `Sonara-v2.1.9_<abi>.apk` |
-| **Android TV / Fire TV** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `SonaraTV-v2.1.9.apk`, `SonaraTV-v2.1.9_<abi>.apk` |
-| **Wear OS 3+** | Universal (`arm64-v8a`, `armeabi-v7a`) | `SonaraWear-v2.1.9.apk` *(also embedded inside the Phone APK)* |
-| **macOS 12+** | Apple Silicon (`arm64`) & Intel (`x64`) | `Sonara-2.1.9-macos-{arm64,x64}.{dmg,pkg,zip}` |
-| **Windows 10 / 11** | `x64` | `Sonara-2.1.9-windows-x64-setup.exe`, `.msi`, `-portable.zip` |
-| **Linux** | `x86_64` / `amd64` | `Sonara-2.1.9-linux-x86_64.AppImage`, `-linux-amd64.deb`, `-linux-x86_64.rpm` |
+| **Android Phone, Tablet & Auto** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `Sonara-v2.2.0.apk`, `Sonara-v2.2.0_<abi>.apk` |
+| **Android TV / Fire TV** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `SonaraTV-v2.2.0.apk`, `SonaraTV-v2.2.0_<abi>.apk` |
+| **Wear OS 3+** | Universal (`arm64-v8a`, `armeabi-v7a`) | `SonaraWear-v2.2.0.apk` *(also embedded inside the Phone APK)* |
+| **macOS 12+** | Apple Silicon (`arm64`) & Intel (`x64`) | `Sonara-2.2.0-macos-{arm64,x64}.{dmg,pkg,zip}` |
+| **Windows 10 / 11** | `x64` | `Sonara-2.2.0-windows-x64-setup.exe`, `.msi`, `-portable.zip` |
+| **Linux** | `x86_64` / `amd64` | `Sonara-2.2.0-linux-x86_64.AppImage`, `-linux-amd64.deb`, `-linux-x86_64.rpm` |
 | **Web & Extension** | Chrome / Chromium (MV3) & Firefox | `web/app/` SPA + `web/extension/` companion extension |
 | **Backend Server** | Go 1.27+ (`linux/amd64`, `linux/arm64`, Docker) | `backend/` (Listen Together + Presence + Collaborative Playlists) |
 
@@ -196,9 +206,9 @@ What that means in practice:
 ## 4. Installation Instructions
 
 ### Android (Phone, Android Auto, Android TV & Wear OS)
-1. Download `Sonara-v2.1.9.apk` (universal) or the matching ABI split (`arm64-v8a` for modern phones) from [Releases](https://github.com/Inventor365/Sonara/releases/latest).
+1. Download `Sonara-v2.2.0.apk` (universal) or the matching ABI split (`arm64-v8a` for modern phones) from [Releases](https://github.com/Inventor365/Sonara/releases/latest).
 2. Open the APK and allow installation from your browser/file manager if prompted.
-3. **Android TV**: Install `SonaraTV-v2.1.9.apk` via Downloader, LocalSend, or `adb install -r SonaraTV-v2.1.9.apk`.
+3. **Android TV**: Install `SonaraTV-v2.2.0.apk` via Downloader, LocalSend, or `adb install -r SonaraTV-v2.2.0.apk`.
 4. **Wear OS**: Open **Settings → Wear OS** in the Sonara phone app to push the bundled watch app over Wi-Fi debugging, or run `adb -s <watch-ip>:<port> install -r SonaraWear-v2.1.9.apk`.
 
 ### macOS (`.dmg`, `.pkg`, and `.zip`)

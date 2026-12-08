@@ -8,6 +8,74 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 
 ---
 
+## [2.2.0] — 2026-12-08 (`versionCode = 59`) — Eight player styles, a Library that sorts what you imported, and Sonara in the car
+
+### Added
+- **Eight player styles**: Classic, Flow, Turntable, Poster, Timeline, Lyrics stage, Big clock and Click wheel, chosen in Settings → Appearance or straight from the player's ⋯ menu (*Player style*).
+- **Library tabs**: All, On device, Imported and Together, with an import tally for Spotify, Apple Music, Amazon Music and YouTube Music, collab cards and an animated Pass.
+- **Settings in categories** with *Recommended for you*, on Android and the desktop.
+- **A new search page, Explore's mood and genre tiles**, the Mono theme and reveal-on-appear motion.
+- **Flow lyrics screen** and a longer welcome with a tour of the player's gestures.
+- **Lyrics glow styles** (held notes, whole line, off) and glow strength, on Android and desktop.
+- **Sonara's own Android Auto app** (templated media): Home with a greeting for the time of day, and a Lyrics tab that follows the song instead of one paragraph. The classic browser keeps working and also gets Home.
+- **Desktop**: Library tabs, the import tally and Amazon Music lists; Settings in categories.
+
+### Fixed
+- **Add account lets you choose.** It opened Google's account chooser for the page's first account and pressed *Use this profile* by itself, so the same account was added again. It now opens Google's account chooser, waits for you, and refuses to save an account that is already in Sonara as a different one.
+- **Status-bar islands and lock-screen players** from phone makers connect to Sonara; vivo/iQOO's music card shows in full.
+- **Desktop lyrics** match again on the stream's real length, without toggling lyrics off and on.
+- The TV app builds without the car app.
+
+### Thanks
+- The player styles, Library tabs, search page and category rows are adapted from **Mochy** (see `MOCHY-CREDITS.txt`); Sonara's Apple-Music layout stays the base.
+
+### Screenshots
+
+![Sonara 2.2.0](docs/screenshots/2.2.0/strip.jpg)
+
+#### The eight player styles
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-classic.jpg" alt="Classic" width="100%" /><br/><sub>Classic</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-flow.jpg" alt="Flow" width="100%" /><br/><sub>Flow</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-turntable.jpg" alt="Turntable" width="100%" /><br/><sub>Turntable</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-poster.jpg" alt="Poster" width="100%" /><br/><sub>Poster</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-timeline.jpg" alt="Timeline" width="100%" /><br/><sub>Timeline</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-lyrics-stage.jpg" alt="Lyrics stage" width="100%" /><br/><sub>Lyrics stage</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-big-clock.jpg" alt="Big clock" width="100%" /><br/><sub>Big clock</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-click-wheel.jpg" alt="Click wheel" width="100%" /><br/><sub>Click wheel</sub></td>
+  </tr>
+</table>
+
+#### Switching from the player, and the new Library
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-menu.jpg" alt="⋯ menu: Player style" width="100%" /><br/><sub>⋯ menu: Player style</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/player-style-picker.jpg" alt="Player style list" width="100%" /><br/><sub>Player style list</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/library-tabs.jpg" alt="Library tabs" width="100%" /><br/><sub>Library tabs</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.0/library-imported.jpg" alt="Imported tally" width="100%" /><br/><sub>Imported tally</sub></td>
+  </tr>
+</table>
+
+#### On the desktop
+
+<table>
+  <tr>
+    <td width="40%" align="center"><img src="docs/screenshots/2.2.0/desktop-library-imported.jpg" alt="Library: Imported" width="100%" /><br/><sub>Library: Imported</sub></td>
+    <td width="40%" align="center"><img src="docs/screenshots/2.2.0/desktop-library-all.jpg" alt="Library: All" width="100%" /><br/><sub>Library: All</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/2.2.0/desktop-settings-sidebar.jpg" alt="Settings in categories" width="100%" /><br/><sub>Settings in categories</sub></td>
+  </tr>
+</table>
+
+---
+
 ## [2.1.9] — 2026-12-02 (`versionCode = 58`) — Add account picks the right one, an Android Auto overhaul, and your data after a reinstall
 
 ### Fixed
