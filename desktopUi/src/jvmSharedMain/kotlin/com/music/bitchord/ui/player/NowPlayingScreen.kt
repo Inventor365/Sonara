@@ -1878,8 +1878,44 @@ fun NowPlayingScreen(
         animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
         label = "playerTint",
     )
+    // Mochy's styles (see MochyPlayerStyles): each a face of its own. Lyrics and the queue open
+    // the regular player's panels, and closing them comes back here. Flow is the phone's.
+    val playerStyle by PlayerSettings.playerStyle.collectAsStateWithLifecycle()
+    val mochyFace = playerStyle != com.music.bitchord.data.settings.PlayerStyle.CLASSIC &&
+        playerStyle != com.music.bitchord.data.settings.PlayerStyle.FLOW && !lyricsOpen && !queueOpen
     CompositionLocalProvider(LocalPlayerTint provides playerTint) {
-        if (landscape) {
+        if (mochyFace) {
+            Box(modifier = modifier.fillMaxSize().then(dockHost)) {
+                MochyStylePlayer(
+                    style = playerStyle,
+                    deck = StyleDeck(
+                        song = song,
+                        artRequest = art.request,
+                        isPlaying = isPlaying,
+                        isLoading = isLoading || audioVersionSwitching,
+                        shown = shown,
+                        durationMs = durationMs,
+                        onScrub = onScrub,
+                        onScrubFinished = onScrubFinished,
+                        lyrics = lyrics,
+                        lyricsLooking = !lyricsUnavailable,
+                        playhead = lyricsPlayhead,
+                        liked = (likeStatus == LikeStatus.LIKE).takeIf { signedIn },
+                        onToggleLike = onToggleLike,
+                        previousEnabled = !controlsLocked && (hasPrevious || pastRestartPoint),
+                        nextEnabled = !controlsLocked && hasNext,
+                        onPrevious = onPrevious,
+                        onPlayPause = onPlayPause,
+                        onNext = onNext,
+                        onOpenLyrics = toggleLyrics,
+                        onOpenQueue = toggleQueue,
+                        onOpenMenu = onOpenMenu,
+                        onOpenArtist = { onOpenArtist(song.artistId, song.artist) },
+                        showHandle = false,
+                    ),
+                )
+            }
+        } else if (landscape) {
             // Paused always wins outright over a scrub in progress — see
             // [ARTWORK_PAUSE_SHRINK_SCALE].
             val landscapeArtScale by animateFloatAsState(

@@ -212,4 +212,14 @@
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">ค้นหาในคลังเพลง</string>
     <string name="library_no_matches">ไม่มีรายการในคลังเพลงที่ตรงกับ “%1$s”</string>
+    <string name="search_suggestions">คำแนะนำ</string>
+    <string name="search_top_results">ผลลัพธ์ยอดนิยม</string>
+    <string name="search_kind_song">เพลง</string>
+    <string name="search_kind_video">วิดีโอ</string>
+    <string name="search_kind_album">อัลบั้ม</string>
+    <string name="search_kind_artist">ศิลปิน</string>
+    <string name="search_kind_playlist">เพลย์ลิสต์</string>
+    <string name="search_by">โดย %1$s</string>
+    <string name="search_section_songs">เพลง</string>
+    <string name="search_section_more">เพิ่มเติม</string>
 </resources>

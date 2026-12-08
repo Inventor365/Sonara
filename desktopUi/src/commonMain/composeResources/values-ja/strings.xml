@@ -212,4 +212,14 @@
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">ライブラリを検索</string>
     <string name="library_no_matches">ライブラリに「%1$s」と一致するものはありません</string>
+    <string name="search_suggestions">候補</string>
+    <string name="search_top_results">トップの結果</string>
+    <string name="search_kind_song">曲</string>
+    <string name="search_kind_video">動画</string>
+    <string name="search_kind_album">アルバム</string>
+    <string name="search_kind_artist">アーティスト</string>
+    <string name="search_kind_playlist">プレイリスト</string>
+    <string name="search_by">%1$s</string>
+    <string name="search_section_songs">曲</string>
+    <string name="search_section_more">その他</string>
 </resources>

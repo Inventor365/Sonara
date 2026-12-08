@@ -869,4 +869,12 @@
     <string name="explicit_song_blocked_message">“%1$s” is marked explicit and your filter is blocking it.</string>
     <string name="allow_this_song">Allow this song</string>
     <string name="turn_off_blocking">Turn off blocking</string>
+    <string name="player_style">播放器樣式</string>
+    <string name="player_style_classic">經典</string>
+    <string name="player_style_turntable">唱盤</string>
+    <string name="player_style_poster">海報</string>
+    <string name="player_style_timeline">時間軸</string>
+    <string name="player_style_lyrics">歌詞舞台</string>
+    <string name="player_style_bedside">大時鐘</string>
+    <string name="player_style_wheel">點按轉盤</string>
 </resources>

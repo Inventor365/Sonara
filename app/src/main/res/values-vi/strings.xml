@@ -1941,4 +1941,10 @@
     <string name="player_style_lyrics_subtitle">Dòng hiện tại hát qua từng chữ trên dòng thời gian</string>
     <string name="player_style_bedside_subtitle">Đồng hồ lớn, dịu cho đầu giường, bài hát nhỏ bên dưới</string>
     <string name="player_style_wheel_subtitle">Xoay ngón tay quanh bánh xe để tua; bốn cạnh để phát, chuyển bài và mở menu</string>
+    <string name="home_line_song">“%1$s” %2$d lần tuần này. Không phán xét đâu. Chỉ hơi lo thôi.</string>
+    <string name="home_line_artist">Lại là %1$s? Đến mức này thì dọn về sống chung luôn đi.</string>
+    <string name="home_line_hours">%1$d giờ nghe nhạc tuần này. Như một công việc bán thời gian có tai nghe.</string>
+    <string name="home_line_night">Tuần này bạn nghe chủ yếu sau nửa đêm. Mọi chuyện ổn chứ?</string>
+    <string name="home_line_explorer">%1$d nghệ sĩ khác nhau tuần này. Gu của bạn không có địa chỉ cố định.</string>
+    <string name="home_line_loyal">Chỉ %1$d nghệ sĩ tuần này. Chung thủy, hay mắc kẹt?</string>
 </resources>

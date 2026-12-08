@@ -2011,4 +2011,10 @@
     <string name="player_style_lyrics_subtitle">Geçerli satır zaman çizelgesinin üstünde harf harf</string>
     <string name="player_style_bedside_subtitle">Komodin için büyük, sakin bir saat; şarkı altında küçük</string>
     <string name="player_style_wheel_subtitle">İlerlemek için parmağını tekerlekte döndür; kenarları çalar, atlar ve menüyü açar</string>
+    <string name="home_line_song">“%1$s” bu hafta %2$d kez. Yargılamıyoruz. Sadece biraz endişeliyiz.</string>
+    <string name="home_line_artist">Yine mi %1$s? Bu noktada birlikte yaşamaya başlasanız iyi olur.</string>
+    <string name="home_line_hours">Bu hafta %1$d saat müzik. Kulaklıkla yarı zamanlı bir iş.</string>
+    <string name="home_line_night">Bu hafta çoğunlukla gece yarısından sonra dinledin. Her şey yolunda mı?</string>
+    <string name="home_line_explorer">Bu hafta %1$d farklı sanatçı. Zevkinin sabit bir adresi yok.</string>
+    <string name="home_line_loyal">Bu hafta sadece %1$d sanatçı. Sadakat mi, takılıp kalmak mı?</string>
 </resources>

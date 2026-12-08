@@ -2000,4 +2000,10 @@
     <string name="player_style_lyrics_subtitle">La línea actual cantada letra a letra sobre la línea de tiempo</string>
     <string name="player_style_bedside_subtitle">Un reloj grande y tranquilo para la mesilla, con la canción pequeña debajo</string>
     <string name="player_style_wheel_subtitle">Gira el dedo por la rueda para avanzar; sus lados reproducen, saltan y abren el menú</string>
+    <string name="home_line_song">“%1$s” %2$d veces esta semana. No te juzgamos. Estamos un poco preocupados.</string>
+    <string name="home_line_artist">¿%1$s otra vez? A estas alturas deberían vivir juntos.</string>
+    <string name="home_line_hours">%1$d horas de música esta semana. Es un trabajo de medio tiempo con auriculares.</string>
+    <string name="home_line_night">Casi todo lo que escuchaste esta semana fue después de medianoche. ¿Todo bien?</string>
+    <string name="home_line_explorer">%1$d artistas distintos esta semana. Tu gusto no tiene domicilio fijo.</string>
+    <string name="home_line_loyal">Solo %1$d artistas esta semana. ¿Fidelidad o estancamiento?</string>
 </resources>

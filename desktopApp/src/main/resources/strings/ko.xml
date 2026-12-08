@@ -894,4 +894,12 @@
     <string name="explicit_song_blocked_message">“%1$s” is marked explicit and your filter is blocking it.</string>
     <string name="allow_this_song">Allow this song</string>
     <string name="turn_off_blocking">Turn off blocking</string>
+    <string name="player_style">플레이어 스타일</string>
+    <string name="player_style_classic">클래식</string>
+    <string name="player_style_turntable">턴테이블</string>
+    <string name="player_style_poster">포스터</string>
+    <string name="player_style_timeline">타임라인</string>
+    <string name="player_style_lyrics">가사 무대</string>
+    <string name="player_style_bedside">큰 시계</string>
+    <string name="player_style_wheel">클릭 휠</string>
 </resources>

@@ -212,4 +212,14 @@
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">अपनी लाइब्रेरी खोजें</string>
     <string name="library_no_matches">आपकी लाइब्रेरी में “%1$s” से कुछ मेल नहीं खाता</string>
+    <string name="search_suggestions">सुझाव</string>
+    <string name="search_top_results">टॉप नतीजे</string>
+    <string name="search_kind_song">गाना</string>
+    <string name="search_kind_video">वीडियो</string>
+    <string name="search_kind_album">एल्बम</string>
+    <string name="search_kind_artist">आर्टिस्ट</string>
+    <string name="search_kind_playlist">प्लेलिस्ट</string>
+    <string name="search_by">%1$s का</string>
+    <string name="search_section_songs">गाने</string>
+    <string name="search_section_more">और</string>
 </resources>

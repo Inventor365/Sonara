@@ -306,6 +306,10 @@
         <item>Prima il caffè</item>
         <item>Si parte</item>
         <item>Nuovo inizio</item>
+        <item>Sopravvissuto alla sveglia</item>
+        <item>Appena cosciente</item>
+        <item>Cervello in caricamento</item>
+        <item>La sveglia ha perso</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>Buon pomeriggio</item>
@@ -313,6 +317,10 @@
         <item>A metà strada</item>
         <item>Ancora in forma</item>
         <item>Ciao</item>
+        <item>Procrastinazione al massimo</item>
+        <item>Fingendo di lavorare</item>
+        <item>Sopravvissuto all’abbiocco</item>
+        <item>Distratto professionista</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>Buonasera</item>
@@ -320,6 +328,10 @@
         <item>Relax</item>
         <item>Si stacca</item>
         <item>Luci soffuse</item>
+        <item>Ore da protagonista</item>
+        <item>Basta fare l’adulto</item>
+        <item>L’ora dei sentimenti</item>
+        <item>Ufficialmente fuori servizio</item>
     </string-array>
     <string-array name="greetings_night">
         <item>Ancora sveglio</item>
@@ -327,6 +339,10 @@
         <item>Sempre in piedi</item>
         <item>Notte fonda</item>
         <item>Il sonno può aspettare</item>
+        <item>Ore di troppi pensieri</item>
+        <item>Il sonno è un mito</item>
+        <item>Filosofo delle 3 di notte</item>
+        <item>L’ora delle pessime decisioni</item>
     </string-array>
     <string-array name="home_quotes">
         <item>Salta i brani con responsabilità.</item>
@@ -349,6 +365,26 @@
         <item>Hanno chiamato i vicini. Vogliono sapere il titolo di questa canzone.</item>
         <item>Ogni grande giornata ha la sua colonna sonora.</item>
         <item>Canta come se nessuno ascoltasse. Probabilmente qualcuno sì.</item>
+        <item>Il tuo ritmo del sonno ha chiamato. Sta piangendo.</item>
+        <item>Ultim’ora: ascoltatore locale canta il testo sbagliato con totale sicurezza.</item>
+        <item>L’affitto scade. Le hit sono gratis.</item>
+        <item>La tua playlist “chill” contiene una quantità sospetta di pianti.</item>
+        <item>Batteria scarica. Standard alti.</item>
+        <item>Non sto piangendo. Ascolto con gli occhi.</item>
+        <item>Il te quattordicenne impazzirebbe per questa coda.</item>
+        <item>Il tuo concerto sotto la doccia è di nuovo sold out.</item>
+        <item>Fingere di essere in un videoclip conta come cardio.</item>
+        <item>Il tuo buon gusto ha chiamato. Vuole un aumento.</item>
+        <item>Le canzoni non cambiano. Tu sì. Per questo colpiscono diversamente.</item>
+        <item>Non ti manca quella persona. Ti manca chi eri in quella canzone.</item>
+        <item>Guarire è trovare canzoni nuove per sentimenti vecchi.</item>
+        <item>Certe canzoni sono macchine del tempo con il ritmo.</item>
+        <item>La canzone che hai saltato anni fa aspetta la versione di te che è pronta.</item>
+        <item>La canzone giusta ti trova sempre. Di solito nel momento peggiore.</item>
+        <item>Abbiamo notato i replay. Non lo diremo a nessuno.</item>
+        <item>Di nuovo quella canzone? Ti capiamo. Davvero.</item>
+        <item>Qualsiasi cosa tu stia passando, c’è una canzone che lo sa già.</item>
+        <item>Non giudichiamo la coda delle 2 di notte. Ce la ricordiamo e basta.</item>
     </string-array>
     <string name="add_to_queue">Aggiungi alla coda</string>
     <string name="queue_selected_count">Selezionati: %1$d</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d%</string>
     <string name="karaoke_vocals_reduced">Ridotta</string>
     <string name="karaoke_vocals_slider">Voce: %1$d per cento</string>
+    <string name="search_suggestions">Suggerimenti</string>
+    <string name="search_top_results">Risultati principali</string>
+    <string name="search_kind_song">Brano</string>
+    <string name="search_kind_video">Video</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Artista</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">di %1$s</string>
+    <string name="search_section_songs">Brani</string>
+    <string name="search_section_more">Altro</string>
+    <string name="back">Indietro</string>
 </resources>

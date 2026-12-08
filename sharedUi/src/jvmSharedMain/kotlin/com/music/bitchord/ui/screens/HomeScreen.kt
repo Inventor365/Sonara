@@ -142,6 +142,11 @@ fun HomeScreen(
      * it, so the page says something a little different every visit.
      */
     greetingSeed: Int = 0,
+    /**
+     * Lines from the listener's own week (the song on repeat, the hours, the late nights),
+     * shown under the greeting on about one visit in three. Empty where there are none.
+     */
+    personalLines: List<String> = emptyList(),
     signedIn: Boolean = true,
     onSignIn: (() -> Unit)? = null,
     /**
@@ -223,6 +228,7 @@ fun HomeScreen(
                             replayYear = replayYear,
                             listenerName = listenerName,
                             seed = greetingSeed,
+                            personalLines = personalLines,
                         )
                     }
                 }
@@ -556,6 +562,7 @@ private fun HomeTitle(
     modifier: Modifier = Modifier,
     listenerName: String? = null,
     seed: Int = 0,
+    personalLines: List<String> = emptyList(),
 ) {
     val themeTokens = com.music.bitchord.ui.theme.LocalThemeTokens.current
     // Over a theme's hero art (a sunset, a dial, a night sky) the words carry a soft halo in the
@@ -623,8 +630,20 @@ private fun HomeTitle(
         )
         val greeting = greetings.pick(seed)
         val firstName = listenerName?.trim()?.substringBefore(' ')?.takeIf { it.isNotBlank() }
+        val greetingLine = if (firstName != null) stringResource(Res.string.greeting_named, greeting, firstName) else greeting
         Text(
-            text = if (firstName != null) stringResource(Res.string.greeting_named, greeting, firstName) else greeting,
+            // Mono signs off with one red dot, the only colour it draws: a dot-matrix display's
+            // recording light.
+            text = if (themeTokens.id == com.music.bitchord.ui.theme.ThemeId.MONO) {
+                androidx.compose.ui.text.buildAnnotatedString {
+                    append(greetingLine)
+                    pushStyle(androidx.compose.ui.text.SpanStyle(color = MONO_RED_DOT))
+                    append(".")
+                    pop()
+                }
+            } else {
+                androidx.compose.ui.text.AnnotatedString(greetingLine)
+            },
             style = style,
             color = com.music.bitchord.ui.theme.heroTitleColor(MaterialTheme.colorScheme.onBackground),
             maxLines = 2,
@@ -632,7 +651,13 @@ private fun HomeTitle(
         )
         // A line under it — funny, a little sarcastic, now and then sincere — that changes with
         // every visit. Stepped by a prime so it doesn't move in lockstep with the greeting.
-        val quote = stringArrayResource(Res.array.home_quotes).pick(seed * QUOTE_STRIDE + 3)
+        // Now and then the line is about the listener's own week instead — true, and a little pointed.
+        val quotes = stringArrayResource(Res.array.home_quotes)
+        val quote = if (personalLines.isNotEmpty() && Math.floorMod(seed, 3) == 0) {
+            personalLines.pick(seed / 3)
+        } else {
+            quotes.pick(seed * QUOTE_STRIDE + 3)
+        }
         if (quote.isNotEmpty()) {
             Text(
                 text = quote,
@@ -649,6 +674,9 @@ private fun HomeTitle(
 }
 
 /** The Sonara mark's red. */
+
+/** Mono's single spot of colour: the red of a dot-matrix display's recording light. */
+private val MONO_RED_DOT = androidx.compose.ui.graphics.Color(0xFFD71921)
 
 /** The quote list is walked by this step, so greeting and quote don't change in lockstep. */
 private const val QUOTE_STRIDE = 7

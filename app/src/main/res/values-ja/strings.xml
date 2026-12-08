@@ -2000,4 +2000,10 @@
     <string name="player_style_lyrics_subtitle">タイムラインの上で、今の行を一文字ずつ</string>
     <string name="player_style_bedside_subtitle">枕元に置く大きく静かな時計。曲は下に小さく</string>
     <string name="player_style_wheel_subtitle">ホイールを指でなぞってシーク。四辺で再生・スキップ・メニュー</string>
+    <string name="home_line_song">「%1$s」を今週%2$d回。責めてません。ちょっと心配なだけです。</string>
+    <string name="home_line_artist">また%1$s？もう一緒に住んだらどうですか。</string>
+    <string name="home_line_hours">今週は%1$d時間も音楽を聴きました。ヘッドホン付きのパートタイムです。</string>
+    <string name="home_line_night">今週はほとんど深夜0時過ぎに聴いていました。大丈夫？</string>
+    <string name="home_line_explorer">今週は%1$d組のアーティスト。あなたのセンスに定住地はない。</string>
+    <string name="home_line_loyal">今週はたった%1$d組のアーティスト。一途？それとも抜け出せない？</string>
 </resources>

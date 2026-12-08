@@ -885,4 +885,12 @@
     <string name="explicit_song_blocked_message">“%1$s” is marked explicit and your filter is blocking it.</string>
     <string name="allow_this_song">Allow this song</string>
     <string name="turn_off_blocking">Turn off blocking</string>
+    <string name="player_style">Style du lecteur</string>
+    <string name="player_style_classic">Classique</string>
+    <string name="player_style_turntable">Platine</string>
+    <string name="player_style_poster">Affiche</string>
+    <string name="player_style_timeline">Chronologie</string>
+    <string name="player_style_lyrics">Scène des paroles</string>
+    <string name="player_style_bedside">Grande horloge</string>
+    <string name="player_style_wheel">Molette</string>
 </resources>

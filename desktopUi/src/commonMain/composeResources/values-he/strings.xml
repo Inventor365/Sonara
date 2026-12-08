@@ -212,4 +212,14 @@
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">חיפוש בספרייה</string>
     <string name="library_no_matches">שום דבר בספרייה שלך לא תואם ל־“%1$s”</string>
+    <string name="search_suggestions">הצעות</string>
+    <string name="search_top_results">התוצאות המובילות</string>
+    <string name="search_kind_song">שיר</string>
+    <string name="search_kind_video">סרטון</string>
+    <string name="search_kind_album">אלבום</string>
+    <string name="search_kind_artist">אמן</string>
+    <string name="search_kind_playlist">פלייליסט</string>
+    <string name="search_by">מאת %1$s</string>
+    <string name="search_section_songs">שירים</string>
+    <string name="search_section_more">עוד</string>
 </resources>

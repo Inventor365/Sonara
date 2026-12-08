@@ -867,4 +867,12 @@
     <string name="explicit_song_blocked_message">“%1$s” is marked explicit and your filter is blocking it.</string>
     <string name="allow_this_song">Allow this song</string>
     <string name="turn_off_blocking">Turn off blocking</string>
+    <string name="player_style">Gaya pemutar</string>
+    <string name="player_style_classic">Klasik</string>
+    <string name="player_style_turntable">Turntable</string>
+    <string name="player_style_poster">Poster</string>
+    <string name="player_style_timeline">Linimasa</string>
+    <string name="player_style_lyrics">Panggung lirik</string>
+    <string name="player_style_bedside">Jam besar</string>
+    <string name="player_style_wheel">Roda klik</string>
 </resources>

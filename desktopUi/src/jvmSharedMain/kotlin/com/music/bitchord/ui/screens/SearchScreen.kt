@@ -1,5 +1,14 @@
 package com.music.bitchord.ui.screens
 
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import com.music.bitchord.ui.components.revealOnAppear
+import com.music.bitchord.data.model.MoodGenreSection
+import com.music.bitchord.data.model.MoodGenre
+import org.jetbrains.compose.resources.StringResource
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.Brush
 import com.music.bitchord.data.model.toSong
 import com.music.bitchord.ui.components.BLOCKED_ROW_ALPHA
 import com.music.bitchord.ui.components.SwipeToQueueBox
@@ -168,6 +177,9 @@ fun SearchScreen(
      * about the results, and the switcher would just push them down.
      */
     sourceSwitcher: (@Composable () -> Unit)? = null,
+    /** Moods and genres for the idle page, grouped as YouTube Music groups them. */
+    browseSections: List<MoodGenreSection> = emptyList(),
+    onBrowseCategoryClick: (MoodGenre) -> Unit = {},
 ) {
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
@@ -250,9 +262,11 @@ fun SearchScreen(
             }
         }
 
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+        val tileColumns = ((maxWidth - PAGE_GUTTER * 2 + BROWSE_SPACING) / (BROWSE_MIN_TILE + BROWSE_SPACING)).toInt().coerceIn(2, 5)
         LazyColumn(
             state = listState,
-            modifier = Modifier.weight(1f).fillMaxWidth(),
+            modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = contentPadding.calculateBottomPadding()),
         ) {
             when {
@@ -294,19 +308,25 @@ fun SearchScreen(
                         )
                     }
                 }
-                results == null -> if (history.isEmpty()) {
-                    item { MessageState(stringResource(Res.string.search_empty)) }
-                } else {
-                    recentSearches(
-                        history = history,
-                        currentSong = currentSong,
-                        isPlaying = isPlaying,
-                        onClick = onHistoryClick,
-                        onSongLongPress = onSongLongPress,
-                        onRemove = onHistoryRemove,
-                        onClear = onHistoryClear,
-                        onSongSwipe = onSongSwipe,
-                    )
+                // Mochy's idle search: what was searched before, then the categories as tiles.
+                results == null -> {
+                    if (history.isNotEmpty()) {
+                        recentSearches(
+                            history = history,
+                            currentSong = currentSong,
+                            isPlaying = isPlaying,
+                            onClick = onHistoryClick,
+                            onSongLongPress = onSongLongPress,
+                            onRemove = onHistoryRemove,
+                            onClear = onHistoryClear,
+                            onSongSwipe = onSongSwipe,
+                        )
+                    }
+                    if (browseSections.isNotEmpty()) {
+                        browseTiles(browseSections, tileColumns, onBrowseCategoryClick)
+                    } else if (history.isEmpty()) {
+                        item { MessageState(stringResource(Res.string.search_empty)) }
+                    }
                 }
                 results is UiState.Loading -> songListSkeleton(circular = filter == SearchFilter.ARTISTS)
                 results is UiState.Error -> item { MessageState(results.message) }
@@ -319,8 +339,32 @@ fun SearchScreen(
                             else -> null
                         } }
                     val isCurrentRow = playingRowMatcher(tracks, currentSong)
-                    val topResult = results.data.filterIsInstance<SearchResult.TopTrack>().firstOrNull()
-                    if (filter == SearchFilter.ALL && topResult != null) {
+                    val picked = if (filter == SearchFilter.ALL) pickTopResult(results.data, query) else null
+                    val topResult = when (picked) {
+                        is SearchResult.TopTrack -> picked
+                        is SearchResult.Track -> SearchResult.TopTrack(picked.song)
+                        else -> null
+                    }
+                    val topBrowse = (picked as? SearchResult.Browse)?.item
+                    if (picked != null) {
+                        item(key = "search:top-header") {
+                            SearchSectionHeader(
+                                stringResource(Res.string.search_top_results),
+                                ruleAbove = false,
+                                modifier = Modifier.padding(top = 10.dp),
+                            )
+                        }
+                    }
+                    if (topBrowse != null) {
+                        item(key = "search:top-browse:${topBrowse.browseId}") {
+                            BrowseTopResultCard(
+                                item = topBrowse,
+                                onClick = { onBrowseClick(topBrowse) },
+                                onLongPress = onBrowseLongPress?.let { { it(topBrowse) } },
+                            )
+                        }
+                    }
+                    if (topResult != null) {
                         item(key = "search:top-result:${topResult.song.videoId}") {
                             SwipeToQueueBox(
                                 onSwipeToQueue = { onSongSwipe(topResult.song) },
@@ -335,19 +379,21 @@ fun SearchScreen(
                             }
                         }
                     }
-                    searchSections(results.data, filter).forEach { section ->
+                    // YouTube's own top song, when it isn't the promoted one, heads the Songs
+                    // section rather than dropping off the page.
+                    val sectionRows = results.data.map { row ->
+                        if (row is SearchResult.TopTrack && row.song.videoId != topResult?.song?.videoId) SearchResult.Track(row.song) else row
+                    }.filterNot { row ->
+                        (topResult != null && row is SearchResult.Track && row.song.videoId == topResult.song.videoId) ||
+                            (topBrowse != null && row is SearchResult.Browse && row.item.browseId == topBrowse.browseId)
+                    }
+                    searchSections(sectionRows, filter).forEachIndexed { sectionIndex, section ->
                         section.title?.let { title ->
                             item(key = "search-section:$title") {
-                                Text(
-                                    text = title,
-                                    modifier = Modifier.padding(
-                                        start = PAGE_GUTTER,
-                                        end = PAGE_GUTTER,
-                                        top = 16.dp,
-                                        bottom = 6.dp,
-                                    ),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = MaterialTheme.colorScheme.onSurface,
+                                SearchSectionHeader(
+                                    stringResource(title),
+                                    ruleAbove = picked != null || sectionIndex > 0,
+                                    modifier = Modifier.padding(top = 14.dp),
                                 )
                             }
                         }
@@ -400,20 +446,21 @@ fun SearchScreen(
                 }
             }
         }
+        }
     }
 }
 
-private data class SearchSection(val title: String?, val rows: List<SearchResult>)
+private data class SearchSection(val title: StringResource?, val rows: List<SearchResult>)
 
 /** The unfiltered page is useful only when its mixed result types are readable at a glance. */
 private fun searchSections(rows: List<SearchResult>, filter: SearchFilter): List<SearchSection> {
     if (filter != SearchFilter.ALL) return listOf(SearchSection(null, rows))
     return listOf(
-        SearchSection("Songs", rows.filterIsInstance<SearchResult.Track>()),
-        SearchSection("Artists", rows.filterIsInstance<SearchResult.Browse>().filter { it.item.type == BrowseType.ARTIST }),
-        SearchSection("Albums", rows.filterIsInstance<SearchResult.Browse>().filter { it.item.type == BrowseType.ALBUM }),
-        SearchSection("Playlists", rows.filterIsInstance<SearchResult.Browse>().filter { it.item.type == BrowseType.PLAYLIST }),
-        SearchSection("More", rows.filterIsInstance<SearchResult.Browse>().filter { it.item.type == BrowseType.OTHER }),
+        SearchSection(Res.string.search_section_songs, rows.filterIsInstance<SearchResult.Track>()),
+        SearchSection(Res.string.artists, rows.filterIsInstance<SearchResult.Browse>().filter { it.item.type == BrowseType.ARTIST }),
+        SearchSection(Res.string.albums, rows.filterIsInstance<SearchResult.Browse>().filter { it.item.type == BrowseType.ALBUM }),
+        SearchSection(Res.string.playlists, rows.filterIsInstance<SearchResult.Browse>().filter { it.item.type == BrowseType.PLAYLIST }),
+        SearchSection(Res.string.search_section_more, rows.filterIsInstance<SearchResult.Browse>().filter { it.item.type == BrowseType.OTHER }),
     ).filter { it.rows.isNotEmpty() }
 }
 
@@ -495,71 +542,298 @@ private fun TopResultCard(
     explicitBlocked: Boolean = isExplicitBlocked(song),
 ) {
     val play = explicitGatedClick(song, explicitBlocked, onPlay)
-    Column(
+    val detail = listOfNotNull(
+        stringResource(if (song.isVideo) Res.string.search_kind_video else Res.string.search_kind_song),
+        song.artist.takeIf { it.isNotBlank() }?.let { stringResource(Res.string.search_by, it) },
+        song.durationText?.takeIf { it.isNotBlank() },
+    ).joinToString("  •  ")
+    // Mochy's top-result card: the cover blurred behind a dark veil, the sleeve large on top,
+    // and a white play button. It is drawn dark on every theme, so its text is always white.
+    Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.background)
             .alpha(if (explicitBlocked) BLOCKED_ROW_ALPHA else 1f)
-            .padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = 18.dp, bottom = 8.dp)
+            .padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = 2.dp, bottom = 14.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color(0xFF161616))
             .longPressMenuClickable(onClick = play, onLongClick = onLongPress)
             .contextClick(onLongPress),
     ) {
-        Text(
-            text = "Top result",
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        Spacer(Modifier.height(10.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        TopResultBackdrop(song.thumbnailUrl?.artworkAt(ROW_ART_PX))
+        Column(Modifier.padding(16.dp)) {
             AsyncImage(
                 model = song.thumbnailUrl?.artworkAt(ROW_ART_PX),
                 contentDescription = null,
-                modifier = Modifier.size(72.dp).clip(RoundedCornerShape(10.dp)),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(108.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(Color.White.copy(alpha = 0.08f)),
             )
-            Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f)) {
-                ExplicitSongTitle(
-                    song,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 2,
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = song.artist,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            RowMoreButton(
-                onClick = onLongPress,
-                tint = MaterialTheme.colorScheme.onSurface,
-                iconSize = 24.dp,
-            )
-        }
-        Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(
-                onClick = play,
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-            ) {
-                Icon(Icons.Rounded.PlayArrow, contentDescription = null)
+            Spacer(Modifier.height(14.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    ExplicitSongTitle(
+                        song,
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = Color.White,
+                        maxLines = 1,
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = detail,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color.White.copy(alpha = 0.66f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .clickable(onClick = onPlaylist),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Rounded.PlaylistAdd,
+                        contentDescription = stringResource(Res.string.playlist_action),
+                        tint = Color.White.copy(alpha = 0.8f),
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
                 Spacer(Modifier.width(6.dp))
-                Text(stringResource(Res.string.play))
-            }
-            OutlinedButton(
-                onClick = onPlaylist,
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-            ) {
-                Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, contentDescription = null)
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(Res.string.playlist_action))
+                Box(
+                    modifier = Modifier
+                        .size(46.dp)
+                        .clip(CircleShape)
+                        .background(Color.White)
+                        .clickable(onClick = play),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        Icons.Rounded.PlayArrow,
+                        contentDescription = stringResource(Res.string.play),
+                        tint = Color.Black,
+                        modifier = Modifier.size(26.dp),
+                    )
+                }
             }
         }
     }
 }
+
+/** The blurred cover and dark veil behind a top-result card. */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.TopResultBackdrop(url: String?) {
+    if (url == null) return
+    AsyncImage(
+        model = url,
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
+        modifier = Modifier
+            .matchParentSize()
+            .blur(48.dp)
+            .alpha(0.55f),
+    )
+    Box(
+        Modifier
+            .matchParentSize()
+            .background(
+                Brush.verticalGradient(
+                    0f to Color.Black.copy(alpha = 0.35f),
+                    0.55f to Color.Black.copy(alpha = 0.62f),
+                    1f to Color.Black.copy(alpha = 0.88f),
+                ),
+            ),
+    )
+}
+
+/**
+ * The top result when it is an artist, album or playlist: the same card, with a round sleeve
+ * for an artist, opening the page rather than playing.
+ */
+@Composable
+private fun BrowseTopResultCard(
+    item: BrowseItem,
+    onClick: () -> Unit,
+    onLongPress: (() -> Unit)?,
+) {
+    val kind = stringResource(
+        when (item.type) {
+            BrowseType.ARTIST -> Res.string.search_kind_artist
+            BrowseType.ALBUM -> Res.string.search_kind_album
+            else -> Res.string.search_kind_playlist
+        },
+    )
+    val detail = listOfNotNull(kind, item.subtitle.takeIf { it.isNotBlank() && item.type != BrowseType.ARTIST })
+        .joinToString("  •  ")
+    val shape = if (item.type == BrowseType.ARTIST) CircleShape else RoundedCornerShape(8.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = 2.dp, bottom = 14.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color(0xFF161616))
+            .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
+            .contextClick(onLongPress),
+    ) {
+        TopResultBackdrop(item.thumbnailUrl?.artworkAt(ROW_ART_PX))
+        Column(Modifier.padding(16.dp)) {
+            AsyncImage(
+                model = item.thumbnailUrl?.artworkAt(ROW_ART_PX),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(108.dp).clip(shape).background(Color.White.copy(alpha = 0.08f)),
+            )
+            Spacer(Modifier.height(14.dp))
+            Text(
+                text = item.title,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = Color.White,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = detail,
+                style = MaterialTheme.typography.bodySmall,
+                color = Color.White.copy(alpha = 0.66f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+/**
+ * Mochy's categories: each of YouTube Music's own groups ("Moods & moments", "Genres") under a
+ * heading with a rule, then the same colour tiles Explore draws, two covers fanned at the end.
+ */
+private fun LazyListScope.browseTiles(
+    sections: List<MoodGenreSection>,
+    columns: Int,
+    onClick: (MoodGenre) -> Unit,
+) {
+    val seen = HashSet<Pair<String, String?>>()
+    val parts = sections.map { it.title to it.items.filter { item -> seen.add(item.browseId to item.params) } }
+        .filter { it.second.isNotEmpty() }
+    parts.forEachIndexed { sectionIndex, (title, entries) ->
+        if (title.isNotBlank()) {
+            item(key = "browse:header:$sectionIndex") {
+                SearchSectionHeader(
+                    title = title,
+                    ruleAbove = false,
+                    ruleBelow = true,
+                    modifier = Modifier.padding(top = if (sectionIndex == 0) 10.dp else 18.dp),
+                )
+            }
+        }
+        val rows = entries.chunked(columns)
+        itemsIndexed(rows, key = { _, row -> "browse:${row.first().browseId}|${row.first().params}" }) { index, row ->
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(BROWSE_SPACING),
+                modifier = Modifier
+                    .padding(horizontal = PAGE_GUTTER, vertical = BROWSE_SPACING / 2)
+                    .revealOnAppear(order = index + 1, rise = 14.dp),
+            ) {
+                row.forEach { item ->
+                    MoodTile(item = item, onClick = { onClick(item) }, modifier = Modifier.weight(1f))
+                }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+/** A heading in Mochy's search: large and bold, with a hairline rule above or below it. */
+@Composable
+private fun SearchSectionHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    ruleAbove: Boolean = true,
+    ruleBelow: Boolean = false,
+) {
+    val rule = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+    Column(modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER)) {
+        if (ruleAbove) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(rule))
+            Spacer(Modifier.height(16.dp))
+        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.height(if (ruleBelow) 12.dp else 10.dp))
+        if (ruleBelow) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(rule))
+            Spacer(Modifier.height(10.dp))
+        }
+    }
+}
+
+private val BROWSE_SPACING = 10.dp
+private val BROWSE_MIN_TILE = 170.dp
+
+/**
+ * Mochy's top pick: YouTube's own first result, unless another matches the typed words clearly
+ * better. An artist whose name is exactly what was typed wins outright; otherwise the result
+ * whose title and credits cover the most words, the exact title scoring highest and a music
+ * video giving way to the song. On a tie the one YouTube put first.
+ */
+internal fun pickTopResult(rows: List<SearchResult>, query: String): SearchResult? {
+    val candidates = rows.filter { it !is SearchResult.Browse || it.item.type != BrowseType.OTHER }
+    if (candidates.isEmpty()) return null
+    val words = searchWords(query)
+    if (words.isEmpty()) return candidates.first()
+    val typed = words.joinToString(" ")
+    // A song YouTube put first whose title is exactly what was typed keeps its place even over
+    // an artist of the same name: "daylight" means the song, "the weeknd" the artist.
+    val youtubeTop = candidates.firstOrNull { it is SearchResult.TopTrack } as? SearchResult.TopTrack
+    val songAsked = youtubeTop != null && searchWords(youtubeTop.song.title).joinToString(" ") == typed
+    if (!songAsked) candidates.firstOrNull {
+        it is SearchResult.Browse && it.item.type == BrowseType.ARTIST && searchWords(it.item.title).joinToString(" ") == typed
+    }?.let { return it }
+    var best: SearchResult? = null
+    var bestScore = 0
+    candidates.forEach { row ->
+        val score = matchScore(row, words, typed)
+        if (score > bestScore) {
+            best = row
+            bestScore = score
+        }
+    }
+    return best ?: candidates.first()
+}
+
+private fun matchScore(row: SearchResult, words: List<String>, typed: String): Int {
+    val (titleText, creditText, video) = when (row) {
+        is SearchResult.TopTrack -> Triple(row.song.title, row.song.artist, row.song.isVideo)
+        is SearchResult.Track -> Triple(row.song.title, row.song.artist, row.song.isVideo)
+        is SearchResult.Browse -> Triple(row.item.title, if (row.item.type == BrowseType.ARTIST) "" else row.item.subtitle, false)
+    }
+    val title = searchWords(titleText)
+    val known = (title + searchWords(creditText)).toHashSet()
+    val found = words.count { it in known }
+    if (found == 0) return 0
+    var score = found * 100 / words.size
+    if (title.joinToString(" ") == typed) score += 100 else if (found == words.size) score += 40
+    if (video) score -= 5
+    return score.coerceAtLeast(1)
+}
+
+/** Lowercase words without accents, so "Beyoncé" and "beyonce" match. */
+internal fun searchWords(text: String): List<String> =
+    ACCENT_MARKS.replace(java.text.Normalizer.normalize(text.lowercase(), java.text.Normalizer.Form.NFD), "")
+        .split(WORD_BREAKS)
+        .filter { it.isNotEmpty() }
+
+private val ACCENT_MARKS = Regex("\\p{M}+")
+private val WORD_BREAKS = Regex("[^\\p{L}\\p{N}]+")
 
 /**
  * What YouTube would complete the half-typed query to, in place of the results
@@ -794,7 +1068,9 @@ private fun LazyListScope.recentSearches(
         ) {
             Text(
                 text = stringResource(Res.string.recent_searches),
-                style = MaterialTheme.typography.headlineMedium,
+                // The same heading as the categories under it, as Mochy's search heads every part.
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.weight(1f),
             )
@@ -842,7 +1118,9 @@ private fun LazyListScope.recentAddonSearches(
         ) {
             Text(
                 text = stringResource(Res.string.recent_searches),
-                style = MaterialTheme.typography.headlineMedium,
+                // The same heading as the categories under it, as Mochy's search heads every part.
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.weight(1f),
             )

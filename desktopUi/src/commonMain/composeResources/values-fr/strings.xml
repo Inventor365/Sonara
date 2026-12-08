@@ -212,4 +212,14 @@
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">Rechercher dans ta bibliothèque</string>
     <string name="library_no_matches">Rien dans ta bibliothèque ne correspond à « %1$s »</string>
+    <string name="search_suggestions">Suggestions</string>
+    <string name="search_top_results">Meilleurs résultats</string>
+    <string name="search_kind_song">Titre</string>
+    <string name="search_kind_video">Vidéo</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Artiste</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">de %1$s</string>
+    <string name="search_section_songs">Titres</string>
+    <string name="search_section_more">Plus</string>
 </resources>

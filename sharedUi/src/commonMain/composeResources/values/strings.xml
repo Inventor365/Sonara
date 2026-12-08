@@ -362,6 +362,10 @@
         <item>Coffee first</item>
         <item>Up and at ’em</item>
         <item>Fresh start</item>
+        <item>Alarm survivor</item>
+        <item>Barely conscious</item>
+        <item>Brain still loading</item>
+        <item>Snooze button lost</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>Good afternoon</item>
@@ -369,6 +373,10 @@
         <item>Halfway there</item>
         <item>Still going strong</item>
         <item>Hey there</item>
+        <item>Peak procrastination</item>
+        <item>Pretending to work</item>
+        <item>Lunch coma survivor</item>
+        <item>Professionally distracted</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>Good evening</item>
@@ -376,6 +384,10 @@
         <item>Kick back</item>
         <item>Wind-down time</item>
         <item>Lights low</item>
+        <item>Main character hours</item>
+        <item>Done adulting</item>
+        <item>Feelings o’clock</item>
+        <item>Officially off duty</item>
     </string-array>
     <string-array name="greetings_night">
         <item>Up late</item>
@@ -383,6 +395,10 @@
         <item>Still awake</item>
         <item>Burning the midnight oil</item>
         <item>Sleep can wait</item>
+        <item>Overthinking hours</item>
+        <item>Sleep is a myth</item>
+        <item>3 a.m. philosopher</item>
+        <item>Bad decisions o’clock</item>
     </string-array>
     <string-array name="home_quotes">
         <item>Skip responsibly.</item>
@@ -405,6 +421,26 @@
         <item>Your neighbours called. They want the name of this song.</item>
         <item>Every great day has a soundtrack.</item>
         <item>Sing like nobody’s listening. Somebody probably is.</item>
+        <item>Your sleep schedule called. It’s crying.</item>
+        <item>Breaking: local listener sings the wrong lyrics with full confidence.</item>
+        <item>Rent is due. Bangers are free.</item>
+        <item>Your “chill” playlist has a suspicious amount of crying in it.</item>
+        <item>Low battery. High standards.</item>
+        <item>Not crying. Just listening with my eyes.</item>
+        <item>Your 14-year-old self would lose it over this queue.</item>
+        <item>Your shower concert is sold out again.</item>
+        <item>Pretending you’re in a music video counts as cardio.</item>
+        <item>Your taste called. It wants a raise.</item>
+        <item>Songs don’t change. You do. That’s why they hit different.</item>
+        <item>You don’t miss them. You miss who you were in that song.</item>
+        <item>Healing is just finding new songs for old feelings.</item>
+        <item>Some songs are time machines with a beat.</item>
+        <item>The song you skipped years ago is waiting for the you that’s ready.</item>
+        <item>The right song always finds you. Usually at the worst possible time.</item>
+        <item>We noticed the replays. We won’t tell anyone.</item>
+        <item>That song again? We get it. We really do.</item>
+        <item>Whatever you’re going through, there’s a song that already knows.</item>
+        <item>We don’t judge the 2 a.m. queue. We just remember it.</item>
     </string-array>
     <string name="queue_selected_count">%1$d selected</string>
     <string name="queue_select_all">Select all</string>
@@ -414,4 +450,15 @@
     <string name="queue_download">Download</string>
     <string name="queue_selection_remove">Remove</string>
     <string name="queue_add_all_to_playlist">Add all to playlist</string>
+    <string name="search_suggestions">Suggestions</string>
+    <string name="search_top_results">Top results</string>
+    <string name="search_kind_song">Song</string>
+    <string name="search_kind_video">Video</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Artist</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">by %1$s</string>
+    <string name="search_section_songs">Songs</string>
+    <string name="search_section_more">More</string>
+    <string name="back">Back</string>
 </resources>

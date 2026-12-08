@@ -306,6 +306,10 @@
         <item>Cà phê trước đã</item>
         <item>Bắt đầu thôi</item>
         <item>Khởi đầu mới</item>
+        <item>Sống sót sau báo thức</item>
+        <item>Gần như tỉnh</item>
+        <item>Não đang tải</item>
+        <item>Nút báo lại đã thua</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>Chào buổi chiều</item>
@@ -313,6 +317,10 @@
         <item>Đã qua nửa ngày</item>
         <item>Vẫn còn sung sức</item>
         <item>Xin chào</item>
+        <item>Đỉnh cao trì hoãn</item>
+        <item>Giả vờ làm việc</item>
+        <item>Sống sót qua cơn buồn ngủ sau trưa</item>
+        <item>Xao nhãng chuyên nghiệp</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>Chào buổi tối</item>
@@ -320,6 +328,10 @@
         <item>Thư giãn thôi</item>
         <item>Đến giờ nghỉ ngơi</item>
         <item>Đèn mờ</item>
+        <item>Giờ của nhân vật chính</item>
+        <item>Hết làm người lớn</item>
+        <item>Giờ cảm xúc</item>
+        <item>Chính thức tan ca</item>
     </string-array>
     <string-array name="greetings_night">
         <item>Thức khuya</item>
@@ -327,6 +339,10 @@
         <item>Vẫn còn thức</item>
         <item>Cày đêm</item>
         <item>Ngủ để sau</item>
+        <item>Giờ suy nghĩ quá nhiều</item>
+        <item>Ngủ chỉ là truyền thuyết</item>
+        <item>Triết gia lúc 3 giờ sáng</item>
+        <item>Giờ của những quyết định tồi</item>
     </string-array>
     <string-array name="home_quotes">
         <item>Bỏ qua có trách nhiệm.</item>
@@ -349,6 +365,26 @@
         <item>Hàng xóm gọi điện. Họ muốn biết tên bài này.</item>
         <item>Ngày tuyệt vời nào cũng có nhạc nền.</item>
         <item>Hát như không ai nghe. Có khi vẫn có người nghe.</item>
+        <item>Lịch ngủ của bạn vừa gọi. Nó đang khóc.</item>
+        <item>Tin nóng: thính giả địa phương hát sai lời với sự tự tin tuyệt đối.</item>
+        <item>Tiền nhà phải trả. Nhạc hay thì miễn phí.</item>
+        <item>Playlist “chill” của bạn có lượng nước mắt đáng ngờ.</item>
+        <item>Pin yếu. Tiêu chuẩn cao.</item>
+        <item>Không khóc đâu. Chỉ đang nghe bằng mắt.</item>
+        <item>Bạn năm 14 tuổi mà thấy hàng đợi này chắc phát điên.</item>
+        <item>Buổi hòa nhạc trong phòng tắm lại cháy vé.</item>
+        <item>Giả vờ đang đóng MV cũng tính là cardio.</item>
+        <item>Gu của bạn vừa gọi. Nó đòi tăng lương.</item>
+        <item>Bài hát không đổi. Bạn đổi. Nên nó mới thấm khác.</item>
+        <item>Bạn không nhớ người ấy. Bạn nhớ chính mình trong bài hát đó.</item>
+        <item>Chữa lành chỉ là tìm bài hát mới cho cảm xúc cũ.</item>
+        <item>Có những bài hát là cỗ máy thời gian có nhịp.</item>
+        <item>Bài hát bạn bỏ qua nhiều năm trước đang chờ phiên bản bạn đã sẵn sàng.</item>
+        <item>Bài hát đúng luôn tìm thấy bạn. Thường vào lúc tệ nhất.</item>
+        <item>Chúng tôi thấy bạn nghe lại rồi. Không nói với ai đâu.</item>
+        <item>Lại bài đó à? Chúng tôi hiểu. Thật đấy.</item>
+        <item>Dù bạn đang trải qua điều gì, có một bài hát đã biết rồi.</item>
+        <item>Chúng tôi không phán xét hàng đợi lúc 2 giờ sáng. Chỉ nhớ nó thôi.</item>
     </string-array>
     <string name="add_to_queue">Thêm vào hàng đợi</string>
     <string name="queue_selected_count">Đã chọn %1$d</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d%</string>
     <string name="karaoke_vocals_reduced">Đã giảm</string>
     <string name="karaoke_vocals_slider">Giọng hát: %1$d phần trăm</string>
+    <string name="search_suggestions">Gợi ý</string>
+    <string name="search_top_results">Kết quả hàng đầu</string>
+    <string name="search_kind_song">Bài hát</string>
+    <string name="search_kind_video">Video</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Nghệ sĩ</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">của %1$s</string>
+    <string name="search_section_songs">Bài hát</string>
+    <string name="search_section_more">Thêm</string>
+    <string name="back">Quay lại</string>
 </resources>

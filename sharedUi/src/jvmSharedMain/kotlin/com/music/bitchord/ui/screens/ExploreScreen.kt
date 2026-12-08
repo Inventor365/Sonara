@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -251,7 +252,8 @@ fun MoodTile(item: MoodGenre, onClick: () -> Unit, modifier: Modifier = Modifier
         Box(
             Modifier
                 .align(Alignment.CenterEnd)
-                .padding(end = 2.dp)
+                // Past the tile's edge, cut off by its corner, so the name keeps its width.
+                .offset(x = 16.dp)
                 .size(width = 84.dp, height = TILE_HEIGHT),
         ) {
             FannedCover(covers.getOrNull(1), rotation = -24f, x = (-2).dp, y = 2.dp, size = 44.dp, placeholder = end)
@@ -264,7 +266,7 @@ fun MoodTile(item: MoodGenre, onClick: () -> Unit, modifier: Modifier = Modifier
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.align(Alignment.CenterStart).padding(start = 14.dp, end = 70.dp),
+            modifier = Modifier.align(Alignment.CenterStart).padding(start = 14.dp, end = 72.dp),
         )
     }
 }

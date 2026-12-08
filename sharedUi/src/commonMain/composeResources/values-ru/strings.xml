@@ -306,6 +306,10 @@
         <item>Сначала кофе</item>
         <item>Вперёд</item>
         <item>Новый старт</item>
+        <item>Пережил будильник</item>
+        <item>Почти в сознании</item>
+        <item>Мозг ещё загружается</item>
+        <item>Кнопка «Отложить» проиграла</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>Добрый день</item>
@@ -313,6 +317,10 @@
         <item>Половина позади</item>
         <item>Всё ещё в строю</item>
         <item>Привет</item>
+        <item>Пик прокрастинации</item>
+        <item>Делаю вид, что работаю</item>
+        <item>Пережил послеобеденную кому</item>
+        <item>Профессионально отвлечён</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>Добрый вечер</item>
@@ -320,6 +328,10 @@
         <item>Расслабься</item>
         <item>Время выдохнуть</item>
         <item>Приглушённый свет</item>
+        <item>Время главного героя</item>
+        <item>Взрослость на сегодня всё</item>
+        <item>Час чувств</item>
+        <item>Официально не на смене</item>
     </string-array>
     <string-array name="greetings_night">
         <item>Не спится</item>
@@ -327,6 +339,10 @@
         <item>Всё ещё не спишь</item>
         <item>Ночная смена</item>
         <item>Сон подождёт</item>
+        <item>Часы раздумий</item>
+        <item>Сон — это миф</item>
+        <item>Философ в 3 часа ночи</item>
+        <item>Время плохих решений</item>
     </string-array>
     <string-array name="home_quotes">
         <item>Пропускай треки с умом.</item>
@@ -349,6 +365,26 @@
         <item>Звонили соседи. Хотят узнать название песни.</item>
         <item>У каждого отличного дня есть саундтрек.</item>
         <item>Пой так, будто никто не слышит. Хотя кто-то, наверное, слышит.</item>
+        <item>Звонил твой режим сна. Он плачет.</item>
+        <item>Срочно: местный слушатель уверенно поёт неправильный текст.</item>
+        <item>Аренда сама себя не оплатит. А хиты бесплатно.</item>
+        <item>В твоём «спокойном» плейлисте подозрительно много слёз.</item>
+        <item>Батарея на нуле. Стандарты на высоте.</item>
+        <item>Я не плачу. Я слушаю глазами.</item>
+        <item>Ты в 14 лет сошёл бы с ума от этой очереди.</item>
+        <item>Твой концерт в душе снова распродан.</item>
+        <item>Изображать героя клипа — это тоже кардио.</item>
+        <item>Звонил твой вкус. Просит прибавку.</item>
+        <item>Песни не меняются. Меняешься ты. Поэтому они бьют иначе.</item>
+        <item>Ты скучаешь не по ним. Ты скучаешь по себе в той песне.</item>
+        <item>Исцеление — это новые песни для старых чувств.</item>
+        <item>Некоторые песни — машины времени с битом.</item>
+        <item>Песня, которую ты пропустил годы назад, ждёт тебя, готового.</item>
+        <item>Нужная песня всегда находит тебя. Обычно в самый неподходящий момент.</item>
+        <item>Мы заметили повторы. Никому не скажем.</item>
+        <item>Опять эта песня? Мы понимаем. Правда.</item>
+        <item>Что бы ты ни переживал, есть песня, которая уже знает.</item>
+        <item>Мы не осуждаем очередь в 2 часа ночи. Мы просто её помним.</item>
     </string-array>
     <string name="add_to_queue">Добавить в очередь</string>
     <string name="queue_selected_count">Выбрано: %1$d</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d %</string>
     <string name="karaoke_vocals_reduced">Приглушён</string>
     <string name="karaoke_vocals_slider">Вокал: %1$d процентов</string>
+    <string name="search_suggestions">Подсказки</string>
+    <string name="search_top_results">Лучшие результаты</string>
+    <string name="search_kind_song">Трек</string>
+    <string name="search_kind_video">Видео</string>
+    <string name="search_kind_album">Альбом</string>
+    <string name="search_kind_artist">Исполнитель</string>
+    <string name="search_kind_playlist">Плейлист</string>
+    <string name="search_by">%1$s</string>
+    <string name="search_section_songs">Треки</string>
+    <string name="search_section_more">Ещё</string>
+    <string name="back">Назад</string>
 </resources>

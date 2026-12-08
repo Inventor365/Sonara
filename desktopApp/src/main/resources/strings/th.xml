@@ -870,4 +870,12 @@
     <string name="explicit_song_blocked_message">“%1$s” is marked explicit and your filter is blocking it.</string>
     <string name="allow_this_song">Allow this song</string>
     <string name="turn_off_blocking">Turn off blocking</string>
+    <string name="player_style">สไตล์เครื่องเล่น</string>
+    <string name="player_style_classic">คลาสสิก</string>
+    <string name="player_style_turntable">เครื่องเล่นแผ่นเสียง</string>
+    <string name="player_style_poster">โปสเตอร์</string>
+    <string name="player_style_timeline">ไทม์ไลน์</string>
+    <string name="player_style_lyrics">เวทีเนื้อเพลง</string>
+    <string name="player_style_bedside">นาฬิกาใหญ่</string>
+    <string name="player_style_wheel">วงล้อคลิก</string>
 </resources>

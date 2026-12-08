@@ -2017,4 +2017,10 @@
     <string name="player_style_lyrics_subtitle">在時間軸上方逐字唱出目前歌詞</string>
     <string name="player_style_bedside_subtitle">適合床頭的大型安靜時鐘，歌曲小字顯示在下方</string>
     <string name="player_style_wheel_subtitle">手指沿轉盤滑動即可跳轉；四邊可播放、切歌和開啟選單</string>
+    <string name="home_line_song">這週聽了「%1$s」%2$d 遍。我們不評判，只是有點擔心。</string>
+    <string name="home_line_artist">又是%1$s？你們倆乾脆住一起吧。</string>
+    <string name="home_line_hours">這週聽了 %1$d 小時音樂，相當於一份戴耳機的兼職。</string>
+    <string name="home_line_night">這週你大部分時間是在午夜後聽歌的。一切還好嗎？</string>
+    <string name="home_line_explorer">這週聽了 %1$d 位不同的歌手。你的品味居無定所。</string>
+    <string name="home_line_loyal">這週只聽了 %1$d 位歌手。是專一，還是走不出來？</string>
 </resources>

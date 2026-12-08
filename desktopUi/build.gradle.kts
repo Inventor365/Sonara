@@ -79,6 +79,8 @@ kotlin {
         jvmTest.dependencies {
             implementation(kotlin("test"))
             implementation("junit:junit:4.13.2")
+            // Skia's native library for this machine, so StyleScreenshotRenderer can draw.
+            implementation(compose.desktop.currentOs)
         }
     }
 }
@@ -88,4 +90,10 @@ compose.resources {
     // The same class :sharedUi generates, so the desktop's `Res` imports did not move.
     packageOfResClass = "com.music.bitchord.sharedui.resources"
     generateResClass = always
+}
+
+tasks.withType<Test> {
+    systemProperty("java.awt.headless", "true")
+    // `-Dbitchord.renderScreenshots=<dir>` makes StyleScreenshotRenderer write its PNGs there.
+    System.getProperty("bitchord.renderScreenshots")?.let { systemProperty("bitchord.renderScreenshots", it) }
 }

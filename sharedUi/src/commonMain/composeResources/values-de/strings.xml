@@ -306,6 +306,10 @@
         <item>Erst mal Kaffee</item>
         <item>Auf geht’s</item>
         <item>Neuer Tag, neues Glück</item>
+        <item>Wecker überlebt</item>
+        <item>Kaum bei Bewusstsein</item>
+        <item>Gehirn lädt noch</item>
+        <item>Snooze hat verloren</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>Guten Tag</item>
@@ -313,6 +317,10 @@
         <item>Halbzeit</item>
         <item>Immer noch topfit</item>
         <item>Hallo</item>
+        <item>Prokrastination auf Höchststand</item>
+        <item>Tut so, als ob gearbeitet wird</item>
+        <item>Mittagskoma überlebt</item>
+        <item>Professionell abgelenkt</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>Guten Abend</item>
@@ -320,6 +328,10 @@
         <item>Füße hoch</item>
         <item>Zeit zum Abschalten</item>
         <item>Licht gedimmt</item>
+        <item>Hauptfiguren-Stunden</item>
+        <item>Erwachsensein erledigt</item>
+        <item>Gefühle-Uhrzeit</item>
+        <item>Offiziell Feierabend</item>
     </string-array>
     <string-array name="greetings_night">
         <item>Noch wach</item>
@@ -327,6 +339,10 @@
         <item>Immer noch wach</item>
         <item>Nachtschicht</item>
         <item>Schlaf kann warten</item>
+        <item>Grübelstunden</item>
+        <item>Schlaf ist ein Mythos</item>
+        <item>Philosoph um 3 Uhr</item>
+        <item>Zeit für schlechte Entscheidungen</item>
     </string-array>
     <string-array name="home_quotes">
         <item>Verantwortungsvoll skippen.</item>
@@ -349,6 +365,26 @@
         <item>Die Nachbarn haben angerufen. Sie wollen wissen, wie der Song heißt.</item>
         <item>Jeder großartige Tag hat einen Soundtrack.</item>
         <item>Sing, als würde niemand zuhören. Vermutlich tut es doch jemand.</item>
+        <item>Dein Schlafrhythmus hat angerufen. Er weint.</item>
+        <item>Eilmeldung: Hörer singt falschen Text mit voller Überzeugung.</item>
+        <item>Die Miete ist fällig. Banger sind gratis.</item>
+        <item>Deine „Chill“-Playlist enthält verdächtig viel Weinen.</item>
+        <item>Akku schwach. Ansprüche hoch.</item>
+        <item>Ich weine nicht. Ich höre nur mit den Augen.</item>
+        <item>Dein 14-jähriges Ich würde bei dieser Warteschlange ausrasten.</item>
+        <item>Dein Duschkonzert ist wieder ausverkauft.</item>
+        <item>So tun, als wärst du im Musikvideo, zählt als Cardio.</item>
+        <item>Dein Geschmack hat angerufen. Er will eine Gehaltserhöhung.</item>
+        <item>Songs ändern sich nicht. Du schon. Deshalb treffen sie anders.</item>
+        <item>Du vermisst nicht sie. Du vermisst, wer du in diesem Song warst.</item>
+        <item>Heilen heißt nur, neue Songs für alte Gefühle zu finden.</item>
+        <item>Manche Songs sind Zeitmaschinen mit Beat.</item>
+        <item>Der Song, den du vor Jahren übersprungen hast, wartet auf das Du, das bereit ist.</item>
+        <item>Der richtige Song findet dich immer. Meist im unpassendsten Moment.</item>
+        <item>Wir haben die Wiederholungen bemerkt. Wir verraten nichts.</item>
+        <item>Schon wieder der Song? Wir verstehen das. Wirklich.</item>
+        <item>Was du auch durchmachst, es gibt einen Song, der es schon weiß.</item>
+        <item>Wir urteilen nicht über die Warteschlange um 2 Uhr nachts. Wir merken sie uns nur.</item>
     </string-array>
     <string name="add_to_queue">Zur Warteschlange hinzufügen</string>
     <string name="queue_selected_count">%1$d ausgewählt</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d %</string>
     <string name="karaoke_vocals_reduced">Reduziert</string>
     <string name="karaoke_vocals_slider">Gesang: %1$d Prozent</string>
+    <string name="search_suggestions">Vorschläge</string>
+    <string name="search_top_results">Top-Ergebnisse</string>
+    <string name="search_kind_song">Song</string>
+    <string name="search_kind_video">Video</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Künstler</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">von %1$s</string>
+    <string name="search_section_songs">Songs</string>
+    <string name="search_section_more">Mehr</string>
+    <string name="back">Zurück</string>
 </resources>

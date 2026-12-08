@@ -2009,4 +2009,10 @@
     <string name="player_style_lyrics_subtitle">บรรทัดปัจจุบันขึ้นทีละตัวอักษรเหนือไทม์ไลน์</string>
     <string name="player_style_bedside_subtitle">นาฬิกาใหญ่เงียบๆ สำหรับข้างเตียง เพลงตัวเล็กด้านล่าง</string>
     <string name="player_style_wheel_subtitle">หมุนนิ้วรอบวงล้อเพื่อเลื่อน ขอบทั้งสี่ใช้เล่น ข้าม และเปิดเมนู</string>
+    <string name="home_line_song">“%1$s” %2$d รอบในสัปดาห์นี้ เราไม่ได้ตัดสิน แค่เป็นห่วงนิดหน่อย</string>
+    <string name="home_line_artist">%1$s อีกแล้วเหรอ ถึงขั้นนี้ย้ายมาอยู่ด้วยกันเลยดีไหม</string>
+    <string name="home_line_hours">สัปดาห์นี้ฟังเพลงไป %1$d ชั่วโมง เท่ากับงานพาร์ตไทม์ที่ใส่หูฟัง</string>
+    <string name="home_line_night">สัปดาห์นี้คุณฟังส่วนใหญ่หลังเที่ยงคืน ทุกอย่างโอเคไหม</string>
+    <string name="home_line_explorer">สัปดาห์นี้ฟังศิลปิน %1$d คน รสนิยมคุณไม่มีที่อยู่ถาวร</string>
+    <string name="home_line_loyal">สัปดาห์นี้ฟังศิลปินแค่ %1$d คน ภักดี หรือติดอยู่</string>
 </resources>

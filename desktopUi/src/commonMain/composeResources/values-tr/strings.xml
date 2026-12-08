@@ -284,4 +284,14 @@
     <string name="mix_view_bpm">%1$d bpm</string>
     <string name="library_search_hint">Kitaplığında ara</string>
     <string name="library_no_matches">Kitaplığında “%1$s” ile eşleşen bir şey yok</string>
+    <string name="search_suggestions">Öneriler</string>
+    <string name="search_top_results">En iyi sonuçlar</string>
+    <string name="search_kind_song">Şarkı</string>
+    <string name="search_kind_video">Video</string>
+    <string name="search_kind_album">Albüm</string>
+    <string name="search_kind_artist">Sanatçı</string>
+    <string name="search_kind_playlist">Çalma listesi</string>
+    <string name="search_by">%1$s</string>
+    <string name="search_section_songs">Şarkılar</string>
+    <string name="search_section_more">Daha fazla</string>
 </resources>

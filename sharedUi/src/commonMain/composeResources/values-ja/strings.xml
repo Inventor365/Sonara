@@ -306,6 +306,10 @@
         <item>まずはコーヒー</item>
         <item>今日もいこう</item>
         <item>新しい一日</item>
+        <item>目覚ましに勝った人</item>
+        <item>ほぼ寝てる</item>
+        <item>脳みそ読み込み中</item>
+        <item>スヌーズに負けた</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>こんにちは</item>
@@ -313,6 +317,10 @@
         <item>もう折り返し</item>
         <item>まだまだ元気</item>
         <item>やあ</item>
+        <item>先延ばし絶好調</item>
+        <item>仕事してるフリ中</item>
+        <item>昼食後の眠気を生き延びた</item>
+        <item>プロの気が散り屋</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>こんばんは</item>
@@ -320,6 +328,10 @@
         <item>くつろいで</item>
         <item>ひと息タイム</item>
         <item>灯りを落として</item>
+        <item>主人公タイム</item>
+        <item>大人業、本日終了</item>
+        <item>エモい時間</item>
+        <item>正式にオフ</item>
     </string-array>
     <string-array name="greetings_night">
         <item>夜ふかし中</item>
@@ -327,6 +339,10 @@
         <item>まだ起きてる</item>
         <item>真夜中のがんばり</item>
         <item>眠りはあとで</item>
+        <item>考えすぎタイム</item>
+        <item>睡眠は都市伝説</item>
+        <item>午前3時の哲学者</item>
+        <item>やらかし時間</item>
     </string-array>
     <string-array name="home_quotes">
         <item>スキップは計画的に。</item>
@@ -349,6 +365,26 @@
         <item>お隣さんから電話。この曲のタイトルを知りたいって。</item>
         <item>最高の一日には、サウンドトラックがある。</item>
         <item>誰も聴いていないつもりで歌おう。たぶん誰か聴いてるけど。</item>
+        <item>あなたの睡眠リズムから電話。泣いてました。</item>
+        <item>速報：地元のリスナー、自信満々で歌詞を間違えて歌う。</item>
+        <item>家賃は払う。名曲はタダ。</item>
+        <item>あなたの「チル」プレイリスト、泣ける曲が多すぎる。</item>
+        <item>バッテリー残りわずか。こだわりは満タン。</item>
+        <item>泣いてない。目で聴いてるだけ。</item>
+        <item>14歳のあなたがこのキューを見たら叫ぶはず。</item>
+        <item>シャワーライブ、今日も完売。</item>
+        <item>MVの主人公ごっこは有酸素運動です。</item>
+        <item>あなたのセンスから電話。昇給してほしいそうです。</item>
+        <item>曲は変わらない。変わるのはあなた。だから違って響く。</item>
+        <item>恋しいのはあの人じゃない。あの曲の中の自分。</item>
+        <item>癒やしとは、古い気持ちに新しい曲を見つけること。</item>
+        <item>ビート付きのタイムマシンみたいな曲がある。</item>
+        <item>何年も前に飛ばしたあの曲は、準備のできたあなたを待っている。</item>
+        <item>ぴったりの曲は必ず見つけてくる。たいてい最悪のタイミングで。</item>
+        <item>リピートしてるの、気づいてます。誰にも言いません。</item>
+        <item>またあの曲？わかる。本当にわかる。</item>
+        <item>何があっても、もうわかってくれている曲がある。</item>
+        <item>深夜2時のキューは責めません。覚えているだけです。</item>
     </string-array>
     <string name="add_to_queue">再生キューに追加</string>
     <string name="queue_selected_count">%1$d件選択</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d%</string>
     <string name="karaoke_vocals_reduced">抑えめ</string>
     <string name="karaoke_vocals_slider">ボーカル: %1$d パーセント</string>
+    <string name="search_suggestions">候補</string>
+    <string name="search_top_results">トップの結果</string>
+    <string name="search_kind_song">曲</string>
+    <string name="search_kind_video">動画</string>
+    <string name="search_kind_album">アルバム</string>
+    <string name="search_kind_artist">アーティスト</string>
+    <string name="search_kind_playlist">プレイリスト</string>
+    <string name="search_by">%1$s</string>
+    <string name="search_section_songs">曲</string>
+    <string name="search_section_more">その他</string>
+    <string name="back">戻る</string>
 </resources>

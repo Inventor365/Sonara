@@ -212,4 +212,14 @@
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">Cari di koleksimu</string>
     <string name="library_no_matches">Tidak ada di koleksimu yang cocok dengan “%1$s”</string>
+    <string name="search_suggestions">Saran</string>
+    <string name="search_top_results">Hasil teratas</string>
+    <string name="search_kind_song">Lagu</string>
+    <string name="search_kind_video">Video</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Artis</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">oleh %1$s</string>
+    <string name="search_section_songs">Lagu</string>
+    <string name="search_section_more">Lainnya</string>
 </resources>

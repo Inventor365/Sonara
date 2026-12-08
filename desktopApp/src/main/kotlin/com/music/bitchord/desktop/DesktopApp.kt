@@ -2760,7 +2760,8 @@ fun BitChordDesktopApp() {
     }
 
     LaunchedEffect(destination, exploreReloads) {
-        if (destination == DesktopDestination.EXPLORE &&
+        // Search's idle page shows the same categories, so either page loads them.
+        if ((destination == DesktopDestination.EXPLORE || destination == DesktopDestination.SEARCH) &&
             (exploreState is UiState.Loading || exploreReloads > 0)
         ) {
             loadExplore()
@@ -4483,6 +4484,8 @@ fun BitChordDesktopApp() {
                             contentPadding = sharedPagePadding,
                             topPadding = 0.dp,
                             showField = false,
+                            browseSections = (exploreState as? UiState.Success)?.data.orEmpty(),
+                            onBrowseCategoryClick = ::openMoodGenre,
                         )
                         destination == DesktopDestination.LIBRARY && libraryShowAll != null -> Column(Modifier.fillMaxSize()) {
                             // The phone keeps the grid's sort beside it, in the bar above; here it sits
@@ -6768,6 +6771,28 @@ private fun DesktopSettingsScreen(
                         hideVolumeBar,
                         DesktopAppearanceSettings::setHideVolumeBar,
                     )
+                    // Sonara's own player or one of Mochy's styles. Flow is the phone's, so it
+                    // isn't offered here.
+                    val playerStyle by DesktopAppearanceSettings.playerStyle.collectAsState()
+                    if (settingsRowVisible(DesktopStrings["player_style", "Player style"])) {
+                        Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+                            Text(DesktopStrings["player_style", "Player style"], style = MaterialTheme.typography.bodyLarge)
+                            Spacer(Modifier.height(8.dp))
+                            androidx.compose.foundation.layout.FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                DESKTOP_PLAYER_STYLES.forEach { (style, name) ->
+                                    FilterChip(
+                                        colors = desktopChipColors(),
+                                        selected = playerStyle == style,
+                                        onClick = { DesktopAppearanceSettings.setPlayerStyle(style) },
+                                        label = { Text(DesktopStrings[name.first, name.second]) },
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
             if (section == DesktopSettingsSection.AUDIO_QUALITY) item {
@@ -8590,3 +8615,13 @@ internal fun desktopLyricsNeedRematch(
 /** Lengths further apart than this are treated as different recordings of a song. */
 internal const val LYRICS_REMATCH_DIFF_MS = 2_000L
 
+/** The player styles the desktop offers, with their string keys and English names. */
+private val DESKTOP_PLAYER_STYLES = listOf(
+    com.music.bitchord.data.settings.PlayerStyle.CLASSIC to ("player_style_classic" to "Classic"),
+    com.music.bitchord.data.settings.PlayerStyle.TURNTABLE to ("player_style_turntable" to "Turntable"),
+    com.music.bitchord.data.settings.PlayerStyle.POSTER to ("player_style_poster" to "Poster"),
+    com.music.bitchord.data.settings.PlayerStyle.TIMELINE to ("player_style_timeline" to "Timeline"),
+    com.music.bitchord.data.settings.PlayerStyle.LYRICS to ("player_style_lyrics" to "Lyrics"),
+    com.music.bitchord.data.settings.PlayerStyle.BEDSIDE to ("player_style_bedside" to "Big clock"),
+    com.music.bitchord.data.settings.PlayerStyle.WHEEL to ("player_style_wheel" to "Click wheel"),
+)

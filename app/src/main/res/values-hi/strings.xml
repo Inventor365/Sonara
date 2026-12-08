@@ -2028,4 +2028,10 @@
     <string name="player_style_lyrics_subtitle">टाइमलाइन के ऊपर मौजूदा पंक्ति अक्षर-दर-अक्षर</string>
     <string name="player_style_bedside_subtitle">रात के लिए एक बड़ी, शांत घड़ी, नीचे छोटा सा गाना</string>
     <string name="player_style_wheel_subtitle">सीक करने के लिए व्हील पर उँगली घुमाएँ; इसके किनारे चलाते, स्किप करते और मेन्यू खोलते हैं</string>
+    <string name="home_line_song">“%1$s” इस हफ़्ते %2$d बार। हम जज नहीं कर रहे। बस थोड़ी फ़िक्र है।</string>
+    <string name="home_line_artist">फिर से %1$s? अब तो आप दोनों को साथ रहने लगना चाहिए।</string>
+    <string name="home_line_hours">इस हफ़्ते %1$d घंटे म्यूज़िक। ये तो हेडफ़ोन वाली पार्ट-टाइम नौकरी है।</string>
+    <string name="home_line_night">इस हफ़्ते आपने ज़्यादातर आधी रात के बाद सुना। सब ठीक है?</string>
+    <string name="home_line_explorer">इस हफ़्ते %1$d अलग-अलग आर्टिस्ट। आपके टेस्ट का कोई पक्का पता नहीं।</string>
+    <string name="home_line_loyal">इस हफ़्ते सिर्फ़ %1$d आर्टिस्ट। वफ़ादारी, या अटक गए?</string>
 </resources>

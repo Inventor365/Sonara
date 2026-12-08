@@ -136,6 +136,10 @@ private val LegacyTypography = Typography(
     labelSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 11.sp),
 ).withFamily(SFProDisplayLegacy)
 
+// Mono's scale: the default sizes, set in Inter, which runs a touch wider than SF so is
+// tracked a little tighter.
+private val MonoTypography by lazy { BitChordTypography.withFamily(InterFamily) }
+
 /** Applies [family] to every style in the scale, so nothing is left on Roboto. */
 private fun Typography.withFamily(family: FontFamily) = Typography(
     displayLarge = displayLarge.copy(fontFamily = family),
@@ -419,6 +423,27 @@ val RighteousFamily = FontFamily(Font(R.font.righteous_regular, FontWeight.W400)
  * Oswald: a clean condensed sans in the spirit of a blockbuster title card — Doom's headings.
  * A variable font; OFL, see assets/licenses.
  */
+/**
+ * Doto (OFL-1.1, licence in assets/licenses), a dot-matrix face set with round dots: Mono's
+ * headings, in the manner of a phone's dot-matrix display.
+ */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+val DotoFamily = FontFamily(
+    Font(R.font.doto_variable, FontWeight.W600, variationSettings = FontVariation.Settings(FontVariation.weight(600), FontVariation.Setting("ROND", 100f))),
+    Font(R.font.doto_variable, FontWeight.W700, variationSettings = FontVariation.Settings(FontVariation.weight(700), FontVariation.Setting("ROND", 100f))),
+    Font(R.font.doto_variable, FontWeight.W800, variationSettings = FontVariation.Settings(FontVariation.weight(800), FontVariation.Setting("ROND", 100f))),
+)
+
+/** Inter (OFL-1.1, licence in assets/licenses), Mochy's own face: everything else under Mono. */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+val InterFamily = FontFamily(
+    Font(R.font.inter_variable, FontWeight.W400, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
+    Font(R.font.inter_variable, FontWeight.W500, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
+    Font(R.font.inter_variable, FontWeight.W600, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+    Font(R.font.inter_variable, FontWeight.W700, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
+    Font(R.font.inter_variable, FontWeight.W800, variationSettings = FontVariation.Settings(FontVariation.weight(800))),
+)
+
 @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 val OswaldFamily = FontFamily(
     Font(R.font.oswald_variable, FontWeight.W500, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
@@ -443,7 +468,7 @@ fun themeTokensFor(id: ThemeId, dark: Boolean = true): ThemeTokens = when (id) {
     ThemeId.DOOM -> ThemeTokens.Doom.copy(headingFamily = OswaldFamily)
     ThemeId.WINTER -> id.tokens(dark).copy(headingFamily = QuicksandFamily)
     ThemeId.SPACE -> id.tokens(dark).copy(headingFamily = SFProDisplay)
-    ThemeId.MONO -> ThemeTokens.Mono
+    ThemeId.MONO -> ThemeTokens.Mono.copy(headingFamily = DotoFamily)
 }
 
 
@@ -459,6 +484,8 @@ private fun Typography.withHeadings(tokens: ThemeTokens): Typography {
         ThemeId.WINTER -> FontWeight.W700 to 0.sp
         // A film title card: the regular cut, big and light-feeling, the tracking a touch open.
         ThemeId.SPACE -> FontWeight.W400 to 0.35.sp
+        // Dots need air between them to read as letters.
+        ThemeId.MONO -> FontWeight.W800 to 0.6.sp
         else -> FontWeight.W400 to 0.2.sp
     }
     fun TextStyle.heading() = copy(fontFamily = family, fontWeight = weight, letterSpacing = spacing)
@@ -506,9 +533,11 @@ fun BitChordTheme(
 ) {
     val tokens = remember(themeId, darkTheme) { themeTokensFor(themeId, darkTheme) }
     val target = themeColorScheme(themeId, darkTheme)
-    val base = when (font) {
-        AppFont.DEFAULT -> BitChordTypography
-        AppFont.LEGACY -> LegacyTypography
+    val base = when {
+        // Mono reads in Inter, Mochy's face, whichever font is picked for the other themes.
+        themeId == ThemeId.MONO -> MonoTypography
+        font == AppFont.LEGACY -> LegacyTypography
+        else -> BitChordTypography
     }
     val typography = remember(base, tokens) { base.withHeadings(tokens) }
     CompositionLocalProvider(LocalThemeTokens provides tokens) {

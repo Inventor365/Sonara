@@ -2033,4 +2033,10 @@
     <string name="player_style_lyrics_subtitle">השורה הנוכחית מושרת אות אחר אות מעל ציר הזמן</string>
     <string name="player_style_bedside_subtitle">שעון גדול ושקט לשידה, והשיר קטן מתחתיו</string>
     <string name="player_style_wheel_subtitle">סובבו אצבע סביב הגלגל כדי לדלג; צדדיו מנגנים, מדלגים ופותחים את התפריט</string>
+    <string name="home_line_song">„%1$s” %2$d פעמים השבוע. אנחנו לא שופטים. רק קצת דואגים.</string>
+    <string name="home_line_artist">שוב %1$s? בשלב הזה כדאי שפשוט תעברו לגור יחד.</string>
+    <string name="home_line_hours">%1$d שעות מוזיקה השבוע. זו משרה חלקית עם אוזניות.</string>
+    <string name="home_line_night">רוב ההאזנה שלך השבוע הייתה אחרי חצות. הכול בסדר?</string>
+    <string name="home_line_explorer">%1$d אמנים שונים השבוע. לטעם שלך אין כתובת קבועה.</string>
+    <string name="home_line_loyal">רק %1$d אמנים השבוע. נאמנות, או תקיעות?</string>
 </resources>

@@ -222,4 +222,14 @@
     <string name="import_apple_music">Import Apple Music</string>
     <string name="import_amazon_music">Import Amazon Music</string>
     <string name="import_amazon_music_subtitle">From a pasted song list</string>
+    <string name="search_suggestions">Suggestions</string>
+    <string name="search_top_results">Top results</string>
+    <string name="search_kind_song">Song</string>
+    <string name="search_kind_video">Video</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Artist</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">by %1$s</string>
+    <string name="search_section_songs">Songs</string>
+    <string name="search_section_more">More</string>
 </resources>

@@ -1917,4 +1917,10 @@
     <string name="player_style_lyrics_subtitle">The current line sung through letter by letter over the timeline</string>
     <string name="player_style_bedside_subtitle">A big quiet clock for the nightstand, the song small under it</string>
     <string name="player_style_wheel_subtitle">Run a finger round the wheel to seek; its sides play, skip and open the menu</string>
+    <string name="home_line_song">“%1$s” %2$d times this week. We’re not judging. We’re a little worried.</string>
+    <string name="home_line_artist">%1$s again? At this point you two should just move in together.</string>
+    <string name="home_line_hours">%1$d hours of music this week. That’s a part-time job with headphones.</string>
+    <string name="home_line_night">Most of your listening this week happened after midnight. Everything okay?</string>
+    <string name="home_line_explorer">%1$d different artists this week. Your taste has no fixed address.</string>
+    <string name="home_line_loyal">Only %1$d artists this week. Loyal, or stuck?</string>
 </resources>

@@ -212,4 +212,14 @@
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">Поиск в медиатеке</string>
     <string name="library_no_matches">В медиатеке нет ничего по запросу «%1$s»</string>
+    <string name="search_suggestions">Подсказки</string>
+    <string name="search_top_results">Лучшие результаты</string>
+    <string name="search_kind_song">Трек</string>
+    <string name="search_kind_video">Видео</string>
+    <string name="search_kind_album">Альбом</string>
+    <string name="search_kind_artist">Исполнитель</string>
+    <string name="search_kind_playlist">Плейлист</string>
+    <string name="search_by">%1$s</string>
+    <string name="search_section_songs">Треки</string>
+    <string name="search_section_more">Ещё</string>
 </resources>

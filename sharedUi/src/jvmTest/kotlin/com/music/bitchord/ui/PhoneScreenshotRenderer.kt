@@ -150,7 +150,7 @@ class PhoneScreenshotRenderer {
                 onHistoryClear = {},
                 contentPadding = PaddingValues(bottom = 24.dp),
                 topPadding = 64.dp,
-                browseCategories = categories,
+                browseSections = listOf(com.music.bitchord.data.model.MoodGenreSection("Moods & moments", categories)),
             )
         }
     }

@@ -306,6 +306,10 @@
         <item>กาแฟก่อน</item>
         <item>ลุยกันเลย</item>
         <item>เริ่มต้นใหม่</item>
+        <item>ผู้รอดชีวิตจากนาฬิกาปลุก</item>
+        <item>ตื่นแบบครึ่งๆ กลางๆ</item>
+        <item>สมองยังโหลดอยู่</item>
+        <item>ปุ่มเลื่อนปลุกแพ้แล้ว</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>สวัสดีตอนบ่าย</item>
@@ -313,6 +317,10 @@
         <item>ผ่านไปครึ่งวันแล้ว</item>
         <item>ยังไหวอยู่</item>
         <item>หวัดดี</item>
+        <item>ดองงานขั้นสุด</item>
+        <item>แกล้งทำเป็นทำงาน</item>
+        <item>รอดจากอาการง่วงหลังมื้อเที่ยง</item>
+        <item>มืออาชีพด้านวอกแวก</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>สวัสดีตอนเย็น</item>
@@ -320,6 +328,10 @@
         <item>พักผ่อนเถอะ</item>
         <item>เวลาผ่อนคลาย</item>
         <item>ไฟสลัว</item>
+        <item>ชั่วโมงตัวเอก</item>
+        <item>เลิกเป็นผู้ใหญ่แล้ว</item>
+        <item>ได้เวลาอิน</item>
+        <item>เลิกงานอย่างเป็นทางการ</item>
     </string-array>
     <string-array name="greetings_night">
         <item>ยังไม่นอน</item>
@@ -327,6 +339,10 @@
         <item>ยังตื่นอยู่</item>
         <item>โต้รุ่ง</item>
         <item>นอนทีหลังก็ได้</item>
+        <item>ชั่วโมงคิดมาก</item>
+        <item>การนอนเป็นแค่ตำนาน</item>
+        <item>นักปรัชญาตีสาม</item>
+        <item>เวลาแห่งการตัดสินใจแย่ๆ</item>
     </string-array>
     <string-array name="home_quotes">
         <item>กดข้ามอย่างมีสติ</item>
@@ -349,6 +365,26 @@
         <item>เพื่อนบ้านโทรมา อยากรู้ชื่อเพลงนี้</item>
         <item>ทุกวันดีๆ มีเพลงประกอบของมัน</item>
         <item>ร้องเหมือนไม่มีใครฟัง แต่น่าจะมีคนฟังอยู่</item>
+        <item>ตารางการนอนของคุณโทรมา กำลังร้องไห้อยู่</item>
+        <item>ด่วน: ผู้ฟังท้องถิ่นร้องเนื้อผิดอย่างมั่นใจเต็มร้อย</item>
+        <item>ค่าเช่าต้องจ่าย เพลงดีฟังฟรี</item>
+        <item>เพลย์ลิสต์ “ชิลๆ” ของคุณมีน้ำตาเยอะจนน่าสงสัย</item>
+        <item>แบตต่ำ มาตรฐานสูง</item>
+        <item>ไม่ได้ร้องไห้ แค่ฟังด้วยตา</item>
+        <item>คุณตอนอายุ 14 เห็นคิวนี้ต้องกรี๊ดแน่</item>
+        <item>คอนเสิร์ตในห้องน้ำของคุณบัตรหมดอีกแล้ว</item>
+        <item>แกล้งทำเป็นอยู่ในเอ็มวีก็นับเป็นคาร์ดิโอ</item>
+        <item>รสนิยมของคุณโทรมา ขอขึ้นเงินเดือน</item>
+        <item>เพลงไม่เคยเปลี่ยน คุณต่างหากที่เปลี่ยน ถึงได้รู้สึกต่างไป</item>
+        <item>คุณไม่ได้คิดถึงเขา คุณคิดถึงตัวเองในเพลงนั้น</item>
+        <item>การเยียวยาคือการหาเพลงใหม่ให้ความรู้สึกเก่า</item>
+        <item>บางเพลงคือไทม์แมชชีนที่มีจังหวะ</item>
+        <item>เพลงที่คุณข้ามไปเมื่อหลายปีก่อนกำลังรอคุณในวันที่พร้อม</item>
+        <item>เพลงที่ใช่จะหาคุณเจอเสมอ มักจะในจังหวะที่แย่ที่สุด</item>
+        <item>เราเห็นว่าคุณเปิดซ้ำ เราจะไม่บอกใคร</item>
+        <item>เพลงนั้นอีกแล้วเหรอ เราเข้าใจ จริงๆ</item>
+        <item>ไม่ว่าคุณกำลังเจออะไร มีเพลงที่รู้อยู่แล้ว</item>
+        <item>เราไม่ตัดสินคิวตอนตีสอง เราแค่จำไว้</item>
     </string-array>
     <string name="add_to_queue">เพิ่มลงคิว</string>
     <string name="queue_selected_count">เลือก %1$d รายการ</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d%</string>
     <string name="karaoke_vocals_reduced">ลดลง</string>
     <string name="karaoke_vocals_slider">เสียงร้อง: %1$d เปอร์เซ็นต์</string>
+    <string name="search_suggestions">คำแนะนำ</string>
+    <string name="search_top_results">ผลลัพธ์ยอดนิยม</string>
+    <string name="search_kind_song">เพลง</string>
+    <string name="search_kind_video">วิดีโอ</string>
+    <string name="search_kind_album">อัลบั้ม</string>
+    <string name="search_kind_artist">ศิลปิน</string>
+    <string name="search_kind_playlist">เพลย์ลิสต์</string>
+    <string name="search_by">โดย %1$s</string>
+    <string name="search_section_songs">เพลง</string>
+    <string name="search_section_more">เพิ่มเติม</string>
+    <string name="back">กลับ</string>
 </resources>

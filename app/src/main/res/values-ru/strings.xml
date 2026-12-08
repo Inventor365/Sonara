@@ -2072,4 +2072,10 @@
     <string name="player_style_lyrics_subtitle">Текущая строка буква за буквой над шкалой времени</string>
     <string name="player_style_bedside_subtitle">Большие тихие часы для тумбочки, песня мелко внизу</string>
     <string name="player_style_wheel_subtitle">Ведите пальцем по колесу, чтобы перематывать; его края играют, листают и открывают меню</string>
+    <string name="home_line_song">«%1$s» — %2$d раз за неделю. Мы не осуждаем. Просто немного волнуемся.</string>
+    <string name="home_line_artist">Снова %1$s? Пора уже съезжаться.</string>
+    <string name="home_line_hours">Часов музыки за неделю: %1$d. Это подработка в наушниках.</string>
+    <string name="home_line_night">На этой неделе ты слушал в основном после полуночи. Всё хорошо?</string>
+    <string name="home_line_explorer">Разных исполнителей за неделю: %1$d. У твоего вкуса нет постоянного адреса.</string>
+    <string name="home_line_loyal">Исполнителей за неделю: всего %1$d. Верность или застой?</string>
 </resources>

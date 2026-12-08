@@ -1999,4 +1999,10 @@
     <string name="player_style_lyrics_subtitle">Baris saat ini dinyanyikan huruf demi huruf di atas linimasa</string>
     <string name="player_style_bedside_subtitle">Jam besar yang tenang untuk meja samping tempat tidur, lagunya kecil di bawah</string>
     <string name="player_style_wheel_subtitle">Putar jari di roda untuk berpindah; sisinya memutar, melewati, dan membuka menu</string>
+    <string name="home_line_song">“%1$s” %2$d kali minggu ini. Kami tidak menghakimi. Cuma agak khawatir.</string>
+    <string name="home_line_artist">%1$s lagi? Kalian berdua sebaiknya tinggal bareng saja.</string>
+    <string name="home_line_hours">%1$d jam musik minggu ini. Itu kerja paruh waktu pakai headphone.</string>
+    <string name="home_line_night">Kebanyakan kamu mendengarkan lewat tengah malam minggu ini. Semua baik-baik saja?</string>
+    <string name="home_line_explorer">%1$d artis berbeda minggu ini. Seleramu tidak punya alamat tetap.</string>
+    <string name="home_line_loyal">Cuma %1$d artis minggu ini. Setia, atau terjebak?</string>
 </resources>

@@ -306,6 +306,10 @@
         <item>Kopi dulu</item>
         <item>Ayo mulai</item>
         <item>Awal yang baru</item>
+        <item>Selamat dari alarm</item>
+        <item>Nyaris sadar</item>
+        <item>Otak masih loading</item>
+        <item>Tombol tunda kalah</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>Selamat siang</item>
@@ -313,6 +317,10 @@
         <item>Sudah setengah jalan</item>
         <item>Masih semangat</item>
         <item>Hai</item>
+        <item>Puncak menunda-nunda</item>
+        <item>Pura-pura kerja</item>
+        <item>Selamat dari kantuk habis makan</item>
+        <item>Terdistraksi secara profesional</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>Selamat malam</item>
@@ -320,6 +328,10 @@
         <item>Santai dulu</item>
         <item>Waktunya rehat</item>
         <item>Lampu temaram</item>
+        <item>Jam tokoh utama</item>
+        <item>Selesai jadi orang dewasa</item>
+        <item>Jamnya perasaan</item>
+        <item>Resmi libur tugas</item>
     </string-array>
     <string-array name="greetings_night">
         <item>Begadang</item>
@@ -327,6 +339,10 @@
         <item>Masih melek</item>
         <item>Lembur malam</item>
         <item>Tidur bisa menunggu</item>
+        <item>Jam overthinking</item>
+        <item>Tidur itu mitos</item>
+        <item>Filsuf jam 3 pagi</item>
+        <item>Jamnya keputusan buruk</item>
     </string-array>
     <string-array name="home_quotes">
         <item>Skip dengan bijak.</item>
@@ -349,6 +365,26 @@
         <item>Tetanggamu menelepon. Mereka ingin tahu judul lagu ini.</item>
         <item>Setiap hari hebat punya soundtrack-nya.</item>
         <item>Bernyanyilah seolah tak ada yang mendengar. Mungkin ada.</item>
+        <item>Jadwal tidurmu menelepon. Dia menangis.</item>
+        <item>Breaking: pendengar lokal menyanyikan lirik yang salah dengan penuh percaya diri.</item>
+        <item>Sewa jatuh tempo. Lagu bagus gratis.</item>
+        <item>Playlist “santai”-mu berisi tangisan dalam jumlah mencurigakan.</item>
+        <item>Baterai lemah. Standar tinggi.</item>
+        <item>Bukan nangis. Cuma mendengar pakai mata.</item>
+        <item>Dirimu yang 14 tahun pasti histeris lihat antrean ini.</item>
+        <item>Konser kamar mandimu terjual habis lagi.</item>
+        <item>Pura-pura ada di video klip itu termasuk kardio.</item>
+        <item>Seleramu menelepon. Dia minta naik gaji.</item>
+        <item>Lagunya tidak berubah. Kamu yang berubah. Makanya rasanya beda.</item>
+        <item>Kamu tidak rindu dia. Kamu rindu dirimu di lagu itu.</item>
+        <item>Pulih itu cuma menemukan lagu baru untuk perasaan lama.</item>
+        <item>Beberapa lagu adalah mesin waktu yang ada beat-nya.</item>
+        <item>Lagu yang kamu lewati bertahun-tahun lalu sedang menunggu dirimu yang sudah siap.</item>
+        <item>Lagu yang tepat selalu menemukanmu. Biasanya di saat paling tidak tepat.</item>
+        <item>Kami lihat kamu memutarnya berulang. Kami tidak akan bilang siapa-siapa.</item>
+        <item>Lagu itu lagi? Kami paham. Sungguh.</item>
+        <item>Apa pun yang kamu alami, ada lagu yang sudah tahu.</item>
+        <item>Kami tidak menghakimi antrean jam 2 pagi. Kami cuma mengingatnya.</item>
     </string-array>
     <string name="add_to_queue">Tambahkan ke antrean</string>
     <string name="queue_selected_count">%1$d dipilih</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d%</string>
     <string name="karaoke_vocals_reduced">Dikurangi</string>
     <string name="karaoke_vocals_slider">Vokal: %1$d persen</string>
+    <string name="search_suggestions">Saran</string>
+    <string name="search_top_results">Hasil teratas</string>
+    <string name="search_kind_song">Lagu</string>
+    <string name="search_kind_video">Video</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Artis</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">oleh %1$s</string>
+    <string name="search_section_songs">Lagu</string>
+    <string name="search_section_more">Lainnya</string>
+    <string name="back">Kembali</string>
 </resources>

@@ -306,6 +306,10 @@
         <item>קודם קפה</item>
         <item>יאללה, קמים</item>
         <item>התחלה חדשה</item>
+        <item>שרדת את השעון המעורר</item>
+        <item>בקושי ער</item>
+        <item>המוח עוד נטען</item>
+        <item>כפתור הנודניק הפסיד</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>צהריים טובים</item>
@@ -313,6 +317,10 @@
         <item>כבר באמצע</item>
         <item>עדיין בכושר</item>
         <item>היי</item>
+        <item>שיא הדחיינות</item>
+        <item>עושה כאילו עובד</item>
+        <item>שרדת את תרדמת הצהריים</item>
+        <item>מוסח באופן מקצועי</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>ערב טוב</item>
@@ -320,6 +328,10 @@
         <item>להירגע</item>
         <item>זמן להתנתק</item>
         <item>אור עמום</item>
+        <item>שעות הדמות הראשית</item>
+        <item>סיימת להיות מבוגר</item>
+        <item>שעת הרגשות</item>
+        <item>רשמית לא בתפקיד</item>
     </string-array>
     <string-array name="greetings_night">
         <item>ער עד מאוחר</item>
@@ -327,6 +339,10 @@
         <item>עדיין ער</item>
         <item>עובד עד אור הבוקר</item>
         <item>השינה יכולה לחכות</item>
+        <item>שעות של חשיבת יתר</item>
+        <item>שינה זה מיתוס</item>
+        <item>פילוסוף של שלוש בלילה</item>
+        <item>שעת ההחלטות הגרועות</item>
     </string-array>
     <string-array name="home_quotes">
         <item>לדלג באחריות.</item>
@@ -349,6 +365,26 @@
         <item>השכנים התקשרו. הם רוצים את שם השיר.</item>
         <item>לכל יום נהדר יש פסקול.</item>
         <item>תשירו כאילו אף אחד לא מקשיב. כנראה שמישהו כן.</item>
+        <item>לוח השינה שלך התקשר. הוא בוכה.</item>
+        <item>מבזק: מאזין מקומי שר את המילים הלא נכונות בביטחון מלא.</item>
+        <item>שכר הדירה מחכה. הלהיטים בחינם.</item>
+        <item>בפלייליסט ה„רגוע” שלך יש כמות חשודה של בכי.</item>
+        <item>סוללה חלשה. סטנדרטים גבוהים.</item>
+        <item>אני לא בוכה. אני רק מקשיב עם העיניים.</item>
+        <item>הגרסה שלך בגיל 14 הייתה משתגעת מהתור הזה.</item>
+        <item>ההופעה שלך במקלחת שוב סולד־אאוט.</item>
+        <item>להעמיד פנים שאתה בקליפ נחשב אירובי.</item>
+        <item>הטעם שלך התקשר. הוא רוצה העלאה.</item>
+        <item>שירים לא משתנים. אתה כן. בגלל זה הם מכים אחרת.</item>
+        <item>אתה לא מתגעגע אליהם. אתה מתגעגע למי שהיית בשיר ההוא.</item>
+        <item>ריפוי זה בסך הכול למצוא שירים חדשים לרגשות ישנים.</item>
+        <item>יש שירים שהם מכונות זמן עם ביט.</item>
+        <item>השיר שדילגת עליו לפני שנים מחכה לגרסה שלך שמוכנה.</item>
+        <item>השיר הנכון תמיד מוצא אותך. בדרך כלל ברגע הכי פחות מתאים.</item>
+        <item>שמנו לב להשמעות החוזרות. לא נספר לאף אחד.</item>
+        <item>שוב השיר הזה? אנחנו מבינים. באמת.</item>
+        <item>מה שלא תעבור, יש שיר שכבר יודע.</item>
+        <item>אנחנו לא שופטים את התור של שתיים בלילה. רק זוכרים אותו.</item>
     </string-array>
     <string name="queue_selected_count">%1$d נבחרו</string>
     <string name="queue_select_all">בחירת הכול</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d%</string>
     <string name="karaoke_vocals_reduced">מונמכת</string>
     <string name="karaoke_vocals_slider">שירה: %1$d אחוז</string>
+    <string name="search_suggestions">הצעות</string>
+    <string name="search_top_results">התוצאות המובילות</string>
+    <string name="search_kind_song">שיר</string>
+    <string name="search_kind_video">סרטון</string>
+    <string name="search_kind_album">אלבום</string>
+    <string name="search_kind_artist">אמן</string>
+    <string name="search_kind_playlist">פלייליסט</string>
+    <string name="search_by">מאת %1$s</string>
+    <string name="search_section_songs">שירים</string>
+    <string name="search_section_more">עוד</string>
+    <string name="back">חזרה</string>
 </resources>

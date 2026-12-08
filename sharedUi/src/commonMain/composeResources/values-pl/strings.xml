@@ -306,6 +306,10 @@
         <item>Najpierw kawa</item>
         <item>Do dzieła</item>
         <item>Nowy start</item>
+        <item>Ocalały z budzika</item>
+        <item>Ledwo przytomny</item>
+        <item>Mózg się ładuje</item>
+        <item>Drzemka przegrała</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>Dzień dobry</item>
@@ -313,6 +317,10 @@
         <item>Połowa za nami</item>
         <item>Wciąż w formie</item>
         <item>Hej</item>
+        <item>Szczyt prokrastynacji</item>
+        <item>Udajesz, że pracujesz</item>
+        <item>Ocalały z poobiedniej śpiączki</item>
+        <item>Zawodowo rozkojarzony</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>Dobry wieczór</item>
@@ -320,6 +328,10 @@
         <item>Pora odpocząć</item>
         <item>Czas się wyciszyć</item>
         <item>Przygaszone światła</item>
+        <item>Godziny głównego bohatera</item>
+        <item>Koniec bycia dorosłym</item>
+        <item>Godzina uczuć</item>
+        <item>Oficjalnie po służbie</item>
     </string-array>
     <string-array name="greetings_night">
         <item>Nocny marek</item>
@@ -327,6 +339,10 @@
         <item>Wciąż na nogach</item>
         <item>Zarywanie nocki</item>
         <item>Sen poczeka</item>
+        <item>Godziny rozmyślań</item>
+        <item>Sen to mit</item>
+        <item>Filozof o 3 w nocy</item>
+        <item>Godzina złych decyzji</item>
     </string-array>
     <string-array name="home_quotes">
         <item>Pomijaj odpowiedzialnie.</item>
@@ -349,6 +365,26 @@
         <item>Dzwonili sąsiedzi. Chcą wiedzieć, co to za piosenka.</item>
         <item>Każdy wspaniały dzień ma swoją ścieżkę dźwiękową.</item>
         <item>Śpiewaj, jakby nikt nie słuchał. Pewnie ktoś słucha.</item>
+        <item>Dzwonił twój rytm snu. Płacze.</item>
+        <item>Z ostatniej chwili: lokalny słuchacz śpiewa zły tekst z pełnym przekonaniem.</item>
+        <item>Czynsz do zapłaty. Hity za darmo.</item>
+        <item>Twoja playlista „na luzie” ma podejrzanie dużo płaczu.</item>
+        <item>Słaba bateria. Wysokie standardy.</item>
+        <item>Nie płaczę. Słucham oczami.</item>
+        <item>Ty z czternastu lat oszalałbyś na widok tej kolejki.</item>
+        <item>Twój koncert pod prysznicem znów wyprzedany.</item>
+        <item>Udawanie, że grasz w teledysku, to też cardio.</item>
+        <item>Dzwonił twój gust. Chce podwyżki.</item>
+        <item>Piosenki się nie zmieniają. Ty tak. Dlatego trafiają inaczej.</item>
+        <item>Nie tęsknisz za nimi. Tęsknisz za tym, kim byłeś w tej piosence.</item>
+        <item>Leczenie to szukanie nowych piosenek na stare uczucia.</item>
+        <item>Niektóre piosenki to wehikuły czasu z bitem.</item>
+        <item>Piosenka pominięta lata temu czeka na ciebie, który jest gotowy.</item>
+        <item>Właściwa piosenka zawsze cię znajdzie. Zwykle w najgorszym momencie.</item>
+        <item>Zauważyliśmy powtórki. Nikomu nie powiemy.</item>
+        <item>Znowu ta piosenka? Rozumiemy. Naprawdę.</item>
+        <item>Przez cokolwiek przechodzisz, jest piosenka, która już wie.</item>
+        <item>Nie oceniamy kolejki o 2 w nocy. Po prostu ją pamiętamy.</item>
     </string-array>
     <string name="add_to_queue">Dodaj do kolejki</string>
     <string name="queue_selected_count">Wybrano: %1$d</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d%</string>
     <string name="karaoke_vocals_reduced">Ściszony</string>
     <string name="karaoke_vocals_slider">Wokal: %1$d procent</string>
+    <string name="search_suggestions">Sugestie</string>
+    <string name="search_top_results">Najlepsze wyniki</string>
+    <string name="search_kind_song">Utwór</string>
+    <string name="search_kind_video">Wideo</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Wykonawca</string>
+    <string name="search_kind_playlist">Playlista</string>
+    <string name="search_by">%1$s</string>
+    <string name="search_section_songs">Utwory</string>
+    <string name="search_section_more">Więcej</string>
+    <string name="back">Wstecz</string>
 </resources>

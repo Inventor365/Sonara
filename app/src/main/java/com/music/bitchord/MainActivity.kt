@@ -1093,6 +1093,10 @@ private fun BitChordApp(
     val homeState by viewModel.home.collectAsStateWithLifecycle()
     // Moves on when the app comes back to the front (an "opening"), never while it is in use.
     val homeGreetingSeed by AppSettings.appOpens.collectAsStateWithLifecycle()
+    val homeLinesContext = LocalContext.current
+    val homePersonalLines by produceState(emptyList<String>(), homeGreetingSeed) {
+        value = com.music.bitchord.data.stats.HomeLines.forThisWeek(homeLinesContext)
+    }
     val hideRecents by AppSettings.hideRecents.collectAsStateWithLifecycle()
     val hideHomeVideos by AppSettings.hideHomeVideos.collectAsStateWithLifecycle()
     val blockedFeedItems by AppSettings.blockedFeedItems.collectAsStateWithLifecycle()
@@ -4211,6 +4215,7 @@ private fun BitChordApp(
                                 state = visibleHomeState,
                                 listState = homeListState,
                                 greetingSeed = homeGreetingSeed,
+                                personalLines = homePersonalLines,
                                 // Your playlists' Show all: every one, on the Library's own
                                 // playlists page (the same grid, New playlist included).
                                 onShelfShowAll = {
@@ -4406,12 +4411,7 @@ private fun BitChordApp(
                                 topResultPulseTrigger = recognitionLandedTrigger,
                                 searchFieldPulseTrigger = recognitionFieldLandedTrigger,
                                 forceTopResult = (recognitionQuery != null && query == recognitionQuery),
-                                browseCategories = remember(exploreState) {
-                                    (exploreState as? UiState.Success)?.data.orEmpty()
-                                        .flatMap { it.items }
-                                        .distinctBy { it.browseId to it.params }
-                                        .take(SEARCH_BROWSE_CATEGORIES)
-                                },
+                                browseSections = (exploreState as? UiState.Success)?.data.orEmpty(),
                                 onBrowseCategoryClick = { category ->
                                     viewModel.openMoodGenre(category)
                                     selectedTab = TAB_EXPLORE
@@ -7746,7 +7746,6 @@ private const val TAB_HOME = 0
 private const val TAB_EXPLORE = 1
 
 /** How many mood and genre tiles the empty Search page offers. */
-private const val SEARCH_BROWSE_CATEGORIES = 10
 private const val TAB_RADIO = 2
 private const val TAB_LIBRARY = 3
 private const val TAB_SEARCH = 4

@@ -1876,4 +1876,10 @@
     <string name="player_style_lyrics_subtitle">타임라인 위에서 지금 가사를 한 글자씩</string>
     <string name="player_style_bedside_subtitle">침대 옆에 둘 크고 조용한 시계, 곡은 아래에 작게</string>
     <string name="player_style_wheel_subtitle">휠을 따라 손가락을 돌려 탐색하세요. 네 면으로 재생, 건너뛰기, 메뉴</string>
+    <string name="home_line_song">이번 주 “%1$s”만 %2$d번. 판단하는 건 아니에요. 조금 걱정될 뿐.</string>
+    <string name="home_line_artist">또 %1$s? 이쯤 되면 둘이 같이 사는 게 어때요.</string>
+    <string name="home_line_hours">이번 주 음악 %1$d시간. 헤드폰 낀 파트타임 수준이에요.</string>
+    <string name="home_line_night">이번 주엔 대부분 자정 넘어서 들었어요. 괜찮은 거죠?</string>
+    <string name="home_line_explorer">이번 주 서로 다른 아티스트 %1$d명. 당신 취향엔 주소가 없네요.</string>
+    <string name="home_line_loyal">이번 주 아티스트는 단 %1$d명. 의리일까요, 갇힌 걸까요?</string>
 </resources>

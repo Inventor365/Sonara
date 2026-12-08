@@ -306,6 +306,10 @@
         <item>先来杯咖啡</item>
         <item>出发吧</item>
         <item>新的开始</item>
+        <item>闹钟幸存者</item>
+        <item>勉强清醒</item>
+        <item>大脑加载中</item>
+        <item>贪睡按钮输了</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>下午好</item>
@@ -313,6 +317,10 @@
         <item>一天过半</item>
         <item>依然精神</item>
         <item>嗨</item>
+        <item>拖延巅峰</item>
+        <item>假装在工作</item>
+        <item>午饭后犯困幸存者</item>
+        <item>专业走神</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>晚上好</item>
@@ -320,6 +328,10 @@
         <item>放松一下</item>
         <item>该歇歇了</item>
         <item>灯光调暗</item>
+        <item>主角时间</item>
+        <item>今日成年人模式已下线</item>
+        <item>情绪时间到</item>
+        <item>正式下班</item>
     </string-array>
     <string-array name="greetings_night">
         <item>熬夜中</item>
@@ -327,6 +339,10 @@
         <item>还没睡</item>
         <item>挑灯夜战</item>
         <item>睡觉可以等等</item>
+        <item>想太多时间</item>
+        <item>睡觉是个传说</item>
+        <item>凌晨三点哲学家</item>
+        <item>坏决定时间</item>
     </string-array>
     <string-array name="home_quotes">
         <item>切歌请适度。</item>
@@ -349,6 +365,26 @@
         <item>邻居打来电话，想知道这首歌叫什么。</item>
         <item>每个美好的日子都有它的配乐。</item>
         <item>像没人在听一样唱吧，虽然可能有人在听。</item>
+        <item>你的作息给你打电话了。它在哭。</item>
+        <item>突发：本地听众自信满满地唱错了歌词。</item>
+        <item>房租要交，好歌免费。</item>
+        <item>你的“放松”歌单里哭的成分多得可疑。</item>
+        <item>电量低，标准高。</item>
+        <item>我没哭，只是在用眼睛听歌。</item>
+        <item>14 岁的你看到这个队列会疯掉。</item>
+        <item>你的浴室演唱会又售罄了。</item>
+        <item>假装自己在拍 MV 也算有氧运动。</item>
+        <item>你的品味打电话来了，它要加薪。</item>
+        <item>歌没变，是你变了。所以才听出不一样的味道。</item>
+        <item>你想念的不是那个人，是那首歌里的自己。</item>
+        <item>治愈，就是给旧情绪找到新歌。</item>
+        <item>有些歌是带节拍的时光机。</item>
+        <item>你几年前跳过的那首歌，在等准备好的你。</item>
+        <item>对的歌总会找到你，通常在最不合适的时候。</item>
+        <item>我们注意到你一直在单曲循环。不会告诉任何人。</item>
+        <item>又是那首？我们懂，真的懂。</item>
+        <item>不管你正在经历什么，总有一首歌早就知道。</item>
+        <item>我们不评判凌晨两点的队列，只是记住了它。</item>
     </string-array>
     <string name="add_to_queue">添加到播放队列</string>
     <string name="queue_selected_count">已选择 %1$d 项</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d%</string>
     <string name="karaoke_vocals_reduced">已减弱</string>
     <string name="karaoke_vocals_slider">人声：%1$d%</string>
+    <string name="search_suggestions">建议</string>
+    <string name="search_top_results">最佳结果</string>
+    <string name="search_kind_song">歌曲</string>
+    <string name="search_kind_video">视频</string>
+    <string name="search_kind_album">专辑</string>
+    <string name="search_kind_artist">歌手</string>
+    <string name="search_kind_playlist">歌单</string>
+    <string name="search_by">%1$s</string>
+    <string name="search_section_songs">歌曲</string>
+    <string name="search_section_more">更多</string>
+    <string name="back">返回</string>
 </resources>

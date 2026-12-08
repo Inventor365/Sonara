@@ -212,4 +212,14 @@
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">Tìm trong thư viện</string>
     <string name="library_no_matches">Không có gì trong thư viện khớp với “%1$s”</string>
+    <string name="search_suggestions">Gợi ý</string>
+    <string name="search_top_results">Kết quả hàng đầu</string>
+    <string name="search_kind_song">Bài hát</string>
+    <string name="search_kind_video">Video</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Nghệ sĩ</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">của %1$s</string>
+    <string name="search_section_songs">Bài hát</string>
+    <string name="search_section_more">Thêm</string>
 </resources>

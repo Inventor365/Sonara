@@ -4,6 +4,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -80,13 +81,26 @@ fun IosSwitch(
         animationSpec = spring(dampingRatio = 0.7f, stiffness = 900f),
         label = "iosSwitchStretch",
     )
+    // Mono has no colour to tell on from off, so it does it in light: on is a white track
+    // with a black thumb, off a dark outlined track with a dim one.
+    val mono = com.music.bitchord.ui.theme.LocalThemeTokens.current.id == com.music.bitchord.ui.theme.ThemeId.MONO
     val track by animateColorAsState(
         targetValue = when {
+            mono && checked -> Color.White
+            mono -> Color(0xFF141414)
             // The theme's accent: Sonara's red, Vice's pink, Doom's emerald.
             checked -> com.music.bitchord.ui.theme.LocalThemeTokens.current.accent
             else -> Color(0xFF8E8E93).copy(alpha = if (dark) 0.36f else 0.22f)
         },
         label = "iosSwitchTrack",
+    )
+    val thumb by animateColorAsState(
+        targetValue = when {
+            mono && checked -> Color.Black
+            mono -> Color(0xFF6A6A6A)
+            else -> Color.White
+        },
+        label = "iosSwitchThumbColour",
     )
     val ltr = LocalLayoutDirection.current == LayoutDirection.Ltr
 
@@ -117,7 +131,10 @@ fun IosSwitch(
             )
             .size(TrackWidth, TrackHeight)
             .clip(CircleShape)
-            .background(track),
+            .background(track)
+            .then(
+                if (mono && !checked) Modifier.border(1.5.dp, Color(0xFF5A5A5A), CircleShape) else Modifier,
+            ),
         contentAlignment = Alignment.CenterStart,
     ) {
         Box(
@@ -132,8 +149,8 @@ fun IosSwitch(
                     scaleX = stretch
                 }
                 .size(ThumbWidth, ThumbHeight)
-                .shadow(2.dp, CircleShape)
-                .background(Color.White, CircleShape),
+                .shadow(if (mono) 0.dp else 2.dp, CircleShape)
+                .background(thumb, CircleShape),
         )
     }
 }

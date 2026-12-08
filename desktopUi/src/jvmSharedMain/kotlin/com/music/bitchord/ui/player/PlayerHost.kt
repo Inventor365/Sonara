@@ -184,6 +184,8 @@ interface PlayerSettingsSource {
     val lastPlayerScreen: StateFlow<LastPlayerScreen>
     val legacyMeshGradient: StateFlow<Boolean>
     val lyricsBlur: StateFlow<Boolean>
+    /** The full player's face; see [com.music.bitchord.data.settings.PlayerStyle]. */
+    val playerStyle: StateFlow<com.music.bitchord.data.settings.PlayerStyle> get() = defaultPlayerStyle
     /** How the sung line glows; see [LyricsGlowStyle]. */
     val lyricsGlowStyle: StateFlow<com.music.bitchord.data.settings.LyricsGlowStyle> get() = defaultLyricsGlowStyle
     /** The glow's strength, 0 to 1. */
@@ -375,3 +377,5 @@ internal fun rememberRemoteArtworkUrl(song: Song?): String? =
 @Composable
 internal fun AudioPipelineDialog(hazeState: HazeState, isPlaying: Boolean, onDismiss: () -> Unit) =
     PlayerPlatform.host.AudioPipelineDialog(hazeState, isPlaying, onDismiss)
+
+private val defaultPlayerStyle = kotlinx.coroutines.flow.MutableStateFlow(com.music.bitchord.data.settings.PlayerStyle.CLASSIC)

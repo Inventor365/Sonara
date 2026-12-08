@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.player
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -141,6 +143,35 @@ internal class StyleDeck(
 
 @Composable
 internal fun MochyStylePlayer(style: PlayerStyle, deck: StyleDeck, modifier: Modifier = Modifier) {
+    // Every style is laid out for an upright phone. In a wide window (the desktop, a tablet on
+    // its side) it plays on an upright stage in the middle, the blurred cover filling the rest,
+    // rather than a record bigger than the window or a wheel lost at its foot.
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val stageWidth = minOf(maxWidth, maxHeight * STAGE_ASPECT)
+        if (stageWidth < maxWidth * 0.92f) {
+            StyleBackdrop(deck, Modifier) {}
+            CompositionLocalProvider(LocalStyleStaged provides true) {
+                Box(
+                    Modifier
+                        .align(Alignment.Center)
+                        .width(stageWidth)
+                        .fillMaxHeight(),
+                ) { StyleFace(style, deck, Modifier) }
+            }
+        } else {
+            StyleFace(style, deck, Modifier)
+        }
+    }
+}
+
+/** Width over height of the upright stage a style plays on in a wide window. */
+private const val STAGE_ASPECT = 0.62f
+
+/** Inside a stage the window's backdrop already shows, so a style draws none of its own. */
+private val LocalStyleStaged = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+@Composable
+private fun StyleFace(style: PlayerStyle, deck: StyleDeck, modifier: Modifier) {
     when (style) {
         PlayerStyle.TURNTABLE -> TurntableStyle(deck, modifier)
         PlayerStyle.POSTER -> PosterStyle(deck, modifier)
@@ -782,6 +813,10 @@ private fun WheelStyle(deck: StyleDeck, modifier: Modifier) {
 /** The cover, blurred far out and darkened, behind a style; black where blur isn't drawn. */
 @Composable
 private fun StyleBackdrop(deck: StyleDeck, modifier: Modifier, content: @Composable BoxScope.() -> Unit) {
+    if (LocalStyleStaged.current) {
+        Box(modifier.fillMaxSize(), content = content)
+        return
+    }
     Box(modifier.fillMaxSize().background(Color.Black)) {
         AsyncImage(
             model = deck.artRequest ?: deck.song.thumbnailUrl,

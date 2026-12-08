@@ -308,6 +308,10 @@
         <item>Önce kahve</item>
         <item>Hadi bakalım</item>
         <item>Yeni bir başlangıç</item>
+        <item>Alarmdan sağ kurtulan</item>
+        <item>Zar zor ayıkım</item>
+        <item>Beyin hâlâ yükleniyor</item>
+        <item>Erteleme tuşu kaybetti</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>Tünaydın</item>
@@ -315,6 +319,10 @@
         <item>Yarıladık</item>
         <item>Hâlâ formdayız</item>
         <item>Selam</item>
+        <item>Erteleme zirvede</item>
+        <item>Çalışıyormuş gibi yapan</item>
+        <item>Öğle rehavetinden kurtulan</item>
+        <item>Profesyonel dalgın</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>İyi akşamlar</item>
@@ -322,6 +330,10 @@
         <item>Arkana yaslan</item>
         <item>Gevşeme vakti</item>
         <item>Loş ışıklar</item>
+        <item>Başrol saatleri</item>
+        <item>Yetişkinlik bitti</item>
+        <item>Duygu saati</item>
+        <item>Resmen mesai dışı</item>
     </string-array>
     <string-array name="greetings_night">
         <item>Geç oldu</item>
@@ -329,6 +341,10 @@
         <item>Hâlâ uyanık</item>
         <item>Gece mesaisi</item>
         <item>Uyku bekleyebilir</item>
+        <item>Fazla düşünme saatleri</item>
+        <item>Uyku bir efsane</item>
+        <item>Gece 3 filozofu</item>
+        <item>Kötü kararlar saati</item>
     </string-array>
     <string-array name="home_quotes">
         <item>Sorumlu atla.</item>
@@ -351,6 +367,26 @@
         <item>Komşular aradı. Bu şarkının adını soruyorlar.</item>
         <item>Her güzel günün bir film müziği vardır.</item>
         <item>Kimse dinlemiyormuş gibi şarkı söyle. Muhtemelen biri dinliyor.</item>
+        <item>Uyku düzenin aradı. Ağlıyor.</item>
+        <item>Son dakika: yerel dinleyici yanlış sözleri tam bir özgüvenle söylüyor.</item>
+        <item>Kira ödenecek. Hitler bedava.</item>
+        <item>“Sakin” çalma listende şüpheli miktarda ağlama var.</item>
+        <item>Pil zayıf. Standartlar yüksek.</item>
+        <item>Ağlamıyorum. Sadece gözlerimle dinliyorum.</item>
+        <item>14 yaşındaki sen bu kuyruğu görse çıldırırdı.</item>
+        <item>Duş konserin yine kapalı gişe.</item>
+        <item>Klipte olduğunu hayal etmek de kardiyo sayılır.</item>
+        <item>Zevkin aradı. Zam istiyor.</item>
+        <item>Şarkılar değişmez. Sen değişirsin. O yüzden farklı vurur.</item>
+        <item>Onu özlemiyorsun. O şarkıdaki seni özlüyorsun.</item>
+        <item>İyileşmek, eski duygulara yeni şarkılar bulmaktır.</item>
+        <item>Bazı şarkılar ritimli zaman makineleridir.</item>
+        <item>Yıllar önce atladığın şarkı, hazır olan seni bekliyor.</item>
+        <item>Doğru şarkı seni hep bulur. Genelde en kötü anda.</item>
+        <item>Tekrarları fark ettik. Kimseye söylemeyeceğiz.</item>
+        <item>Yine o şarkı mı? Anlıyoruz. Gerçekten.</item>
+        <item>Ne yaşıyorsan yaşa, bunu zaten bilen bir şarkı var.</item>
+        <item>Gece 2 kuyruğunu yargılamıyoruz. Sadece hatırlıyoruz.</item>
     </string-array>
     <string name="add_to_queue">Sıraya ekle</string>
     <string name="queue_selected_count">%1$d seçildi</string>
@@ -393,4 +429,15 @@
     <string name="karaoke_vocals_percent">%%1$d</string>
     <string name="karaoke_vocals_reduced">Azaltılmış</string>
     <string name="karaoke_vocals_slider">Vokal: yüzde %1$d</string>
+    <string name="search_suggestions">Öneriler</string>
+    <string name="search_top_results">En iyi sonuçlar</string>
+    <string name="search_kind_song">Şarkı</string>
+    <string name="search_kind_video">Video</string>
+    <string name="search_kind_album">Albüm</string>
+    <string name="search_kind_artist">Sanatçı</string>
+    <string name="search_kind_playlist">Çalma listesi</string>
+    <string name="search_by">%1$s</string>
+    <string name="search_section_songs">Şarkılar</string>
+    <string name="search_section_more">Daha fazla</string>
+    <string name="back">Geri</string>
 </resources>

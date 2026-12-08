@@ -2036,4 +2036,10 @@
     <string name="player_style_lyrics_subtitle">A linha atual cantada letra por letra sobre a linha do tempo</string>
     <string name="player_style_bedside_subtitle">Um relógio grande e discreto para a mesa de cabeceira, a música pequena embaixo</string>
     <string name="player_style_wheel_subtitle">Gire o dedo na roda para avançar; os lados tocam, pulam e abrem o menu</string>
+    <string name="home_line_song">“%1$s” %2$d vezes esta semana. Não estamos julgando. Só um pouco preocupados.</string>
+    <string name="home_line_artist">%1$s de novo? A essa altura vocês deviam morar juntos.</string>
+    <string name="home_line_hours">%1$d horas de música esta semana. É um meio período de fone de ouvido.</string>
+    <string name="home_line_night">Quase tudo que você ouviu esta semana foi depois da meia-noite. Tudo bem?</string>
+    <string name="home_line_explorer">%1$d artistas diferentes esta semana. Seu gosto não tem endereço fixo.</string>
+    <string name="home_line_loyal">Só %1$d artistas esta semana. Fidelidade ou estagnação?</string>
 </resources>

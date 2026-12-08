@@ -2028,4 +2028,10 @@
     <string name="player_style_lyrics_subtitle">Die aktuelle Zeile Buchstabe für Buchstabe über der Zeitleiste</string>
     <string name="player_style_bedside_subtitle">Eine große, ruhige Uhr für den Nachttisch, der Song klein darunter</string>
     <string name="player_style_wheel_subtitle">Fahr mit dem Finger ums Rad zum Spulen; seine Seiten spielen, springen und öffnen das Menü</string>
+    <string name="home_line_song">„%1$s“ %2$d-mal diese Woche. Wir urteilen nicht. Wir machen uns nur Sorgen.</string>
+    <string name="home_line_artist">Schon wieder %1$s? Ihr zwei solltet einfach zusammenziehen.</string>
+    <string name="home_line_hours">%1$d Stunden Musik diese Woche. Das ist ein Teilzeitjob mit Kopfhörern.</string>
+    <string name="home_line_night">Das meiste hast du diese Woche nach Mitternacht gehört. Alles okay?</string>
+    <string name="home_line_explorer">%1$d verschiedene Künstler diese Woche. Dein Geschmack hat keinen festen Wohnsitz.</string>
+    <string name="home_line_loyal">Nur %1$d Künstler diese Woche. Treu oder festgefahren?</string>
 </resources>

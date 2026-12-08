@@ -306,6 +306,10 @@
         <item>Café d’abord</item>
         <item>En route</item>
         <item>Nouveau départ</item>
+        <item>Rescapé du réveil</item>
+        <item>À peine conscient</item>
+        <item>Cerveau en chargement</item>
+        <item>Le bouton snooze a perdu</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>Bon après-midi</item>
@@ -313,6 +317,10 @@
         <item>À mi-chemin</item>
         <item>Toujours en forme</item>
         <item>Coucou</item>
+        <item>Procrastination au sommet</item>
+        <item>En train de faire semblant de bosser</item>
+        <item>Rescapé de la sieste digestive</item>
+        <item>Distrait professionnel</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>Bonsoir</item>
@@ -320,6 +328,10 @@
         <item>On se pose</item>
         <item>L’heure de décompresser</item>
         <item>Lumière tamisée</item>
+        <item>L’heure du personnage principal</item>
+        <item>Fini d’être adulte</item>
+        <item>L’heure des sentiments</item>
+        <item>Officiellement en repos</item>
     </string-array>
     <string-array name="greetings_night">
         <item>Couche-tard</item>
@@ -327,6 +339,10 @@
         <item>Toujours debout</item>
         <item>Nuit blanche en vue</item>
         <item>Le sommeil attendra</item>
+        <item>L’heure de trop réfléchir</item>
+        <item>Le sommeil est un mythe</item>
+        <item>Philosophe de 3 h du matin</item>
+        <item>L’heure des mauvaises décisions</item>
     </string-array>
     <string-array name="home_quotes">
         <item>Zappez avec modération.</item>
@@ -349,6 +365,26 @@
         <item>Vos voisins ont appelé. Ils veulent le nom de ce morceau.</item>
         <item>Chaque belle journée a sa bande-son.</item>
         <item>Chantez comme si personne n’écoutait. Quelqu’un écoute sûrement.</item>
+        <item>Ton rythme de sommeil a appelé. Il pleure.</item>
+        <item>Flash info : un auditeur chante les mauvaises paroles avec une assurance totale.</item>
+        <item>Le loyer tombe. Les bangers sont gratuits.</item>
+        <item>Ta playlist « chill » contient une quantité suspecte de larmes.</item>
+        <item>Batterie faible. Exigences élevées.</item>
+        <item>Je ne pleure pas. J’écoute avec les yeux.</item>
+        <item>Toi à 14 ans, tu perdrais la tête devant cette file d’attente.</item>
+        <item>Ton concert sous la douche affiche encore complet.</item>
+        <item>Faire comme si tu étais dans un clip, ça compte comme du cardio.</item>
+        <item>Ton bon goût a appelé. Il veut une augmentation.</item>
+        <item>Les chansons ne changent pas. Toi, si. C’est pour ça qu’elles frappent autrement.</item>
+        <item>Ce n’est pas cette personne qui te manque. C’est qui tu étais dans cette chanson.</item>
+        <item>Guérir, c’est trouver de nouvelles chansons pour de vieux sentiments.</item>
+        <item>Certaines chansons sont des machines à remonter le temps avec un beat.</item>
+        <item>La chanson que tu as zappée il y a des années attend la version de toi qui sera prête.</item>
+        <item>La bonne chanson te trouve toujours. Souvent au pire moment.</item>
+        <item>On a remarqué les réécoutes. On ne dira rien.</item>
+        <item>Encore cette chanson ? On comprend. Vraiment.</item>
+        <item>Quoi que tu traverses, il existe une chanson qui le sait déjà.</item>
+        <item>On ne juge pas la file d’attente de 2 h du matin. On s’en souvient, c’est tout.</item>
     </string-array>
     <string name="add_to_queue">Ajouter à la file d\'attente</string>
     <string name="queue_selected_count">Sélection : %1$d</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d %</string>
     <string name="karaoke_vocals_reduced">Atténuée</string>
     <string name="karaoke_vocals_slider">Voix : %1$d pour cent</string>
+    <string name="search_suggestions">Suggestions</string>
+    <string name="search_top_results">Meilleurs résultats</string>
+    <string name="search_kind_song">Titre</string>
+    <string name="search_kind_video">Vidéo</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Artiste</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">de %1$s</string>
+    <string name="search_section_songs">Titres</string>
+    <string name="search_section_more">Plus</string>
+    <string name="back">Retour</string>
 </resources>

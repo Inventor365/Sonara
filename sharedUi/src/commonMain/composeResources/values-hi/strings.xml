@@ -306,6 +306,10 @@
         <item>पहले कॉफ़ी</item>
         <item>चलो, शुरू करें</item>
         <item>नई शुरुआत</item>
+        <item>अलार्म से बच निकले</item>
+        <item>बस थोड़ा सा जागे</item>
+        <item>दिमाग़ अभी लोड हो रहा है</item>
+        <item>स्नूज़ बटन हार गया</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>शुभ दोपहर</item>
@@ -313,6 +317,10 @@
         <item>आधा दिन पार</item>
         <item>अब भी दमदार</item>
         <item>हैलो</item>
+        <item>टालमटोल का चरम</item>
+        <item>काम करने का नाटक</item>
+        <item>लंच के बाद की झपकी से बचे</item>
+        <item>पेशेवर रूप से भटके हुए</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>शुभ संध्या</item>
@@ -320,6 +328,10 @@
         <item>आराम करो</item>
         <item>सुकून का वक़्त</item>
         <item>धीमी रोशनी</item>
+        <item>मेन कैरेक्टर वाला वक़्त</item>
+        <item>बड़प्पन ख़त्म</item>
+        <item>जज़्बातों का वक़्त</item>
+        <item>आधिकारिक तौर पर छुट्टी</item>
     </string-array>
     <string-array name="greetings_night">
         <item>देर रात तक जाग रहे हो</item>
@@ -327,6 +339,10 @@
         <item>अब भी जाग रहे हो</item>
         <item>रात भर की मेहनत</item>
         <item>नींद रुक सकती है</item>
+        <item>ज़्यादा सोचने का वक़्त</item>
+        <item>नींद एक मिथक है</item>
+        <item>रात 3 बजे के दार्शनिक</item>
+        <item>बुरे फ़ैसलों का वक़्त</item>
     </string-array>
     <string-array name="home_quotes">
         <item>ज़िम्मेदारी से स्किप करें।</item>
@@ -349,6 +365,26 @@
         <item>पड़ोसियों का फ़ोन आया था। उन्हें इस गाने का नाम चाहिए।</item>
         <item>हर बढ़िया दिन का अपना साउंडट्रैक होता है।</item>
         <item>ऐसे गाओ जैसे कोई नहीं सुन रहा। शायद कोई सुन रहा है।</item>
+        <item>आपके सोने के शेड्यूल का फ़ोन आया था। वो रो रहा है।</item>
+        <item>ब्रेकिंग: स्थानीय श्रोता पूरे आत्मविश्वास से ग़लत बोल गा रहा है।</item>
+        <item>किराया बाक़ी है। बैंगर्स मुफ़्त हैं।</item>
+        <item>आपकी “चिल” प्लेलिस्ट में शक की हद तक रोना भरा है।</item>
+        <item>बैटरी कम। स्टैंडर्ड ऊँचे।</item>
+        <item>रो नहीं रहा। बस आँखों से सुन रहा हूँ।</item>
+        <item>14 साल वाले आप इस क्यू को देखकर पागल हो जाते।</item>
+        <item>आपका बाथरूम कॉन्सर्ट फिर से हाउसफ़ुल है।</item>
+        <item>म्यूज़िक वीडियो में होने का नाटक करना भी कार्डियो है।</item>
+        <item>आपके टेस्ट का फ़ोन आया था। उसे इन्क्रीमेंट चाहिए।</item>
+        <item>गाने नहीं बदलते। आप बदलते हैं। इसलिए वो अलग तरह से लगते हैं।</item>
+        <item>आपको वो याद नहीं आते। आपको याद आता है कि उस गाने में आप कौन थे।</item>
+        <item>ठीक होना बस पुराने एहसासों के लिए नए गाने ढूँढना है।</item>
+        <item>कुछ गाने बीट वाली टाइम मशीन होते हैं।</item>
+        <item>जो गाना आपने सालों पहले स्किप किया था, वो उस आप का इंतज़ार कर रहा है जो तैयार है।</item>
+        <item>सही गाना हमेशा आपको ढूँढ लेता है। अक्सर सबसे ग़लत वक़्त पर।</item>
+        <item>हमने रिप्ले देख लिए। किसी को नहीं बताएँगे।</item>
+        <item>फिर वही गाना? हम समझते हैं। सच में।</item>
+        <item>आप जिस भी दौर से गुज़र रहे हों, एक गाना पहले से जानता है।</item>
+        <item>रात 2 बजे की क्यू को हम जज नहीं करते। बस याद रखते हैं।</item>
     </string-array>
     <string name="add_to_queue">कतार में जोड़ें</string>
     <string name="queue_selected_count">%1$d चुने गए</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d%</string>
     <string name="karaoke_vocals_reduced">कम</string>
     <string name="karaoke_vocals_slider">आवाज़: %1$d प्रतिशत</string>
+    <string name="search_suggestions">सुझाव</string>
+    <string name="search_top_results">टॉप नतीजे</string>
+    <string name="search_kind_song">गाना</string>
+    <string name="search_kind_video">वीडियो</string>
+    <string name="search_kind_album">एल्बम</string>
+    <string name="search_kind_artist">आर्टिस्ट</string>
+    <string name="search_kind_playlist">प्लेलिस्ट</string>
+    <string name="search_by">%1$s का</string>
+    <string name="search_section_songs">गाने</string>
+    <string name="search_section_more">और</string>
+    <string name="back">वापस</string>
 </resources>

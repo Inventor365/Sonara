@@ -2080,4 +2080,10 @@
     <string name="player_style_lyrics_subtitle">Bieżący wers śpiewany litera po literze nad osią czasu</string>
     <string name="player_style_bedside_subtitle">Duży, spokojny zegar na szafkę nocną, utwór mały pod nim</string>
     <string name="player_style_wheel_subtitle">Wodź palcem po kółku, by przewijać; jego boki odtwarzają, przeskakują i otwierają menu</string>
+    <string name="home_line_song">„%1$s” %2$d razy w tym tygodniu. Nie oceniamy. Trochę się martwimy.</string>
+    <string name="home_line_artist">Znowu %1$s? Na tym etapie powinniście razem zamieszkać.</string>
+    <string name="home_line_hours">Godzin muzyki w tym tygodniu: %1$d. To praca na pół etatu w słuchawkach.</string>
+    <string name="home_line_night">W tym tygodniu słuchałeś głównie po północy. Wszystko w porządku?</string>
+    <string name="home_line_explorer">Różnych wykonawców w tym tygodniu: %1$d. Twój gust nie ma stałego adresu.</string>
+    <string name="home_line_loyal">Wykonawców w tym tygodniu: tylko %1$d. Wierność czy zastój?</string>
 </resources>

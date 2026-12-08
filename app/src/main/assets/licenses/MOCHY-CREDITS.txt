@@ -19,6 +19,12 @@ Adapted from Mochy
   - The Turntable, Poster, Timeline, Lyrics stage and Big clock player styles, the Click wheel
     after Mochy's pocket-player style, and the style picker's sketch cards.
   - The welcome's extra steps: new or returning, bringing your music, and the gesture tour.
+  - The Search page: the categories as tiles under ruled headings while nothing is asked, the
+    suggestions as filled pills, "Top results" while typing, and the results' top pick (YouTube's
+    first result unless another matches the typed words clearly better, an artist named exactly
+    as typed winning outright) on a card over its blurred cover.
+  - Mono's type: Inter for the text, as Mochy sets it, with a dot-matrix face for headings
+    (Doto, OFL-1.1, see OFL-Doto.txt; Inter's licence is OFL-Inter.txt).
 
 Sonara keeps its own layout throughout: the Apple Music-style player, the player bar, the tab bar
 and the liquid glass.

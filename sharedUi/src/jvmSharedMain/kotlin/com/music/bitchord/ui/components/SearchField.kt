@@ -48,6 +48,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 
@@ -81,6 +83,13 @@ fun SearchField(
     onVoiceSearch: (() -> Unit)? = null,
     pulseTrigger: Int = 0,
     modifier: Modifier = Modifier,
+    /** Told when the field gains or loses focus; the search page opens its history on focus. */
+    onFocusChanged: ((Boolean) -> Unit)? = null,
+    /**
+     * When set, an empty field leads with a back arrow instead of the magnifier: the way out of
+     * the opened search page (its history) back to the categories, as Mochy's field does.
+     */
+    onBack: (() -> Unit)? = null,
 ) {
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -124,16 +133,29 @@ fun SearchField(
         // text field is the search affordance on every platform — and now that
         // pressing it is the only thing that runs a search, leaving it
         // decorative would mean the keyboard's own key was the single way in.
-        Icon(
-            Icons.Rounded.Search,
-            contentDescription = stringResource(Res.string.search),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier
-                .size(32.dp)
-                .clip(CircleShape)
-                .clickable(enabled = query.isNotBlank(), onClick = submit)
-                .padding(6.dp),
-        )
+        if (onBack != null && query.isEmpty()) {
+            Icon(
+                Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = stringResource(Res.string.back),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .clickable(onClick = onBack)
+                    .padding(6.dp),
+            )
+        } else {
+            Icon(
+                Icons.Rounded.Search,
+                contentDescription = stringResource(Res.string.search),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .clickable(enabled = query.isNotBlank(), onClick = submit)
+                    .padding(6.dp),
+            )
+        }
         Spacer(Modifier.width(4.dp))
         Box(Modifier.weight(1f)) {
             if (query.isEmpty()) {
@@ -159,7 +181,14 @@ fun SearchField(
                 keyboardActions = KeyboardActions(onSearch = { submit() }),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .focusRequester(focusRequester),
+                    .focusRequester(focusRequester)
+                    .then(
+                        if (onFocusChanged != null) {
+                            Modifier.onFocusChanged { onFocusChanged(it.isFocused) }
+                        } else {
+                            Modifier
+                        },
+                    ),
             )
         }
         // Emptying the field is also how the recent searches are got back to,

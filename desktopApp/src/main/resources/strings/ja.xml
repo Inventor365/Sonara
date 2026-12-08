@@ -867,4 +867,12 @@
     <string name="explicit_song_blocked_message">“%1$s” is marked explicit and your filter is blocking it.</string>
     <string name="allow_this_song">Allow this song</string>
     <string name="turn_off_blocking">Turn off blocking</string>
+    <string name="player_style">プレーヤーのスタイル</string>
+    <string name="player_style_classic">クラシック</string>
+    <string name="player_style_turntable">ターンテーブル</string>
+    <string name="player_style_poster">ポスター</string>
+    <string name="player_style_timeline">タイムライン</string>
+    <string name="player_style_lyrics">歌詞ステージ</string>
+    <string name="player_style_bedside">大きな時計</string>
+    <string name="player_style_wheel">クリックホイール</string>
 </resources>

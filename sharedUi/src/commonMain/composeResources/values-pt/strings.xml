@@ -306,6 +306,10 @@
         <item>Primeiro, café</item>
         <item>Bora lá</item>
         <item>Recomeço</item>
+        <item>Sobrevivente do despertador</item>
+        <item>Mal acordado</item>
+        <item>Cérebro carregando</item>
+        <item>O soneca perdeu</item>
     </string-array>
     <string-array name="greetings_afternoon">
         <item>Boa tarde</item>
@@ -313,6 +317,10 @@
         <item>Metade do caminho</item>
         <item>Firme e forte</item>
         <item>Oi</item>
+        <item>Procrastinação no auge</item>
+        <item>Fingindo que trabalha</item>
+        <item>Sobrevivente da moleza pós-almoço</item>
+        <item>Distraído profissional</item>
     </string-array>
     <string-array name="greetings_evening">
         <item>Boa noite</item>
@@ -320,6 +328,10 @@
         <item>Relaxa</item>
         <item>Hora de desacelerar</item>
         <item>Luz baixa</item>
+        <item>Horário de protagonista</item>
+        <item>Chega de ser adulto</item>
+        <item>Hora dos sentimentos</item>
+        <item>Oficialmente de folga</item>
     </string-array>
     <string-array name="greetings_night">
         <item>Acordado até tarde</item>
@@ -327,6 +339,10 @@
         <item>Ainda acordado</item>
         <item>Varando a madrugada</item>
         <item>O sono pode esperar</item>
+        <item>Horário de pensar demais</item>
+        <item>Dormir é um mito</item>
+        <item>Filósofo das 3 da manhã</item>
+        <item>Hora das más decisões</item>
     </string-array>
     <string-array name="home_quotes">
         <item>Pule músicas com responsabilidade.</item>
@@ -349,6 +365,26 @@
         <item>Os vizinhos ligaram. Querem saber o nome desta música.</item>
         <item>Todo grande dia tem uma trilha sonora.</item>
         <item>Cante como se ninguém estivesse ouvindo. Alguém provavelmente está.</item>
+        <item>Seu horário de sono ligou. Está chorando.</item>
+        <item>Urgente: ouvinte local canta a letra errada com total confiança.</item>
+        <item>O aluguel vence. Os hinos são de graça.</item>
+        <item>Sua playlist “de boa” tem uma quantidade suspeita de choro.</item>
+        <item>Bateria fraca. Padrões altos.</item>
+        <item>Não estou chorando. Só ouvindo com os olhos.</item>
+        <item>Seu eu de 14 anos surtaria com essa fila.</item>
+        <item>Seu show no chuveiro esgotou de novo.</item>
+        <item>Fingir que está num clipe conta como cardio.</item>
+        <item>Seu bom gosto ligou. Quer um aumento.</item>
+        <item>As músicas não mudam. Você muda. Por isso batem diferente.</item>
+        <item>Você não sente falta da pessoa. Sente falta de quem era naquela música.</item>
+        <item>Curar-se é achar músicas novas para sentimentos antigos.</item>
+        <item>Algumas músicas são máquinas do tempo com batida.</item>
+        <item>A música que você pulou anos atrás espera pela versão de você que está pronta.</item>
+        <item>A música certa sempre te encontra. Geralmente na pior hora.</item>
+        <item>Percebemos as repetições. Não vamos contar a ninguém.</item>
+        <item>Essa música de novo? A gente entende. De verdade.</item>
+        <item>O que quer que você esteja passando, tem uma música que já sabe.</item>
+        <item>A gente não julga a fila das 2 da manhã. Só lembra dela.</item>
     </string-array>
     <string name="add_to_queue">Adicionar à fila</string>
     <string name="queue_selected_count">Selecionadas: %1$d</string>
@@ -391,4 +427,15 @@
     <string name="karaoke_vocals_percent">%1$d%</string>
     <string name="karaoke_vocals_reduced">Reduzida</string>
     <string name="karaoke_vocals_slider">Voz: %1$d por cento</string>
+    <string name="search_suggestions">Sugestões</string>
+    <string name="search_top_results">Principais resultados</string>
+    <string name="search_kind_song">Música</string>
+    <string name="search_kind_video">Vídeo</string>
+    <string name="search_kind_album">Álbum</string>
+    <string name="search_kind_artist">Artista</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">de %1$s</string>
+    <string name="search_section_songs">Músicas</string>
+    <string name="search_section_more">Mais</string>
+    <string name="back">Voltar</string>
 </resources>

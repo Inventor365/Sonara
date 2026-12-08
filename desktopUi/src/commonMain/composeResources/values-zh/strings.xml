@@ -212,4 +212,14 @@
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">搜索你的音乐库</string>
     <string name="library_no_matches">音乐库中没有与“%1$s”匹配的内容</string>
+    <string name="search_suggestions">建议</string>
+    <string name="search_top_results">最佳结果</string>
+    <string name="search_kind_song">歌曲</string>
+    <string name="search_kind_video">视频</string>
+    <string name="search_kind_album">专辑</string>
+    <string name="search_kind_artist">歌手</string>
+    <string name="search_kind_playlist">歌单</string>
+    <string name="search_by">%1$s</string>
+    <string name="search_section_songs">歌曲</string>
+    <string name="search_section_more">更多</string>
 </resources>

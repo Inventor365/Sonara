@@ -1967,4 +1967,10 @@
     <string name="player_style_lyrics_subtitle">La riga attuale cantata lettera per lettera sopra la timeline</string>
     <string name="player_style_bedside_subtitle">Un grande orologio discreto per il comodino, il brano piccolo sotto</string>
     <string name="player_style_wheel_subtitle">Fai girare il dito sulla ghiera per spostarti; i suoi lati riproducono, saltano e aprono il menu</string>
+    <string name="home_line_song">“%1$s” %2$d volte questa settimana. Non giudichiamo. Siamo solo un po’ preoccupati.</string>
+    <string name="home_line_artist">Ancora %1$s? A questo punto dovreste andare a vivere insieme.</string>
+    <string name="home_line_hours">%1$d ore di musica questa settimana. È un part-time con le cuffie.</string>
+    <string name="home_line_night">Questa settimana hai ascoltato soprattutto dopo mezzanotte. Tutto bene?</string>
+    <string name="home_line_explorer">%1$d artisti diversi questa settimana. Il tuo gusto non ha fissa dimora.</string>
+    <string name="home_line_loyal">Solo %1$d artisti questa settimana. Fedeltà o stallo?</string>
 </resources>

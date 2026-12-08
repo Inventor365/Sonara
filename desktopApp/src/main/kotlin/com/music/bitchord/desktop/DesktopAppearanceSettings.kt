@@ -31,6 +31,20 @@ internal object DesktopAppearanceSettings {
     /** Diffuses current artwork colors under the window glass chrome like Apple Music. */
     val ambientBackdrop: StateFlow<Boolean> = _ambientBackdrop
 
+    private val _playerStyle = MutableStateFlow(
+        DesktopPersistence().string(KEY_PLAYER_STYLE, "")
+            .let { saved -> com.music.bitchord.data.settings.PlayerStyle.entries.firstOrNull { it.name == saved } }
+            ?: com.music.bitchord.data.settings.PlayerStyle.CLASSIC,
+    )
+
+    /** The full player's face: Sonara's own, or one of Mochy's styles; see [PlayerStyle]. */
+    val playerStyle: StateFlow<com.music.bitchord.data.settings.PlayerStyle> = _playerStyle
+
+    fun setPlayerStyle(value: com.music.bitchord.data.settings.PlayerStyle) {
+        DesktopPersistence().saveString(KEY_PLAYER_STYLE, value.name)
+        _playerStyle.value = value
+    }
+
     fun setReduceAnimation(value: Boolean) = write(KEY_REDUCE_ANIMATION, value, _reduceAnimation)
 
     fun setReduceDynamicBlur(value: Boolean) = write(KEY_REDUCE_DYNAMIC_BLUR, value, _reduceDynamicBlur)
@@ -48,4 +62,5 @@ internal object DesktopAppearanceSettings {
     internal const val KEY_REDUCE_DYNAMIC_BLUR = "reduce_dynamic_blur"
     internal const val KEY_HIDE_VOLUME_BAR = "hide_volume_bar"
     internal const val KEY_AMBIENT_BACKDROP = "ambient_backdrop"
+    internal const val KEY_PLAYER_STYLE = "player_style"
 }

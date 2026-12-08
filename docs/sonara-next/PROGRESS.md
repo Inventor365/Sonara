@@ -83,6 +83,13 @@ Branch `experimental/sonara-next`. See [PLAN.md](PLAN.md) for scope and phases.
 | `desktop-rs/core` cargo test | 107 passed (+5 live, by hand) |
 | `desktop-rs/native` cargo test | 126 passed (+2 by hand: analyse a file, mix two files) |
 
+## Sonara x Mochy, round 3 (2026-12-08)
+- **Search** (phone and Compose desktop): Mochy's search page. Idle shows the categories as tiles under ruled headings; typing shows suggestion pills and "Top results"; results promote Mochy's top pick (`pickTopResult`, `SearchTopPickTest`) on a card over the blurred cover, with an artist or album card when that is the pick. "Browse categories" is gone.
+- **Compose desktop**: Explore's Mochy tiles, the search page above, and the player styles (Settings > Appearance > Player style). In a wide window a style plays on an upright stage in the middle. Renderers: `SearchScreenshotRenderer`, `StyleScreenshotRenderer`.
+- **Mono**: Doto (dot-matrix, round dots) for headings, Inter for text, a red full stop after the Home greeting, and switches that read at a glance (white track and black thumb when on, outlined grey when off).
+- **Home**: more greetings and lines, and a third of the time a line about this week's listening (`HomeLines`).
+- Not done: the settings redesign on the Compose desktop (its Settings is one long page, not categories); desktop-rs already has Mochy Desktop's search.
+
 ## Outstanding
 - **On-device check of the Android glow styles** (phone not connected when built).
 - **Desktop (Rust) feature parity** before it replaces the Compose app: the "to do" rows above. Windows and macOS code (DPAPI, SMTC, Now Playing) is compile-checked only by the workflow; sign-in needs a check on a real Windows machine with Chrome and Firefox.

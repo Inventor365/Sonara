@@ -284,4 +284,14 @@
     <string name="switch_to_list_view">Switch to list view</string>
     <string name="library_search_hint">Pesquisar na sua biblioteca</string>
     <string name="library_no_matches">Nada na sua biblioteca corresponde a “%1$s”</string>
+    <string name="search_suggestions">Sugestões</string>
+    <string name="search_top_results">Principais resultados</string>
+    <string name="search_kind_song">Música</string>
+    <string name="search_kind_video">Vídeo</string>
+    <string name="search_kind_album">Álbum</string>
+    <string name="search_kind_artist">Artista</string>
+    <string name="search_kind_playlist">Playlist</string>
+    <string name="search_by">de %1$s</string>
+    <string name="search_section_songs">Músicas</string>
+    <string name="search_section_more">Mais</string>
 </resources>

@@ -2029,4 +2029,10 @@
     <string name="player_style_lyrics_subtitle">La ligne en cours chantée lettre par lettre au-dessus de la chronologie</string>
     <string name="player_style_bedside_subtitle">Une grande horloge discrète pour la table de nuit, le morceau en petit dessous</string>
     <string name="player_style_wheel_subtitle">Tournez le doigt sur la molette pour avancer ; ses côtés lisent, passent et ouvrent le menu</string>
+    <string name="home_line_song">« %1$s » %2$d fois cette semaine. On ne juge pas. On s’inquiète un peu.</string>
+    <string name="home_line_artist">Encore %1$s ? À ce stade, vous devriez emménager ensemble.</string>
+    <string name="home_line_hours">%1$d heures de musique cette semaine. C’est un mi-temps avec un casque.</string>
+    <string name="home_line_night">Tu as surtout écouté après minuit cette semaine. Tout va bien ?</string>
+    <string name="home_line_explorer">%1$d artistes différents cette semaine. Ton goût n’a pas d’adresse fixe.</string>
+    <string name="home_line_loyal">Seulement %1$d artistes cette semaine. Fidèle, ou coincé ?</string>
 </resources>
