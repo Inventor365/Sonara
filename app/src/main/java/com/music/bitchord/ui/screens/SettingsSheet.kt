@@ -1649,6 +1649,15 @@ fun SettingsScreen(
                     modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
                 )
             }
+            val replayTutorialTitle = stringResource(R.string.replay_tutorial)
+            row(replayTutorialTitle, "tutorial", "tour", "gestures", "basics", "help", "welcome") {
+                SettingsRow(
+                    icon = SfIcons.Info,
+                    title = replayTutorialTitle,
+                    subtitle = stringResource(R.string.replay_tutorial_subtitle),
+                    onClick = { AppSettings.replayTutorial.value = true },
+                )
+            }
             val playerStyleTitle = stringResource(R.string.player_style)
             row(playerStyleTitle, "player", "style", "flow", "classic", "lyrics", "cover", "layout", "mochy") {
                 SettingsRow(

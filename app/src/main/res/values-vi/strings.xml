@@ -1897,4 +1897,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">Ảnh bìa với các nút điều khiển bên dưới; lời bài hát và hàng đợi mở tại chỗ</string>
     <string name="player_style_flow_subtitle">Ảnh bìa toàn màn hình, lời bài hát lớn phía trên, nút điều khiển bên phải</string>
+    <string name="onboarding_returning_title">Bạn đã từng ở đây?</string>
+    <string name="onboarding_returning_new">Tôi mới dùng Sonara</string>
+    <string name="onboarding_returning_new_body">Tạo Pass của bạn và kết nối nhạc.</string>
+    <string name="onboarding_returning_back">Tôi đã dùng Sonara trước đây</string>
+    <string name="onboarding_returning_back_body">Khôi phục bản sao lưu từ điện thoại khác: cài đặt, danh sách phát và lịch sử nghe sẽ trở lại.</string>
+    <string name="onboarding_restoring">Đang khôi phục…</string>
+    <string name="onboarding_restore_failed">Không thể khôi phục tệp này: %1$s</string>
+    <string name="onboarding_import_title">Mang nhạc của bạn sang</string>
+    <string name="onboarding_import_body">Sao chép danh sách phát từ ứng dụng khác: dán liên kết và Sonara tìm từng bài. Bạn cũng có thể làm sau trong Thư viện.</string>
+    <string name="onboarding_tutorial_title">Cơ bản</string>
+    <string name="onboarding_tutorial_skip">Bỏ qua</string>
+    <string name="onboarding_tutorial_skip_cover">Vuốt ảnh bìa sang ngang để chuyển bài</string>
+    <string name="onboarding_tutorial_close">Kéo trình phát xuống để đóng</string>
+    <string name="onboarding_tutorial_lyrics">Chạm nút lời bài hát để hát theo</string>
+    <string name="onboarding_tutorial_hold">Giữ một bài hát hoặc album để xem thêm</string>
+    <string name="onboarding_done_title">Đã sẵn sàng</string>
+    <string name="onboarding_done_body">Mọi lựa chọn ở đây đều có thể đổi sau trong Cài đặt.</string>
+    <string name="onboarding_done_start">Bắt đầu nghe</string>
+    <string name="replay_tutorial">Xem lại phần cơ bản</string>
+    <string name="replay_tutorial_subtitle">Giới thiệu ngắn các cử chỉ của trình phát</string>
 </resources>

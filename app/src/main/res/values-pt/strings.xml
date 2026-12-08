@@ -1992,4 +1992,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">A capa com os controles embaixo; letra e fila abrem no lugar</string>
     <string name="player_style_flow_subtitle">A capa em tela cheia, a letra grande por cima e os controles à direita</string>
+    <string name="onboarding_returning_title">Já esteve aqui?</string>
+    <string name="onboarding_returning_new">Sou novo no Sonara</string>
+    <string name="onboarding_returning_new_body">Crie seu Pass e conecte sua música.</string>
+    <string name="onboarding_returning_back">Já usei o Sonara</string>
+    <string name="onboarding_returning_back_body">Restaure um backup de outro celular: configurações, playlists e histórico voltam.</string>
+    <string name="onboarding_restoring">Restaurando…</string>
+    <string name="onboarding_restore_failed">Não foi possível restaurar o arquivo: %1$s</string>
+    <string name="onboarding_import_title">Traga sua música</string>
+    <string name="onboarding_import_body">Copie playlists de outro app: cole um link e o Sonara encontra cada música. Dá para fazer depois pela Biblioteca.</string>
+    <string name="onboarding_tutorial_title">O básico</string>
+    <string name="onboarding_tutorial_skip">Pular</string>
+    <string name="onboarding_tutorial_skip_cover">Deslize a capa para o lado para pular uma música</string>
+    <string name="onboarding_tutorial_close">Puxe o player para baixo para fechá-lo</string>
+    <string name="onboarding_tutorial_lyrics">Toque no botão de letra para cantar junto</string>
+    <string name="onboarding_tutorial_hold">Segure uma música ou álbum para mais opções</string>
+    <string name="onboarding_done_title">Tudo pronto</string>
+    <string name="onboarding_done_body">Tudo o que você escolheu aqui pode ser mudado depois em Configurações.</string>
+    <string name="onboarding_done_start">Começar a ouvir</string>
+    <string name="replay_tutorial">Mostrar o básico de novo</string>
+    <string name="replay_tutorial_subtitle">Um tour rápido pelos gestos do player</string>
 </resources>

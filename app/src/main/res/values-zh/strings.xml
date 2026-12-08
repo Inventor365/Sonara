@@ -1992,4 +1992,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">封面下方是控制按钮；歌词和队列就地打开</string>
     <string name="player_style_flow_subtitle">封面铺满屏幕，歌词大字显示在上方，控制按钮在右侧</string>
+    <string name="onboarding_returning_title">以前来过吗？</string>
+    <string name="onboarding_returning_new">我是 Sonara 新用户</string>
+    <string name="onboarding_returning_new_body">创建你的 Pass 并连接你的音乐。</string>
+    <string name="onboarding_returning_back">我用过 Sonara</string>
+    <string name="onboarding_returning_back_body">从另一部手机恢复备份：设置、歌单和收听记录都会回来。</string>
+    <string name="onboarding_restoring">正在恢复…</string>
+    <string name="onboarding_restore_failed">无法恢复该文件：%1$s</string>
+    <string name="onboarding_import_title">带上你的音乐</string>
+    <string name="onboarding_import_body">从其他应用复制歌单：粘贴链接，Sonara 会找到每首歌。之后也可以在资料库中操作。</string>
+    <string name="onboarding_tutorial_title">基本操作</string>
+    <string name="onboarding_tutorial_skip">跳过</string>
+    <string name="onboarding_tutorial_skip_cover">左右滑动封面切换歌曲</string>
+    <string name="onboarding_tutorial_close">向下拉播放器即可关闭</string>
+    <string name="onboarding_tutorial_lyrics">点按歌词按钮跟着唱</string>
+    <string name="onboarding_tutorial_hold">长按歌曲或专辑查看更多</string>
+    <string name="onboarding_done_title">一切就绪</string>
+    <string name="onboarding_done_body">这里的所有选择之后都可以在设置中更改。</string>
+    <string name="onboarding_done_start">开始收听</string>
+    <string name="replay_tutorial">再看一遍基本操作</string>
+    <string name="replay_tutorial_subtitle">播放器手势简短导览</string>
 </resources>

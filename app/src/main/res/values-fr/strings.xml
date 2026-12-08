@@ -1985,4 +1985,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">La pochette avec les commandes en dessous ; paroles et file d\'attente s\'ouvrent sur place</string>
     <string name="player_style_flow_subtitle">La pochette en plein écran, les paroles en grand par-dessus, les commandes à droite</string>
+    <string name="onboarding_returning_title">Déjà venu ici ?</string>
+    <string name="onboarding_returning_new">Je découvre Sonara</string>
+    <string name="onboarding_returning_new_body">Crée ton Pass et connecte ta musique.</string>
+    <string name="onboarding_returning_back">J\'ai déjà utilisé Sonara</string>
+    <string name="onboarding_returning_back_body">Restaure une sauvegarde d\'un autre téléphone : réglages, playlists et historique d\'écoute reviennent.</string>
+    <string name="onboarding_restoring">Restauration…</string>
+    <string name="onboarding_restore_failed">Impossible de restaurer ce fichier : %1$s</string>
+    <string name="onboarding_import_title">Apporte ta musique</string>
+    <string name="onboarding_import_body">Copie des playlists d\'une autre appli : colle un lien et Sonara retrouve chaque titre. Tu peux aussi le faire plus tard depuis la Bibliothèque.</string>
+    <string name="onboarding_tutorial_title">Les bases</string>
+    <string name="onboarding_tutorial_skip">Passer</string>
+    <string name="onboarding_tutorial_skip_cover">Fais glisser la pochette sur le côté pour passer un titre</string>
+    <string name="onboarding_tutorial_close">Tire le lecteur vers le bas pour le fermer</string>
+    <string name="onboarding_tutorial_lyrics">Touche le bouton des paroles pour chanter</string>
+    <string name="onboarding_tutorial_hold">Maintiens un titre ou un album pour plus d\'options</string>
+    <string name="onboarding_done_title">Tout est prêt</string>
+    <string name="onboarding_done_body">Tout ce que tu as choisi ici se modifie plus tard dans les Réglages.</string>
+    <string name="onboarding_done_start">Commencer l\'écoute</string>
+    <string name="replay_tutorial">Revoir les bases</string>
+    <string name="replay_tutorial_subtitle">Un petit tour des gestes du lecteur</string>
 </resources>

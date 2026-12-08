@@ -1967,4 +1967,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">Kapak ve altında kontroller; şarkı sözleri ve sıra yerinde açılır</string>
     <string name="player_style_flow_subtitle">Kapak tam ekran, sözler üzerinde büyük, kontroller sağda</string>
+    <string name="onboarding_returning_title">Daha önce burada bulundun mu?</string>
+    <string name="onboarding_returning_new">Sonara\'da yeniyim</string>
+    <string name="onboarding_returning_new_body">Pass\'ini oluştur ve müziğini bağla.</string>
+    <string name="onboarding_returning_back">Sonara\'yı daha önce kullandım</string>
+    <string name="onboarding_returning_back_body">Başka bir telefondan yedeği geri yükle: ayarlar, çalma listeleri ve dinleme geçmişi geri gelir.</string>
+    <string name="onboarding_restoring">Geri yükleniyor…</string>
+    <string name="onboarding_restore_failed">Bu dosya geri yüklenemedi: %1$s</string>
+    <string name="onboarding_import_title">Müziğini getir</string>
+    <string name="onboarding_import_body">Başka bir uygulamadan çalma listesi kopyala: bağlantıyı yapıştır, Sonara her şarkıyı bulsun. Bunu sonra Kitaplık\'tan da yapabilirsin.</string>
+    <string name="onboarding_tutorial_title">Temel bilgiler</string>
+    <string name="onboarding_tutorial_skip">Atla</string>
+    <string name="onboarding_tutorial_skip_cover">Şarkıyı atlamak için kapağı yana kaydır</string>
+    <string name="onboarding_tutorial_close">Kapatmak için oynatıcıyı aşağı çek</string>
+    <string name="onboarding_tutorial_lyrics">Birlikte söylemek için şarkı sözü düğmesine dokun</string>
+    <string name="onboarding_tutorial_hold">Daha fazlası için bir şarkıya veya albüme basılı tut</string>
+    <string name="onboarding_done_title">Her şey hazır</string>
+    <string name="onboarding_done_body">Burada seçtiğin her şeyi sonra Ayarlar\'dan değiştirebilirsin.</string>
+    <string name="onboarding_done_start">Dinlemeye başla</string>
+    <string name="replay_tutorial">Temel bilgileri tekrar göster</string>
+    <string name="replay_tutorial_subtitle">Oynatıcı hareketlerinde kısa bir tur</string>
 </resources>

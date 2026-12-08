@@ -1965,4 +1965,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">ปกพร้อมปุ่มควบคุมด้านล่าง เนื้อเพลงและคิวเปิดในที่เดิม</string>
     <string name="player_style_flow_subtitle">ปกเต็มจอ เนื้อเพลงตัวใหญ่ทับด้านบน ปุ่มควบคุมด้านขวา</string>
+    <string name="onboarding_returning_title">เคยมาที่นี่แล้วหรือยัง</string>
+    <string name="onboarding_returning_new">ฉันเพิ่งใช้ Sonara ครั้งแรก</string>
+    <string name="onboarding_returning_new_body">สร้าง Pass ของคุณและเชื่อมต่อเพลง</string>
+    <string name="onboarding_returning_back">ฉันเคยใช้ Sonara แล้ว</string>
+    <string name="onboarding_returning_back_body">กู้คืนข้อมูลสำรองจากโทรศัพท์อีกเครื่อง: การตั้งค่า เพลย์ลิสต์ และประวัติการฟังจะกลับมา</string>
+    <string name="onboarding_restoring">กำลังกู้คืน…</string>
+    <string name="onboarding_restore_failed">กู้คืนไฟล์นี้ไม่ได้: %1$s</string>
+    <string name="onboarding_import_title">นำเพลงของคุณมา</string>
+    <string name="onboarding_import_body">คัดลอกเพลย์ลิสต์จากแอปอื่น: วางลิงก์แล้ว Sonara จะหาทุกเพลงให้ ทำภายหลังจากคลังเพลงก็ได้</string>
+    <string name="onboarding_tutorial_title">พื้นฐาน</string>
+    <string name="onboarding_tutorial_skip">ข้าม</string>
+    <string name="onboarding_tutorial_skip_cover">ปัดปกไปด้านข้างเพื่อข้ามเพลง</string>
+    <string name="onboarding_tutorial_close">ดึงเครื่องเล่นลงเพื่อปิด</string>
+    <string name="onboarding_tutorial_lyrics">แตะปุ่มเนื้อเพลงเพื่อร้องตาม</string>
+    <string name="onboarding_tutorial_hold">กดค้างที่เพลงหรืออัลบั้มเพื่อดูเพิ่มเติม</string>
+    <string name="onboarding_done_title">พร้อมแล้ว</string>
+    <string name="onboarding_done_body">ทุกอย่างที่เลือกไว้ที่นี่เปลี่ยนได้ภายหลังในการตั้งค่า</string>
+    <string name="onboarding_done_start">เริ่มฟัง</string>
+    <string name="replay_tutorial">แสดงพื้นฐานอีกครั้ง</string>
+    <string name="replay_tutorial_subtitle">ทัวร์สั้น ๆ เรื่องท่าทางของเครื่องเล่น</string>
 </resources>

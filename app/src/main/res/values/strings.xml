@@ -1873,4 +1873,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">The cover with the controls under it; lyrics and the queue open in place</string>
     <string name="player_style_flow_subtitle">The cover across the screen, the lyrics large over it, the controls down the right</string>
+    <string name="onboarding_returning_title">Been here before?</string>
+    <string name="onboarding_returning_new">I\'m new to Sonara</string>
+    <string name="onboarding_returning_new_body">Make your Pass and connect your music.</string>
+    <string name="onboarding_returning_back">I\'ve used Sonara before</string>
+    <string name="onboarding_returning_back_body">Restore a backup file from another phone: settings, playlists and listening history come back.</string>
+    <string name="onboarding_restoring">Restoring…</string>
+    <string name="onboarding_restore_failed">That file couldn\'t be restored: %1$s</string>
+    <string name="onboarding_import_title">Bring your music</string>
+    <string name="onboarding_import_body">Copy playlists from another app: paste a link and Sonara finds every song. You can also do this later from the Library.</string>
+    <string name="onboarding_tutorial_title">The basics</string>
+    <string name="onboarding_tutorial_skip">Skip</string>
+    <string name="onboarding_tutorial_skip_cover">Swipe the cover sideways to skip a song</string>
+    <string name="onboarding_tutorial_close">Pull the player down to close it</string>
+    <string name="onboarding_tutorial_lyrics">Tap the lyrics button to sing along</string>
+    <string name="onboarding_tutorial_hold">Hold any song or album for more</string>
+    <string name="onboarding_done_title">You\'re all set</string>
+    <string name="onboarding_done_body">Everything you chose here can be changed later in Settings.</string>
+    <string name="onboarding_done_start">Start listening</string>
+    <string name="replay_tutorial">Show the basics again</string>
+    <string name="replay_tutorial_subtitle">A short tour of the player\'s gestures</string>
 </resources>

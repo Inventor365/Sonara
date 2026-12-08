@@ -1955,4 +1955,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">Sampul dengan kontrol di bawahnya; lirik dan antrean terbuka di tempat</string>
     <string name="player_style_flow_subtitle">Sampul memenuhi layar, lirik besar di atasnya, kontrol di sisi kanan</string>
+    <string name="onboarding_returning_title">Pernah ke sini?</string>
+    <string name="onboarding_returning_new">Saya baru di Sonara</string>
+    <string name="onboarding_returning_new_body">Buat Pass kamu dan hubungkan musikmu.</string>
+    <string name="onboarding_returning_back">Saya pernah memakai Sonara</string>
+    <string name="onboarding_returning_back_body">Pulihkan cadangan dari ponsel lain: pengaturan, playlist, dan riwayat dengar kembali.</string>
+    <string name="onboarding_restoring">Memulihkan…</string>
+    <string name="onboarding_restore_failed">File itu tidak bisa dipulihkan: %1$s</string>
+    <string name="onboarding_import_title">Bawa musikmu</string>
+    <string name="onboarding_import_body">Salin playlist dari aplikasi lain: tempel tautan dan Sonara menemukan setiap lagu. Bisa juga nanti dari Pustaka.</string>
+    <string name="onboarding_tutorial_title">Dasar-dasar</string>
+    <string name="onboarding_tutorial_skip">Lewati</string>
+    <string name="onboarding_tutorial_skip_cover">Geser sampul ke samping untuk melewati lagu</string>
+    <string name="onboarding_tutorial_close">Tarik pemutar ke bawah untuk menutupnya</string>
+    <string name="onboarding_tutorial_lyrics">Ketuk tombol lirik untuk ikut bernyanyi</string>
+    <string name="onboarding_tutorial_hold">Tahan lagu atau album untuk opsi lain</string>
+    <string name="onboarding_done_title">Semua siap</string>
+    <string name="onboarding_done_body">Semua yang kamu pilih di sini bisa diubah nanti di Pengaturan.</string>
+    <string name="onboarding_done_start">Mulai mendengarkan</string>
+    <string name="replay_tutorial">Tampilkan dasar-dasar lagi</string>
+    <string name="replay_tutorial_subtitle">Tur singkat gerakan pemutar</string>
 </resources>

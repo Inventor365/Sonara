@@ -30,6 +30,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -6795,6 +6796,25 @@ private fun BitChordApp(
                 onSignIn = { webSession = WebSessionMode.SIGN_IN },
                 onFinish = AppSettings::setOnboardingComplete,
             )
+        }
+
+        // ---- The tour again, from Settings ----
+        Isolated {
+            val replayTour by AppSettings.replayTutorial.collectAsStateWithLifecycle()
+            AnimatedVisibility(
+                visible = replayTour && onboardingComplete,
+                enter = slideInVertically(tween<IntOffset>(durationMillis = 520, easing = OnboardingDismissEasing)) { it },
+                exit = slideOutVertically(tween<IntOffset>(durationMillis = 560, easing = OnboardingDismissEasing)) { it },
+            ) {
+                OnboardingScreen(
+                    signedIn = signedIn,
+                    initialName = "",
+                    onNameChosen = {},
+                    onSignIn = {},
+                    onFinish = { AppSettings.replayTutorial.value = false },
+                    startPage = com.music.bitchord.ui.onboarding.PAGE_TUTORIAL,
+                )
+            }
         }
 
         // ---- Google sign-in (full screen WebView) ----

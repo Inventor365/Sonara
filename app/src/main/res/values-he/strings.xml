@@ -1989,4 +1989,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">העטיפה עם הפקדים מתחתיה; מילים ותור נפתחים במקום</string>
     <string name="player_style_flow_subtitle">העטיפה על כל המסך, המילים גדולות מעליה, הפקדים בצד ימין</string>
+    <string name="onboarding_returning_title">כבר היית כאן?</string>
+    <string name="onboarding_returning_new">אני חדש ב-Sonara</string>
+    <string name="onboarding_returning_new_body">צור את ה-Pass שלך וחבר את המוזיקה שלך.</string>
+    <string name="onboarding_returning_back">כבר השתמשתי ב-Sonara</string>
+    <string name="onboarding_returning_back_body">שחזר גיבוי מטלפון אחר: ההגדרות, הפלייליסטים והיסטוריית ההאזנה יחזרו.</string>
+    <string name="onboarding_restoring">משחזר…</string>
+    <string name="onboarding_restore_failed">לא ניתן לשחזר את הקובץ: %1$s</string>
+    <string name="onboarding_import_title">הבא את המוזיקה שלך</string>
+    <string name="onboarding_import_body">העתק פלייליסטים מאפליקציה אחרת: הדבק קישור ו-Sonara ימצא כל שיר. אפשר גם בהמשך מהספרייה.</string>
+    <string name="onboarding_tutorial_title">היסודות</string>
+    <string name="onboarding_tutorial_skip">דלג</string>
+    <string name="onboarding_tutorial_skip_cover">החלק את העטיפה הצידה כדי לדלג על שיר</string>
+    <string name="onboarding_tutorial_close">משוך את הנגן למטה כדי לסגור אותו</string>
+    <string name="onboarding_tutorial_lyrics">הקש על כפתור המילים כדי לשיר יחד</string>
+    <string name="onboarding_tutorial_hold">לחץ לחיצה ארוכה על שיר או אלבום לעוד אפשרויות</string>
+    <string name="onboarding_done_title">הכול מוכן</string>
+    <string name="onboarding_done_body">כל מה שבחרת כאן אפשר לשנות אחר כך בהגדרות.</string>
+    <string name="onboarding_done_start">להתחיל להאזין</string>
+    <string name="replay_tutorial">הצג שוב את היסודות</string>
+    <string name="replay_tutorial_subtitle">סיור קצר במחוות הנגן</string>
 </resources>

@@ -2028,4 +2028,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">Обложка с управлением под ней; текст и очередь открываются на месте</string>
     <string name="player_style_flow_subtitle">Обложка на весь экран, крупный текст поверх, управление справа</string>
+    <string name="onboarding_returning_title">Уже были здесь?</string>
+    <string name="onboarding_returning_new">Я впервые в Sonara</string>
+    <string name="onboarding_returning_new_body">Создайте Pass и подключите свою музыку.</string>
+    <string name="onboarding_returning_back">Я уже пользовался Sonara</string>
+    <string name="onboarding_returning_back_body">Восстановите резервную копию с другого телефона: настройки, плейлисты и история прослушивания вернутся.</string>
+    <string name="onboarding_restoring">Восстановление…</string>
+    <string name="onboarding_restore_failed">Не удалось восстановить файл: %1$s</string>
+    <string name="onboarding_import_title">Перенесите музыку</string>
+    <string name="onboarding_import_body">Скопируйте плейлисты из другого приложения: вставьте ссылку, и Sonara найдёт каждую песню. Можно и позже в Медиатеке.</string>
+    <string name="onboarding_tutorial_title">Основы</string>
+    <string name="onboarding_tutorial_skip">Пропустить</string>
+    <string name="onboarding_tutorial_skip_cover">Смахните обложку в сторону, чтобы пропустить песню</string>
+    <string name="onboarding_tutorial_close">Потяните плеер вниз, чтобы закрыть его</string>
+    <string name="onboarding_tutorial_lyrics">Нажмите кнопку текста, чтобы подпевать</string>
+    <string name="onboarding_tutorial_hold">Удерживайте песню или альбом для других действий</string>
+    <string name="onboarding_done_title">Всё готово</string>
+    <string name="onboarding_done_body">Всё, что вы выбрали здесь, можно изменить позже в Настройках.</string>
+    <string name="onboarding_done_start">Начать слушать</string>
+    <string name="replay_tutorial">Показать основы снова</string>
+    <string name="replay_tutorial_subtitle">Краткий обзор жестов плеера</string>
 </resources>

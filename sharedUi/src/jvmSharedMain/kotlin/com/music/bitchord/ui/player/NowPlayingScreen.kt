@@ -1210,8 +1210,12 @@ fun NowPlayingScreen(
     LaunchedEffect(queueOpen, controlsLocked) {
         if (!queueOpen || controlsLocked) queueSelection.clear()
     }
+    // Not under Flow, whose lyrics screen is its own — see [FlowPlayerLayout].
     var lyricsOpen by remember {
-        mutableStateOf(restoredPlayerScreen == LastPlayerScreen.LYRICS)
+        mutableStateOf(
+            restoredPlayerScreen == LastPlayerScreen.LYRICS &&
+                PlayerSettings.playerStyle.value != PlayerStyle.FLOW,
+        )
     }
     val queueSlide = remember { mutableFloatStateOf(0f) }
     // Expensive, song-scoped preparation is deliberately staggered. The small
@@ -2436,7 +2440,8 @@ fun NowPlayingScreen(
                 )
             }
         } else if (flowFace) {
-            Box(modifier = Modifier.fillMaxSize().then(dockHost)) {
+            // The cover's sideways swipe skips here too, as it does on the sleeve.
+            Box(modifier = Modifier.fillMaxSize().then(dockHost).then(skipSwipeGesture)) {
                 FlowPlayerLayout(
                     song = song,
                     artRequest = art.request,
@@ -2460,7 +2465,8 @@ fun NowPlayingScreen(
                     onPrevious = onPrevious,
                     onPlayPause = onPlayPause,
                     onNext = onNext,
-                    onOpenLyrics = openLyrics,
+                    nextSong = queue.getOrNull(queueIndex + 1),
+                    onOpenLyricsSource = { showLyricsProviders = true },
                     onOpenQueue = toggleQueue,
                     onOpenMenu = onOpenMenu,
                     onOpenArtist = { onOpenArtist(song.artistId, song.artist) },

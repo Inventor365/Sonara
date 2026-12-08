@@ -2036,4 +2036,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">Okładka z elementami sterowania pod spodem; tekst i kolejka otwierają się w miejscu</string>
     <string name="player_style_flow_subtitle">Okładka na cały ekran, duży tekst na niej, sterowanie po prawej</string>
+    <string name="onboarding_returning_title">Byłeś tu wcześniej?</string>
+    <string name="onboarding_returning_new">Jestem nowy w Sonara</string>
+    <string name="onboarding_returning_new_body">Utwórz swój Pass i połącz muzykę.</string>
+    <string name="onboarding_returning_back">Używałem już Sonary</string>
+    <string name="onboarding_returning_back_body">Przywróć kopię z innego telefonu: wrócą ustawienia, playlisty i historia słuchania.</string>
+    <string name="onboarding_restoring">Przywracanie…</string>
+    <string name="onboarding_restore_failed">Nie udało się przywrócić pliku: %1$s</string>
+    <string name="onboarding_import_title">Przenieś swoją muzykę</string>
+    <string name="onboarding_import_body">Skopiuj playlisty z innej aplikacji: wklej link, a Sonara znajdzie każdy utwór. Możesz to zrobić też później w Bibliotece.</string>
+    <string name="onboarding_tutorial_title">Podstawy</string>
+    <string name="onboarding_tutorial_skip">Pomiń</string>
+    <string name="onboarding_tutorial_skip_cover">Przesuń okładkę w bok, aby pominąć utwór</string>
+    <string name="onboarding_tutorial_close">Pociągnij odtwarzacz w dół, aby go zamknąć</string>
+    <string name="onboarding_tutorial_lyrics">Dotknij przycisku tekstu, aby śpiewać</string>
+    <string name="onboarding_tutorial_hold">Przytrzymaj utwór lub album, aby zobaczyć więcej</string>
+    <string name="onboarding_done_title">Wszystko gotowe</string>
+    <string name="onboarding_done_body">Wszystko, co tu wybrałeś, zmienisz później w Ustawieniach.</string>
+    <string name="onboarding_done_start">Zacznij słuchać</string>
+    <string name="replay_tutorial">Pokaż podstawy ponownie</string>
+    <string name="replay_tutorial_subtitle">Krótki przegląd gestów odtwarzacza</string>
 </resources>

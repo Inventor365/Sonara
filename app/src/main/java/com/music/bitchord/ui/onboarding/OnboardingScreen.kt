@@ -102,6 +102,7 @@ import com.music.bitchord.ui.sonara.memberSinceLabel
 import com.music.bitchord.ui.sonara.memberSinceMillis
 import com.music.bitchord.ui.sonara.passIdFor
 import androidx.compose.ui.platform.LocalContext
+import dev.chrisbanes.haze.hazeSource
 
 /**
  * The welcome: a title page, then a name for the listener's Sonara Pass (drawn live as they
@@ -120,12 +121,21 @@ fun OnboardingScreen(
     initialName: String,
     /** Saves the party name. Called on Next, before the last page. */
     onNameChosen: (String) -> Unit,
-    /** Opens the Google sign-in. The caller finishes onboarding once it lands. */
+    /** Opens the Google sign-in. The account landing moves the welcome on. */
     onSignIn: () -> Unit,
     onFinish: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Where to open: the tour alone, from Settings, starts at [PAGE_TUTORIAL]. */
+    startPage: Int = PAGE_WELCOME,
 ) {
-    var page by rememberSaveable { mutableIntStateOf(PAGE_WELCOME) }
+    var page by rememberSaveable { mutableIntStateOf(startPage) }
+    // A restored backup has its music and settings already: no import, no tour.
+    var restored by rememberSaveable { mutableStateOf(false) }
+    // Only the tour, from Settings: its end is the end.
+    val tourOnly = startPage == PAGE_TUTORIAL
+    var importing by remember { mutableStateOf<com.music.bitchord.ui.components.ImportSource?>(null) }
+    val hazeState = remember { dev.chrisbanes.haze.HazeState() }
+    val afterConnect = { page = if (restored) PAGE_DONE else PAGE_IMPORT }
     var name by rememberSaveable { mutableStateOf(initialName) }
     val focusManager = LocalFocusManager.current
     val context = LocalContext.current
@@ -133,11 +143,11 @@ fun OnboardingScreen(
     val passId = remember(passMillis) { passIdFor(passMillis) }
     val memberSince = remember(passMillis) { memberSinceLabel(passMillis) }
 
-    BackHandler(enabled = page > PAGE_WELCOME) { page -= 1 }
+    BackHandler(enabled = page > startPage && importing == null) { page -= 1 }
     // "Sign in with Google" goes through the app's own sign-in WebView, raised
-    // over this page; the account landing is what ends the welcome.
+    // over this page; the account landing moves on to bringing music across.
     LaunchedEffect(signedIn, page) {
-        if (signedIn && page == PAGE_CONNECT) onFinish()
+        if (signedIn && page == PAGE_CONNECT) afterConnect()
     }
 
     // The welcome is drawn light-on-dark in every theme, so Winter shows its polar night here
@@ -155,7 +165,8 @@ fun OnboardingScreen(
             // away, which is where a thumb goes to dismiss one.
             .pointerInput(Unit) { detectTapGestures { focusManager.clearFocus() } },
     ) {
-        WelcomeBackdrop(page)
+        // The import dialog frosts over the backdrop.
+        Box(Modifier.fillMaxSize().hazeSource(hazeState)) { WelcomeBackdrop(page) }
 
         AnimatedContent(
             targetState = page,
@@ -175,7 +186,14 @@ fun OnboardingScreen(
         ) { shown ->
             OnboardingPage {
                 when (shown) {
-                    PAGE_WELCOME -> WelcomePage(onNext = { page = PAGE_NAME })
+                    PAGE_WELCOME -> WelcomePage(onNext = { page = PAGE_RETURNING })
+                    PAGE_RETURNING -> ReturningPage(
+                        onNew = { page = PAGE_NAME },
+                        onRestored = {
+                            restored = true
+                            if (signedIn) page = PAGE_DONE else page = PAGE_CONNECT
+                        },
+                    )
                     PAGE_NAME -> NamePage(
                         name = name,
                         passId = passId,
@@ -186,24 +204,44 @@ fun OnboardingScreen(
                             if (chosen.isEmpty()) return@next
                             focusManager.clearFocus()
                             onNameChosen(chosen)
-                            if (signedIn) onFinish() else page = PAGE_CONNECT
+                            if (signedIn) page = PAGE_IMPORT else page = PAGE_CONNECT
                         },
                     )
-                    else -> ConnectPage(
+                    PAGE_CONNECT -> ConnectPage(
                         name = name.trim(),
                         passId = passId,
                         memberSince = memberSince,
-                        onBack = { page = PAGE_NAME },
+                        onBack = { page = if (restored) PAGE_RETURNING else PAGE_NAME },
                         onSignIn = onSignIn,
-                        onSkip = onFinish,
+                        onSkip = afterConnect,
+                    )
+                    PAGE_IMPORT -> ImportPage(onImport = { importing = it }, onNext = { page = PAGE_TUTORIAL })
+                    PAGE_TUTORIAL -> TutorialPage(onDone = { if (tourOnly) onFinish() else page = PAGE_DONE })
+                    else -> DonePage(
+                        name = name.trim(),
+                        passId = passId,
+                        memberSince = memberSince,
+                        onFinish = onFinish,
                     )
                 }
             }
         }
 
+        importing?.let { source ->
+            androidx.activity.compose.BackHandler { importing = null }
+            com.music.bitchord.ui.components.SpotifyImportAlert(
+                hazeState = hazeState,
+                signedIn = signedIn,
+                source = source,
+                // The playlist lands in the Library; the welcome carries on.
+                onOpenPlaylist = { _, _ -> importing = null },
+                onDismiss = { importing = null },
+            )
+        }
+
         // Choose the look before anything else: the welcome itself is redrawn in it. Last in the
         // box, so it sits over the page's tap-anywhere and receives its own touches.
-        com.music.bitchord.ui.theme.ThemeQuickSwitch(
+        if (page == PAGE_WELCOME) com.music.bitchord.ui.theme.ThemeQuickSwitch(
             Modifier
                 .align(Alignment.TopEnd)
                 .systemBarsPadding()
@@ -529,7 +567,7 @@ private fun appVersion(): String {
 
 /** Replay's heading, scaled up: the one line each page exists to say. */
 @Composable
-private fun Title(text: String) {
+internal fun Title(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.displayLarge.copy(
@@ -593,7 +631,7 @@ private fun NameField(value: String, onValueChange: (String) -> Unit, onDone: ()
  * the pair reads as a choice rather than a button and an afterthought.
  */
 @Composable
-private fun PillButton(
+internal fun PillButton(
     label: String,
     onClick: () -> Unit,
     primary: Boolean,
@@ -677,8 +715,12 @@ private fun BackButton(onClick: () -> Unit) {
 }
 
 private const val PAGE_WELCOME = 0
-private const val PAGE_NAME = 1
-private const val PAGE_CONNECT = 2
+private const val PAGE_RETURNING = 1
+private const val PAGE_NAME = 2
+private const val PAGE_CONNECT = 3
+private const val PAGE_IMPORT = 4
+const val PAGE_TUTORIAL = 5
+private const val PAGE_DONE = 6
 
 /** Long enough for a full name; the party server keeps the first 80. */
 private const val NAME_LIMIT = 40

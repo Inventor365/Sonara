@@ -1984,4 +1984,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">Cover mit Steuerung darunter; Songtexte und Warteschlange öffnen sich an Ort und Stelle</string>
     <string name="player_style_flow_subtitle">Cover über den ganzen Bildschirm, große Songtexte darüber, Steuerung rechts</string>
+    <string name="onboarding_returning_title">Schon mal hier gewesen?</string>
+    <string name="onboarding_returning_new">Ich bin neu bei Sonara</string>
+    <string name="onboarding_returning_new_body">Erstelle deinen Pass und verbinde deine Musik.</string>
+    <string name="onboarding_returning_back">Ich habe Sonara schon benutzt</string>
+    <string name="onboarding_returning_back_body">Stelle eine Sicherung von einem anderen Handy wieder her: Einstellungen, Playlists und Hörverlauf kommen zurück.</string>
+    <string name="onboarding_restoring">Wird wiederhergestellt…</string>
+    <string name="onboarding_restore_failed">Diese Datei konnte nicht wiederhergestellt werden: %1$s</string>
+    <string name="onboarding_import_title">Bring deine Musik mit</string>
+    <string name="onboarding_import_body">Kopiere Playlists aus einer anderen App: Link einfügen, und Sonara findet jeden Song. Das geht auch später in der Mediathek.</string>
+    <string name="onboarding_tutorial_title">Die Grundlagen</string>
+    <string name="onboarding_tutorial_skip">Überspringen</string>
+    <string name="onboarding_tutorial_skip_cover">Wische das Cover zur Seite, um einen Song zu überspringen</string>
+    <string name="onboarding_tutorial_close">Zieh den Player nach unten, um ihn zu schließen</string>
+    <string name="onboarding_tutorial_lyrics">Tippe auf die Songtext-Taste zum Mitsingen</string>
+    <string name="onboarding_tutorial_hold">Halte einen Song oder ein Album gedrückt für mehr</string>
+    <string name="onboarding_done_title">Alles bereit</string>
+    <string name="onboarding_done_body">Alles, was du hier gewählt hast, lässt sich später in den Einstellungen ändern.</string>
+    <string name="onboarding_done_start">Los geht\'s</string>
+    <string name="replay_tutorial">Grundlagen erneut zeigen</string>
+    <string name="replay_tutorial_subtitle">Eine kurze Tour durch die Gesten des Players</string>
 </resources>

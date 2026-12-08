@@ -1956,4 +1956,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">ジャケットの下に操作ボタン。歌詞とキューはその場で開きます</string>
     <string name="player_style_flow_subtitle">ジャケットを全画面に、歌詞を大きく重ね、操作ボタンは右側に</string>
+    <string name="onboarding_returning_title">以前に使ったことがありますか？</string>
+    <string name="onboarding_returning_new">Sonara は初めて</string>
+    <string name="onboarding_returning_new_body">Pass を作って音楽をつなぎましょう。</string>
+    <string name="onboarding_returning_back">Sonara を使ったことがある</string>
+    <string name="onboarding_returning_back_body">別のスマホのバックアップを復元：設定、プレイリスト、再生履歴が戻ります。</string>
+    <string name="onboarding_restoring">復元中…</string>
+    <string name="onboarding_restore_failed">このファイルは復元できませんでした：%1$s</string>
+    <string name="onboarding_import_title">音楽を持ってくる</string>
+    <string name="onboarding_import_body">他のアプリからプレイリストをコピー：リンクを貼るだけで Sonara が曲を見つけます。あとでライブラリからもできます。</string>
+    <string name="onboarding_tutorial_title">基本操作</string>
+    <string name="onboarding_tutorial_skip">スキップ</string>
+    <string name="onboarding_tutorial_skip_cover">ジャケットを横にスワイプして曲をスキップ</string>
+    <string name="onboarding_tutorial_close">プレーヤーを下に引いて閉じる</string>
+    <string name="onboarding_tutorial_lyrics">歌詞ボタンをタップして一緒に歌う</string>
+    <string name="onboarding_tutorial_hold">曲やアルバムを長押しするとメニュー</string>
+    <string name="onboarding_done_title">準備完了</string>
+    <string name="onboarding_done_body">ここで選んだことは、あとから設定で変更できます。</string>
+    <string name="onboarding_done_start">聴きはじめる</string>
+    <string name="replay_tutorial">基本操作をもう一度見る</string>
+    <string name="replay_tutorial_subtitle">プレーヤーのジェスチャーを短く紹介</string>
 </resources>

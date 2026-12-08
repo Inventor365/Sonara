@@ -1,5 +1,9 @@
 package com.music.bitchord.ui.player
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,11 +28,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -71,8 +80,9 @@ import org.jetbrains.compose.resources.stringResource
  * is Mochy's flow-lyrics skin (realidkroo/Mochy-Music, GPL-3.0); the code is
  * Sonara's own and reuses its lyrics panel, scrub and transport callbacks.
  *
- * Only the player's main face: lyrics and the queue open the classic player's
- * panels, and closing them comes back here. See the branch in [NowPlayingScreen].
+ * The lyrics button raises the lyrics over the cover (Flow's lyrics screen);
+ * the queue opens the classic player's panel, and closing it comes back here.
+ * See the branch in [NowPlayingScreen].
  */
 @Composable
 internal fun FlowPlayerLayout(
@@ -97,13 +107,24 @@ internal fun FlowPlayerLayout(
     onPrevious: () -> Unit,
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
-    onOpenLyrics: () -> Unit,
+    /** What plays after this, for the card under the raised lyrics. */
+    nextSong: Song?,
+    onOpenLyricsSource: () -> Unit,
     onOpenQueue: () -> Unit,
     onOpenMenu: () -> Unit,
     onOpenArtist: () -> Unit,
     showHandle: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    // The lyrics screen: the lyrics rise over the cover, which darkens under
+    // them; the song moves up into a header and what's next takes its place.
+    var lyricsUp by rememberSaveable { mutableStateOf(false) }
+    PlayerBackHandler(enabled = lyricsUp) { lyricsUp = false }
+    val up by animateFloatAsState(
+        targetValue = if (lyricsUp) 1f else 0f,
+        animationSpec = tween(520, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)),
+        label = "flowLyricsUp",
+    )
     Box(modifier.fillMaxSize().background(Color.Black)) {
         AsyncImage(
             model = artRequest ?: song.thumbnailUrl,
@@ -126,6 +147,8 @@ internal fun FlowPlayerLayout(
                     ),
                 ),
         )
+        // Over the whole cover once the lyrics are up.
+        Box(Modifier.fillMaxSize().graphicsLayer { alpha = up }.background(Color.Black.copy(alpha = 0.55f)))
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             Box(Modifier.fillMaxWidth().height(56.dp)) {
                 if (showHandle) {
@@ -138,20 +161,44 @@ internal fun FlowPlayerLayout(
                             .background(Color.White.copy(alpha = 0.5f)),
                     )
                 }
+                if (up > 0.01f) {
+                    FlowHeader(
+                        song = song,
+                        artRequest = artRequest,
+                        onOpenArtist = onOpenArtist,
+                        modifier = Modifier
+                            .align(Alignment.CenterStart)
+                            .padding(start = 20.dp, top = 8.dp, end = 170.dp)
+                            .graphicsLayer {
+                                alpha = up
+                                translationY = (1f - up) * 24.dp.toPx()
+                            },
+                    )
+                }
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.align(Alignment.CenterEnd).padding(end = 18.dp, top = 8.dp),
                 ) {
+                    if (lyricsUp) {
+                        FlowGlyph(
+                            painter = rememberVectorPainter(Icons.Rounded.Tune),
+                            contentDescription = stringResource(Res.string.choose_lyrics_provider),
+                            onClick = onOpenLyricsSource,
+                        )
+                    }
                     FlowGlyph(
                         painter = rememberVectorPainter(BitChordIcons.Lyrics),
                         contentDescription = stringResource(Res.string.open_lyrics),
-                        onClick = onOpenLyrics,
+                        onClick = { lyricsUp = !lyricsUp },
+                        lit = lyricsUp,
                     )
-                    FlowGlyph(
-                        painter = rememberVectorPainter(BitChordIcons.Queue),
-                        contentDescription = stringResource(Res.string.queue),
-                        onClick = onOpenQueue,
-                    )
+                    if (!lyricsUp) {
+                        FlowGlyph(
+                            painter = rememberVectorPainter(BitChordIcons.Queue),
+                            contentDescription = stringResource(Res.string.queue),
+                            onClick = onOpenQueue,
+                        )
+                    }
                     FlowGlyph(
                         painter = rememberVectorPainter(Icons.Rounded.MoreHoriz),
                         contentDescription = stringResource(Res.string.more),
@@ -159,8 +206,8 @@ internal fun FlowPlayerLayout(
                     )
                 }
             }
-            // The cover's own face, left clear.
-            Spacer(Modifier.weight(0.5f))
+            // The cover's own face, left clear, and given up as the lyrics rise.
+            Spacer(Modifier.weight(0.5f * (1f - up) + 0.0001f))
             FlowProgressArc(
                 shown = shown,
                 durationMs = durationMs,
@@ -200,27 +247,38 @@ internal fun FlowPlayerLayout(
                             )
                         }
                     }
-                    Column(Modifier.padding(start = 24.dp, end = 8.dp, top = 10.dp, bottom = 22.dp)) {
-                        Text(
-                            text = song.artist,
-                            color = Color.White.copy(alpha = 0.66f),
-                            fontSize = 13.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null,
-                                onClick = onOpenArtist,
-                            ),
-                        )
-                        Text(
-                            text = song.title,
-                            color = Color.White,
-                            fontSize = 19.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                    Crossfade(
+                        targetState = lyricsUp && nextSong != null,
+                        animationSpec = tween(320),
+                        label = "flowFoot",
+                        modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 10.dp, bottom = 22.dp),
+                    ) { showNext ->
+                        if (showNext && nextSong != null) {
+                            FlowNextCard(nextSong, enabled = nextEnabled, onClick = onNext)
+                        } else {
+                            Column(Modifier.padding(start = 4.dp)) {
+                                Text(
+                                    text = song.artist,
+                                    color = Color.White.copy(alpha = 0.66f),
+                                    fontSize = 13.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.clickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = null,
+                                        onClick = onOpenArtist,
+                                    ),
+                                )
+                                Text(
+                                    text = song.title,
+                                    color = Color.White,
+                                    fontSize = 19.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
                     }
                 }
                 Column(
@@ -256,6 +314,66 @@ internal fun FlowPlayerLayout(
                     )
                 }
             }
+        }
+    }
+}
+
+// The song, small, at the top of the lyrics screen.
+@Composable
+private fun FlowHeader(song: Song, artRequest: ImageRequest?, onOpenArtist: () -> Unit, modifier: Modifier = Modifier) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier) {
+        AsyncImage(
+            model = artRequest ?: song.thumbnailUrl,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.size(40.dp).clip(RoundedCornerShape(8.dp)),
+        )
+        Column(Modifier.padding(start = 10.dp)) {
+            Text(song.title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                song.artist,
+                color = Color.White.copy(alpha = 0.66f),
+                fontSize = 13.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onOpenArtist,
+                ),
+            )
+        }
+    }
+}
+
+// What plays next, under the raised lyrics; a tap goes to it.
+@Composable
+private fun FlowNextCard(next: Song, enabled: Boolean, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color.White.copy(alpha = 0.12f))
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(8.dp),
+    ) {
+        AsyncImage(
+            model = next.thumbnailUrl,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.size(36.dp).clip(RoundedCornerShape(8.dp)),
+        )
+        Column(Modifier.padding(start = 10.dp)) {
+            Text(stringResource(Res.string.up_next), color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp, maxLines = 1)
+            Text(
+                "${next.title} · ${next.artist}",
+                color = Color.White,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

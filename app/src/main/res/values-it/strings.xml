@@ -1923,4 +1923,24 @@
     <string name="player_style_flow">Flow</string>
     <string name="player_style_classic_subtitle">La copertina con i comandi sotto; testi e coda si aprono sul posto</string>
     <string name="player_style_flow_subtitle">La copertina a tutto schermo, i testi grandi sopra, i comandi a destra</string>
+    <string name="onboarding_returning_title">Sei già stato qui?</string>
+    <string name="onboarding_returning_new">Sono nuovo su Sonara</string>
+    <string name="onboarding_returning_new_body">Crea il tuo Pass e collega la tua musica.</string>
+    <string name="onboarding_returning_back">Ho già usato Sonara</string>
+    <string name="onboarding_returning_back_body">Ripristina un backup da un altro telefono: impostazioni, playlist e cronologia tornano.</string>
+    <string name="onboarding_restoring">Ripristino…</string>
+    <string name="onboarding_restore_failed">Impossibile ripristinare il file: %1$s</string>
+    <string name="onboarding_import_title">Porta la tua musica</string>
+    <string name="onboarding_import_body">Copia playlist da un\'altra app: incolla un link e Sonara trova ogni brano. Puoi farlo anche dopo dalla Libreria.</string>
+    <string name="onboarding_tutorial_title">Le basi</string>
+    <string name="onboarding_tutorial_skip">Salta</string>
+    <string name="onboarding_tutorial_skip_cover">Scorri la copertina di lato per saltare un brano</string>
+    <string name="onboarding_tutorial_close">Trascina giù il lettore per chiuderlo</string>
+    <string name="onboarding_tutorial_lyrics">Tocca il pulsante del testo per cantare</string>
+    <string name="onboarding_tutorial_hold">Tieni premuto un brano o un album per altre opzioni</string>
+    <string name="onboarding_done_title">Tutto pronto</string>
+    <string name="onboarding_done_body">Tutto ciò che hai scelto qui si può cambiare dopo nelle Impostazioni.</string>
+    <string name="onboarding_done_start">Inizia ad ascoltare</string>
+    <string name="replay_tutorial">Mostra di nuovo le basi</string>
+    <string name="replay_tutorial_subtitle">Un breve giro dei gesti del lettore</string>
 </resources>
