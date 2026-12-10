@@ -125,4 +125,21 @@ class VoiceSearchRequestTest {
         val request = VoiceSearchRequest(album = "Nothing Here", focus = VoiceSearchRequest.Focus.ALBUM)
         assertNull(request.pickBrowse(listOf(song("v1"), song("v2"))))
     }
+
+    @Test
+    fun `reads the extras Android actually sends`() {
+        // MediaStore.EXTRA_MEDIA_* spelled out: a typo here leaves every
+        // structured request to the plain-text fallback without failing.
+        val request = VoiceSearchRequest.from(
+            mapOf(
+                "android.intent.extra.focus" to "vnd.android.cursor.item/album",
+                "android.intent.extra.album" to "After Hours",
+                "android.intent.extra.artist" to "The Weeknd",
+            ),
+            query = "after hours",
+        )
+        assertEquals(VoiceSearchRequest.Focus.ALBUM, request.focus)
+        assertEquals("After Hours", request.album)
+        assertEquals("The Weeknd", request.artist)
+    }
 }

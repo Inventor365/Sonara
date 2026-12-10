@@ -83,19 +83,19 @@ data class VoiceSearchRequest(
 
     companion object {
         /** `MediaStore.EXTRA_MEDIA_FOCUS`. */
-        const val EXTRA_MEDIA_FOCUS = "android.intent.extra.media.focus"
+        const val EXTRA_MEDIA_FOCUS = "android.intent.extra.focus"
 
         /** `MediaStore.EXTRA_MEDIA_TITLE`. */
-        const val EXTRA_MEDIA_TITLE = "android.intent.extra.media.title"
+        const val EXTRA_MEDIA_TITLE = "android.intent.extra.title"
 
         /** `MediaStore.EXTRA_MEDIA_ARTIST`. */
-        const val EXTRA_MEDIA_ARTIST = "android.intent.extra.media.artist"
+        const val EXTRA_MEDIA_ARTIST = "android.intent.extra.artist"
 
         /** `MediaStore.EXTRA_MEDIA_ALBUM`. */
-        const val EXTRA_MEDIA_ALBUM = "android.intent.extra.media.album"
+        const val EXTRA_MEDIA_ALBUM = "android.intent.extra.album"
 
         /** `MediaStore.EXTRA_MEDIA_PLAYLIST`. */
-        const val EXTRA_MEDIA_PLAYLIST = "android.intent.extra.media.playlist"
+        const val EXTRA_MEDIA_PLAYLIST = "android.intent.extra.playlist"
 
         /** `SearchManager.QUERY`. */
         const val EXTRA_QUERY = "query"
