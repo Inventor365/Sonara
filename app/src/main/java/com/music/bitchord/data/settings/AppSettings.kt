@@ -705,7 +705,11 @@ object AppSettings {
     /** Video ids of explicit songs let through [blockExplicit] anyway, from the song menu or its prompt. */
     val explicitAllowed = MutableStateFlow<Set<String>>(emptySet())
 
-    /** Music videos play as their audio version — see [com.music.bitchord.playback.MusicOnlyPlayback]. */
+    /**
+     * Music videos are replaced by their audio track, from an installed addon
+     * when one has it and YouTube Music's own audio version otherwise — see
+     * [com.music.bitchord.playback.MusicOnlyPlayback].
+     */
     val preferMusicOnly = MutableStateFlow(false)
 
     /** Home's Recents shelf. */

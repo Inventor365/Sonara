@@ -686,6 +686,40 @@ class SourcesTest {
         assertEquals(listOf(enabledAddon.id, youtube.id), enabled.map { it.id })
     }
 
+    /**
+     * A row queued from an addon is deliberately kept away from YouTube while
+     * that addon is enabled: the listener picked that catalogue's copy, not a
+     * different upload's Opus. Disabling or removing the addon takes the choice
+     * away with it, and the row must not become permanently unplayable just
+     * because it is still in the queue or a playlist.
+     */
+    @Test
+    fun `a source-backed row falls back to YouTube once its addon is off`() {
+        val jioSaavn = FakeSource("JioSaavn", answerAfterMs = 0, format = null)
+        val youtube = FakeSource("YouTube", answerAfterMs = 0, format = null, kind = SourceKind.YOUTUBE)
+
+        // The addon is no longer active, so it is absent from the list entirely.
+        assertEquals(
+            listOf("JioSaavn", "YouTube"),
+            SourceResolver.fallbackCandidates(
+                active = listOf(jioSaavn, youtube),
+                configId = "Ricky's Addon",
+                pickedFromAddon = false,
+            ).map { it.displayName },
+        )
+
+        // While it is enabled, the pick still wins and YouTube stays out.
+        val addon = FakeSource("Ricky's Addon", answerAfterMs = 0, format = null, kind = SourceKind.ADDON)
+        assertEquals(
+            listOf("JioSaavn"),
+            SourceResolver.fallbackCandidates(
+                active = listOf(addon, jioSaavn, youtube),
+                configId = addon.configId,
+                pickedFromAddon = true,
+            ).map { it.displayName },
+        )
+    }
+
     @Test
     fun `JioSaavn upgrades a parameterized 96kbps CDN URL without losing its query`() {
         val url = "https://aac.saavncdn.com/871/song_96.mp4?Expires=123&Signature=abc"
@@ -1414,6 +1448,83 @@ class SourcesTest {
         val a = FakeSource("Ricky's Addon", answerAfterMs = 5, format = null)
         val b = FakeSource("JioSaavn", answerAfterMs = 10, format = null)
         assertNull(SourceResolver.bestAcross(listOf(a, b), raceTarget(), StreamRequest.Lossless))
+    }
+
+    // ---- Replacing a video with an addon's audio row ------------------------
+
+    /**
+     * A music video can carry minutes of visuals the catalogue track does not.
+     * The ordinary matcher may rightly refuse that gap, but the replace-videos
+     * path still has to see the exact-title, shared-artist audio row underneath
+     * it; otherwise the setting quietly never uses a perfectly matched addon.
+     */
+    @Test
+    fun `addon audio lookup accepts a video's longer runtime`() = runBlocking {
+        val target = TrackMatcher.Target(
+            title = "Echolalia",
+            artist = "Yves Tumor",
+            durationSec = 420,
+            isVideo = true,
+        )
+        val audio = song("Echolalia", "Yves Tumor", "4:00").copy(videoId = "addon-track")
+        val source = FakeSource(
+            displayName = "Ricky's Addon",
+            answerAfterMs = 0,
+            format = StreamFormat("flac"),
+            kind = SourceKind.ADDON,
+            candidates = listOf(audio),
+        )
+
+        assertEquals(audio, SourceResolver.audioTrackAcross(listOf(source), target))
+    }
+
+    /**
+     * An addon answering with nothing must not end the lookup: the second
+     * catalogue may be the one that holds the recording, and stopping at the
+     * first empty answer is exactly how a track goes missing.
+     */
+    @Test
+    fun `addon audio lookup keeps waiting when the first addon has nothing`() = runBlocking {
+        val empty = FakeSource(
+            displayName = "Empty",
+            answerAfterMs = 0,
+            format = null,
+            kind = SourceKind.ADDON,
+        )
+        val audio = song(RACE_TITLE, RACE_ARTIST, "2:00").copy(videoId = "holder")
+        val holder = FakeSource(
+            displayName = "Holder",
+            answerAfterMs = 25,
+            format = StreamFormat("flac"),
+            kind = SourceKind.ADDON,
+            candidates = listOf(audio),
+        )
+
+        assertEquals(audio, SourceResolver.audioTrackAcross(listOf(empty, holder), raceTarget()))
+    }
+
+    @Test
+    fun `addon audio lookup has nothing when no addon holds the recording`() = runBlocking {
+        val a = FakeSource("Addon A", 0, null, kind = SourceKind.ADDON)
+        val b = FakeSource("Addon B", 25, null, kind = SourceKind.ADDON)
+
+        assertNull(SourceResolver.audioTrackAcross(listOf(a, b), raceTarget()))
+    }
+
+    /** A source's video row is not the audio replacement this path is looking for. */
+    @Test
+    fun `addon audio lookup ignores video rows`() = runBlocking {
+        val video = song(RACE_TITLE, RACE_ARTIST, "2:00")
+            .copy(videoId = "addon-video", isVideo = true)
+        val source = FakeSource(
+            displayName = "Ricky's Addon",
+            answerAfterMs = 0,
+            format = StreamFormat("flac"),
+            kind = SourceKind.ADDON,
+            candidates = listOf(video),
+        )
+
+        assertNull(SourceResolver.audioTrackAcross(listOf(source), raceTarget()))
     }
 
     /**
