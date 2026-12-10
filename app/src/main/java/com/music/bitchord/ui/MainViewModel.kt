@@ -3595,7 +3595,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
             // Only once the first page is on screen: [fillIn] appends to it,
             // and has nothing to append to before this.
-            more?.let { fillIn(detailLoadId, it, thumbnailUrl ?: artwork) }
+            more?.let { fillIn(detailLoadId, it, thumbnailUrl ?: artwork, browseId) }
         }
     }
 
@@ -3826,7 +3826,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * for. A page that adds nothing new (below) is the other exit, for a feed
      * that loops back on itself instead of running dry.
      */
-    private fun fillIn(detailLoadId: DetailLoadId, token: String, artworkFallback: String?) {
+    private fun fillIn(detailLoadId: DetailLoadId, token: String, artworkFallback: String?, browseId: String?) {
         fillInJobs[detailLoadId]?.cancel()
         fillInJobs[detailLoadId] = viewModelScope.launch {
             // Publish and draw the first response before spending the shared
@@ -3841,7 +3841,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 // One dropped request used to end the walk for good, leaving a
                 // long playlist cut short on screen and in its menu (#1178).
                 val fetched = retryingOrNull(FILL_IN_RETRIES_MS) {
-                    YtMusicRepository.moreSongs(token).getOrNull()
+                    YtMusicRepository.moreSongs(token, browseId).getOrNull()
                 } ?: return@launch
                 // Repository calls may finish after cancellation. Do not let
                 // an in-flight UI page append after the playback service has
@@ -3909,7 +3909,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         } else if (snapshot.released && snapshot.continuationToken != null &&
             fillInJobs[detailLoadId]?.isActive != true
         ) {
-            fillIn(detailLoadId, snapshot.continuationToken, page.thumbnailUrl)
+            fillIn(detailLoadId, snapshot.continuationToken, page.thumbnailUrl, page.browseId)
         }
         val existing = (page.songs as? UiState.Success)?.data ?: return
         val known = existing.mapTo(HashSet()) { it.contextEntryKey() }
