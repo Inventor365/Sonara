@@ -892,6 +892,7 @@ object Downloads {
         // is both, and an album page's rows are neither.
         val album = fetched.albumName?.takeIf { it.isNotBlank() }
             ?: asked.albumName?.takeIf { it.isNotBlank() }
+        val isExplicit = fetched.isExplicit ?: asked.isExplicit
         val metaAsked = SavedSongMetadata(
             videoId = asked.videoId,
             title = asked.title,
@@ -902,6 +903,7 @@ object Downloads {
             uri = uri.toString(),
             downloadFormat = downloadFormat,
             dateAddedSeconds = dateAddedSeconds,
+            isExplicit = isExplicit,
         )
         val metaFetched = SavedSongMetadata(
             videoId = fetched.videoId,
@@ -913,6 +915,7 @@ object Downloads {
             uri = uri.toString(),
             downloadFormat = downloadFormat,
             dateAddedSeconds = dateAddedSeconds,
+            isExplicit = isExplicit,
         )
         record(
             saved = { it + ids.associateWith { id -> uri.toString() } },
@@ -981,17 +984,10 @@ object Downloads {
                         migratedFormatByUri[meta.uri] = it
                     }
                 result.add(
-                    Song(
-                        videoId = meta.videoId,
-                        title = meta.title,
-                        artist = meta.artist,
-                        thumbnailUrl = meta.thumbnailUrl,
-                        durationText = meta.durationText,
-                        albumName = meta.albumName,
-                        localUri = meta.uri,
+                    meta.toSong(
                         downloadFormat = downloadFormat,
-                        localDateAddedSeconds = dateAddedSeconds,
-                        localDateModifiedSeconds = dateModifiedSeconds,
+                        dateAddedSeconds = dateAddedSeconds,
+                        dateModifiedSeconds = dateModifiedSeconds,
                     )
                 )
             } else {
@@ -1060,17 +1056,12 @@ object Downloads {
                     persistedAddedSeconds = meta.dateAddedSeconds,
                     fileModifiedMillis = fileModifiedMillis,
                 )
-                Song(
+                meta.toSong(
                     videoId = videoId,
-                    title = meta.title,
-                    artist = meta.artist,
-                    thumbnailUrl = meta.thumbnailUrl,
-                    durationText = meta.durationText,
-                    albumName = meta.albumName,
                     localUri = uriString,
                     downloadFormat = meta.downloadFormat ?: legacyYoutubeDownloadBadge(context, uri),
-                    localDateAddedSeconds = dateAddedSeconds,
-                    localDateModifiedSeconds = dateModifiedSeconds,
+                    dateAddedSeconds = dateAddedSeconds,
+                    dateModifiedSeconds = dateModifiedSeconds,
                 )
             }
         }
@@ -1979,7 +1970,28 @@ internal data class SavedSongMetadata(
     val downloadFormat: String? = null,
     /** Stable creation time for downloads that MediaStore does not index. */
     val dateAddedSeconds: Long? = null,
-)
+    val isExplicit: Boolean? = null,
+) {
+    fun toSong(
+        videoId: String = this.videoId,
+        localUri: String = uri,
+        downloadFormat: String? = this.downloadFormat,
+        dateAddedSeconds: Long? = this.dateAddedSeconds,
+        dateModifiedSeconds: Long? = null,
+    ) = Song(
+        videoId = videoId,
+        title = title,
+        artist = artist,
+        thumbnailUrl = thumbnailUrl,
+        durationText = durationText,
+        albumName = albumName,
+        localUri = localUri,
+        downloadFormat = downloadFormat,
+        localDateAddedSeconds = dateAddedSeconds,
+        localDateModifiedSeconds = dateModifiedSeconds,
+        isExplicit = isExplicit,
+    )
+}
 
 /**
  * Dates for a downloaded file-backed row.
