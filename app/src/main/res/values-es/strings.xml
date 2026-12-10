@@ -2011,4 +2011,5 @@
     <string name="sign_in_known_account">Esa cuenta ya está en Sonara. Cambia desde el avatar y toca Usar este perfil.</string>
     <string name="incognito_mode">Modo incógnito</string>
     <string name="incognito_mode_subtitle">Pausa el historial de escucha, las estadísticas de Replay, el historial de YouTube Music y el scrobbling</string>
+    <string name="already_added">Ya añadida</string>
 </resources>

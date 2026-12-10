@@ -2039,4 +2039,5 @@
     <string name="sign_in_known_account">यह खाता पहले से Sonara में है। अवतार से खाता बदलें, फिर इस प्रोफ़ाइल का उपयोग करें पर टैप करें।</string>
     <string name="incognito_mode">इनकॉग्निटो मोड</string>
     <string name="incognito_mode_subtitle">सुनने का इतिहास, Replay आँकड़े, YouTube Music इतिहास और स्क्रॉबलिंग रोक देता है</string>
+    <string name="already_added">पहले से जोड़ा गया</string>
 </resources>

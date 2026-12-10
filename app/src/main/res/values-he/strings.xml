@@ -2044,4 +2044,5 @@
     <string name="sign_in_known_account">החשבון הזה כבר נמצא ב-Sonara. החליפו דרך תמונת הפרופיל ואז הקישו על השתמש בפרופיל הזה.</string>
     <string name="incognito_mode">מצב גלישה בסתר</string>
     <string name="incognito_mode_subtitle">משהה את היסטוריית ההאזנה, נתוני Replay, היסטוריית הצפייה ב-YouTube Music ו-scrobbling</string>
+    <string name="already_added">כבר נוסף</string>
 </resources>

@@ -2011,4 +2011,5 @@
     <string name="sign_in_known_account">このアカウントはすでに Sonara にあります。アバターから切り替えて、「このプロフィールを使用」をタップしてください。</string>
     <string name="incognito_mode">シークレットモード</string>
     <string name="incognito_mode_subtitle">再生履歴、Replay の統計、YouTube Music の履歴、Scrobble を一時停止します</string>
+    <string name="already_added">追加済み</string>
 </resources>

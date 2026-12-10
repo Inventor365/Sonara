@@ -2040,4 +2040,5 @@
     <string name="sign_in_known_account">Ce compte est déjà dans Sonara. Changez via l’avatar, puis touchez Utiliser ce profil.</string>
     <string name="incognito_mode">Mode navigation privée</string>
     <string name="incognito_mode_subtitle">Suspend l\'historique d\'écoute, les statistiques Replay, l\'historique YouTube Music et le scrobbling</string>
+    <string name="already_added">Déjà ajoutée</string>
 </resources>

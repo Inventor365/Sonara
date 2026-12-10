@@ -1952,4 +1952,5 @@
     <string name="sign_in_known_account">Tài khoản này đã có trong Sonara. Hãy đổi tài khoản qua ảnh đại diện rồi chạm vào Dùng hồ sơ này.</string>
     <string name="incognito_mode">Chế độ ẩn danh</string>
     <string name="incognito_mode_subtitle">Tạm dừng lịch sử nghe, thống kê Replay, lịch sử YouTube Music và scrobble</string>
+    <string name="already_added">Đã thêm</string>
 </resources>

@@ -1978,4 +1978,5 @@
     <string name="sign_in_known_account">Questo account è già in Sonara. Cambia dall’avatar, poi tocca Usa questo profilo.</string>
     <string name="incognito_mode">Modalità in incognito</string>
     <string name="incognito_mode_subtitle">Sospende cronologia d\'ascolto, statistiche Replay, cronologia di YouTube Music e scrobbling</string>
+    <string name="already_added">Già aggiunta</string>
 </resources>

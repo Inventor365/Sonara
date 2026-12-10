@@ -2047,4 +2047,5 @@
     <string name="sign_in_known_account">Essa conta já está no Sonara. Troque pelo avatar e toque em Usar este perfil.</string>
     <string name="incognito_mode">Modo anônimo</string>
     <string name="incognito_mode_subtitle">Pausa o histórico de audição, as estatísticas do Replay, o histórico do YouTube Music e o scrobbling</string>
+    <string name="already_added">Já adicionada</string>
 </resources>

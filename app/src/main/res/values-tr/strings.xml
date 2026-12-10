@@ -2022,4 +2022,5 @@
     <string name="sign_in_known_account">Bu hesap zaten Sonara\'da. Avatardan hesap değiştirin, ardından Bu profili kullan\'a dokunun.</string>
     <string name="incognito_mode">Gizli mod</string>
     <string name="incognito_mode_subtitle">Dinleme geçmişini, Replay istatistiklerini, YouTube Music geçmişini ve scrobble\'ı duraklatır</string>
+    <string name="already_added">Zaten eklendi</string>
 </resources>

@@ -2039,4 +2039,5 @@
     <string name="sign_in_known_account">Dieses Konto ist schon in Sonara. Wechsle über den Avatar und tippe dann auf „Dieses Profil verwenden“.</string>
     <string name="incognito_mode">Inkognito-Modus</string>
     <string name="incognito_mode_subtitle">Pausiert Hörverlauf, Replay-Statistiken, den YouTube Music-Wiedergabeverlauf und Scrobbling</string>
+    <string name="already_added">Bereits hinzugefügt</string>
 </resources>

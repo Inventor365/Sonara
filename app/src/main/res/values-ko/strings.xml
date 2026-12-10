@@ -1887,4 +1887,5 @@
     <string name="sign_in_known_account">이미 Sonara에 있는 계정입니다. 아바타에서 계정을 바꾼 뒤 이 프로필 사용을 탭하세요.</string>
     <string name="incognito_mode">시크릿 모드</string>
     <string name="incognito_mode_subtitle">감상 기록, Replay 통계, YouTube Music 시청 기록, 스크로블링을 일시 중지합니다</string>
+    <string name="already_added">이미 추가됨</string>
 </resources>

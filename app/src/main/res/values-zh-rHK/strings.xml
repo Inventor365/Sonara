@@ -2028,4 +2028,5 @@
     <string name="sign_in_known_account">此帳戶已在 Sonara 中。請透過頭像切換帳戶，然後輕按「使用此個人檔案」。</string>
     <string name="incognito_mode">無痕模式</string>
     <string name="incognito_mode_subtitle">暫停記錄收聽紀錄、Replay 統計、YouTube Music 觀看紀錄和 Scrobble</string>
+    <string name="already_added">已新增</string>
 </resources>

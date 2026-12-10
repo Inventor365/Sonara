@@ -2047,4 +2047,5 @@
     <string name="sign_in_known_account">该帐号已在 Sonara 中。请通过头像切换帐号，然后点按“使用此个人资料”。</string>
     <string name="incognito_mode">无痕模式</string>
     <string name="incognito_mode_subtitle">暂停记录收听历史、Replay 统计、YouTube Music 观看记录和 Scrobble</string>
+    <string name="already_added">已添加</string>
 </resources>

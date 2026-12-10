@@ -1928,4 +1928,5 @@
     <string name="sign_in_known_account">That account is already in Sonara. Switch with the avatar, then tap Use this profile.</string>
     <string name="incognito_mode">Incognito mode</string>
     <string name="incognito_mode_subtitle">Pause listening history, Replay stats, YouTube Music watch history, and scrobbling</string>
+    <string name="already_added">Already added</string>
 </resources>

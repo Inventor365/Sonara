@@ -2010,4 +2010,5 @@
     <string name="sign_in_known_account">Akun itu sudah ada di Sonara. Ganti lewat avatar, lalu ketuk Gunakan profil ini.</string>
     <string name="incognito_mode">Mode penyamaran</string>
     <string name="incognito_mode_subtitle">Menjeda riwayat dengar, statistik Replay, riwayat tontonan YouTube Music, dan scrobbling</string>
+    <string name="already_added">Sudah ditambahkan</string>
 </resources>
