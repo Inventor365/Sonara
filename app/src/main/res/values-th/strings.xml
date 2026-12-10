@@ -2018,4 +2018,6 @@
     <string name="car_nothing_here">ยังไม่มีอะไรที่นี่</string>
     <string name="car_no_lyrics">ไม่มีเนื้อเพลงสำหรับเพลงนี้</string>
     <string name="sign_in_known_account">บัญชีนี้อยู่ใน Sonara แล้ว สลับบัญชีจากรูปโปรไฟล์ แล้วแตะใช้โปรไฟล์นี้</string>
+    <string name="incognito_mode">โหมดไม่ระบุตัวตน</string>
+    <string name="incognito_mode_subtitle">หยุดประวัติการฟัง สถิติ Replay ประวัติ YouTube Music และการ scrobble ชั่วคราว</string>
 </resources>

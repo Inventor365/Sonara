@@ -2025,4 +2025,6 @@
     <string name="car_nothing_here">這裡還沒有內容</string>
     <string name="car_no_lyrics">這首歌沒有歌詞</string>
     <string name="sign_in_known_account">這個帳戶已在 Sonara 中。請透過大頭貼切換帳戶，然後輕觸「使用這個個人資料」。</string>
+    <string name="incognito_mode">無痕模式</string>
+    <string name="incognito_mode_subtitle">暫停記錄收聽紀錄、Replay 統計、YouTube Music 觀看紀錄和 Scrobble</string>
 </resources>

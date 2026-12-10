@@ -2089,4 +2089,6 @@
     <string name="car_nothing_here">Na razie nic tu nie ma</string>
     <string name="car_no_lyrics">Brak tekstu tego utworu</string>
     <string name="sign_in_known_account">To konto jest już w Sonarze. Przełącz je przez awatar, a potem stuknij Użyj tego profilu.</string>
+    <string name="incognito_mode">Tryb incognito</string>
+    <string name="incognito_mode_subtitle">Wstrzymuje historię słuchania, statystyki Replay, historię YouTube Music i scrobbling</string>
 </resources>

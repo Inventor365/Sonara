@@ -715,6 +715,12 @@ object AppSettings {
     /** Home's Recents shelf. */
     val hideRecents = MutableStateFlow(false)
 
+    /**
+     * Private listening: when enabled, playback does not add to local listening
+     * history/stats, YouTube Music watch history, Last.fm, or ListenBrainz.
+     */
+    val incognitoMode = MutableStateFlow(false)
+
     /** Music videos come off the Home feed, along with any shelf left with nothing else on it. */
     val hideHomeVideos = MutableStateFlow(false)
 
@@ -1553,6 +1559,7 @@ object AppSettings {
         explicitAllowed.value = prefs.getStringSet(KEY_EXPLICIT_ALLOWED, null)?.toSet().orEmpty()
         preferMusicOnly.value = prefs.getBoolean(KEY_PREFER_MUSIC_ONLY, false)
         hideRecents.value = prefs.getBoolean(KEY_HIDE_RECENTS, false)
+        incognitoMode.value = prefs.getBoolean(KEY_INCOGNITO_MODE, false)
         hideHomeVideos.value = prefs.getBoolean(KEY_HIDE_HOME_VIDEOS, false)
         hideTopPicks.value = prefs.getBoolean(KEY_HIDE_TOP_PICKS, false)
         hideHomeMoods.value = prefs.getBoolean(KEY_HIDE_HOME_MOODS, false)
@@ -2341,6 +2348,11 @@ object AppSettings {
     fun setHideRecents(value: Boolean) {
         hideRecents.value = value
         prefs.edit().putBoolean(KEY_HIDE_RECENTS, value).apply()
+    }
+
+    fun setIncognitoMode(value: Boolean) {
+        incognitoMode.value = value
+        prefs.edit().putBoolean(KEY_INCOGNITO_MODE, value).apply()
     }
 
     fun setHideHomeVideos(value: Boolean) {
@@ -3362,6 +3374,7 @@ object AppSettings {
     private const val KEY_EXPLICIT_ALLOWED = "explicit_allowed"
     private const val KEY_PREFER_MUSIC_ONLY = "prefer_music_only"
     private const val KEY_HIDE_RECENTS = "hide_recents"
+    private const val KEY_INCOGNITO_MODE = "incognito_mode"
     private const val KEY_HIDE_HOME_VIDEOS = "hide_home_videos"
     private const val KEY_HIDE_TOP_PICKS = "hide_top_picks"
     private const val KEY_HIDE_HOME_MOODS = "hide_home_moods"

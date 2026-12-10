@@ -1950,4 +1950,6 @@
     <string name="car_nothing_here">Chưa có gì ở đây</string>
     <string name="car_no_lyrics">Không có lời cho bài hát này</string>
     <string name="sign_in_known_account">Tài khoản này đã có trong Sonara. Hãy đổi tài khoản qua ảnh đại diện rồi chạm vào Dùng hồ sơ này.</string>
+    <string name="incognito_mode">Chế độ ẩn danh</string>
+    <string name="incognito_mode_subtitle">Tạm dừng lịch sử nghe, thống kê Replay, lịch sử YouTube Music và scrobble</string>
 </resources>

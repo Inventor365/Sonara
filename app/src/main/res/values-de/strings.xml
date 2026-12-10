@@ -2037,4 +2037,6 @@
     <string name="car_nothing_here">Hier ist noch nichts</string>
     <string name="car_no_lyrics">Keine Songtexte für diesen Song</string>
     <string name="sign_in_known_account">Dieses Konto ist schon in Sonara. Wechsle über den Avatar und tippe dann auf „Dieses Profil verwenden“.</string>
+    <string name="incognito_mode">Inkognito-Modus</string>
+    <string name="incognito_mode_subtitle">Pausiert Hörverlauf, Replay-Statistiken, den YouTube Music-Wiedergabeverlauf und Scrobbling</string>
 </resources>

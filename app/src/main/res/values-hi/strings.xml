@@ -2037,4 +2037,6 @@
     <string name="car_nothing_here">यहाँ अभी कुछ नहीं है</string>
     <string name="car_no_lyrics">इस गाने के बोल नहीं हैं</string>
     <string name="sign_in_known_account">यह खाता पहले से Sonara में है। अवतार से खाता बदलें, फिर इस प्रोफ़ाइल का उपयोग करें पर टैप करें।</string>
+    <string name="incognito_mode">इनकॉग्निटो मोड</string>
+    <string name="incognito_mode_subtitle">सुनने का इतिहास, Replay आँकड़े, YouTube Music इतिहास और स्क्रॉबलिंग रोक देता है</string>
 </resources>

@@ -2020,4 +2020,6 @@
     <string name="car_nothing_here">Burada henüz bir şey yok</string>
     <string name="car_no_lyrics">Bu şarkının sözleri yok</string>
     <string name="sign_in_known_account">Bu hesap zaten Sonara\'da. Avatardan hesap değiştirin, ardından Bu profili kullan\'a dokunun.</string>
+    <string name="incognito_mode">Gizli mod</string>
+    <string name="incognito_mode_subtitle">Dinleme geçmişini, Replay istatistiklerini, YouTube Music geçmişini ve scrobble\'ı duraklatır</string>
 </resources>

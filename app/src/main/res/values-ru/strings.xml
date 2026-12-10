@@ -2081,4 +2081,6 @@
     <string name="car_nothing_here">Здесь пока ничего нет</string>
     <string name="car_no_lyrics">Для этой песни нет текста</string>
     <string name="sign_in_known_account">Этот аккаунт уже есть в Sonara. Переключитесь через аватар и нажмите «Использовать этот профиль».</string>
+    <string name="incognito_mode">Режим инкогнито</string>
+    <string name="incognito_mode_subtitle">Приостанавливает историю прослушивания, статистику Replay, историю YouTube Music и скробблинг</string>
 </resources>

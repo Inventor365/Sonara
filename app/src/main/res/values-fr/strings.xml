@@ -2038,4 +2038,6 @@
     <string name="car_nothing_here">Rien ici pour l’instant</string>
     <string name="car_no_lyrics">Pas de paroles pour ce titre</string>
     <string name="sign_in_known_account">Ce compte est déjà dans Sonara. Changez via l’avatar, puis touchez Utiliser ce profil.</string>
+    <string name="incognito_mode">Mode navigation privée</string>
+    <string name="incognito_mode_subtitle">Suspend l\'historique d\'écoute, les statistiques Replay, l\'historique YouTube Music et le scrobbling</string>
 </resources>
