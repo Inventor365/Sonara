@@ -108,6 +108,13 @@ object LyricsRepository {
             .distinct()
             .filter { it in sources && !it.hidden }
 
+        // A whole lookup that found nothing last time, within the week: say
+        // so again without asking every source. A single source picked by
+        // hand always asks.
+        val missKey = LyricsMisses.key(videoId, sequence).takeIf { sequence.size > 1 }
+        if (missKey != null && LyricsMisses.isKnownMiss(missKey)) return@coroutineScope null
+        val answersBefore = lyricsAnswers.get()
+
         // Every source but [SimpMusicLyrics] is asked for a name, and
         // YouTube's is not the name anyone catalogued. Cleaned once, here,
         // rather than by whichever source thought to do it for itself.
@@ -158,6 +165,13 @@ object LyricsRepository {
 
         try {
             pick(racing.map { (source, job) -> source to suspend { job.await() } }, prioritizeSyllableSync)
+                .also { found ->
+                    // Only a miss some server actually answered: offline, nothing was asked.
+                    if (missKey != null) {
+                        if (found != null) LyricsMisses.forget(videoId)
+                        else if (lyricsAnswers.get() > answersBefore) LyricsMisses.recordMiss(missKey)
+                    }
+                }
         } finally {
             // Whoever lost the race is no longer worth waiting on, and
             // coroutineScope will not return while they are still running.

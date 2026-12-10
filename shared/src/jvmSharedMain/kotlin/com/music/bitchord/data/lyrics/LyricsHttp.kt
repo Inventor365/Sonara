@@ -29,6 +29,13 @@ private val client by lazy {
         .build()
 }
 
+/**
+ * How many lyric requests a server has answered at all, found or not. A
+ * lookup that came back empty while this stood still was never heard by
+ * anyone (offline, a captive portal), so it is not remembered as a miss.
+ */
+internal val lyricsAnswers = java.util.concurrent.atomic.AtomicLong()
+
 /** Body of a successful GET, or null for any failure at all. */
 internal fun lyricsGet(url: String): String? = runCatching {
     val request = Request.Builder().url(url)
@@ -36,6 +43,7 @@ internal fun lyricsGet(url: String): String? = runCatching {
         .header("Accept", "application/json")
         .build()
     client.newCall(request).execute().use { response ->
+        lyricsAnswers.incrementAndGet()
         if (response.isSuccessful) response.body?.string() else null
     }
 }.getOrNull()

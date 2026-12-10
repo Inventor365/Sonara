@@ -131,6 +131,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
             SourceRegistry.init(this)
             AndroidStreamHooks.initInnerTubeX(this)
             com.music.bitchord.data.lyrics.CustomLyricsStore.warmIndex()
+            com.music.bitchord.data.lyrics.LyricsMisses.init(filesDir)
             // Its own directory: canvas clips are looping video, not audio, and
             // belong in a cache AudioCache's own limit and eviction policy were
             // never sized for. See CanvasCache's doc for why this one exists at
