@@ -2045,4 +2045,8 @@
     <string name="incognito_mode">מצב גלישה בסתר</string>
     <string name="incognito_mode_subtitle">משהה את היסטוריית ההאזנה, נתוני Replay, היסטוריית הצפייה ב-YouTube Music ו-scrobbling</string>
     <string name="already_added">כבר נוסף</string>
+    <string name="download_folder">תיקיית הורדות</string>
+    <string name="download_folder_app_storage">אחסון האפליקציה (פרטי)</string>
+    <string name="reset_download_folder">איפוס תיקיית ההורדות</string>
+    <string name="reset_download_folder_subtitle">חזרה אל Music/BitChord או לאחסון הפרטי של האפליקציה</string>
 </resources>

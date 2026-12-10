@@ -2048,4 +2048,8 @@
     <string name="incognito_mode">Modo anônimo</string>
     <string name="incognito_mode_subtitle">Pausa o histórico de audição, as estatísticas do Replay, o histórico do YouTube Music e o scrobbling</string>
     <string name="already_added">Já adicionada</string>
+    <string name="download_folder">Pasta de downloads</string>
+    <string name="download_folder_app_storage">Armazenamento do app (privado)</string>
+    <string name="reset_download_folder">Redefinir pasta de downloads</string>
+    <string name="reset_download_folder_subtitle">Volta para Music/BitChord ou para o armazenamento privado do app</string>
 </resources>

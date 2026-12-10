@@ -2732,6 +2732,23 @@ private fun BitChordApp(
         prompts.edit().putBoolean("asked_playback_notifications", true).apply()
         runCatching { notifyPermission.launch(Manifest.permission.POST_NOTIFICATIONS) }
     }
+    val pickDownloadFolderLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocumentTree(),
+    ) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                )
+            }
+            AppSettings.setCustomDownloadFolder(
+                uri.toString(),
+                com.music.bitchord.download.DownloadStore.formatTreeFolderLabel(uri),
+            )
+            viewModel.reloadLocalDetail("local:downloads")
+        }
+    }
     val storagePermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted ->
@@ -3964,6 +3981,19 @@ private fun BitChordApp(
                                 onEditProxy = { showProxyEditor = true },
                                 onConfirmBitPerfect = { confirmBitPerfect = it },
                                 onConfirmFixedVolume = { confirmFixedVolume = true },
+                                onPickDownloadFolder = { pickDownloadFolderLauncher.launch(null) },
+                                onResetDownloadFolder = {
+                                    AppSettings.customDownloadFolderUri.value?.let { raw ->
+                                        runCatching {
+                                            context.contentResolver.releasePersistableUriPermission(
+                                                android.net.Uri.parse(raw),
+                                                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                                            )
+                                        }
+                                    }
+                                    AppSettings.setCustomDownloadFolder(null, null)
+                                    viewModel.reloadLocalDetail("local:downloads")
+                                },
                                 contentPadding = listPadding,
                             )
                         } else if (page != null) {

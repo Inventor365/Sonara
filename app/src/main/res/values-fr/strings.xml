@@ -2041,4 +2041,8 @@
     <string name="incognito_mode">Mode navigation privée</string>
     <string name="incognito_mode_subtitle">Suspend l\'historique d\'écoute, les statistiques Replay, l\'historique YouTube Music et le scrobbling</string>
     <string name="already_added">Déjà ajoutée</string>
+    <string name="download_folder">Dossier de téléchargement</string>
+    <string name="download_folder_app_storage">Stockage de l\'app (privé)</string>
+    <string name="reset_download_folder">Réinitialiser le dossier de téléchargement</string>
+    <string name="reset_download_folder_subtitle">Revenir à Music/BitChord ou au stockage privé de l\'app</string>
 </resources>

@@ -2092,4 +2092,8 @@
     <string name="incognito_mode">Tryb incognito</string>
     <string name="incognito_mode_subtitle">Wstrzymuje historię słuchania, statystyki Replay, historię YouTube Music i scrobbling</string>
     <string name="already_added">Już dodano</string>
+    <string name="download_folder">Folder pobierania</string>
+    <string name="download_folder_app_storage">Pamięć aplikacji (prywatna)</string>
+    <string name="reset_download_folder">Przywróć folder pobierania</string>
+    <string name="reset_download_folder_subtitle">Powrót do Music/BitChord lub prywatnej pamięci aplikacji</string>
 </resources>

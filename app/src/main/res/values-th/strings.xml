@@ -2021,4 +2021,8 @@
     <string name="incognito_mode">โหมดไม่ระบุตัวตน</string>
     <string name="incognito_mode_subtitle">หยุดประวัติการฟัง สถิติ Replay ประวัติ YouTube Music และการ scrobble ชั่วคราว</string>
     <string name="already_added">เพิ่มแล้ว</string>
+    <string name="download_folder">โฟลเดอร์ดาวน์โหลด</string>
+    <string name="download_folder_app_storage">พื้นที่เก็บข้อมูลของแอป (ส่วนตัว)</string>
+    <string name="reset_download_folder">รีเซ็ตโฟลเดอร์ดาวน์โหลด</string>
+    <string name="reset_download_folder_subtitle">กลับไปใช้ Music/BitChord หรือพื้นที่เก็บข้อมูลส่วนตัวของแอป</string>
 </resources>

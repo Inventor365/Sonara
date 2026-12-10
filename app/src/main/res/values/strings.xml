@@ -1929,4 +1929,8 @@
     <string name="incognito_mode">Incognito mode</string>
     <string name="incognito_mode_subtitle">Pause listening history, Replay stats, YouTube Music watch history, and scrobbling</string>
     <string name="already_added">Already added</string>
+    <string name="download_folder">Download folder</string>
+    <string name="download_folder_app_storage">App storage (private)</string>
+    <string name="reset_download_folder">Reset download folder</string>
+    <string name="reset_download_folder_subtitle">Back to Music/BitChord, or the app\'s private storage</string>
 </resources>

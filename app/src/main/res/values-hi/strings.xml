@@ -2040,4 +2040,8 @@
     <string name="incognito_mode">इनकॉग्निटो मोड</string>
     <string name="incognito_mode_subtitle">सुनने का इतिहास, Replay आँकड़े, YouTube Music इतिहास और स्क्रॉबलिंग रोक देता है</string>
     <string name="already_added">पहले से जोड़ा गया</string>
+    <string name="download_folder">डाउनलोड फ़ोल्डर</string>
+    <string name="download_folder_app_storage">ऐप स्टोरेज (निजी)</string>
+    <string name="reset_download_folder">डाउनलोड फ़ोल्डर रीसेट करें</string>
+    <string name="reset_download_folder_subtitle">Music/BitChord या ऐप के निजी स्टोरेज पर वापस जाएँ</string>
 </resources>

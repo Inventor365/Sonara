@@ -2029,4 +2029,8 @@
     <string name="incognito_mode">無痕模式</string>
     <string name="incognito_mode_subtitle">暫停記錄收聽紀錄、Replay 統計、YouTube Music 觀看紀錄和 Scrobble</string>
     <string name="already_added">已新增</string>
+    <string name="download_folder">下載資料夾</string>
+    <string name="download_folder_app_storage">應用程式儲存空間（私人）</string>
+    <string name="reset_download_folder">重設下載資料夾</string>
+    <string name="reset_download_folder_subtitle">恢復為 Music/BitChord 或應用程式私人儲存空間</string>
 </resources>

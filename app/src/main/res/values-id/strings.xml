@@ -2011,4 +2011,8 @@
     <string name="incognito_mode">Mode penyamaran</string>
     <string name="incognito_mode_subtitle">Menjeda riwayat dengar, statistik Replay, riwayat tontonan YouTube Music, dan scrobbling</string>
     <string name="already_added">Sudah ditambahkan</string>
+    <string name="download_folder">Folder unduhan</string>
+    <string name="download_folder_app_storage">Penyimpanan aplikasi (pribadi)</string>
+    <string name="reset_download_folder">Atur ulang folder unduhan</string>
+    <string name="reset_download_folder_subtitle">Kembali ke Music/BitChord atau penyimpanan pribadi aplikasi</string>
 </resources>

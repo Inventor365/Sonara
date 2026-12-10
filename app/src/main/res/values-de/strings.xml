@@ -2040,4 +2040,8 @@
     <string name="incognito_mode">Inkognito-Modus</string>
     <string name="incognito_mode_subtitle">Pausiert Hörverlauf, Replay-Statistiken, den YouTube Music-Wiedergabeverlauf und Scrobbling</string>
     <string name="already_added">Bereits hinzugefügt</string>
+    <string name="download_folder">Download-Ordner</string>
+    <string name="download_folder_app_storage">App-Speicher (privat)</string>
+    <string name="reset_download_folder">Download-Ordner zurücksetzen</string>
+    <string name="reset_download_folder_subtitle">Zurück zu Music/BitChord oder zum privaten App-Speicher</string>
 </resources>

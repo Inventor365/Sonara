@@ -2012,4 +2012,8 @@
     <string name="incognito_mode">シークレットモード</string>
     <string name="incognito_mode_subtitle">再生履歴、Replay の統計、YouTube Music の履歴、Scrobble を一時停止します</string>
     <string name="already_added">追加済み</string>
+    <string name="download_folder">ダウンロード先フォルダ</string>
+    <string name="download_folder_app_storage">アプリのストレージ（非公開）</string>
+    <string name="reset_download_folder">ダウンロード先をリセット</string>
+    <string name="reset_download_folder_subtitle">Music/BitChord またはアプリの非公開ストレージに戻します</string>
 </resources>

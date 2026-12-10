@@ -1888,4 +1888,8 @@
     <string name="incognito_mode">시크릿 모드</string>
     <string name="incognito_mode_subtitle">감상 기록, Replay 통계, YouTube Music 시청 기록, 스크로블링을 일시 중지합니다</string>
     <string name="already_added">이미 추가됨</string>
+    <string name="download_folder">다운로드 폴더</string>
+    <string name="download_folder_app_storage">앱 저장공간(비공개)</string>
+    <string name="reset_download_folder">다운로드 폴더 초기화</string>
+    <string name="reset_download_folder_subtitle">Music/BitChord 또는 앱 비공개 저장공간으로 되돌립니다</string>
 </resources>

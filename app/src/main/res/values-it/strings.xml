@@ -1979,4 +1979,8 @@
     <string name="incognito_mode">Modalità in incognito</string>
     <string name="incognito_mode_subtitle">Sospende cronologia d\'ascolto, statistiche Replay, cronologia di YouTube Music e scrobbling</string>
     <string name="already_added">Già aggiunta</string>
+    <string name="download_folder">Cartella download</string>
+    <string name="download_folder_app_storage">Memoria dell\'app (privata)</string>
+    <string name="reset_download_folder">Ripristina cartella download</string>
+    <string name="reset_download_folder_subtitle">Torna a Music/BitChord o alla memoria privata dell\'app</string>
 </resources>

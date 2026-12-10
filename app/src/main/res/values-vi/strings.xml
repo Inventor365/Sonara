@@ -1953,4 +1953,8 @@
     <string name="incognito_mode">Chế độ ẩn danh</string>
     <string name="incognito_mode_subtitle">Tạm dừng lịch sử nghe, thống kê Replay, lịch sử YouTube Music và scrobble</string>
     <string name="already_added">Đã thêm</string>
+    <string name="download_folder">Thư mục tải xuống</string>
+    <string name="download_folder_app_storage">Bộ nhớ ứng dụng (riêng tư)</string>
+    <string name="reset_download_folder">Đặt lại thư mục tải xuống</string>
+    <string name="reset_download_folder_subtitle">Quay về Music/BitChord hoặc bộ nhớ riêng của ứng dụng</string>
 </resources>

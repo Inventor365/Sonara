@@ -265,6 +265,8 @@ fun SettingsScreen(
     onOpenSection: (SettingsCategory) -> Unit = {},
     /** Opens a choice with more options than its row can show, as a page. */
     onOpenChoice: (SettingsChoiceKind) -> Unit = {},
+    onPickDownloadFolder: () -> Unit = {},
+    onResetDownloadFolder: () -> Unit = {},
 ) {
     val context = LocalContext.current
 
@@ -353,6 +355,7 @@ fun SettingsScreen(
     val wifiOnlyDownloads by AppSettings.wifiOnlyDownloads.collectAsStateWithLifecycle()
     val exportDownloads by AppSettings.exportDownloads.collectAsStateWithLifecycle()
     val autoDownloadPlaylists by AppSettings.autoDownloadPlaylists.collectAsStateWithLifecycle()
+    val customDownloadFolderLabel by AppSettings.customDownloadFolderLabel.collectAsStateWithLifecycle()
     val syncDownloadedPlaylists by AppSettings.syncDownloadedPlaylists.collectAsStateWithLifecycle()
     val downloadLikedSongs by AppSettings.downloadLikedSongs.collectAsStateWithLifecycle()
     val stopOnTaskRemoved by AppSettings.stopOnTaskRemoved.collectAsStateWithLifecycle()
@@ -822,8 +825,30 @@ fun SettingsScreen(
                     title = exportDownloadsTitle,
                     checked = exportDownloads,
                     onCheckedChange = AppSettings::setExportDownloads,
-                    subtitle = "Music/BitChord".takeIf { exportDownloads },
+                    subtitle = "Music/BitChord".takeIf { exportDownloads && customDownloadFolderLabel == null },
                 )
+            }
+            val downloadFolderTitle = stringResource(R.string.download_folder)
+            val downloadFolderSubtitle = customDownloadFolderLabel
+                ?: if (exportDownloads) "Music/BitChord" else stringResource(R.string.download_folder_app_storage)
+            row(downloadFolderTitle, "folder", "sd card", "usb", "downloads", "custom", "path") {
+                SettingsRow(
+                    icon = SfIcons.Folder,
+                    title = downloadFolderTitle,
+                    subtitle = downloadFolderSubtitle,
+                    onClick = onPickDownloadFolder,
+                )
+            }
+            if (customDownloadFolderLabel != null) {
+                val resetFolderTitle = stringResource(R.string.reset_download_folder)
+                row(resetFolderTitle, "reset", "folder", "default", divided = false) {
+                    SettingsRow(
+                        icon = SfIcons.Folder,
+                        title = resetFolderTitle,
+                        subtitle = stringResource(R.string.reset_download_folder_subtitle),
+                        onClick = onResetDownloadFolder,
+                    )
+                }
             }
             val syncPlaylistsTitle = stringResource(R.string.sync_downloaded_playlists)
             row(syncPlaylistsTitle, "playlist", "new songs", "background", "automatic") {

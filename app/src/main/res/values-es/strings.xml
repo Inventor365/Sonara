@@ -2012,4 +2012,8 @@
     <string name="incognito_mode">Modo incógnito</string>
     <string name="incognito_mode_subtitle">Pausa el historial de escucha, las estadísticas de Replay, el historial de YouTube Music y el scrobbling</string>
     <string name="already_added">Ya añadida</string>
+    <string name="download_folder">Carpeta de descargas</string>
+    <string name="download_folder_app_storage">Almacenamiento de la app (privado)</string>
+    <string name="reset_download_folder">Restablecer carpeta de descargas</string>
+    <string name="reset_download_folder_subtitle">Vuelve a Music/BitChord o al almacenamiento privado de la app</string>
 </resources>
