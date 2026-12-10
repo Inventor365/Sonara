@@ -128,6 +128,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -745,7 +746,9 @@ private fun BitChordApp(
     val navBarScroll = rememberFloatingTabBarScrollConnection()
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     // Explore loads the first time it's shown, not at launch beside Home.
-    LaunchedEffect(selectedTab) {
+    // Ask again when Android applies a locale change while Explore is visible.
+    val configurationLocales = LocalConfiguration.current.locales.toLanguageTags()
+    LaunchedEffect(selectedTab, configurationLocales) {
         // A new tab starts at its top: Space's backdrop with it.
         SpaceScroll.offset.floatValue = 0f
         // Search's empty page browses the same categories, so it asks for them too.
