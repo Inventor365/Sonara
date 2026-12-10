@@ -8,6 +8,13 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 
 ---
 
+## [2.2.1] — 2026-12-10 (`versionCode = 60`) — Songs start at once again when signed in
+
+### Fixed
+- **Songs no longer sit loading for 30 to 90 seconds when you're signed in.** At High or Lossless (the default), every track first asked YouTube for Premium audio: up to three asks, each with its own test download, then the normal lookup from the start. For an account without Premium that found nothing, every time. Sonara now learns it the way Mochy does: a song plays its normal stream at once while one Premium check runs in the background, an account found without Premium isn't asked again for six hours or until the account changes, and an account with Premium asks first once, with a six-second limit. Measured on a Poco F3 at Lossless: 70 s and over 90 s on 2.1.9, 1.9 to 2.7 s now, skips in 2 to 3 s.
+
+---
+
 ## [2.2.0] — 2026-12-08 (`versionCode = 59`) — Eight player styles, a Library that sorts what you imported, and Sonara in the car
 
 ### Added

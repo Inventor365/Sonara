@@ -1,3 +1,17 @@
+# Sonara `v2.2.1` (`versionCode = 60`)
+
+**Songs start at once again when you're signed in.**
+
+## What's fixed in 2.2.1
+
+- **No more 30 to 90 seconds of loading before every song.** Signed in at High or Lossless quality (the default), Sonara asked YouTube for Premium audio before each track, and for an account without Premium that ask found nothing and took most of a minute. Sonara now works it out in the background while the song is already playing, and only asks first on an account that really has Premium. Songs and skips start in about two seconds again.
+
+Everything new in 2.2.0 is below: eight player styles, the new Library, Settings in categories and Sonara in the car.
+
+Installs over 2.2.0 and every earlier Sonara or BitChord PlusPC build in place: same app, same signature, same data.
+
+---
+
 # Sonara `v2.2.0` (`versionCode = 59`)
 
 **Eight player styles, a Library that sorts what you imported, and Sonara's own app in the car.**
