@@ -22,8 +22,9 @@ class ReplayArtistNameTest {
         File(dir, "$month.json").writeText(
             """{"month":"$month","artists":[{"name":"Cheema Y & Gur Sidhu","ms":60000,"plays":1}]}""",
         )
-        ListeningStats::class.java.getDeclaredField("directory").apply { isAccessible = true }
-            .set(ListeningStats, dir)
+        // A month left at the top level, as before stats were kept per account:
+        // init moves it into the account's own folder.
+        ListeningStats.initForTest(dir)
 
         val song = Song(
             videoId = "abcdefghijk",
