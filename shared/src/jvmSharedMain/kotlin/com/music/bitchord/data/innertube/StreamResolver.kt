@@ -42,6 +42,7 @@ import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.launch
 
 /**
  * Turns a videoId into a URL ExoPlayer can actually stream.
@@ -394,7 +395,7 @@ object StreamResolver {
         InnerTubeXResolver.onSessionChanged()
         unplayable.clear()
         UploadedTracks.clear()
-        noPremium = null
+        premium = null
     }
 
     private const val UNPLAYABLE_TTL_MS = 10 * 60 * 1000L
@@ -545,17 +546,27 @@ object StreamResolver {
             maxKbps = key.maxKbps,
             isUserUpload = uploaded,
         )
-        if (!shouldProbe || premiumRuledOut(key.sessionEpoch)) {
-            return innerTubeXStreamAllowingUploads(videoId, key.maxKbps)
+        if (!shouldProbe) return innerTubeXStreamAllowingUploads(videoId, key.maxKbps)
+
+        // Whether this account has Premium is learned, not asked before every
+        // song. Asking first put up to three asks and probes, then the whole
+        // standard walk again, in front of every signed-in track at High or
+        // Lossless: 30 to 45 seconds of loading for an account without Premium.
+        val known = premium?.takeIf { it.epoch == key.sessionEpoch && MonotonicClock.nowMs() - it.atMs < PREMIUM_RECHECK_MS }
+        if (known == null || !known.has) {
+            val standard = innerTubeXStreamAllowingUploads(videoId, key.maxKbps)
+            when {
+                // A standard answer at Premium's bitrate is the proof itself.
+                standard != null && PremiumAudioPolicy.isPremiumTier(standard.kbps) ->
+                    premium = PremiumVerdict(key.sessionEpoch, MonotonicClock.nowMs(), has = true)
+                known == null -> checkPremiumInBackground(videoId, key)
+            }
+            return standard
         }
 
-        // One ask, with a deadline. This runs in front of every signed-in
-        // track at High or Lossless, and for an account without Premium it
-        // never finds anything: three asks, each with its own probe, then the
-        // standard walk from the start, was 30 to 45 seconds of "loading"
-        // before every song.
+        // A Premium account: one ask, with a deadline, then the standard walk.
         val highQuality = withTimeoutOrNull(PREMIUM_PROBE_BUDGET_MS) {
-            timed("$videoId Premium probe") {
+            timed("$videoId Premium ask") {
                 innerTubeXStream(
                     videoId = videoId,
                     maxKbps = key.maxKbps,
@@ -566,17 +577,11 @@ object StreamResolver {
             }
         }
         if (highQuality != null && PremiumAudioPolicy.isPremiumTier(highQuality.kbps)) {
-            noPremium = null
             return highQuality
         }
-        // Remembered for this account, so the next tracks go straight to the
-        // standard walk. Asked again after a while, or when the account changes.
-        noPremium = PremiumVerdict(key.sessionEpoch, MonotonicClock.nowMs())
-        TrackLog.d(
-            TAG,
-            "no Premium-tier audio for this account (${highQuality?.kbps?.let { "${it}kbps" } ?: "none in time"}); " +
-                "not asking again for ${PREMIUM_RECHECK_MS / 3_600_000}h",
-        )
+        // It didn't come: the next tracks go straight to the standard walk
+        // until the verdict is due to be checked again.
+        premium = PremiumVerdict(key.sessionEpoch, MonotonicClock.nowMs(), has = false)
 
         // Preserve a verified high-quality candidate if the standard AUTO request fails.
         return innerTubeXStreamAllowingUploads(videoId, key.maxKbps) ?: highQuality
@@ -688,22 +693,56 @@ object StreamResolver {
 
     private const val INNERTUBEX_ATTEMPTS = 3
 
-    /** When this account's Premium probe last came back without Premium-tier audio, and under which session. */
-    private class PremiumVerdict(val epoch: Long, val atMs: Long)
+    /** What this account's Premium check found, under which session, and when. */
+    private class PremiumVerdict(val epoch: Long, val atMs: Long, val has: Boolean)
 
     @Volatile
-    private var noPremium: PremiumVerdict? = null
+    private var premium: PremiumVerdict? = null
 
-    /** How long one probe may hold a track's start. */
+    /** Session epoch a background Premium check is running for, so only one runs. */
+    private val premiumCheckFor = AtomicLong(-1L)
+
+    /** How long one Premium ask may hold a track's start, for an account known to have Premium. */
     private const val PREMIUM_PROBE_BUDGET_MS = 6_000L
 
-    /** How long a "no Premium" answer stands before one track asks again. */
+    /** How long a Premium verdict stands before it is checked again. */
     private const val PREMIUM_RECHECK_MS = 6 * 60 * 60 * 1000L
 
-    /** Whether the current account was found without Premium-tier audio recently enough to skip the probe. */
-    private fun premiumRuledOut(epoch: Long): Boolean {
-        val verdict = noPremium ?: return false
-        return verdict.epoch == epoch && MonotonicClock.nowMs() - verdict.atMs < PREMIUM_RECHECK_MS
+    /**
+     * Asks once, off the playback path, whether this account gets Premium-tier
+     * audio; the track that triggered it is already playing its standard stream.
+     */
+    private fun checkPremiumInBackground(videoId: String, key: ResolveKey) {
+        val previous = premiumCheckFor.get()
+        if (previous == key.sessionEpoch || !premiumCheckFor.compareAndSet(previous, key.sessionEpoch)) return
+        resolverScope.launch(TrackLog.about(videoId)) {
+            try {
+                val found = withTimeoutOrNull(PREMIUM_PROBE_BUDGET_MS * 2) {
+                    innerTubeXStream(
+                        videoId = videoId,
+                        maxKbps = key.maxKbps,
+                        premiumHighQuality = true,
+                        escalateToUpload = false,
+                        attempts = 1,
+                    )
+                }
+                val has = found != null && PremiumAudioPolicy.isPremiumTier(found.kbps)
+                if (sessionEpoch.get() == key.sessionEpoch) {
+                    premium = PremiumVerdict(key.sessionEpoch, MonotonicClock.nowMs(), has)
+                }
+                TrackLog.d(
+                    TAG,
+                    "Premium check: ${if (has) "Premium-tier audio (${found?.kbps}kbps)" else "no Premium-tier audio"}; " +
+                        "kept for ${PREMIUM_RECHECK_MS / 3_600_000}h",
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                TrackLog.w(TAG, "Premium check failed: ${e.javaClass.simpleName}: ${e.message}")
+            } finally {
+                premiumCheckFor.compareAndSet(key.sessionEpoch, -1L)
+            }
+        }
     }
 
     /** Logs how long [block] took, whatever it returns — a timing probe, not a control flow change. */
