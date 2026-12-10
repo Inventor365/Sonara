@@ -9918,7 +9918,7 @@ class PlaybackService : MediaLibraryService() {
         }
         if (lyric != lastPublishedLyric) {
             lastPublishedLyric = lyric
-            (mediaSession?.player as? SessionPlayer)?.onLyricChanged()
+            activeSessionPlayer?.onLyricChanged()
         }
     }
 
