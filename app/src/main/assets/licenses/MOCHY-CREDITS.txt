@@ -37,6 +37,9 @@ Adapted from Mochy
     round button on every screen, and a lyrics list whose mark follows the song.
   - Settings in categories, with a "Recommended for you" card of what isn't set up yet (phone and
     Compose desktop). On the desktop the categories run down the side, macOS-style.
+  - Remembering for a week that no lyrics source had anything for a song, so it is not asked
+    again on every play (Mochy's lyrics cache keeps such a miss for seven days). Sonara keeps it
+    per set of enabled sources and only when a lyrics server actually answered.
 
 Sonara keeps its own layout throughout: the Apple Music-style player, the player bar, the tab bar
 and the liquid glass.
