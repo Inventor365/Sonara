@@ -11753,7 +11753,20 @@ class PlaybackService : MediaLibraryService() {
                         }
                     }
                     !searchQuery.isNullOrBlank() -> {
-                        resolved.addAll(voiceSongs(searchQuery).map { it.toMediaItem() })
+                        // What Gemini, Google Assistant, Android Auto and a
+                        // legacy MediaBrowser send for "play X": a query plus
+                        // the structured extras Media3 copied off the legacy
+                        // bundle. The extras say whether X is a song, artist,
+                        // album or playlist, so a named collection is opened
+                        // in order rather than reduced to a single search hit.
+                        val voice = VoicePlayback.request(item.requestMetadata.extras, searchQuery)
+                        val spoken = VoicePlayback.resolve(voice)
+                        if (spoken != null && spoken.songs.isNotEmpty()) {
+                            spoken.songs.forEach { songCache[it.videoId] = it }
+                            resolved.addAll(spoken.songs.map { it.toMediaItem() })
+                        } else {
+                            resolved.addAll(voiceSongs(voice.searchQuery.ifEmpty { searchQuery }).map { it.toMediaItem() })
+                        }
                     }
                     id.startsWith("playlist:") -> {
                         val playlistId = id.removePrefix("playlist:")
