@@ -15,6 +15,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.ConnectionPool
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -393,6 +394,7 @@ object StreamResolver {
         InnerTubeXResolver.onSessionChanged()
         unplayable.clear()
         UploadedTracks.clear()
+        noPremium = null
     }
 
     private const val UNPLAYABLE_TTL_MS = 10 * 60 * 1000L
@@ -543,17 +545,38 @@ object StreamResolver {
             maxKbps = key.maxKbps,
             isUserUpload = uploaded,
         )
-        if (!shouldProbe) return innerTubeXStreamAllowingUploads(videoId, key.maxKbps)
+        if (!shouldProbe || premiumRuledOut(key.sessionEpoch)) {
+            return innerTubeXStreamAllowingUploads(videoId, key.maxKbps)
+        }
 
-        val highQuality = innerTubeXStream(
-            videoId = videoId,
-            maxKbps = key.maxKbps,
-            premiumHighQuality = true,
-            escalateToUpload = false,
-        )
+        // One ask, with a deadline. This runs in front of every signed-in
+        // track at High or Lossless, and for an account without Premium it
+        // never finds anything: three asks, each with its own probe, then the
+        // standard walk from the start, was 30 to 45 seconds of "loading"
+        // before every song.
+        val highQuality = withTimeoutOrNull(PREMIUM_PROBE_BUDGET_MS) {
+            timed("$videoId Premium probe") {
+                innerTubeXStream(
+                    videoId = videoId,
+                    maxKbps = key.maxKbps,
+                    premiumHighQuality = true,
+                    escalateToUpload = false,
+                    attempts = 1,
+                )
+            }
+        }
         if (highQuality != null && PremiumAudioPolicy.isPremiumTier(highQuality.kbps)) {
+            noPremium = null
             return highQuality
         }
+        // Remembered for this account, so the next tracks go straight to the
+        // standard walk. Asked again after a while, or when the account changes.
+        noPremium = PremiumVerdict(key.sessionEpoch, MonotonicClock.nowMs())
+        TrackLog.d(
+            TAG,
+            "no Premium-tier audio for this account (${highQuality?.kbps?.let { "${it}kbps" } ?: "none in time"}); " +
+                "not asking again for ${PREMIUM_RECHECK_MS / 3_600_000}h",
+        )
 
         // Preserve a verified high-quality candidate if the standard AUTO request fails.
         return innerTubeXStreamAllowingUploads(videoId, key.maxKbps) ?: highQuality
@@ -573,9 +596,10 @@ object StreamResolver {
         escalateToUpload: Boolean = true,
         playRefusedUpload: Boolean = false,
         premiumHighQuality: Boolean = false,
+        attempts: Int = INNERTUBEX_ATTEMPTS,
     ): Stream? {
         val skip = mutableSetOf<String>()
-        repeat(INNERTUBEX_ATTEMPTS) { attempt ->
+        repeat(attempts) { attempt ->
             val found = try {
                 InnerTubeXResolver.extract(
                     videoId, maxKbps, skip, requireM4a, uploaded,
@@ -663,6 +687,24 @@ object StreamResolver {
         InnerTubeXResolver.headersFor(url) ?: PlayerClient.forStreamUrl(url).mediaHeaders()
 
     private const val INNERTUBEX_ATTEMPTS = 3
+
+    /** When this account's Premium probe last came back without Premium-tier audio, and under which session. */
+    private class PremiumVerdict(val epoch: Long, val atMs: Long)
+
+    @Volatile
+    private var noPremium: PremiumVerdict? = null
+
+    /** How long one probe may hold a track's start. */
+    private const val PREMIUM_PROBE_BUDGET_MS = 6_000L
+
+    /** How long a "no Premium" answer stands before one track asks again. */
+    private const val PREMIUM_RECHECK_MS = 6 * 60 * 60 * 1000L
+
+    /** Whether the current account was found without Premium-tier audio recently enough to skip the probe. */
+    private fun premiumRuledOut(epoch: Long): Boolean {
+        val verdict = noPremium ?: return false
+        return verdict.epoch == epoch && MonotonicClock.nowMs() - verdict.atMs < PREMIUM_RECHECK_MS
+    }
 
     /** Logs how long [block] took, whatever it returns — a timing probe, not a control flow change. */
     private suspend inline fun <T> timed(label: String, block: suspend () -> T): T {
