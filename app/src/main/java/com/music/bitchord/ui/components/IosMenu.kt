@@ -433,6 +433,10 @@ fun <T : Any> IosMenuPopover(
     onDismiss: () -> Unit,
     backdrop: Backdrop? = null,
     hazeState: HazeState? = null,
+    // The player's menu: kept to the screen's trailing edge, a little
+    // narrower and over a lighter scrim, so the player stays in view beside
+    // it while it is open.
+    hugsEdge: Boolean = false,
     content: @Composable (T) -> Unit,
 ) {
     var last by remember { mutableStateOf<Pair<T, Rect?>?>(null) }
@@ -478,12 +482,22 @@ fun <T : Any> IosMenuPopover(
                 if (reduceMotion) {
                     tween(durationMillis = 120, easing = LinearEasing)
                 } else {
-                    // Critically damped: it settles without overshooting.
-                    spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 600f)
+                    // Lightly damped: the panel lands with the faintest give,
+                    // the way a menu springs out of its button on iOS, rather
+                    // than stopping dead at full size.
+                    spring(dampingRatio = 0.82f, stiffness = 420f)
                 },
             )
         } else {
-            progress.animateTo(0f, tween(durationMillis = if (reduceMotion) 100 else 170, easing = FastOutSlowInEasing))
+            // Out along the way it came, a touch quicker than it came in.
+            progress.animateTo(
+                0f,
+                if (reduceMotion) {
+                    tween(durationMillis = 100, easing = LinearEasing)
+                } else {
+                    tween(durationMillis = 220, easing = FastOutSlowInEasing)
+                },
+            )
             last = null
         }
     }
@@ -494,7 +508,13 @@ fun <T : Any> IosMenuPopover(
 
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val plain by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
-    val scrim = Color.Black.copy(alpha = if (dark) 0.30f else 0.14f)
+    val scrim = Color.Black.copy(
+        alpha = when {
+            hugsEdge -> if (dark) 0.16f else 0.08f
+            dark -> 0.30f
+            else -> 0.14f
+        },
+    )
     val insets = WindowInsets.safeDrawing
     var overlayOffset by remember { mutableStateOf(Offset.Zero) }
 
@@ -567,32 +587,45 @@ fun <T : Any> IosMenuPopover(
     ) { measurables, constraints ->
         val width = constraints.maxWidth
         val height = constraints.maxHeight
-        val margin = 14.dp.roundToPx()
+        val margin = (if (hugsEdge) 8.dp else 14.dp).roundToPx()
         val top = insets.getTop(this) + 8.dp.roundToPx()
         val bottom = height - insets.getBottom(this) - 12.dp.roundToPx()
 
         val scrimPlaceable = measurables[0].measure(Constraints.fixed(width, height))
-        val panelWidth = IosMenuWidth.roundToPx().coerceAtMost(width - margin * 2)
+        val panelWidth = (if (hugsEdge) IosMenuWidth - 16.dp else IosMenuWidth).roundToPx()
+            .coerceAtMost(width - margin * 2)
         val panel = measurables[2].measure(
             Constraints(minWidth = panelWidth, maxWidth = panelWidth, maxHeight = (bottom - top).coerceAtLeast(0)),
         )
         val shadowPlate = measurables[1].measure(Constraints.fixed(panel.width, panel.height))
         val anchorBounds = menuAnchor?.translate(-overlayOffset)
-        val right = anchorBounds?.right?.roundToInt() ?: (width - margin)
+        val right = if (hugsEdge) width - margin else anchorBounds?.right?.roundToInt() ?: (width - margin)
         val panelX = (right - panel.width)
             .coerceIn(margin, (width - margin - panel.width).coerceAtLeast(margin))
         val lowest = (bottom - panel.height).coerceAtLeast(top)
         val hangsDown = anchorBounds != null && anchorBounds.center.y < height / 2f
         val panelY = if (hangsDown) anchorBounds.top.roundToInt().coerceIn(top, lowest) else lowest
 
+        // Grown out of the button: the corner the panel opens from is put
+        // where the button is, so it seems to unfold from it — across to the
+        // right edge for the player's menu, which sits beyond its button.
+        val originX = anchorBounds?.center?.x
+            ?.let { ((it - panelX) / panel.width).coerceIn(0f, 1f) } ?: 1f
+        val slide = if (hugsEdge) 20.dp.toPx() else 0f
+        val drop = 10.dp.toPx() * if (hangsDown) -1f else 1f
         val growth: GraphicsLayerScope.() -> Unit = {
             val p = progress.value
-            alpha = (p * 2.5f).coerceIn(0f, 1f)
+            // In over the first half of the growth, so the panel is never a
+            // speck at full opacity, nor a ghost at full size.
+            alpha = (p * 2f).coerceIn(0f, 1f)
             if (!reduceMotion) {
-                transformOrigin = TransformOrigin(1f, if (hangsDown) 0f else 1f)
-                val scale = lerp(0.3f, 1f, p)
+                transformOrigin = TransformOrigin(originX, if (hangsDown) 0f else 1f)
+                val scale = lerp(0.5f, 1f, p)
                 scaleX = scale
                 scaleY = scale
+                val rest = (1f - p).coerceAtLeast(0f)
+                translationX = slide * rest
+                translationY = drop * rest
             }
         }
         layout(width, height) {

@@ -379,6 +379,39 @@ fun SongActionsMenu(
             }
         }
 
+        // How the player plays and shows this song: speed, the player's look
+        // and the lyrics' timing, together and high up, where they are reached
+        // for while listening rather than hunted for at the bottom.
+        if (showSleepTimer || onLyricsOffset != null) {
+            if (startsGroup()) IosMenuSeparator()
+            if (showSleepTimer) {
+                ActionRow(
+                    icon = SfIcons.Performance,
+                    label = stringResource(R.string.playback_speed),
+                    value = "${playbackSpeed}x",
+                    accent = palette.accent,
+                ) { pickingPlaybackSpeed = true }
+                // The same choice as Settings > Appearance, from the player it changes.
+                ActionRow(
+                    icon = SfIcons.Fullscreen,
+                    label = stringResource(R.string.player_style),
+                    value = stringResource(playerStyle.nameRes),
+                    accent = palette.accent,
+                ) { pickingPlayerStyle = true }
+            }
+            // Local files and completed downloads use the same player lyric
+            // clock (including embedded synced lyrics), so they need this
+            // control just as much as streamed songs do.
+            onLyricsOffset?.let {
+                ActionRow(
+                    icon = SfIcons.Sliders,
+                    label = stringResource(R.string.lyrics_offset),
+                    accent = palette.accent,
+                    onClick = it,
+                )
+            }
+        }
+
         // Where the track goes next, and what is kept of it. The file rows
         // ride in this group rather than one of their own because for a
         // device file they can all be absent, and a group may not be empty.
@@ -482,19 +515,6 @@ fun SongActionsMenu(
                     value = sleepTimerStatus(),
                     accent = palette.accent,
                 ) { pickingSleepTimer = true }
-                ActionRow(
-                    icon = SfIcons.Performance,
-                    label = stringResource(R.string.playback_speed),
-                    value = "${playbackSpeed}x",
-                    accent = palette.accent,
-                ) { pickingPlaybackSpeed = true }
-                // The same choice as Settings > Appearance, from the player it changes.
-                ActionRow(
-                    icon = SfIcons.Fullscreen,
-                    label = stringResource(R.string.player_style),
-                    value = stringResource(playerStyle.nameRes),
-                    accent = palette.accent,
-                ) { pickingPlayerStyle = true }
             }
             // The same popup "Mixing" opens mid-blend, on the transition
             // still to come.
@@ -502,17 +522,6 @@ fun SongActionsMenu(
                 ActionRow(
                     icon = SfIcons.GraphicEq,
                     label = stringResource(R.string.automix_overview),
-                    accent = palette.accent,
-                    onClick = it,
-                )
-            }
-            // Local files and completed downloads use the same player lyric
-            // clock (including embedded synced lyrics), so they need this
-            // control just as much as streamed songs do.
-            onLyricsOffset?.let {
-                ActionRow(
-                    icon = SfIcons.Sliders,
-                    label = stringResource(R.string.lyrics_offset),
                     accent = palette.accent,
                     onClick = it,
                 )

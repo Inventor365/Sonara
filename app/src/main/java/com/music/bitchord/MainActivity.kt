@@ -6045,6 +6045,7 @@ private fun BitChordApp(
                         anchor = songMenuAnchor,
                         onDismiss = { songActions = null },
                         backdrop = if (playerLiveCanvas) livePlayerBackdrop else playerBackdrop,
+                        hugsEdge = true,
                     ) { song ->
                         songMenuBody(song)
                     }
