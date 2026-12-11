@@ -433,9 +433,8 @@ fun <T : Any> IosMenuPopover(
     onDismiss: () -> Unit,
     backdrop: Backdrop? = null,
     hazeState: HazeState? = null,
-    // The player's menu: kept to the screen's trailing edge, a little
-    // narrower and over a lighter scrim, so the player stays in view beside
-    // it while it is open.
+    // The player's menu: kept to the screen's trailing edge, over a lighter
+    // scrim, so the player stays in view beside it while it is open.
     hugsEdge: Boolean = false,
     content: @Composable (T) -> Unit,
 ) {
@@ -592,8 +591,7 @@ fun <T : Any> IosMenuPopover(
         val bottom = height - insets.getBottom(this) - 12.dp.roundToPx()
 
         val scrimPlaceable = measurables[0].measure(Constraints.fixed(width, height))
-        val panelWidth = (if (hugsEdge) IosMenuWidth - 16.dp else IosMenuWidth).roundToPx()
-            .coerceAtMost(width - margin * 2)
+        val panelWidth = IosMenuWidth.roundToPx().coerceAtMost(width - margin * 2)
         val panel = measurables[2].measure(
             Constraints(minWidth = panelWidth, maxWidth = panelWidth, maxHeight = (bottom - top).coerceAtLeast(0)),
         )
