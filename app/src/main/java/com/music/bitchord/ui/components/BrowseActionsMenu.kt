@@ -122,6 +122,7 @@ fun BrowseActionsMenu(
     onShare: (() -> Unit)? = null,
     onExportCsv: (() -> Unit)? = null,
     onHideFromFeed: (() -> Unit)? = null,
+    onExportM3u8: (() -> Unit)? = null,
     /**
      * Set whenever [target] is a playlist, regardless of who owns it — pinning
      * doesn't touch the account, only what sits at the top of this device's
@@ -270,6 +271,9 @@ fun BrowseActionsMenu(
             }
             onHideFromFeed?.let {
                 ActionRow(SfIcons.VisibilityOff, stringResource(R.string.hide_from_feed), onClick = it)
+            }
+            onExportM3u8?.let {
+                ActionRow(SfIcons.FileUpload, stringResource(R.string.export_m3u8), onClick = it)
             }
             onTogglePin?.let {
                 ActionRow(
