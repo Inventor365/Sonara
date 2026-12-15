@@ -769,6 +769,11 @@ data class DetailPage(
      */
     val subscription: SubscriptionState? = null,
     val detailLoadId: DetailLoadId? = null,
+    /**
+     * The artist header's Mix button: YouTube Music's own radio for this
+     * artist, them and the artists around them — see [ArtistPage.radio].
+     */
+    val radio: WatchTarget? = null,
 )
 
 /**
