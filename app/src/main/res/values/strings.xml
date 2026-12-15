@@ -1959,4 +1959,6 @@
     <string name="reset_download_folder_subtitle">Back to Music/BitChord, or the app\'s private storage</string>
     <string name="swedish">Swedish</string>
     <string name="persian">Persian</string>
+    <string name="audio_offload" translatable="false">Hardware audio offload</string>
+    <string name="audio_offload_subtitle" translatable="false">Offload decoding to the audio DSP to save battery when EQ, Spatial Audio, Crossfade, and Bit-perfect are off</string>
 </resources>

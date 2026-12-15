@@ -709,6 +709,12 @@ object AppSettings {
      */
     val refreshRatePreference = MutableStateFlow(com.music.bitchord.ui.performance.RefreshRatePreference.ADAPTIVE)
 
+    /**
+     * Enables Media3 hardware DSP audio offload during screen-off playback when
+     * no software DSP/EQ/crossfade/speed/bit-perfect path is active.
+     */
+    val audioOffload = MutableStateFlow(false)
+
     /** Preferred UI refresh rate while [highPerformanceMode] is enabled. */
     val performanceRefreshRate = MutableStateFlow(DEFAULT_PERFORMANCE_REFRESH_RATE)
 
@@ -1602,6 +1608,7 @@ object AppSettings {
         highPerformanceMode.value = prefs.getBoolean(KEY_HIGH_PERFORMANCE_MODE, false)
         refreshRatePreference.value = com.music.bitchord.ui.performance.RefreshRatePreference
             .fromKey(prefs.getString(KEY_REFRESH_RATE_PREFERENCE, null))
+        audioOffload.value = prefs.getBoolean(KEY_AUDIO_OFFLOAD, false)
         performanceRefreshRate.value = normalizePerformanceRefreshRate(
             prefs.getInt(KEY_PERFORMANCE_REFRESH_RATE, DEFAULT_PERFORMANCE_REFRESH_RATE),
         )
@@ -2483,6 +2490,11 @@ object AppSettings {
      * the top refresh rate and full effects over the listener's own settings, which it no longer
      * clears — they apply again when it is turned off.
      */
+    fun setAudioOffload(value: Boolean) {
+        audioOffload.value = value
+        prefs.edit().putBoolean(KEY_AUDIO_OFFLOAD, value).apply()
+    }
+
     fun setHighPerformanceMode(value: Boolean) {
         highPerformanceMode.value = value
         prefs.edit().putBoolean(KEY_HIGH_PERFORMANCE_MODE, value).apply()
@@ -3538,6 +3550,7 @@ object AppSettings {
     private const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
     private const val KEY_HIGH_PERFORMANCE_MODE = "high_performance_mode"
     private const val KEY_REFRESH_RATE_PREFERENCE = "refresh_rate_preference"
+    private const val KEY_AUDIO_OFFLOAD = "audio_offload"
     private const val KEY_PERFORMANCE_REFRESH_RATE = "performance_refresh_rate"
     private const val KEY_STOP_ON_TASK_REMOVED = "stop_on_task_removed"
     private const val KEY_HIDE_VOLUME_BAR = "hide_volume_bar"

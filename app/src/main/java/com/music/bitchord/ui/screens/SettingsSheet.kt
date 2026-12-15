@@ -399,6 +399,7 @@ fun SettingsScreen(
     val refreshRatePreference by AppSettings.refreshRatePreference.collectAsStateWithLifecycle()
     val modePrefs by ModeController.preferences.collectAsStateWithLifecycle()
     val modesActive by ModeController.active.collectAsStateWithLifecycle()
+    val audioOffload by AppSettings.audioOffload.collectAsStateWithLifecycle()
     val performanceRefreshRate by AppSettings.performanceRefreshRate.collectAsStateWithLifecycle()
     val currentDisplay = LocalView.current.display
     val supportedRefreshRates = remember(currentDisplay) {
@@ -2271,6 +2272,21 @@ fun SettingsScreen(
         }
 
         if (shows(SettingsCategory.PERFORMANCE)) SearchableSettingsGroup(search, header = stringResource(R.string.performance)) {
+            val audioOffloadTitle = stringResource(R.string.audio_offload)
+            row(audioOffloadTitle, "offload", "dsp", "battery", "power", "hardware") {
+                SettingsRow(
+                    icon = SfIcons.Performance,
+                    title = audioOffloadTitle,
+                    subtitle = stringResource(R.string.audio_offload_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = audioOffload,
+                            onCheckedChange = AppSettings::setAudioOffload,
+                        )
+                    },
+                    onClick = { AppSettings.setAudioOffload(!audioOffload) },
+                )
+            }
             val highPerformanceModeTitle = stringResource(R.string.high_performance_mode)
             row(highPerformanceModeTitle, "frame rate", "refresh rate", "hz", "battery", "smooth") {
                 SettingsRow(
