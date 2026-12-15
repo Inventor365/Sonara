@@ -481,4 +481,5 @@
     <string name="library_count_playlists">spellistor</string>
     <string name="library_recent_activity">Senaste aktivitet</string>
     <string name="library_import_action">Importera</string>
+    <string name="lyrics_resync">Synka igen</string>
 </resources>

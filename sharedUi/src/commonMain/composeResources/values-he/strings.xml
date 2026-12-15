@@ -458,4 +458,5 @@
     <string name="library_count_playlists">פלייליסטים</string>
     <string name="library_recent_activity">פעילות אחרונה</string>
     <string name="library_import_action">ייבוא</string>
+    <string name="lyrics_resync">סנכרון מחדש</string>
 </resources>

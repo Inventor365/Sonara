@@ -458,4 +458,5 @@
     <string name="library_count_playlists">個播放清單</string>
     <string name="library_recent_activity">最近動態</string>
     <string name="library_import_action">匯入</string>
+    <string name="lyrics_resync">重新同步</string>
 </resources>

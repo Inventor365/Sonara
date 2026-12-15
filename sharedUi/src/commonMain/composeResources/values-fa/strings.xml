@@ -481,4 +481,5 @@
     <string name="library_count_playlists">لیست پخش</string>
     <string name="library_recent_activity">فعالیت اخیر</string>
     <string name="library_import_action">وارد کردن</string>
+    <string name="lyrics_resync">هم‌گام‌سازی دوباره</string>
 </resources>

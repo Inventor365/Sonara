@@ -2644,12 +2644,12 @@ internal fun LyricsPanel(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Refresh,
-                    contentDescription = "Resync lyrics",
+                    contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(16.dp),
                 )
                 Text(
-                    text = "Resync",
+                    text = stringResource(Res.string.lyrics_resync),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
                     color = Color.White,
                 )

@@ -458,4 +458,5 @@
     <string name="library_count_playlists">playlists</string>
     <string name="library_recent_activity">Activité récente</string>
     <string name="library_import_action">Importer</string>
+    <string name="lyrics_resync">Resynchroniser</string>
 </resources>

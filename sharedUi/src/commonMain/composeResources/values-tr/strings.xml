@@ -460,4 +460,5 @@
     <string name="library_count_playlists">liste</string>
     <string name="library_recent_activity">Son etkinlik</string>
     <string name="library_import_action">İçe aktar</string>
+    <string name="lyrics_resync">Yeniden eşitle</string>
 </resources>

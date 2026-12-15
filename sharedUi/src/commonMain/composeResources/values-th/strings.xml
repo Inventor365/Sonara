@@ -458,4 +458,5 @@
     <string name="library_count_playlists">เพลย์ลิสต์</string>
     <string name="library_recent_activity">กิจกรรมล่าสุด</string>
     <string name="library_import_action">นำเข้า</string>
+    <string name="lyrics_resync">ซิงค์ใหม่</string>
 </resources>
