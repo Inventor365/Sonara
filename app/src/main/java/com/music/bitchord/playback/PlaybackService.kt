@@ -8435,11 +8435,12 @@ class PlaybackService : MediaLibraryService() {
             // will open that carries a 24-bit sample intact.
             setEnableAudioFloatOutput(configuredFloatOutput)
             // c2.sec.flac.decoder produces one extra 232.2ms timestamp
-            // advance per decoded buffer when Media3 requests float PCM.
-            // Decode FLAC through the platform software codec on affected Samsung devices.
-            // Where the system exposes c2.android.inproc.flac.decoder — the
-            // Symphonia Rust implementation — it goes first; elsewhere the
-            // previous order stands, so older systems keep their old decoder.
+            // advance per decoded buffer when Media3 requests float PCM, so
+            // the selector skips it automatically while float output is on —
+            // even ticked on, it only decodes on the 16-bit path. The order
+            // in the audio decoder list — the in-process decoder first where
+            // the system exposes it — is what decides here; the saved order
+            // then only needs reading.
             setMediaCodecSelector { mimeType, requiresSecureDecoder, requiresTunnelingDecoder ->
                 val selector = if (mimeType == MimeTypes.AUDIO_FLAC) {
                     MediaCodecSelector.PREFER_SOFTWARE
@@ -8451,13 +8452,9 @@ class PlaybackService : MediaLibraryService() {
                     requiresSecureDecoder,
                     requiresTunnelingDecoder,
                 )
-                if (mimeType == MimeTypes.AUDIO_FLAC) {
-                    AudioOutputPolicy.preferInprocFlacDecoder(
-                        candidates.filterNot { AudioOutputPolicy.isUnsafeFloatFlacDecoder(it.name) },
-                    ) { it.name }
-                } else {
-                    candidates
-                }
+                AudioDecoders.formatFor(mimeType)?.let { format ->
+                    AudioDecoders.orderForPlayback(format, candidates) { it.name }
+                } ?: candidates
             }
         }
 
