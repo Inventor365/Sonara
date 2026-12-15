@@ -290,4 +290,195 @@
     <string name="queue_download">Ladda ner</string>
     <string name="queue_selection_remove">Ta bort</string>
     <string name="queue_add_all_to_playlist">Lägg till alla i spellista</string>
+    <string name="autoplay_repeat_description">Upprepa är på, AutoPlay pausat</string>
+    <string name="network_speaker_subtitle">Nätverkshögtalare (DLNA)</string>
+    <string name="custom_lyrics">Egen låttext</string>
+    <string name="custom_lyrics_add">Lägg till egen låttext</string>
+    <string name="custom_lyrics_add_subtitle">Klistra in text eller importera en .lrc-fil</string>
+    <string name="custom_lyrics_saved_subtitle">Sparad · Tryck för att använda</string>
+    <string name="custom_lyrics_edit">Redigera egen låttext</string>
+    <string name="custom_lyrics_edit_provider">Redigera %1$s</string>
+    <string name="custom_lyrics_remove">Ta bort</string>
+    <string name="custom_lyrics_save">Spara</string>
+    <string name="custom_lyrics_back">Tillbaka</string>
+    <string name="custom_lyrics_placeholder">Klistra in låttext, LRC eller Enhanced LRC…</string>
+    <string name="custom_lyrics_import_file">Importera .lrc-fil</string>
+    <string name="custom_lyrics_import_error">Det gick inte att läsa låttextfilen</string>
+    <string name="custom_lyrics_learn_more">Läs mer</string>
+    <string name="custom_lyrics_help_plain_title">Vanlig text</string>
+    <string name="custom_lyrics_help_plain_example">Håll mig nära</string>
+    <string name="custom_lyrics_help_lrc_title">Radsynkad (LRC)</string>
+    <string name="custom_lyrics_help_lrc_example">[00:06.63]Håll mig nära</string>
+    <string name="custom_lyrics_help_enhanced_title">Ordsynkad (Enhanced LRC)</string>
+    <string name="custom_lyrics_help_enhanced_example">[00:06.63]&lt;00:06.92&gt;Håll &lt;00:07.64&gt;mig &lt;00:08.50&gt;nära</string>
+    <string name="custom_lyrics_format_word_synced">Ordsynkad · %1$d rader</string>
+    <string name="custom_lyrics_format_line_synced">Radsynkad · %1$d rader</string>
+    <string name="custom_lyrics_format_plain">Vanlig text · %1$d rader</string>
+    <string name="karaoke">Karaoke</string>
+    <string name="karaoke_button_on">Karaoke på</string>
+    <string name="karaoke_description">Sänker sången med hjälp av stereomixen. Resultatet varierar mellan låtar.</string>
+    <string name="karaoke_disable">Stäng av karaoke</string>
+    <string name="karaoke_enable">Slå på karaoke</string>
+    <string name="karaoke_enable_synced_lyrics">Slå på synkad låttext</string>
+    <string name="karaoke_off">Av</string>
+    <string name="karaoke_on">På</string>
+    <string name="karaoke_on_paused">På — pausat</string>
+    <string name="karaoke_reset_vocals">Återställ sång</string>
+    <string name="karaoke_sing_along">Sjung med</string>
+    <string name="karaoke_sing_along_off_detail">Synkad låttext är avstängd, så orden hämtas inte. Bara det här trycket slår på den.</string>
+    <string name="karaoke_switch_output">Byt utgång</string>
+    <string name="karaoke_unavailable_bit_perfect">Inte tillgängligt medan bitperfekt utgång är aktiv</string>
+    <string name="karaoke_unavailable_bit_perfect_detail">Bitperfekt utgång skickar låten orörd till DAC:en och kopplar förbi all bearbetning.</string>
+    <string name="karaoke_unavailable_pcm">Kräver avkodad PCM-utgång</string>
+    <string name="karaoke_unavailable_pcm_detail">Den här vägen spelar låten utan att avkoda den här, så det finns inget att filtrera.</string>
+    <string name="karaoke_unavailable_remote">Inte tillgängligt vid uppspelning på en fjärrhögtalare</string>
+    <string name="karaoke_unavailable_remote_detail">En Cast-högtalare eller klockan spelar originalströmmen, som den här telefonen inte kan bearbeta.</string>
+    <string name="karaoke_unavailable_stereo">Kräver stereoljud</string>
+    <string name="karaoke_unavailable_stereo_detail">Kanalutsläckning kräver en stereolåt; den här är mono eller flerkanalig.</string>
+    <string name="karaoke_use_normal_output">Använd vanlig utgång</string>
+    <string name="karaoke_vocals">Sång</string>
+    <string name="karaoke_vocals_original">Original</string>
+    <string name="karaoke_vocals_percent">%1$d%</string>
+    <string name="karaoke_vocals_reduced">Sänkt</string>
+    <string name="karaoke_vocals_slider">Sång: %1$d procent</string>
+    <string name="hide_lyrics_preview">Dölj låttext</string>
+    <string name="hide_lyrics_preview_subtitle">Döljer låttextraden på spelarens huvudskärm</string>
+    <string name="lyrics_offset_this_song">Den här låten</string>
+    <string name="lyrics_offset_all_songs">Alla låtar</string>
+    <string name="play_all">Spela alla</string>
+    <string name="search_voice">Sök med rösten</string>
+    <string name="default_replay_holder">Sonara-lyssnare</string>
+    <string name="save_as_playlist">Spara som spellista</string>
+    <string name="save_queue_as_playlist">Spara kön som spellista</string>
+    <string name="save_radio_as_playlist">Spara radion som spellista</string>
+    <string name="library_search_hint">Sök i ditt bibliotek</string>
+    <string name="library_no_matches">Inget i ditt bibliotek matchar ”%1$s”</string>
+    <string name="greeting_named">%1$s, %2$s</string>
+    <string name="search_empty_title">Vad vill du lyssna på?</string>
+    <string name="browse_categories">Bläddra bland kategorier</string>
+    <string name="import_apple_music">Importera från Apple Music</string>
+    <string name="import_amazon_music">Importera från Amazon Music</string>
+    <string name="import_amazon_music_subtitle">Från en inklistrad låtlista</string>
+    <string name="video_off_short">Av</string>
+    <string name="video_quality_off">Video av</string>
+    <string name="video_quality_off_detail">Stillbild · sparar data och batteri</string>
+    <string name="video_forced_off">%1$s visar stillbilden. Ditt val kommer tillbaka när det stängs av.</string>
+    <string name="video_forced_cap">%1$s håller videon på %2$s eller lägre.</string>
+    <string-array name="greetings_morning">
+        <item>God morgon</item>
+        <item>Upp och hoppa</item>
+        <item>Kaffe först</item>
+        <item>Dags att vakna</item>
+        <item>Nystart</item>
+        <item>Överlevde väckarklockan</item>
+        <item>Knappt vaken</item>
+        <item>Hjärnan laddar fortfarande</item>
+        <item>Snoozeknappen förlorade</item>
+    </string-array>
+    <string-array name="greetings_afternoon">
+        <item>God eftermiddag</item>
+        <item>Efter lunch-känsla</item>
+        <item>Halvvägs där</item>
+        <item>Fortfarande i farten</item>
+        <item>Hej där</item>
+        <item>Toppen av prokrastineringen</item>
+        <item>Låtsas jobba</item>
+        <item>Överlevde lunchkoman</item>
+        <item>Professionellt distraherad</item>
+    </string-array>
+    <string-array name="greetings_evening">
+        <item>God kväll</item>
+        <item>Gyllene timmen</item>
+        <item>Luta dig tillbaka</item>
+        <item>Dags att varva ner</item>
+        <item>Dämpat ljus</item>
+        <item>Huvudrollstimmar</item>
+        <item>Klar med vuxenlivet</item>
+        <item>Känslornas timme</item>
+        <item>Officiellt ledig</item>
+    </string-array>
+    <string-array name="greetings_night">
+        <item>Uppe sent</item>
+        <item>Nattugglans timmar</item>
+        <item>Fortfarande vaken</item>
+        <item>Bränner midnattsoljan</item>
+        <item>Sömnen kan vänta</item>
+        <item>Grubbeltimmar</item>
+        <item>Sömn är en myt</item>
+        <item>Filosof klockan tre</item>
+        <item>Dåliga besluts timme</item>
+    </string-array>
+    <string-array name="home_quotes">
+        <item>Hoppa över ansvarsfullt.</item>
+        <item>Dagens prognos: 100 % chans till hits.</item>
+        <item>Hörlurarna på. Världen av.</item>
+        <item>Inga låtar skadades när den här spellistan gjordes.</item>
+        <item>Vissa dagar behöver du en låt. Vissa dagar fyrtio.</item>
+        <item>Din smak är utmärkt. Vi har kollat.</item>
+        <item>Volymen upp, oron ner.</item>
+        <item>Det är ingen fas. Det är en spellista.</item>
+        <item>Dansa som om blanda-knappen tittar.</item>
+        <item>Drick vatten. Tryck sedan på play.</item>
+        <item>Livet är för kort för dåliga spellistor.</item>
+        <item>En låt till. Okej, en till.</item>
+        <item>Musik: billigare än terapi, och den har takt.</item>
+        <item>Någonstans väntar en låt på att bli din favorit.</item>
+        <item>Andas in. Tryck på play. Andas ut.</item>
+        <item>AUX-sladden tror på dig.</item>
+        <item>Växter mår bättre av musik. Det gör människor också.</item>
+        <item>Grannarna ringde. De vill veta vad låten heter.</item>
+        <item>Varje bra dag har ett soundtrack.</item>
+        <item>Sjung som om ingen lyssnar. Någon gör det nog.</item>
+        <item>Ditt sömnschema ringde. Det gråter.</item>
+        <item>Senaste nytt: lokal lyssnare sjunger fel text med full självsäkerhet.</item>
+        <item>Hyran ska betalas. Hitsen är gratis.</item>
+        <item>Din ”chill”-spellista innehåller misstänkt mycket gråt.</item>
+        <item>Lågt batteri. Höga krav.</item>
+        <item>Gråter inte. Lyssnar bara med ögonen.</item>
+        <item>Ditt 14-åriga jag skulle tappa det över den här kön.</item>
+        <item>Din duschkonsert är slutsåld igen.</item>
+        <item>Att låtsas vara med i en musikvideo räknas som kondition.</item>
+        <item>Din smak ringde. Den vill ha löneförhöjning.</item>
+        <item>Låtarna förändras inte. Det gör du. Därför slår de annorlunda.</item>
+        <item>Du saknar inte dem. Du saknar den du var i den låten.</item>
+        <item>Läkning är bara att hitta nya låtar för gamla känslor.</item>
+        <item>Vissa låtar är tidsmaskiner med takt.</item>
+        <item>Låten du hoppade över för flera år sedan väntar på ett du som är redo.</item>
+        <item>Rätt låt hittar dig alltid. Oftast vid sämsta möjliga tillfälle.</item>
+        <item>Vi märkte omspelningarna. Vi säger inget.</item>
+        <item>Den låten igen? Vi förstår. Det gör vi verkligen.</item>
+        <item>Vad du än går igenom finns det en låt som redan vet.</item>
+        <item>Vi dömer inte kön klockan två på natten. Vi minns den bara.</item>
+    </string-array>
+    <string name="search_suggestions">Förslag</string>
+    <string name="search_top_results">Toppresultat</string>
+    <string name="search_kind_song">Låt</string>
+    <string name="search_kind_video">Video</string>
+    <string name="search_kind_album">Album</string>
+    <string name="search_kind_artist">Artist</string>
+    <string name="search_kind_playlist">Spellista</string>
+    <string name="search_by">av %1$s</string>
+    <string name="search_section_songs">Låtar</string>
+    <string name="search_section_more">Mer</string>
+    <string name="back">Tillbaka</string>
+    <string name="library_tab_all">Alla</string>
+    <string name="library_tab_on_device">På enheten</string>
+    <string name="library_tab_imported">Importerade</string>
+    <string name="library_tab_together">Tillsammans</string>
+    <string name="library_import_banner">Ta med din musik hit</string>
+    <string name="library_import_banner_subtitle">Spellistor från Spotify, Apple Music och Amazon Music</string>
+    <string name="library_import_from">Importera från</string>
+    <string name="library_songs">Låtar</string>
+    <string name="library_podcasts">Poddar</string>
+    <string name="library_your_music">Din musik</string>
+    <string name="library_all_music">All musik</string>
+    <string name="library_collab_card">Gemensamma</string>
+    <string name="library_collab_card_subtitle">Spellistor du gör med vänner</string>
+    <string name="library_recent_imports">Senaste importer</string>
+    <string name="library_nothing_imported">Inget importerat än. Tryck på bannern för att ta med en spellista.</string>
+    <string name="library_liked">Gillade låtar</string>
+    <string name="library_count_songs">låtar</string>
+    <string name="library_count_playlists">spellistor</string>
+    <string name="library_recent_activity">Senaste aktivitet</string>
+    <string name="library_import_action">Importera</string>
 </resources>

@@ -290,4 +290,195 @@
     <string name="queue_download">دانلود</string>
     <string name="queue_selection_remove">حذف</string>
     <string name="queue_add_all_to_playlist">افزودن همه به لیست پخش</string>
+    <string name="autoplay_repeat_description">تکرار فعال است، پخش خودکار متوقف شده</string>
+    <string name="network_speaker_subtitle">بلندگوی شبکه (DLNA)</string>
+    <string name="custom_lyrics">متن دلخواه</string>
+    <string name="custom_lyrics_add">افزودن متن دلخواه</string>
+    <string name="custom_lyrics_add_subtitle">متن را جای‌گذاری کنید یا یک فایل ‎.lrc وارد کنید</string>
+    <string name="custom_lyrics_saved_subtitle">ذخیره شد · برای استفاده ضربه بزنید</string>
+    <string name="custom_lyrics_edit">ویرایش متن دلخواه</string>
+    <string name="custom_lyrics_edit_provider">ویرایش %1$s</string>
+    <string name="custom_lyrics_remove">حذف</string>
+    <string name="custom_lyrics_save">ذخیره</string>
+    <string name="custom_lyrics_back">بازگشت</string>
+    <string name="custom_lyrics_placeholder">متن، LRC یا Enhanced LRC را جای‌گذاری کنید…</string>
+    <string name="custom_lyrics_import_file">وارد کردن فایل ‎.lrc</string>
+    <string name="custom_lyrics_import_error">فایل متن خوانده نشد</string>
+    <string name="custom_lyrics_learn_more">بیشتر بدانید</string>
+    <string name="custom_lyrics_help_plain_title">متن ساده</string>
+    <string name="custom_lyrics_help_plain_example">Hold me close</string>
+    <string name="custom_lyrics_help_lrc_title">هم‌گام با خط (LRC)</string>
+    <string name="custom_lyrics_help_lrc_example">[00:06.63]Hold me close</string>
+    <string name="custom_lyrics_help_enhanced_title">هم‌گام با کلمه (Enhanced LRC)</string>
+    <string name="custom_lyrics_help_enhanced_example">[00:06.63]&lt;00:06.92&gt;Hold &lt;00:07.64&gt;me &lt;00:08.50&gt;close</string>
+    <string name="custom_lyrics_format_word_synced">هم‌گام با کلمه · %1$d خط</string>
+    <string name="custom_lyrics_format_line_synced">هم‌گام با خط · %1$d خط</string>
+    <string name="custom_lyrics_format_plain">متن ساده · %1$d خط</string>
+    <string name="karaoke">کارائوکه</string>
+    <string name="karaoke_button_on">کارائوکه روشن</string>
+    <string name="karaoke_description">صدای خواننده را با استفاده از میکس استریو کم می‌کند. نتیجه بسته به آهنگ متفاوت است.</string>
+    <string name="karaoke_disable">خاموش کردن کارائوکه</string>
+    <string name="karaoke_enable">روشن کردن کارائوکه</string>
+    <string name="karaoke_enable_synced_lyrics">روشن کردن متن هم‌گام</string>
+    <string name="karaoke_off">خاموش</string>
+    <string name="karaoke_on">روشن</string>
+    <string name="karaoke_on_paused">روشن — متوقف</string>
+    <string name="karaoke_reset_vocals">بازنشانی صدای خواننده</string>
+    <string name="karaoke_sing_along">هم‌خوانی</string>
+    <string name="karaoke_sing_along_off_detail">متن هم‌گام خاموش است، پس کلمات جست‌وجو نمی‌شوند. فقط همین ضربه آن را روشن می‌کند.</string>
+    <string name="karaoke_switch_output">تغییر خروجی</string>
+    <string name="karaoke_unavailable_bit_perfect">هنگام فعال بودن خروجی بیت‌پرفکت در دسترس نیست</string>
+    <string name="karaoke_unavailable_bit_perfect_detail">خروجی بیت‌پرفکت آهنگ را دست‌نخورده به DAC می‌برد و همهٔ پردازش‌ها را دور می‌زند.</string>
+    <string name="karaoke_unavailable_pcm">به خروجی PCM رمزگشایی‌شده نیاز دارد</string>
+    <string name="karaoke_unavailable_pcm_detail">این مسیر آهنگ را بدون رمزگشایی در اینجا پخش می‌کند، پس چیزی برای فیلتر کردن نیست.</string>
+    <string name="karaoke_unavailable_remote">هنگام پخش روی بلندگوی دوردست در دسترس نیست</string>
+    <string name="karaoke_unavailable_remote_detail">بلندگوی Cast یا ساعت، جریان اصلی را پخش می‌کند که این گوشی نمی‌تواند پردازشش کند.</string>
+    <string name="karaoke_unavailable_stereo">به صدای استریو نیاز دارد</string>
+    <string name="karaoke_unavailable_stereo_detail">حذف کانال به آهنگ استریو نیاز دارد؛ این آهنگ مونو یا چندکاناله است.</string>
+    <string name="karaoke_use_normal_output">استفاده از خروجی عادی</string>
+    <string name="karaoke_vocals">صدای خواننده</string>
+    <string name="karaoke_vocals_original">اصلی</string>
+    <string name="karaoke_vocals_percent">%1$d%</string>
+    <string name="karaoke_vocals_reduced">کاهش‌یافته</string>
+    <string name="karaoke_vocals_slider">صدای خواننده: %1$d درصد</string>
+    <string name="hide_lyrics_preview">پنهان کردن متن</string>
+    <string name="hide_lyrics_preview_subtitle">خط متن آهنگ را در صفحهٔ اصلی پخش‌کننده پنهان می‌کند</string>
+    <string name="lyrics_offset_this_song">این آهنگ</string>
+    <string name="lyrics_offset_all_songs">همهٔ آهنگ‌ها</string>
+    <string name="play_all">پخش همه</string>
+    <string name="search_voice">جست‌وجو با صدا</string>
+    <string name="default_replay_holder">شنوندهٔ Sonara</string>
+    <string name="save_as_playlist">ذخیره به‌عنوان لیست پخش</string>
+    <string name="save_queue_as_playlist">ذخیرهٔ صف به‌عنوان لیست پخش</string>
+    <string name="save_radio_as_playlist">ذخیرهٔ رادیو به‌عنوان لیست پخش</string>
+    <string name="library_search_hint">جست‌وجو در کتابخانه</string>
+    <string name="library_no_matches">چیزی در کتابخانهٔ شما با «%1$s» مطابقت ندارد</string>
+    <string name="greeting_named">%1$s، %2$s</string>
+    <string name="search_empty_title">می‌خواهید چه بشنوید؟</string>
+    <string name="browse_categories">مرور دسته‌ها</string>
+    <string name="import_apple_music">وارد کردن از Apple Music</string>
+    <string name="import_amazon_music">وارد کردن از Amazon Music</string>
+    <string name="import_amazon_music_subtitle">از فهرست آهنگ جای‌گذاری‌شده</string>
+    <string name="video_off_short">خاموش</string>
+    <string name="video_quality_off">ویدیو خاموش</string>
+    <string name="video_quality_off_detail">تصویر ثابت · صرفه‌جویی در داده و باتری</string>
+    <string name="video_forced_off">%1$s تصویر ثابت را نشان می‌دهد. انتخاب شما با خاموش شدن آن برمی‌گردد.</string>
+    <string name="video_forced_cap">%1$s ویدیو را روی %2$s یا پایین‌تر نگه می‌دارد.</string>
+    <string-array name="greetings_morning">
+        <item>صبح بخیر</item>
+        <item>بیدار شو و بدرخش</item>
+        <item>اول قهوه</item>
+        <item>وقت بیدار شدن</item>
+        <item>شروعی تازه</item>
+        <item>از زنگ ساعت جان سالم به در بردی</item>
+        <item>به‌زور بیدار</item>
+        <item>مغز هنوز در حال بارگیری</item>
+        <item>دکمهٔ چرت باخت</item>
+    </string-array>
+    <string-array name="greetings_afternoon">
+        <item>ظهر بخیر</item>
+        <item>حال و هوای بعد از ناهار</item>
+        <item>نصف راه رفته</item>
+        <item>هنوز پرانرژی</item>
+        <item>سلام</item>
+        <item>اوج تعلل</item>
+        <item>تظاهر به کار کردن</item>
+        <item>از خواب بعد از ناهار جان سالم به در بردی</item>
+        <item>حرفه‌ای در حواس‌پرتی</item>
+    </string-array>
+    <string-array name="greetings_evening">
+        <item>عصر بخیر</item>
+        <item>ساعت طلایی</item>
+        <item>لم بده</item>
+        <item>وقت آرام شدن</item>
+        <item>نور کم</item>
+        <item>ساعت‌های نقش اول</item>
+        <item>بزرگسالی تمام شد</item>
+        <item>ساعت احساسات</item>
+        <item>رسماً تعطیل</item>
+    </string-array>
+    <string-array name="greetings_night">
+        <item>تا دیروقت بیدار</item>
+        <item>ساعت‌های جغد شب</item>
+        <item>هنوز بیدار</item>
+        <item>شب‌زنده‌داری</item>
+        <item>خواب می‌تواند صبر کند</item>
+        <item>ساعت‌های فکر و خیال</item>
+        <item>خواب افسانه است</item>
+        <item>فیلسوف ساعت ۳ بامداد</item>
+        <item>ساعت تصمیم‌های بد</item>
+    </string-array>
+    <string-array name="home_quotes">
+        <item>مسئولانه رد کنید.</item>
+        <item>پیش‌بینی امروز: ۱۰۰٪ احتمال آهنگ‌های ترکاننده.</item>
+        <item>هدفون روشن. دنیا خاموش.</item>
+        <item>در ساخت این لیست پخش به هیچ آهنگی آسیب نرسید.</item>
+        <item>بعضی روزها یک آهنگ لازم داری. بعضی روزها چهل تا.</item>
+        <item>سلیقه‌ات عالی است. بررسی کردیم.</item>
+        <item>صدا بالا، نگرانی پایین.</item>
+        <item>این یک دوره نیست. یک لیست پخش است.</item>
+        <item>طوری برقص که انگار دکمهٔ پخش تصادفی نگاهت می‌کند.</item>
+        <item>آب بنوش. بعد پخش را بزن.</item>
+        <item>زندگی برای لیست‌های پخش بد خیلی کوتاه است.</item>
+        <item>یک آهنگ دیگر. باشه، یکی دیگر.</item>
+        <item>موسیقی: ارزان‌تر از روان‌درمانی، و ریتم هم دارد.</item>
+        <item>جایی آهنگی منتظر است تا محبوب‌ترینت شود.</item>
+        <item>نفس بکش. پخش را بزن. بازدم.</item>
+        <item>کابل AUX به تو باور دارد.</item>
+        <item>گیاهان با موسیقی بهتر رشد می‌کنند. آدم‌ها هم.</item>
+        <item>همسایه‌ها زنگ زدند. اسم این آهنگ را می‌خواهند.</item>
+        <item>هر روز خوبی یک موسیقی متن دارد.</item>
+        <item>طوری بخوان که انگار کسی گوش نمی‌دهد. احتمالاً کسی گوش می‌دهد.</item>
+        <item>برنامهٔ خوابت زنگ زد. دارد گریه می‌کند.</item>
+        <item>خبر فوری: شنونده‌ای محلی متن اشتباه را با اعتمادبه‌نفس کامل می‌خواند.</item>
+        <item>اجاره سررسید شده. آهنگ‌های خوب رایگان‌اند.</item>
+        <item>لیست پخش «آرام» تو به‌طرز مشکوکی پر از گریه است.</item>
+        <item>باتری کم. استانداردها بالا.</item>
+        <item>گریه نمی‌کنم. فقط با چشم‌هایم گوش می‌دهم.</item>
+        <item>خود چهارده‌ساله‌ات برای این صف دیوانه می‌شد.</item>
+        <item>کنسرت حمامت دوباره بلیت‌هایش تمام شد.</item>
+        <item>تظاهر به بودن در موزیک‌ویدیو، ورزش هوازی حساب می‌شود.</item>
+        <item>سلیقه‌ات زنگ زد. اضافه‌حقوق می‌خواهد.</item>
+        <item>آهنگ‌ها عوض نمی‌شوند. تو عوض می‌شوی. برای همین حس دیگری دارند.</item>
+        <item>دلت برای آن‌ها تنگ نشده. دلت برای کسی تنگ شده که در آن آهنگ بودی.</item>
+        <item>التیام یعنی پیدا کردن آهنگ‌های تازه برای احساس‌های قدیمی.</item>
+        <item>بعضی آهنگ‌ها ماشین زمانِ ریتم‌دارند.</item>
+        <item>آهنگی که سال‌ها پیش رد کردی، منتظر نسخه‌ای از توست که آماده باشد.</item>
+        <item>آهنگ درست همیشه پیدایت می‌کند. معمولاً در بدترین زمان ممکن.</item>
+        <item>تکرارها را دیدیم. به کسی نمی‌گوییم.</item>
+        <item>باز همان آهنگ؟ می‌فهمیم. واقعاً می‌فهمیم.</item>
+        <item>هر چه از سر می‌گذرانی، آهنگی هست که از قبل می‌داند.</item>
+        <item>صف ساعت ۲ بامداد را قضاوت نمی‌کنیم. فقط یادمان می‌ماند.</item>
+    </string-array>
+    <string name="search_suggestions">پیشنهادها</string>
+    <string name="search_top_results">نتایج برتر</string>
+    <string name="search_kind_song">آهنگ</string>
+    <string name="search_kind_video">ویدیو</string>
+    <string name="search_kind_album">آلبوم</string>
+    <string name="search_kind_artist">هنرمند</string>
+    <string name="search_kind_playlist">لیست پخش</string>
+    <string name="search_by">از %1$s</string>
+    <string name="search_section_songs">آهنگ‌ها</string>
+    <string name="search_section_more">بیشتر</string>
+    <string name="back">بازگشت</string>
+    <string name="library_tab_all">همه</string>
+    <string name="library_tab_on_device">روی دستگاه</string>
+    <string name="library_tab_imported">واردشده</string>
+    <string name="library_tab_together">مشترک</string>
+    <string name="library_import_banner">موسیقی خود را بیاورید</string>
+    <string name="library_import_banner_subtitle">لیست‌های پخش از Spotify، Apple Music و Amazon Music</string>
+    <string name="library_import_from">وارد کردن از</string>
+    <string name="library_songs">آهنگ‌ها</string>
+    <string name="library_podcasts">پادکست‌ها</string>
+    <string name="library_your_music">موسیقی شما</string>
+    <string name="library_all_music">همهٔ موسیقی</string>
+    <string name="library_collab_card">اشتراکی</string>
+    <string name="library_collab_card_subtitle">لیست‌های پخشی که با دوستان می‌سازید</string>
+    <string name="library_recent_imports">واردشده‌های اخیر</string>
+    <string name="library_nothing_imported">هنوز چیزی وارد نشده. برای آوردن یک لیست پخش، روی بنر ضربه بزنید.</string>
+    <string name="library_liked">آهنگ‌های پسندیده</string>
+    <string name="library_count_songs">آهنگ</string>
+    <string name="library_count_playlists">لیست پخش</string>
+    <string name="library_recent_activity">فعالیت اخیر</string>
+    <string name="library_import_action">وارد کردن</string>
 </resources>
