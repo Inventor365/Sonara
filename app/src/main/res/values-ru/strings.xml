@@ -2092,4 +2092,6 @@
     <string name="download_folder_app_storage">Хранилище приложения (личное)</string>
     <string name="reset_download_folder">Сбросить папку загрузок</string>
     <string name="reset_download_folder_subtitle">Вернуться к Music/BitChord или личному хранилищу приложения</string>
+    <string name="swedish">Шведский</string>
+    <string name="persian">Персидский</string>
 </resources>

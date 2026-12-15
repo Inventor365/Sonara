@@ -2031,4 +2031,6 @@
     <string name="download_folder_app_storage">Uygulama depolama alanı (özel)</string>
     <string name="reset_download_folder">İndirme klasörünü sıfırla</string>
     <string name="reset_download_folder_subtitle">Music/BitChord\'a veya uygulamanın özel depolama alanına döner</string>
+    <string name="swedish">İsveççe</string>
+    <string name="persian">Farsça</string>
 </resources>

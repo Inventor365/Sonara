@@ -1937,4 +1937,6 @@
     <string name="download_folder_app_storage">App storage (private)</string>
     <string name="reset_download_folder">Reset download folder</string>
     <string name="reset_download_folder_subtitle">Back to Music/BitChord, or the app\'s private storage</string>
+    <string name="swedish">Swedish</string>
+    <string name="persian">Persian</string>
 </resources>

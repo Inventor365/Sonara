@@ -2019,4 +2019,6 @@
     <string name="download_folder_app_storage">Penyimpanan aplikasi (pribadi)</string>
     <string name="reset_download_folder">Atur ulang folder unduhan</string>
     <string name="reset_download_folder_subtitle">Kembali ke Music/BitChord atau penyimpanan pribadi aplikasi</string>
+    <string name="swedish">Swedia</string>
+    <string name="persian">Persia</string>
 </resources>

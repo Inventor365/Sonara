@@ -2053,4 +2053,6 @@
     <string name="download_folder_app_storage">אחסון האפליקציה (פרטי)</string>
     <string name="reset_download_folder">איפוס תיקיית ההורדות</string>
     <string name="reset_download_folder_subtitle">חזרה אל Music/BitChord או לאחסון הפרטי של האפליקציה</string>
+    <string name="swedish">שוודית</string>
+    <string name="persian">פרסית</string>
 </resources>

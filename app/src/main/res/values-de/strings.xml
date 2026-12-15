@@ -2048,4 +2048,6 @@
     <string name="download_folder_app_storage">App-Speicher (privat)</string>
     <string name="reset_download_folder">Download-Ordner zurücksetzen</string>
     <string name="reset_download_folder_subtitle">Zurück zu Music/BitChord oder zum privaten App-Speicher</string>
+    <string name="swedish">Schwedisch</string>
+    <string name="persian">Persisch</string>
 </resources>

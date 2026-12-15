@@ -2048,4 +2048,6 @@
     <string name="download_folder_app_storage">ऐप स्टोरेज (निजी)</string>
     <string name="reset_download_folder">डाउनलोड फ़ोल्डर रीसेट करें</string>
     <string name="reset_download_folder_subtitle">Music/BitChord या ऐप के निजी स्टोरेज पर वापस जाएँ</string>
+    <string name="swedish">स्वीडिश</string>
+    <string name="persian">फ़ारसी</string>
 </resources>

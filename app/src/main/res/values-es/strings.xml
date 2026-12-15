@@ -2020,4 +2020,6 @@
     <string name="download_folder_app_storage">Almacenamiento de la app (privado)</string>
     <string name="reset_download_folder">Restablecer carpeta de descargas</string>
     <string name="reset_download_folder_subtitle">Vuelve a Music/BitChord o al almacenamiento privado de la app</string>
+    <string name="swedish">Sueco</string>
+    <string name="persian">Persa</string>
 </resources>

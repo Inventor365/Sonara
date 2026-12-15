@@ -2029,4 +2029,6 @@
     <string name="download_folder_app_storage">พื้นที่เก็บข้อมูลของแอป (ส่วนตัว)</string>
     <string name="reset_download_folder">รีเซ็ตโฟลเดอร์ดาวน์โหลด</string>
     <string name="reset_download_folder_subtitle">กลับไปใช้ Music/BitChord หรือพื้นที่เก็บข้อมูลส่วนตัวของแอป</string>
+    <string name="swedish">สวีเดน</string>
+    <string name="persian">เปอร์เซีย</string>
 </resources>

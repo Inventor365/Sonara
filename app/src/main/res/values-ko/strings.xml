@@ -1896,4 +1896,6 @@
     <string name="download_folder_app_storage">앱 저장공간(비공개)</string>
     <string name="reset_download_folder">다운로드 폴더 초기화</string>
     <string name="reset_download_folder_subtitle">Music/BitChord 또는 앱 비공개 저장공간으로 되돌립니다</string>
+    <string name="swedish">스웨덴어</string>
+    <string name="persian">페르시아어</string>
 </resources>

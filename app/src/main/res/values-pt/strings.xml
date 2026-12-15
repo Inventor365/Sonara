@@ -2056,4 +2056,6 @@
     <string name="download_folder_app_storage">Armazenamento do app (privado)</string>
     <string name="reset_download_folder">Redefinir pasta de downloads</string>
     <string name="reset_download_folder_subtitle">Volta para Music/BitChord ou para o armazenamento privado do app</string>
+    <string name="swedish">Sueco</string>
+    <string name="persian">Persa</string>
 </resources>

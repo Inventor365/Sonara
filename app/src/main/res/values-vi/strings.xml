@@ -1961,4 +1961,6 @@
     <string name="download_folder_app_storage">Bộ nhớ ứng dụng (riêng tư)</string>
     <string name="reset_download_folder">Đặt lại thư mục tải xuống</string>
     <string name="reset_download_folder_subtitle">Quay về Music/BitChord hoặc bộ nhớ riêng của ứng dụng</string>
+    <string name="swedish">Tiếng Thụy Điển</string>
+    <string name="persian">Tiếng Ba Tư</string>
 </resources>

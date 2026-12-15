@@ -2020,4 +2020,6 @@
     <string name="download_folder_app_storage">アプリのストレージ（非公開）</string>
     <string name="reset_download_folder">ダウンロード先をリセット</string>
     <string name="reset_download_folder_subtitle">Music/BitChord またはアプリの非公開ストレージに戻します</string>
+    <string name="swedish">スウェーデン語</string>
+    <string name="persian">ペルシア語</string>
 </resources>
