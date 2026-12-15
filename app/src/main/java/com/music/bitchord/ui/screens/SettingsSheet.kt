@@ -372,6 +372,7 @@ fun SettingsScreen(
     val autoDownloadPlaylists by AppSettings.autoDownloadPlaylists.collectAsStateWithLifecycle()
     val customDownloadFolderLabel by AppSettings.customDownloadFolderLabel.collectAsStateWithLifecycle()
     val sponsorBlock by AppSettings.sponsorBlock.collectAsStateWithLifecycle()
+    val downloadPreferLossless by AppSettings.downloadPreferLossless.collectAsStateWithLifecycle()
     val syncDownloadedPlaylists by AppSettings.syncDownloadedPlaylists.collectAsStateWithLifecycle()
     val downloadLikedSongs by AppSettings.downloadLikedSongs.collectAsStateWithLifecycle()
     val stopOnTaskRemoved by AppSettings.stopOnTaskRemoved.collectAsStateWithLifecycle()
@@ -872,6 +873,15 @@ fun SettingsScreen(
                         onClick = onResetDownloadFolder,
                     )
                 }
+            }
+            val downloadPreferLosslessTitle = stringResource(R.string.download_prefer_lossless)
+            row(downloadPreferLosslessTitle, "lossless", "flac", "quality", "independent") {
+                SettingsSubRow(
+                    title = downloadPreferLosslessTitle,
+                    subtitle = stringResource(R.string.download_prefer_lossless_subtitle),
+                    checked = downloadPreferLossless,
+                    onCheckedChange = AppSettings::setDownloadPreferLossless,
+                )
             }
             val syncPlaylistsTitle = stringResource(R.string.sync_downloaded_playlists)
             row(syncPlaylistsTitle, "playlist", "new songs", "background", "automatic") {

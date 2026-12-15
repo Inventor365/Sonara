@@ -336,6 +336,7 @@ object AppSettings {
      */
     val customDownloadFolderUri = MutableStateFlow<String?>(null)
     val customDownloadFolderLabel = MutableStateFlow<String?>(null)
+    val downloadPreferLossless = MutableStateFlow(false)
 
     /**
      * Check the playlists downloaded whole for newly added songs and download
@@ -1495,6 +1496,7 @@ object AppSettings {
         customDownloadFolderUri.value = prefs.getString(KEY_CUSTOM_DOWNLOAD_FOLDER_URI, null)
         customDownloadFolderLabel.value = prefs.getString(KEY_CUSTOM_DOWNLOAD_FOLDER_LABEL, null)
         sponsorBlock.value = prefs.getBoolean(KEY_SPONSOR_BLOCK, false)
+        downloadPreferLossless.value = prefs.getBoolean(KEY_DOWNLOAD_PREFER_LOSSLESS, false)
         syncDownloadedPlaylists.value = prefs.getBoolean(KEY_SYNC_DOWNLOADED_PLAYLISTS, false)
         downloadLikedSongs.value = prefs.getBoolean(KEY_DOWNLOAD_LIKED_SONGS, false)
         crossfadeSeconds.value = prefs.getInt(KEY_CROSSFADE, 0)
@@ -2986,6 +2988,14 @@ object AppSettings {
         prefs.edit().putBoolean(KEY_SPONSOR_BLOCK, value).apply()
     }
 
+    fun setDownloadPreferLossless(value: Boolean) {
+        downloadPreferLossless.value = value
+        prefs.edit().putBoolean(KEY_DOWNLOAD_PREFER_LOSSLESS, value).apply()
+    }
+
+    fun effectiveDownloadQuality(): DownloadQuality =
+        if (downloadPreferLossless.value) DownloadQuality.LOSSLESS else downloadQuality.value
+
     fun setSyncDownloadedPlaylists(value: Boolean) {
         syncDownloadedPlaylists.value = value
         prefs.edit().putBoolean(KEY_SYNC_DOWNLOADED_PLAYLISTS, value).apply()
@@ -3470,6 +3480,7 @@ object AppSettings {
     private const val KEY_CUSTOM_DOWNLOAD_FOLDER_URI = "custom_download_folder_uri"
     private const val KEY_CUSTOM_DOWNLOAD_FOLDER_LABEL = "custom_download_folder_label"
     private const val KEY_SPONSOR_BLOCK = "sponsor_block"
+    private const val KEY_DOWNLOAD_PREFER_LOSSLESS = "download_prefer_lossless"
     private const val KEY_SYNC_DOWNLOADED_PLAYLISTS = "sync_downloaded_playlists"
     private const val KEY_DOWNLOAD_LIKED_SONGS = "download_liked_songs"
     private const val KEY_CROSSFADE = "crossfade_seconds"
