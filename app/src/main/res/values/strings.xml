@@ -1961,4 +1961,6 @@
     <string name="persian">Persian</string>
     <string name="audio_offload" translatable="false">Hardware audio offload</string>
     <string name="audio_offload_subtitle" translatable="false">Offload decoding to the audio DSP to save battery when EQ, Spatial Audio, Crossfade, and Bit-perfect are off</string>
+    <string name="sponsor_block" translatable="false">SponsorBlock</string>
+    <string name="sponsor_block_subtitle" translatable="false">Automatically skip non-music intros, outros, and sponsor segments on YouTube</string>
 </resources>

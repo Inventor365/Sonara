@@ -325,6 +325,7 @@ object AppSettings {
      * not one portable audio file.
      */
     val exportDownloads = MutableStateFlow(false)
+    val sponsorBlock = MutableStateFlow(false)
 
     /** Download a track added to a playlist that was downloaded whole. */
     val autoDownloadPlaylists = MutableStateFlow(true)
@@ -1493,6 +1494,7 @@ object AppSettings {
         autoDownloadPlaylists.value = prefs.getBoolean(KEY_AUTO_DOWNLOAD_PLAYLISTS, true)
         customDownloadFolderUri.value = prefs.getString(KEY_CUSTOM_DOWNLOAD_FOLDER_URI, null)
         customDownloadFolderLabel.value = prefs.getString(KEY_CUSTOM_DOWNLOAD_FOLDER_LABEL, null)
+        sponsorBlock.value = prefs.getBoolean(KEY_SPONSOR_BLOCK, false)
         syncDownloadedPlaylists.value = prefs.getBoolean(KEY_SYNC_DOWNLOADED_PLAYLISTS, false)
         downloadLikedSongs.value = prefs.getBoolean(KEY_DOWNLOAD_LIKED_SONGS, false)
         crossfadeSeconds.value = prefs.getInt(KEY_CROSSFADE, 0)
@@ -2979,6 +2981,11 @@ object AppSettings {
         }.apply()
     }
 
+    fun setSponsorBlock(value: Boolean) {
+        sponsorBlock.value = value
+        prefs.edit().putBoolean(KEY_SPONSOR_BLOCK, value).apply()
+    }
+
     fun setSyncDownloadedPlaylists(value: Boolean) {
         syncDownloadedPlaylists.value = value
         prefs.edit().putBoolean(KEY_SYNC_DOWNLOADED_PLAYLISTS, value).apply()
@@ -3462,6 +3469,7 @@ object AppSettings {
     private const val KEY_AUTO_DOWNLOAD_PLAYLISTS = "auto_download_playlists"
     private const val KEY_CUSTOM_DOWNLOAD_FOLDER_URI = "custom_download_folder_uri"
     private const val KEY_CUSTOM_DOWNLOAD_FOLDER_LABEL = "custom_download_folder_label"
+    private const val KEY_SPONSOR_BLOCK = "sponsor_block"
     private const val KEY_SYNC_DOWNLOADED_PLAYLISTS = "sync_downloaded_playlists"
     private const val KEY_DOWNLOAD_LIKED_SONGS = "download_liked_songs"
     private const val KEY_CROSSFADE = "crossfade_seconds"
