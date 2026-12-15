@@ -59,7 +59,7 @@ fun LibraryProfileHeader(
             Spacer(Modifier.height(4.dp))
             Row(verticalAlignment = Alignment.Bottom) {
                 Column(Modifier.weight(1f)) {
-                    MonoLabel("Your library", color = com.music.bitchord.ui.theme.heroSubtitleColor(MaterialTheme.colorScheme.onSurfaceVariant))
+                    MonoLabel(androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.library_your_library), color = com.music.bitchord.ui.theme.heroSubtitleColor(MaterialTheme.colorScheme.onSurfaceVariant))
                     Text(
                         text = name.ifBlank { "Library" },
                         style = MaterialTheme.typography.displayLarge.copy(shadow = com.music.bitchord.ui.theme.heroTextShadow()),
@@ -69,7 +69,7 @@ fun LibraryProfileHeader(
                     )
                 }
                 Text(
-                    text = "Account",
+                    text = androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.library_account_button),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
@@ -97,7 +97,8 @@ fun LibraryProfileHeader(
             val top = summary?.artists?.firstOrNull()?.title
             ListeningTimeCard(
                 totalMs = summary?.totalMs ?: 0L,
-                periodLabel = summary?.label ?: "This year",
+                periodLabel = summary?.let { localizedPeriodLabel(it) }
+                    ?: androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.this_year),
                 plays = summary?.totalPlays ?: 0,
                 artists = summary?.distinctArtists ?: 0,
                 topArtist = top,
@@ -138,3 +139,20 @@ fun PassRenameAlert(
         onDismiss = onClose,
     )
 }
+
+/**
+ * The stats card's period in the listener's language: the summary's own label is
+ * English ("All time", "This week", "december"), kept that way for the stats files.
+ */
+@androidx.compose.runtime.Composable
+private fun localizedPeriodLabel(summary: com.music.bitchord.data.stats.ReplaySummary): String =
+    when (summary.period) {
+        com.music.bitchord.data.stats.ReplayPeriod.THIS_WEEK ->
+            androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.replay_this_week)
+        com.music.bitchord.data.stats.ReplayPeriod.THIS_MONTH ->
+            java.time.YearMonth.from(summary.asOf).month
+                .getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault())
+        com.music.bitchord.data.stats.ReplayPeriod.THIS_YEAR -> summary.asOf.year.toString()
+        com.music.bitchord.data.stats.ReplayPeriod.ALL_TIME ->
+            androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.all_time)
+    }

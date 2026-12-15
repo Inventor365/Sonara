@@ -2042,4 +2042,12 @@
     <string name="reset_download_folder_subtitle">Vuelve a Music/BitChord o al almacenamiento privado de la app</string>
     <string name="swedish">Sueco</string>
     <string name="persian">Persa</string>
+    <string name="library_account_button">Cuenta</string>
+    <string name="library_your_library">Tu biblioteca</string>
+    <string name="pass_holder">Titular</string>
+    <string name="total_listening">Escucha total</string>
+    <string name="plays_label">Reproducciones</string>
+    <string name="view_stats">Ver estadísticas</string>
+    <string name="unit_hours_short">h</string>
+    <string name="unit_minutes_short">min</string>
 </resources>

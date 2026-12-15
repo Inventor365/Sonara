@@ -1918,4 +1918,12 @@
     <string name="reset_download_folder_subtitle">Music/BitChord 또는 앱 비공개 저장공간으로 되돌립니다</string>
     <string name="swedish">스웨덴어</string>
     <string name="persian">페르시아어</string>
+    <string name="library_account_button">계정</string>
+    <string name="library_your_library">내 보관함</string>
+    <string name="pass_holder">소지자</string>
+    <string name="total_listening">총 감상 시간</string>
+    <string name="plays_label">재생</string>
+    <string name="view_stats">통계 보기</string>
+    <string name="unit_hours_short">시간</string>
+    <string name="unit_minutes_short">분</string>
 </resources>

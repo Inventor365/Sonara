@@ -2009,4 +2009,12 @@
     <string name="reset_download_folder_subtitle">Torna a Music/BitChord o alla memoria privata dell\'app</string>
     <string name="swedish">Svedese</string>
     <string name="persian">Persiano</string>
+    <string name="library_account_button">Account</string>
+    <string name="library_your_library">La tua libreria</string>
+    <string name="pass_holder">Titolare</string>
+    <string name="total_listening">Ascolto totale</string>
+    <string name="plays_label">Riproduzioni</string>
+    <string name="view_stats">Vedi statistiche</string>
+    <string name="unit_hours_short">h</string>
+    <string name="unit_minutes_short">min</string>
 </resources>

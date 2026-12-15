@@ -1975,4 +1975,12 @@
     <string name="download_prefer_lossless_subtitle" translatable="false">Fetch FLAC/lossless sources for downloads independently of streaming quality</string>
     <string name="listenbrainz_jams_shelf" translatable="false">ListenBrainz Jams</string>
     <string name="listenbrainz_jams_subtitle" translatable="false">Daily &amp; Weekly personalized mixes</string>
+    <string name="library_account_button">Account</string>
+    <string name="library_your_library">Your library</string>
+    <string name="pass_holder">Holder</string>
+    <string name="total_listening">Total listening</string>
+    <string name="plays_label">Plays</string>
+    <string name="view_stats">View stats</string>
+    <string name="unit_hours_short">h</string>
+    <string name="unit_minutes_short">m</string>
 </resources>

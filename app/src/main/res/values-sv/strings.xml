@@ -1839,4 +1839,12 @@
     <string name="download_folder_app_storage">Appens lagring (privat)</string>
     <string name="reset_download_folder">Återställ nedladdningsmappen</string>
     <string name="reset_download_folder_subtitle">Tillbaka till Music/BitChord, eller appens privata lagring</string>
+    <string name="library_account_button">Konto</string>
+    <string name="library_your_library">Ditt bibliotek</string>
+    <string name="pass_holder">Innehavare</string>
+    <string name="total_listening">Total lyssning</string>
+    <string name="plays_label">Spelningar</string>
+    <string name="view_stats">Visa statistik</string>
+    <string name="unit_hours_short">h</string>
+    <string name="unit_minutes_short">min</string>
 </resources>

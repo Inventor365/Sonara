@@ -2041,4 +2041,12 @@
     <string name="reset_download_folder_subtitle">Kembali ke Music/BitChord atau penyimpanan pribadi aplikasi</string>
     <string name="swedish">Swedia</string>
     <string name="persian">Persia</string>
+    <string name="library_account_button">Akun</string>
+    <string name="library_your_library">Koleksimu</string>
+    <string name="pass_holder">Pemegang</string>
+    <string name="total_listening">Total mendengarkan</string>
+    <string name="plays_label">Diputar</string>
+    <string name="view_stats">Lihat statistik</string>
+    <string name="unit_hours_short">j</string>
+    <string name="unit_minutes_short">m</string>
 </resources>

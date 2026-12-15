@@ -2053,4 +2053,12 @@
     <string name="reset_download_folder_subtitle">Music/BitChord\'a veya uygulamanın özel depolama alanına döner</string>
     <string name="swedish">İsveççe</string>
     <string name="persian">Farsça</string>
+    <string name="library_account_button">Hesap</string>
+    <string name="library_your_library">Kitaplığın</string>
+    <string name="pass_holder">Sahibi</string>
+    <string name="total_listening">Toplam dinleme</string>
+    <string name="plays_label">Dinlenme</string>
+    <string name="view_stats">İstatistikleri gör</string>
+    <string name="unit_hours_short">sa</string>
+    <string name="unit_minutes_short">dk</string>
 </resources>

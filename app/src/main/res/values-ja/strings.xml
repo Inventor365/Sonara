@@ -2042,4 +2042,12 @@
     <string name="reset_download_folder_subtitle">Music/BitChord またはアプリの非公開ストレージに戻します</string>
     <string name="swedish">スウェーデン語</string>
     <string name="persian">ペルシア語</string>
+    <string name="library_account_button">アカウント</string>
+    <string name="library_your_library">あなたのライブラリ</string>
+    <string name="pass_holder">所有者</string>
+    <string name="total_listening">合計再生時間</string>
+    <string name="plays_label">再生回数</string>
+    <string name="view_stats">統計を見る</string>
+    <string name="unit_hours_short">時間</string>
+    <string name="unit_minutes_short">分</string>
 </resources>

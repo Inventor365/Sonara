@@ -2050,4 +2050,12 @@
     <string name="reset_download_folder_subtitle">กลับไปใช้ Music/BitChord หรือพื้นที่เก็บข้อมูลส่วนตัวของแอป</string>
     <string name="swedish">สวีเดน</string>
     <string name="persian">เปอร์เซีย</string>
+    <string name="library_account_button">บัญชี</string>
+    <string name="library_your_library">คลังของคุณ</string>
+    <string name="pass_holder">ผู้ถือ</string>
+    <string name="total_listening">เวลาฟังทั้งหมด</string>
+    <string name="plays_label">การเล่น</string>
+    <string name="view_stats">ดูสถิติ</string>
+    <string name="unit_hours_short">ชม.</string>
+    <string name="unit_minutes_short">นาที</string>
 </resources>

@@ -2070,4 +2070,12 @@
     <string name="reset_download_folder_subtitle">Music/BitChord या ऐप के निजी स्टोरेज पर वापस जाएँ</string>
     <string name="swedish">स्वीडिश</string>
     <string name="persian">फ़ारसी</string>
+    <string name="library_account_button">खाता</string>
+    <string name="library_your_library">आपकी लाइब्रेरी</string>
+    <string name="pass_holder">धारक</string>
+    <string name="total_listening">कुल सुनना</string>
+    <string name="plays_label">प्ले</string>
+    <string name="view_stats">आँकड़े देखें</string>
+    <string name="unit_hours_short">घं</string>
+    <string name="unit_minutes_short">मि</string>
 </resources>

@@ -2075,4 +2075,12 @@
     <string name="reset_download_folder_subtitle">חזרה אל Music/BitChord או לאחסון הפרטי של האפליקציה</string>
     <string name="swedish">שוודית</string>
     <string name="persian">פרסית</string>
+    <string name="library_account_button">חשבון</string>
+    <string name="library_your_library">הספרייה שלך</string>
+    <string name="pass_holder">בעלים</string>
+    <string name="total_listening">סך זמן האזנה</string>
+    <string name="plays_label">השמעות</string>
+    <string name="view_stats">הצגת נתונים</string>
+    <string name="unit_hours_short">ש׳</string>
+    <string name="unit_minutes_short">דק׳</string>
 </resources>

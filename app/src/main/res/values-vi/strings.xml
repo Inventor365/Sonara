@@ -1983,4 +1983,12 @@
     <string name="reset_download_folder_subtitle">Quay về Music/BitChord hoặc bộ nhớ riêng của ứng dụng</string>
     <string name="swedish">Tiếng Thụy Điển</string>
     <string name="persian">Tiếng Ba Tư</string>
+    <string name="library_account_button">Tài khoản</string>
+    <string name="library_your_library">Thư viện của bạn</string>
+    <string name="pass_holder">Chủ thẻ</string>
+    <string name="total_listening">Tổng thời gian nghe</string>
+    <string name="plays_label">Lượt phát</string>
+    <string name="view_stats">Xem thống kê</string>
+    <string name="unit_hours_short">giờ</string>
+    <string name="unit_minutes_short">phút</string>
 </resources>

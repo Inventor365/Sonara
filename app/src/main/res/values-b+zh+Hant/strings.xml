@@ -2039,4 +2039,12 @@
     <string name="reset_download_folder_subtitle">恢復為 Music/BitChord 或應用程式私人儲存空間</string>
     <string name="swedish">瑞典語</string>
     <string name="persian">波斯語</string>
+    <string name="library_account_button">帳號</string>
+    <string name="library_your_library">你的音樂庫</string>
+    <string name="pass_holder">持有人</string>
+    <string name="total_listening">總收聽時間</string>
+    <string name="plays_label">播放次數</string>
+    <string name="view_stats">查看統計</string>
+    <string name="unit_hours_short">小時</string>
+    <string name="unit_minutes_short">分鐘</string>
 </resources>

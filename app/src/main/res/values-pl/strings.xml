@@ -2122,4 +2122,12 @@
     <string name="reset_download_folder_subtitle">Powrót do Music/BitChord lub prywatnej pamięci aplikacji</string>
     <string name="swedish">Szwedzki</string>
     <string name="persian">Perski</string>
+    <string name="library_account_button">Konto</string>
+    <string name="library_your_library">Twoja biblioteka</string>
+    <string name="pass_holder">Posiadacz</string>
+    <string name="total_listening">Łączny czas słuchania</string>
+    <string name="plays_label">Odtworzenia</string>
+    <string name="view_stats">Zobacz statystyki</string>
+    <string name="unit_hours_short">godz.</string>
+    <string name="unit_minutes_short">min</string>
 </resources>

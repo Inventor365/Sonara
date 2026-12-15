@@ -193,7 +193,7 @@ fun AnimatedSonaraMark(modifier: Modifier = Modifier, glow: Boolean = true, star
         label = "sonara-mark-phase",
     )
     val arcColors = themedArcColors()
-    val glowColor = SonaraColors.Red
+    val glowColor = if (isMonoTheme()) com.music.bitchord.ui.theme.MonoColors.Light else SonaraColors.Red
     Canvas(modifier) {
         if (glow) {
             drawCircle(
@@ -209,6 +209,10 @@ fun AnimatedSonaraMark(modifier: Modifier = Modifier, glow: Boolean = true, star
         drawSonaraArcs(colors = arcColors, progress = sweep.map { it.value }, phase = phase)
     }
 }
+
+/** Mono draws in black, white and greys: Sonara's red stays out of it. */
+@Composable
+private fun isMonoTheme(): Boolean = LocalThemeTokens.current.id == com.music.bitchord.ui.theme.ThemeId.MONO
 
 /** The mark's three arcs in the active theme's accents, inner to outer. */
 @Composable
@@ -395,7 +399,7 @@ fun SonaraPassCard(
                 PassAvatar(name = name, url = avatarUrl, size = 54.dp)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    MonoLabel("Holder", color = Color.White.copy(alpha = 0.5f), size = 9.sp)
+                    MonoLabel(androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.pass_holder), color = Color.White.copy(alpha = 0.5f), size = 9.sp)
                     Text(
                         text = name.ifBlank { "Listener" },
                         style = MaterialTheme.typography.headlineLarge.copy(fontSize = 28.sp, lineHeight = 32.sp),
@@ -446,7 +450,7 @@ fun SonaraPassCard(
                 }
                 Spacer(Modifier.width(16.dp))
                 Column(horizontalAlignment = Alignment.End) {
-                    MonoLabel("Member since", color = Color.White.copy(alpha = 0.5f), size = 8.sp)
+                    MonoLabel(androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.member_since), color = Color.White.copy(alpha = 0.5f), size = 8.sp)
                     MonoLabel(memberSince, color = Color.White, size = 11.sp)
                 }
             }
@@ -466,7 +470,15 @@ fun PassAvatar(name: String, url: String?, size: Dp) {
         Modifier
             .size(size)
             .clip(CircleShape)
-            .background(Brush.linearGradient(listOf(SonaraColors.Coral, SonaraColors.Red, SonaraColors.Ember)))
+            .background(
+                Brush.linearGradient(
+                    if (isMonoTheme()) {
+                        listOf(com.music.bitchord.ui.theme.MonoColors.Dim, com.music.bitchord.ui.theme.MonoColors.Raised)
+                    } else {
+                        listOf(SonaraColors.Coral, SonaraColors.Red, SonaraColors.Ember)
+                    },
+                ),
+            )
             .border(1.5.dp, Color.White.copy(alpha = 0.22f), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
@@ -533,7 +545,7 @@ fun ListeningTimeCard(
             .padding(horizontal = 22.dp, vertical = 20.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            BigFigure(if (loading) "–" else hours.toString(), "h", ink, muted)
+            BigFigure(if (loading) "–" else hours.toString(), androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.unit_hours_short), ink, muted)
             Box(
                 Modifier
                     .padding(horizontal = 14.dp)
@@ -541,25 +553,25 @@ fun ListeningTimeCard(
                     .height(40.dp)
                     .background(muted.copy(alpha = 0.35f)),
             )
-            BigFigure(if (loading) "–" else minutes.toString(), "m", ink, muted)
+            BigFigure(if (loading) "–" else minutes.toString(), androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.unit_minutes_short), ink, muted)
             Spacer(Modifier.weight(1f))
             Column(horizontalAlignment = Alignment.End) {
-                MonoLabel("Total listening", color = muted, size = 10.sp)
-                MonoLabel(periodLabel, color = SonaraColors.Red, size = 10.sp)
+                MonoLabel(androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.total_listening), color = muted, size = 10.sp)
+                MonoLabel(periodLabel, color = if (isMonoTheme()) com.music.bitchord.ui.theme.MonoColors.Light else SonaraColors.Red, size = 10.sp)
             }
         }
         Spacer(Modifier.height(16.dp))
         Box(Modifier.fillMaxWidth().height(1.dp).background(muted.copy(alpha = 0.22f)))
         Spacer(Modifier.height(14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            MiniFigure("Plays", if (loading) "–" else plays.toString(), Modifier.weight(0.8f))
-            MiniFigure("Artists", if (loading) "–" else artists.toString(), Modifier.weight(0.8f))
-            MiniFigure("Top artist", topArtist ?: "–", Modifier.weight(1.4f))
+            MiniFigure(androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.plays_label), if (loading) "–" else plays.toString(), Modifier.weight(0.8f))
+            MiniFigure(androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.artists), if (loading) "–" else artists.toString(), Modifier.weight(0.8f))
+            MiniFigure(androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.top_artist), topArtist ?: "–", Modifier.weight(1.4f))
         }
         Spacer(Modifier.height(14.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "View stats",
+                text = androidx.compose.ui.res.stringResource(com.music.bitchord.R.string.view_stats),
                 style = MaterialTheme.typography.labelLarge,
                 color = ink,
             )

@@ -1839,4 +1839,12 @@
     <string name="download_folder_app_storage">فضای برنامه (خصوصی)</string>
     <string name="reset_download_folder">بازنشانی پوشهٔ دانلود</string>
     <string name="reset_download_folder_subtitle">بازگشت به Music/BitChord یا فضای خصوصی برنامه</string>
+    <string name="library_account_button">حساب</string>
+    <string name="library_your_library">کتابخانهٔ شما</string>
+    <string name="pass_holder">دارنده</string>
+    <string name="total_listening">کل زمان شنیدن</string>
+    <string name="plays_label">پخش‌ها</string>
+    <string name="view_stats">دیدن آمار</string>
+    <string name="unit_hours_short">ساعت</string>
+    <string name="unit_minutes_short">دقیقه</string>
 </resources>

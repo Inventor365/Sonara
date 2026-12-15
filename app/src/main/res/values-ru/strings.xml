@@ -2114,4 +2114,12 @@
     <string name="reset_download_folder_subtitle">Вернуться к Music/BitChord или личному хранилищу приложения</string>
     <string name="swedish">Шведский</string>
     <string name="persian">Персидский</string>
+    <string name="library_account_button">Аккаунт</string>
+    <string name="library_your_library">Ваша медиатека</string>
+    <string name="pass_holder">Владелец</string>
+    <string name="total_listening">Всего прослушано</string>
+    <string name="plays_label">Прослушивания</string>
+    <string name="view_stats">Статистика</string>
+    <string name="unit_hours_short">ч</string>
+    <string name="unit_minutes_short">мин</string>
 </resources>
