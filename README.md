@@ -36,11 +36,12 @@
 
 <table>
   <tr>
-    <td width="20%" align="center"><img src="docs/screenshots/site/home-sonara.jpg" alt="Home in the Sonara theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-sonara.png" alt="Sonara app icon" width="56" /><br/><sub><b>Sonara</b><br/>the original</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/site/home-vice.jpg" alt="Home in the Vice theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-vice.png" alt="Vice app icon" width="56" /><br/><sub><b>Vice</b><br/>neon dusk</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/site/home-doom.jpg" alt="Home in the Doom theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-doom.png" alt="Doom app icon" width="56" /><br/><sub><b>Doom</b><br/>cold steel</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/site/home-winter.jpg" alt="Home in the Winter theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-winter-night.png" alt="Winter app icon" width="56" /><br/><sub><b>Winter</b><br/>a live aurora</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/site/home-space.jpg" alt="Home in the Space theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-space.png" alt="Space app icon" width="56" /><br/><sub><b>Space</b><br/>a ray-traced black hole</sub></td>
+    <td width="16%" align="center"><img src="docs/screenshots/site/home-sonara.jpg" alt="Home in the Sonara theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-sonara.png" alt="Sonara app icon" width="56" /><br/><sub><b>Sonara</b><br/>the original</sub></td>
+    <td width="16%" align="center"><img src="docs/screenshots/site/home-vice.jpg" alt="Home in the Vice theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-vice.png" alt="Vice app icon" width="56" /><br/><sub><b>Vice</b><br/>neon dusk</sub></td>
+    <td width="16%" align="center"><img src="docs/screenshots/site/home-doom.jpg" alt="Home in the Doom theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-doom.png" alt="Doom app icon" width="56" /><br/><sub><b>Doom</b><br/>cold steel</sub></td>
+    <td width="16%" align="center"><img src="docs/screenshots/site/home-winter.jpg" alt="Home in the Winter theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-winter-night.png" alt="Winter app icon" width="56" /><br/><sub><b>Winter</b><br/>a live aurora</sub></td>
+    <td width="16%" align="center"><img src="docs/screenshots/site/home-space.jpg" alt="Home in the Space theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-space.png" alt="Space app icon" width="56" /><br/><sub><b>Space</b><br/>a ray-traced black hole</sub></td>
+    <td width="16%" align="center"><img src="docs/screenshots/site/home-mono.jpg" alt="Home in the Mono theme" width="100%" /><br/><img src="docs/screenshots/app/icons/icon-mono.png" alt="Mono app icon" width="56" /><br/><sub><b>Mono</b><br/>black and white</sub></td>
   </tr>
 </table>
 

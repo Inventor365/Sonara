@@ -3,496 +3,518 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sonara — music for your phone, TV, watch and desktop</title>
-<meta name="description" content="Sonara is a free, open-source music player with word-synced lyrics, Replay, lossless audio and six themes. One tap downloads the right build for Android, TV, Wear OS, Windows, macOS or Linux.">
-<meta name="theme-color" content="#0b0910">
+<title>Sonara — a music player that sings along</title>
+<meta name="description" content="Sonara is a free, open-source music player for phone, TV, watch and desktop: word-synced lyrics, eight player styles, six looks, lossless audio and Replay.">
+<meta name="theme-color" content="#0c0a10">
 <meta name="google-site-verification" content="Wd0Vwhuw1C6ASHFPH3cVqYHvedALVCL1lch5xm6VUdY" />
 <link rel="canonical" href="https://inventor365.github.io/Sonara/">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sonara">
-<meta property="og:description" content="Free, open-source music for phone, TV, watch and desktop. Word-synced lyrics, Replay, lossless audio and six themes.">
+<meta property="og:description" content="A free, open-source music player that sings along: word-synced lyrics, eight player styles, six looks and lossless audio, on phone, TV, watch and desktop.">
 <meta property="og:url" content="https://inventor365.github.io/Sonara/">
 <meta property="og:image" content="https://inventor365.github.io/Sonara/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
-/* Set the saved look before the first paint, so the page never flashes another theme. */
+/* The saved look, before the first paint, so the page never flashes another theme. */
 (function () { var l = (/[?&]look=([a-z]+)/.exec(location.search) || [])[1]; try { l = l || localStorage.getItem("sonara-site-look"); } catch (e) {} if (l) document.documentElement.setAttribute("data-look", l); })();
 </script>
 <style>
-/* VOICE  product landing for a music app: confident, like the app itself
-   IDEA   the page wears Sonara's own themes; switching a look restyles the site and the phone in the hero
-   PICTURE a fan of three phones (lyrics, Home in the chosen look, player) with real, cropped screenshots
-   COLOUR per look: deep ground, one accent gradient, one support glow; Daylight is the light version
-   TYPE   Sora for display, Inter for text
-   LAYOUT laptop: copy + download left, phones right; phone: title, download, then the phones */
+/* Sonara's site: a showcase that sings.
+   One bold thing: the hero headline lights word by word, the way Sonara's lyrics do.
+   The page wears the app's looks; the lower half turns to a cool paper for reading and downloading. */
 
-:root,[data-look=sonara]{--bg:#0b0910;--text:#f7f2fa;--mute:#b9aec9;--dim:#8d82a0;--a1:#ff6a78;--a2:#f0285a;--onA:#fff;--tint:#ffd2d8;
-  --glow1:rgba(123,74,200,.40);--glow2:rgba(255,61,99,.30);--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.08);--line:rgba(255,255,255,.11);--frame:#16121c}
-[data-look=vice]{--bg:#140920;--text:#fff3fb;--mute:#d4b5d9;--dim:#a586ad;--a1:#ff7a3d;--a2:#ff2d95;--onA:#fff;--tint:#ffd0e8;
-  --glow1:rgba(122,60,255,.45);--glow2:rgba(255,120,60,.32);--panel:rgba(255,255,255,.05);--panel2:rgba(255,255,255,.09);--line:rgba(255,190,240,.14);--frame:#1f0f2e}
-[data-look=doom]{--bg:#080d0b;--text:#eef7f1;--mute:#a9bdb2;--dim:#7d9187;--a1:#39e88f;--a2:#12a861;--onA:#04130b;--tint:#c4f5d9;
-  --glow1:rgba(30,200,120,.26);--glow2:rgba(120,140,150,.22);--panel:rgba(255,255,255,.04);--panel2:rgba(255,255,255,.075);--line:rgba(190,255,220,.12);--frame:#0f1714}
-[data-look=winter]{--bg:#06101b;--text:#eef8ff;--mute:#a9c3d6;--dim:#7c97ab;--a1:#6ee6ff;--a2:#2f8cff;--onA:#03111d;--tint:#cdf3ff;
-  --glow1:rgba(45,224,160,.30);--glow2:rgba(47,140,255,.34);--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.085);--line:rgba(180,230,255,.13);--frame:#0c1a28}
-[data-look=space]{--bg:#050506;--text:#f8f4ec;--mute:#c2b9a8;--dim:#91897a;--a1:#ffd27a;--a2:#ff9a2e;--onA:#1a1002;--tint:#ffe9bf;
-  --glow1:rgba(255,170,60,.22);--glow2:rgba(140,120,255,.16);--panel:rgba(255,255,255,.04);--panel2:rgba(255,255,255,.08);--line:rgba(255,230,190,.12);--frame:#121110}
-[data-look=daylight]{--bg:#f5f3f8;--text:#17121f;--mute:#4f4760;--dim:#6f6680;--a1:#ff5a6a;--a2:#e0205a;--onA:#fff;--tint:#a8173f;
-  --glow1:rgba(150,120,255,.20);--glow2:rgba(255,90,110,.18);--panel:rgba(20,10,40,.04);--panel2:rgba(20,10,40,.075);--line:rgba(20,10,40,.11);--frame:#1b1622}
-:root{color-scheme:dark;--r:20px;--display:"Sora",ui-sans-serif,system-ui,sans-serif;--font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-[data-look=daylight]{color-scheme:light}
+:root,[data-look=sonara]{--ink:#0c0a10;--ash:#16131c;--ash2:#1f1b27;--bone:#f4f1f7;--haze:#a79fb6;--dim:#7a7189;--rose:#ff3d6e;--rose2:#ff8a6b;--onrose:#fff;--glow:rgba(255,61,110,.28);--hero:url(screenshots/site/player.jpg);--heropos:50% 30%}
+[data-look=vice]{--ink:#120a1c;--ash:#1d1129;--ash2:#281636;--bone:#fff2fb;--haze:#d0b3d6;--dim:#9c80a6;--rose:#ff3d9a;--rose2:#ff9a3d;--onrose:#fff;--glow:rgba(255,80,150,.32);--hero:url(screenshots/site/home-vice.jpg);--heropos:50% 0%}
+[data-look=doom]{--ink:#070c0a;--ash:#0f1714;--ash2:#16201c;--bone:#ecf7f0;--haze:#a3baae;--dim:#738a7e;--rose:#33e58b;--rose2:#b8ffd9;--onrose:#03140b;--glow:rgba(40,220,130,.22);--hero:url(screenshots/site/home-doom.jpg);--heropos:50% 0%}
+[data-look=winter]{--ink:#06101b;--ash:#0d1a28;--ash2:#132335;--bone:#eef8ff;--haze:#a7c2d6;--dim:#7693a8;--rose:#5ad8ff;--rose2:#6cf2c2;--onrose:#03111d;--glow:rgba(70,220,200,.26);--hero:url(screenshots/site/home-winter.jpg);--heropos:50% 0%}
+[data-look=space]{--ink:#050506;--ash:#111012;--ash2:#19171a;--bone:#f8f4ec;--haze:#c3baa9;--dim:#8f8778;--rose:#ffc062;--rose2:#ff8a2e;--onrose:#1a1002;--glow:rgba(255,170,60,.22);--hero:url(screenshots/site/home-space.jpg);--heropos:50% 0%}
+[data-look=mono]{--ink:#000;--ash:#111;--ash2:#1a1a1a;--bone:#f5f5f5;--haze:#a8a8a8;--dim:#777;--rose:#f5f5f5;--rose2:#bdbdbd;--onrose:#000;--glow:rgba(255,255,255,.12);--hero:url(screenshots/site/home-mono.jpg);--heropos:50% 0%}
+:root{color-scheme:dark;--paper:#e8e6ee;--paper2:#f3f2f7;--pink:#16131c;--pmute:#5d566b;--pline:rgba(22,19,28,.12);
+  --display:"Inter Tight",ui-sans-serif,system-ui,sans-serif;--font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--pad:clamp(18px,5vw,64px);--max:1240px}
 
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);overflow-x:clip;
-  background-image:radial-gradient(900px 640px at 0% -8%,var(--glow1),transparent 62%),radial-gradient(1000px 720px at 105% 30%,var(--glow2),transparent 60%);
-  background-attachment:fixed;transition:background-color .35s}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--bone);font:16px/1.6 var(--font);overflow-x:clip;transition:background-color .4s}
+img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom)) max(5vw,16px,env(safe-area-inset-left,0px))}
-:focus-visible{outline:2px solid var(--a1);outline-offset:3px;border-radius:10px}
-svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-svg.i.fill{fill:currentColor;stroke:none}
-h1,h2,h3,.ct,.btn{font-family:var(--display)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-left)) 0 max(var(--pad),env(safe-area-inset-right))}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.045em;line-height:.98;margin:0}
+h2{font-size:clamp(2.1rem,5.2vw,4.1rem)}
+h3{font-size:1.18rem;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+.tag{font:500 .72rem/1 var(--mono);letter-spacing:.02em;color:var(--haze)}
+.lede{color:var(--haze);font-size:clamp(1rem,1.3vw,1.12rem);max-width:56ch;margin-top:18px}
+section{position:relative}
+.sec{padding:clamp(80px,12vw,150px) 0 0}
+.sechead{display:grid;gap:10px;margin-bottom:clamp(32px,5vw,56px)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* top bar */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(24px,5vw,48px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
-.brand img{width:42px;height:42px;border-radius:12px;display:block}
-.brand b{font-family:var(--display);font-size:21px;letter-spacing:-.02em}
-.links{display:flex;gap:4px}
-.links a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--mute);font-size:14.5px;font-weight:600}
-.links a:hover{color:var(--text);background:var(--panel)}
-.top nav{display:flex;gap:8px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
-  color:var(--text);text-decoration:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
-.pill:hover{background:var(--panel2)}
-.pill.star{background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--onA);border-color:transparent}
-.pill.star:hover{filter:brightness(1.06)}
-.pill .n{opacity:.9;font-variant-numeric:tabular-nums}
-@media (max-width:860px){.links{display:none}}
-@media (max-width:520px){.hide-s{display:none}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;font:600 .95rem/1 var(--display);letter-spacing:-.01em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--bone);color:var(--ink)}
+.btn.solid:hover{background:#fff}
+.btn.ghost{border-color:var(--line2);background:rgba(255,255,255,.04);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.ghost:hover{border-color:var(--bone)}
+.btn small{font:500 .7rem/1 var(--mono);opacity:.6}
 
-/* look switcher */
-.looksw{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
-.looksw button{position:relative;width:22px;height:22px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--sw);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -3px 6px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}
-.looksw button:hover{transform:scale(1.12)}
-.looksw button[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 2px var(--bg),0 0 0 4px var(--text)}
-.sw-sonara{--sw:linear-gradient(135deg,#8a55d8,#f0285a)}
-.sw-vice{--sw:linear-gradient(135deg,#7a3cff,#ff2d95 55%,#ff8a3d)}
-.sw-doom{--sw:linear-gradient(135deg,#16302a,#39e88f)}
-.sw-winter{--sw:linear-gradient(135deg,#2de0a0,#2f8cff)}
-.sw-space{--sw:radial-gradient(circle at 40% 38%,#ffe2a3,#ff9a2e 32%,#3a2408 66%,#0a0806)}
-.sw-daylight{--sw:linear-gradient(135deg,#ffffff,#ffc6cf)}
-@media (max-width:420px){.looksw{gap:6px;padding:5px 6px}.looksw button{width:20px;height:20px}}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:color-mix(in srgb,var(--ink) 78%,transparent);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:64px;padding-top:env(safe-area-inset-top)}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.08rem/1 var(--display);letter-spacing:-.03em;text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:8px}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--haze);font-size:.9rem}
+.links a:hover{color:var(--bone);background:rgba(255,255,255,.06)}
+.navcta{height:38px;padding:0 16px;font-size:.86rem}
+.star{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);text-decoration:none;font-size:.86rem;color:var(--haze)}
+.star:hover{color:var(--bone);border-color:var(--bone)}
+.star b{font:500 .78rem var(--mono);color:var(--bone)}
+@media (max-width:860px){.links,.star{display:none}.navcta{margin-left:auto}}
 
 /* hero */
-.hero{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:1fr;align-items:center;margin-bottom:clamp(56px,8vw,96px)}
-@media (min-width:940px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
-h1{margin:0 0 14px;font-size:clamp(38px,6.4vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
-.lede{margin:0 0 20px;color:var(--mute);font-size:clamp(16.5px,2vw,19px);max-width:34em}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-.tag{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--panel)}
-.tag.live{color:var(--tint);border-color:color-mix(in srgb,var(--a1) 50%,transparent);background:color-mix(in srgb,var(--a1) 12%,transparent)}
-
-/* phone fan */
-.fan{position:relative;height:clamp(420px,62vw,620px);max-width:660px;margin:0 auto;width:100%}
-.phone{position:absolute;aspect-ratio:1/2.03;border-radius:clamp(26px,3.4vw,40px);padding:clamp(5px,.7vw,8px);background:var(--frame);
-  border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.4) inset}
-.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:clamp(21px,2.8vw,32px)}
-.fan .p1{height:80%;left:0;top:12%;transform:rotate(-8deg)}
-.fan .p3{height:80%;right:0;top:12%;transform:rotate(8deg)}
-.fan .p2{height:100%;left:50%;top:0;transform:translateX(-50%);z-index:2;box-shadow:0 50px 100px -30px color-mix(in srgb,var(--a2) 55%,rgba(0,0,0,.7))}
-.fan .p2 img{transition:opacity .25s}
-@media (max-width:520px){.fan{height:min(118vw,520px)}.fan .p1{left:-4%}.fan .p3{right:-4%}}
-
-/* cta (filled by the script) */
-.cta{padding:20px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:0 24px 60px -32px color-mix(in srgb,var(--a2) 70%,transparent)}
-.cta .det{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:12px}
-.cta .det i{width:8px;height:8px;border-radius:50%;background:#46e08a;box-shadow:0 0 0 4px rgba(70,224,138,.18)}
-.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:17px 20px;border-radius:16px;text-decoration:none;font-weight:700;font-size:18px;
-  color:var(--onA);background:linear-gradient(135deg,var(--a1),var(--a2));border:0;cursor:pointer;transition:transform .12s,filter .12s}
-.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.985)}
-.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-size:16px;padding:14px 18px;font-weight:650}
-.btn + .btn{margin-top:10px}
-.btnrow{display:grid;gap:10px;grid-template-columns:1fr 1fr;align-items:stretch}
-.btnrow > .btn + .btn{margin-top:0}
-.card .btnrow{grid-template-columns:1fr}
-.btnrow .btn{flex-direction:column;gap:2px;font-size:16px;text-align:center}
-.btnrow .btn small{font-weight:500;opacity:.85;font-size:12.5px;font-family:var(--font)}
-.meta{margin:12px 2px 0;color:var(--dim);font-size:13px;word-break:break-all}
-.meta button{all:unset;cursor:pointer;color:var(--mute);text-decoration:underline dotted;font-family:var(--mono);font-size:12px}
-.sub{display:block;margin:12px 2px 0;font-size:14px;color:var(--mute);text-decoration:none}
-a.sub:hover{color:var(--text);text-decoration:underline}
-.note{margin:0;color:var(--mute);font-size:15px}
-.skel{height:56px;border-radius:16px;background:linear-gradient(90deg,var(--panel),var(--panel2),var(--panel));background-size:200% 100%;animation:sh 1.2s infinite linear}
-@keyframes sh{to{background-position:-200% 0}}
-
-/* sections */
-section{margin-bottom:clamp(56px,8vw,104px);scroll-margin-top:20px}
-h2{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.03em;margin:0 0 8px;font-weight:800}
-.h2sub{margin:0 0 24px;color:var(--mute);font-size:16.5px;max-width:40em}
-.kicker{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;color:var(--tint);background:color-mix(in srgb,var(--a1) 14%,transparent)}
-
-/* what's new: bento */
-.bento{display:grid;gap:14px;grid-template-columns:repeat(6,minmax(0,1fr))}
-.tile{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:var(--panel);padding:22px;grid-column:span 2;display:flex;flex-direction:column;gap:6px}
-.tile h3{margin:0;font-size:19px;letter-spacing:-.02em;line-height:1.2}
-.tile p{margin:0;color:var(--mute);font-size:15px}
-.tile.hero2{grid-column:span 4;grid-row:span 2;background:linear-gradient(150deg,color-mix(in srgb,var(--a2) 26%,transparent),var(--panel) 60%)}
-.tile.hero2 h3{font-size:clamp(24px,3vw,32px)}
-.tile.shot{grid-column:span 2;grid-row:span 2;padding:10px 10px 0;margin:0;gap:0}
-.tile.shot img{flex:1;min-height:0;max-height:440px;width:100%;object-fit:cover;object-position:top;display:block;border-radius:16px}
-.tile.shot figcaption{padding:12px 6px 14px;font-weight:600;font-size:15px}
-.tile.wide{grid-column:span 4}
-.acct{display:grid;gap:8px;margin:18px 0 6px;max-width:440px}
-.ar{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
-.ar i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--c);flex:none}
-.ar b{display:block;font-size:15px}
-.ar small{display:block;color:var(--dim);font-size:13px}
-.ar .ok{margin-left:auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--onA);font-size:13px;font-weight:800}
-.ar.on{border-color:color-mix(in srgb,var(--a1) 55%,transparent);background:color-mix(in srgb,var(--a1) 10%,transparent)}
-.tile .big{font-family:var(--display);font-weight:800;font-size:clamp(42px,6vw,64px);line-height:1;letter-spacing:-.04em;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:auto}
-@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{grid-column:span 1}.tile.hero2{grid-column:span 2;grid-row:auto}.tile.shot,.tile.wide,.tile.fill2{grid-column:span 2}.tile.shot{grid-row:auto}.tile.shot img{aspect-ratio:16/11;flex:none;height:auto;max-height:none}}
-@media (max-width:560px){.bento{grid-template-columns:1fr}.tile,.tile.hero2,.tile.shot,.tile.wide,.tile.fill2{grid-column:auto;grid-row:auto}.tile.shot img{aspect-ratio:1/1.15;height:auto}}
-
-/* earlier releases */
-.timeline{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
-.rel{border-left:2px solid color-mix(in srgb,var(--a1) 60%,transparent);padding:4px 0 4px 16px}
-.rel b{font-family:var(--display);font-size:16px}
-.rel p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
-@media (max-width:980px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.timeline{grid-template-columns:1fr}}
+.hero{min-height:max(640px,100svh);display:flex;align-items:flex-end;padding:120px 0 clamp(40px,7vw,80px);isolation:isolate;overflow:hidden}
+.hero-bg{position:absolute;inset:-6%;z-index:-2;background:var(--hero) var(--heropos)/cover no-repeat;filter:blur(26px) saturate(1.25);opacity:.62;transform:scale(1.08)}
+html:not([data-look=sonara]) .hero-bg{filter:blur(34px) saturate(1.5);opacity:.9}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(120% 80% at 80% 20%,transparent 0,var(--ink) 78%),linear-gradient(180deg,transparent 40%,var(--ink) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:end;width:100%}
+.hero h1{font-size:clamp(3.1rem,8.6vw,7.6rem);letter-spacing:-.055em;line-height:.92;margin:18px 0 0}
+.sing .w{color:color-mix(in srgb,var(--bone) 26%,transparent);background:linear-gradient(90deg,var(--bone) 50%,color-mix(in srgb,var(--bone) 26%,transparent) 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:background-position var(--d,.5s) linear}
+.sing .w.lit{background-position:0 0}
+.hero .lede{margin-top:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.fine{margin-top:14px;font:400 .76rem/1.5 var(--mono);color:var(--dim)}
+.stage{position:relative;height:min(640px,62svh);justify-self:center;width:100%;max-width:440px}
+.phone{position:absolute;width:min(270px,58%);aspect-ratio:720/1439;border-radius:clamp(26px,3.4vw,40px);overflow:hidden;background:#000;
+  box-shadow:0 0 0 7px #0d0d10,0 0 0 8px rgba(255,255,255,.12),0 40px 90px -20px rgba(0,0,0,.8)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.stage .p1{left:0;bottom:4%;transform:rotate(-7deg);opacity:.85}
+.stage .p2{right:0;bottom:0;transform:rotate(4deg);z-index:2}
+@media (max-width:860px){.hero{align-items:flex-start}.hero .wrap{grid-template-columns:1fr}.stage{height:min(560px,120vw);max-width:380px;margin-top:8px}}
 
 /* tour */
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(190px,22vw,250px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;margin:0 -4px;scrollbar-width:thin}
-.strip figure{margin:0;scroll-snap-align:start}
-.strip .phone{position:relative;width:100%}
-.strip figcaption{margin-top:12px;font-weight:600;font-size:15px}
-.strip figcaption span{display:block;color:var(--dim);font-weight:400;font-size:13.5px}
+.tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.tablist{display:grid;gap:8px;margin-top:34px}
+.tab{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.tab:hover{border-color:var(--line2)}
+.tab[aria-selected=true]{background:var(--ash);border-color:var(--line2)}
+.tab svg{grid-row:span 2;margin-top:2px;color:var(--rose)}
+.tab b{font:600 1.02rem/1.3 var(--display);letter-spacing:-.015em}
+.tab span{color:var(--haze);font-size:.9rem;line-height:1.45}
+.tourphone{position:relative;justify-self:center;width:min(330px,80vw);aspect-ratio:720/1439}
+.tourphone .phone{position:absolute;inset:0;width:100%}
+.tourphone img{transition:opacity .35s}
+@media (max-width:860px){.tour{grid-template-columns:1fr}.tourphone{order:-1;width:min(300px,72vw)}}
+
+/* engine room */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.cell{background:linear-gradient(180deg,var(--ash),color-mix(in srgb,var(--ash) 70%,var(--ink)));border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.cell p.d{color:var(--haze);font-size:.93rem;line-height:1.55}
+.c-lyr{grid-column:span 4}.c-hum{grid-column:span 2}.c-sty{grid-column:span 3}.c-q{grid-column:span 3}.c-x{grid-column:span 3}.c-plat{grid-column:span 3}
+@media (max-width:1020px){.c-lyr,.c-hum,.c-sty,.c-q,.c-x,.c-plat{grid-column:span 6}}
+.panel{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;padding:16px}
+/* lyrics */
+.lyr{display:grid;gap:6px;max-height:300px;overflow:hidden;mask:linear-gradient(180deg,transparent,#000 14%,#000 80%,transparent)}
+.ln{all:unset;cursor:pointer;font:600 clamp(1.3rem,2.6vw,1.9rem)/1.18 var(--display);letter-spacing:-.03em;color:color-mix(in srgb,var(--bone) 24%,transparent);transition:color .3s,filter .3s,transform .3s;transform-origin:left}
+.ln:hover{color:color-mix(in srgb,var(--bone) 45%,transparent)}
+.ln.now{color:color-mix(in srgb,var(--bone) 30%,transparent)}
+.ln .wd{transition:color .25s,text-shadow .25s}
+.ln.now .wd.on{color:var(--bone);text-shadow:0 0 calc(var(--g,.5)*24px) color-mix(in srgb,var(--bone) calc(var(--g,.5)*80%),transparent)}
+.ln.past{filter:blur(.6px)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row label{font-size:.85rem;color:var(--haze)}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--rose);height:28px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;font:500 .78rem/1 var(--mono);color:var(--haze);cursor:pointer}
+.pill[aria-pressed=true],.pill.on{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+/* humour */
+.greet{font:600 clamp(1.5rem,2.6vw,2rem)/1.05 var(--display);letter-spacing:-.035em;min-height:2.2em}
+.quote{color:var(--haze);font-size:.92rem;min-height:3em}
+.stops{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:auto}
+.stops button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 0;font-size:.74rem;color:var(--haze);cursor:pointer}
+.stops button[aria-pressed=true]{background:var(--rose);color:var(--onrose);border-color:var(--rose)}
+/* styles */
+.sty{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.mini{position:relative;width:150px;aspect-ratio:720/1438;border-radius:22px;overflow:hidden;box-shadow:0 0 0 5px #0d0d10,0 0 0 6px rgba(255,255,255,.12)}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:top}
+.styname{font:600 1.05rem/1.3 var(--display)}
+@media (max-width:480px){.sty{grid-template-columns:1fr}.mini{width:140px}}
+/* quality */
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line2)}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-size:.82rem;color:var(--haze);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.qlist{display:grid;gap:6px}
+.q{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;text-align:left;cursor:pointer}
+.q[aria-pressed=true]{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 10%,transparent)}
+.q b{font-weight:600;font-size:.95rem}.q span{color:var(--haze);font-size:.82rem}.q em{font:normal 500 .74rem var(--mono);color:var(--dim)}
+.dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--dim)}
+.q[aria-pressed=true] .dot{background:var(--rose);border-color:var(--rose)}
+/* crossfade */
+.waves{position:relative;height:96px}
+.wv{position:absolute;top:0;bottom:0;display:flex;align-items:center;gap:2px;transition:left .25s,right .25s}
+.wv i{width:3px;border-radius:2px;background:var(--bone);opacity:.75}
+.wv.b i{background:var(--rose)}
+.wv.a{left:0;right:50%;mask:linear-gradient(90deg,#000 calc(100% - var(--fade,0%)),transparent)}
+.wv.b{left:50%;right:0;mask:linear-gradient(90deg,transparent,#000 var(--fade,0%))}
+.xval{font:500 .8rem var(--mono);color:var(--bone)}
+/* platforms */
+.plats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.plat{display:grid;gap:6px;padding:14px;border-radius:14px;border:1px solid var(--line);text-decoration:none;transition:border-color .2s,background .2s}
+.plat:hover{border-color:var(--line2);background:rgba(255,255,255,.03)}
+.plat svg{color:var(--rose);width:22px;height:22px}
+.plat b{font-size:.92rem;font-weight:600}.plat span{font:400 .72rem/1.4 var(--mono);color:var(--dim)}
+@media (max-width:480px){.plats{grid-template-columns:repeat(2,1fr)}}
+
+/* what's new */
+.new{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,90px);align-items:start}
+.newphone{position:relative;width:min(320px,76vw);aspect-ratio:720/1531;justify-self:center}
+.newphone .phone{position:absolute;inset:0;width:100%;aspect-ratio:auto}
+.note{background:var(--ash);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-top:28px}
+.note header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:var(--onrose);font:700 1rem var(--display)}
+.note p{color:var(--haze);font-size:.95rem}
+.note p+p{margin-top:10px}
+.note .sig{color:var(--rose);font-style:italic;text-align:right;margin-top:12px}
+.changes{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.changes li{list-style:none;display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.changes li span{font:500 .74rem/1.6 var(--mono);color:var(--dim)}
+.changes li b{font-weight:600}
+.changes li p{color:var(--haze);font-size:.93rem;margin-top:2px}
+.changes{padding:0}
+@media (max-width:860px){.new{grid-template-columns:1fr}.changes li{grid-template-columns:1fr;gap:4px}}
 
 /* looks */
-.lookgrid{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr))}
-.lk{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px;border-radius:24px;padding:10px 10px 14px;border:1px solid var(--line);background:var(--panel);transition:transform .15s,border-color .15s}
-.lk:hover{transform:translateY(-3px)}
-.lk[aria-pressed=true]{border-color:var(--a1);box-shadow:0 0 0 1px var(--a1)}
-.lk .phone{position:relative;width:100%;border-radius:22px;padding:5px}
-.lk .phone img{border-radius:18px}
-.lk .cap{display:flex;gap:10px;align-items:center;padding:0 4px}
-.lk .cap img{width:34px;height:34px;border-radius:9px}
-.lk .cap b{display:block;font-family:var(--display);font-size:15.5px}
-.lk .cap span{display:block;color:var(--dim);font-size:12.5px;line-height:1.3}
-@media (max-width:1000px){.lookgrid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(170px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.lk{scroll-snap-align:start}}
+.looks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.look{all:unset;cursor:pointer;display:grid;gap:12px;justify-items:center;text-align:center}
+.look .phone{position:relative;width:100%;transition:transform .25s,box-shadow .25s}
+.look:hover .phone{transform:translateY(-6px)}
+.look[aria-pressed=true] .phone{box-shadow:0 0 0 7px #0d0d10,0 0 0 9px var(--rose),0 30px 70px -20px rgba(0,0,0,.8)}
+.look:focus-visible .phone{outline:2px solid var(--rose);outline-offset:10px}
+.look .lab{display:flex;align-items:center;gap:8px}
+.look .lab img{width:24px;height:24px;border-radius:50%}
+.look b{font:600 .98rem var(--display)}
+.look span{color:var(--dim);font-size:.8rem;display:block}
+@media (max-width:1020px){.looks{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px}}
+@media (max-width:520px){.looks{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin:0 calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad)}.look{scroll-snap-align:start}}
 
-/* player styles: one big phone, the styles as a list beside it */
-.soon{display:inline-flex;align-items:center;gap:7px}
-.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 22%,transparent);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--a1) 6%,transparent)}}
-.styles{display:grid;gap:clamp(22px,4vw,56px);align-items:center;grid-template-columns:1fr}
-@media (min-width:900px){.styles{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
-.stage{position:relative;height:clamp(460px,58vw,640px);display:flex;justify-content:center;align-items:center}
-.stage::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--a2) 42%,transparent),transparent 72%);filter:blur(30px);opacity:.75}
-.stage .phone{position:relative;height:calc(100% - 20px);width:auto;max-width:100%}
-.stage .phone img{position:absolute;inset:clamp(5px,.7vw,8px);width:calc(100% - 2*clamp(5px,.7vw,8px));height:calc(100% - 2*clamp(5px,.7vw,8px));opacity:0;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1);transform:scale(1.015)}
-.stage .phone img.on{opacity:1;transform:none}
-.stylelist{list-style:none;margin:0;padding:0;display:grid;gap:6px;grid-template-columns:1fr 1fr}
-@media (max-width:560px){.stylelist{grid-template-columns:1fr 1fr;gap:4px}.stylelist span{display:none}.stylelist button{padding:10px;align-items:center}}
-.stylelist button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border-radius:18px;border:1px solid transparent;transition:background .2s,border-color .2s}
-.stylelist button:hover{background:var(--panel)}
-.stylelist button[aria-pressed=true]{background:var(--panel2);border-color:color-mix(in srgb,var(--a1) 45%,transparent)}
-.stylelist .n{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 12px var(--display);color:var(--mute);background:var(--panel2);position:relative;overflow:hidden}
-.stylelist [aria-pressed=true] .n{color:var(--onA);background:linear-gradient(135deg,var(--a1),var(--a2))}
-.stylelist b{display:block;font-family:var(--display);font-size:15.5px;letter-spacing:-.01em}
-.stylelist span{display:block;color:var(--dim);font-size:13.5px;line-height:1.35;margin-top:2px}
-.howto{display:flex;gap:16px;align-items:center;margin-top:22px;padding:14px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
-.howto .mini{display:flex;gap:8px;flex:none}
-.howto .mini img{width:78px;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
-.howto p{margin:0;color:var(--mute);font-size:14.5px}
-.howto p b{color:var(--text)}
+/* desktop */
+.desk{border-radius:18px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 50px 120px -30px rgba(0,0,0,.85)}
+.desk img{width:100%;height:auto}
+.desk-bar{display:flex;gap:7px;padding:12px 14px;background:#1b1a1e}
+.desk-bar i{width:11px;height:11px;border-radius:50%;background:#3a3940}
+.desk-bar i:nth-child(1){background:#ff5f57}.desk-bar i:nth-child(2){background:#febc2e}.desk-bar i:nth-child(3){background:#28c840}
+.desktabs{display:flex;gap:6px;margin:0 0 16px}
 
-/* library: phones and a desktop window */
-.libgrid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
-.libgrid .ph{grid-column:span 3;margin:0}
-.libgrid .ph .phone{position:relative;width:100%}
-.libgrid .win{grid-column:span 6;margin:0;display:flex;flex-direction:column}
-.libgrid figcaption{margin-top:12px;font-weight:600;font-size:15px}
-.libgrid figcaption span{display:block;color:var(--dim);font-weight:400;font-size:13.5px}
-.window{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:var(--frame);box-shadow:0 40px 80px -36px rgba(0,0,0,.75),0 30px 70px -40px color-mix(in srgb,var(--a2) 55%,transparent)}
-.window .bar{display:flex;gap:7px;align-items:center;padding:11px 14px;background:color-mix(in srgb,var(--frame) 80%,#fff 6%)}
-.window .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.window .bar i:nth-child(2){background:#febc2e}.window .bar i:nth-child(3){background:#28c840}
-.window .bar em{margin-left:10px;font:600 12.5px var(--font);font-style:normal;color:var(--dim)}
-.window img{display:block;width:100%;height:auto}
-.libgrid .ph .phone img{height:auto}
-.winpair{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,.34fr);align-items:start}
-@media (max-width:980px){.libgrid .ph{grid-column:span 6}.libgrid .win{grid-column:span 12}}
-@media (max-width:560px){.winpair{grid-template-columns:1fr}.winpair .window:last-child{max-width:260px}}
-
-/* platforms (cards built by the script) */
-.grid{display:grid;gap:14px;grid-template-columns:1fr}
-@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-@media (min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
-.card{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
-.card.me{border-color:color-mix(in srgb,var(--a1) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--a1) 12%,transparent),var(--panel))}
-.card .tagme{position:absolute;top:14px;right:14px;font-size:11.5px;font-weight:700;color:var(--tint);background:color-mix(in srgb,var(--a1) 18%,transparent);padding:3px 9px;border-radius:999px}
-.ch{display:flex;gap:12px;align-items:center}
-.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--panel2);color:var(--a1)}
-.ic svg.i{width:24px;height:24px}
-.ct{font-weight:700;font-size:17px;line-height:1.2}
-.cs{color:var(--dim);font-size:13px;line-height:1.3;margin-top:2px}
-.card .btn{font-size:16px;padding:14px 16px;border-radius:14px}
-details{border-top:1px solid var(--line);padding-top:10px}
-summary{cursor:pointer;color:var(--mute);font-size:14px;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:18px;color:var(--dim)}
-details[open] summary::after{content:"–"}
-.more{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--panel);text-decoration:none;font-size:14px}
-.row:hover{background:var(--panel2)}
-.row span:last-child{color:var(--dim);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ios{margin-top:14px;padding:14px 16px;border-radius:var(--r);border:1px dashed var(--line);color:var(--mute);font-size:14.5px}
-.qr{display:none;align-items:center;gap:18px;margin-top:22px;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
-.qr img{width:112px;height:112px;border-radius:16px;background:#fff}
-.qr p{margin:0;color:var(--mute)}
-@media (min-width:940px){.qr{display:flex}}
-
+/* paper half */
+.paper{background:linear-gradient(180deg,var(--ink) 0,var(--paper) 340px,var(--paper2));color:var(--pink);margin-top:clamp(90px,12vw,150px);padding-top:clamp(120px,14vw,200px)}
+.paper .tag{color:var(--pmute)}
+.paper .lede{color:var(--pmute)}
+.paper .btn.solid{background:var(--pink);color:#fff}
+.paper .btn.ghost{border-color:var(--pline);background:#fff;color:var(--pink);backdrop-filter:none}
+/* releases */
+.tl{position:relative;display:grid;gap:12px;max-width:820px;margin:0 auto;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:var(--pline)}
+.rel{position:relative;background:#fff;border:1px solid var(--pline);border-radius:18px;padding:18px 20px}
+.rel::before{content:"";position:absolute;left:-28px;top:24px;width:11px;height:11px;border-radius:50%;background:var(--paper2);border:2px solid var(--pmute)}
+.rel.latest::before{background:var(--rose);border-color:var(--rose)}
+.rel .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vt{font:500 .76rem var(--mono);padding:3px 8px;border-radius:7px;border:1px solid var(--pline)}
+.latestb{font:600 .66rem/1 var(--mono);padding:4px 7px;border-radius:6px;background:var(--pink);color:#fff}
+.rel .when{font:400 .74rem var(--mono);color:var(--pmute)}
+.rel h3{margin-top:10px;font-size:1.06rem}
+.rel p{color:var(--pmute);font-size:.9rem;margin-top:4px}
+.rel .acts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:.85rem;align-items:center}
+.rel .acts a{white-space:nowrap}
+.rel .acts a{text-decoration:none;font-weight:600}
+.rel .acts a:hover{text-decoration:underline}
+.rel .dl{margin-left:auto;font:400 .72rem var(--mono);color:var(--pmute);white-space:nowrap}
+.more{display:flex;justify-content:center;gap:12px;margin-top:20px}
+/* get */
+.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start}
+.getcard{background:#fff;border:1px solid var(--pline);border-radius:24px;padding:24px}
+.getcard .dev{font:500 .78rem var(--mono);color:var(--pmute);display:flex;align-items:center;gap:8px}
+.getcard .dev i{width:7px;height:7px;border-radius:50%;background:#2fbf71}
+.getcard .file{font:400 .74rem/1.6 var(--mono);color:var(--pmute);margin-top:12px;word-break:break-all}
+.getcard .alt{margin-top:14px;font-size:.9rem;color:var(--pmute)}
+.getcard .alt a{font-weight:600;color:var(--pink)}
+.mainbtn{width:100%;justify-content:center;height:56px;margin-top:16px;font-size:1rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.step{background:var(--paper2);border:1px solid var(--pline);border-radius:16px;padding:14px}
+.step b{font:500 .74rem var(--mono);color:var(--pmute)}
+.step p{font-size:.86rem;margin-top:6px}
+@media (max-width:620px){.steps{grid-template-columns:1fr}}
+.devices{display:grid;gap:8px}
+.device{border:1px solid var(--pline);border-radius:16px;background:#fff}
+.device summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;font-weight:600}
+.device summary::-webkit-details-marker{display:none}
+.device summary svg{color:var(--pmute)}
+.device summary .chev{margin-left:auto;transition:transform .2s}
+.device summary .sz{margin-left:auto;font:400 .72rem var(--mono);color:var(--pmute)}
+.device[open] summary .chev{transform:rotate(180deg)}
+.device .files{display:grid;gap:4px;padding:0 10px 12px}
+.device .files a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:.9rem}
+.device .files a:hover{background:var(--paper2)}
+.device .files a span{margin-left:auto;font:400 .72rem var(--mono);color:var(--pmute)}
+.device .files p{padding:6px 12px;font-size:.84rem;color:var(--pmute)}
+@media (max-width:860px){.get{grid-template-columns:1fr}}
 /* footer */
-.foot{padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:space-between;color:var(--dim);font-size:14px}
-.foot nav{display:flex;flex-wrap:wrap;gap:8px}
-.foot p{margin:0;max-width:44em}
-.foot a.u{color:var(--mute)}
+footer{padding:clamp(70px,10vw,120px) 0 calc(40px + env(safe-area-inset-bottom))}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px;padding-top:34px;border-top:1px solid var(--pline)}
+.fgrid h4{font:500 .74rem var(--mono);color:var(--pmute);margin:0 0 12px;font-weight:500}
+.fgrid a{display:block;text-decoration:none;font-size:.9rem;padding:4px 0}
+.fgrid a:hover{text-decoration:underline}
+.fgrid p{color:var(--pmute);font-size:.9rem;max-width:36ch;margin-top:12px}
+.legal{margin-top:34px;font-size:.78rem;color:var(--pmute);max-width:90ch}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 
-/* after-download sheet and toast (shown by the script) */
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:0 12px calc(12px + env(safe-area-inset-bottom))}
-.sheet.on{transform:none}
-.sheet .in{position:relative;max-width:640px;margin:0 auto;border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  padding:18px 18px 16px;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
-.sheet h3{margin:0 0 2px;font-size:17px;display:flex;align-items:center;gap:10px}
-.sheet h3 i{width:9px;height:9px;border-radius:50%;background:#46e08a;box-shadow:0 0 0 4px rgba(70,224,138,.2);flex:none}
-.sheet .fn{margin:0 0 10px;color:var(--dim);font:12.5px var(--mono);word-break:break-all}
-.sheet ol{margin:0 0 10px;padding-left:20px;color:var(--mute);font-size:14.5px}
-.sheet li{margin:4px 0}
-.cmd{display:flex;gap:8px;align-items:stretch;margin:8px 0 0}
-.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font:13px var(--mono);color:var(--tint)}
-.cmd button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:0 14px;font-weight:600;cursor:pointer;font-family:inherit}
-.sheet .x{position:absolute;right:14px;top:8px;border:0;background:none;color:var(--dim);font-size:26px;cursor:pointer;line-height:1}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--frame);color:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;transition:.25s}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){.skel{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.sing .w{background-position:0 0}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.1 5.5 2.4 5.5 2.4a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 8.8c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m10.2 8.8 5 3.2-5 3.2z"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 6h14v10H9l-4 3.5z"/><path d="M9 10h6M9 13h4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M5 4v16M9 4v16M13.5 4.5l5.5 15"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="3"/><path d="M9 6.5 9.5 3h5l.5 3.5M9 17.5l.5 3.5h5l.5-3.5"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="12" rx="1.8"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M15.5 4.5c-.9.1-2 .7-2.6 1.5-.6.7-1 1.7-.9 2.6 1 0 2-.6 2.6-1.4.6-.8.9-1.7.9-2.7zM17.6 12.6c0-2 1.6-3 1.7-3a3.8 3.8 0 0 0-3-1.6c-1.3-.1-2.5.8-3.1.8s-1.7-.8-2.8-.7a4.1 4.1 0 0 0-3.5 2.1c-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.5 2.2 2.6 2.1 1-.04 1.4-.7 2.7-.7s1.6.7 2.7.7 1.8-1 2.5-2.1a8.6 8.6 0 0 0 1.1-2.3 3.6 3.6 0 0 1-2-3.9z"/></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><path d="M12 3c-2 0-3 1.7-3 4 0 1.6-.5 2.7-1.6 4.3C6.3 13 5.5 14.6 5.5 16.5 5.5 19.5 8.4 21 12 21s6.5-1.5 6.5-4.5c0-1.9-.8-3.5-1.9-5.2C15.5 9.7 15 8.6 15 7c0-2.3-1-4-3-4z"/><path d="M10.3 8h.01M13.7 8h.01M11 10.5h2"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16.5V13l1.8-5A2 2 0 0 1 8.7 6.6h6.6A2 2 0 0 1 17.2 8L19 13v3.5"/><path d="M4 16.5h16M7.5 13.2h.01M16.5 13.2h.01M6 16.5V19M18 16.5V19"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/></symbol>
+</svg>
 
-  <header class="top">
-    <a class="brand" href="./" aria-label="Sonara home"><img src="assets/logo.png" alt="" width="42" height="42"><b>Sonara</b></a>
-    <div class="links"><a href="#new">What's new</a><a href="#tour">Tour</a><a href="#styles">Styles</a><a href="#looks">Looks</a><a href="#platforms">Download</a></div>
-    <nav>
-      <div class="looksw" role="group" aria-label="Page look">
-        <button class="sw-sonara" data-pick="sonara" title="Sonara" aria-label="Sonara look"></button>
-        <button class="sw-vice" data-pick="vice" title="Vice" aria-label="Vice look"></button>
-        <button class="sw-doom" data-pick="doom" title="Doom" aria-label="Doom look"></button>
-        <button class="sw-winter" data-pick="winter" title="Winter" aria-label="Winter look"></button>
-        <button class="sw-space" data-pick="space" title="Space" aria-label="Space look"></button>
-        <button class="sw-daylight" data-pick="daylight" title="Daylight" aria-label="Daylight look"></button>
-      </div>
-      <button class="pill hide-s" id="share" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7.5h14V12"/></svg>Share</button>
-      <a class="pill star hide-s" id="starbtn" href="https://github.com/Inventor365/Sonara" rel="noopener"><svg class="i fill" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Star<span class="n" id="starn"></span></a>
-    </nav>
-  </header>
-
-  <section class="hero" aria-labelledby="hh">
-    <div>
-      <h1 id="hh">Your music, on every screen you own.</h1>
-      <p class="lede">Sonara is a free, open-source music player for phone, TV, watch and desktop. Word-synced lyrics, your year in Replay, lossless audio and six themes. Tap once and the right build for your device starts downloading.</p>
-      <div class="tags" id="tags"><span class="tag live" id="tagver">Finding latest release…</span><span class="tag">Open source, GPL-3.0</span><span class="tag">No ads, no tracking</span></div>
-      <div class="cta" id="cta" aria-live="polite">
-        <div class="skel"></div>
-        <noscript><p class="note">JavaScript is off. <a href="https://github.com/Inventor365/Sonara/releases/latest">Open the latest release</a> and pick your file.</p></noscript>
-      </div>
+<nav class="nav" id="nav" aria-label="Sonara">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/sonara-logo-120.png" alt="" width="28" height="28">Sonara</a>
+    <div class="links">
+      <a href="#tour">Tour</a><a href="#engine">Inside</a><a href="#new">What's new</a><a href="#looks">Looks</a><a href="#releases">Releases</a>
     </div>
-    <div class="fan" aria-label="Sonara on a phone">
-      <div class="phone p1"><img src="screenshots/site/lyrics.jpg" alt="Word-synced lyrics for Blinding Lights" width="720" height="1439"></div>
-      <div class="phone p2"><img id="heroHome" src="screenshots/site/home-sonara.jpg" alt="Sonara Home" width="720" height="1439"></div>
-      <div class="phone p3"><img src="screenshots/site/player.jpg" alt="The player with Blinding Lights by The Weeknd" width="720" height="1359"></div>
-    </div>
-  </section>
-
-  <section id="new" aria-labelledby="nh">
-    <span class="kicker" id="newkick">New in 2.2.0</span>
-    <h2 id="nh">A new player, a new Library, and Sonara in the car.</h2>
-    <p class="h2sub">2.2.0 brings eight player styles you can switch from the player itself, a Library that sorts what you imported, Sonara's own Android Auto app with a greeting and lyrics that follow the song, and the right account every time you add one.</p>
-    <div class="bento">
-      <div class="tile hero2">
-        <h3>Sign in, switch, add accounts</h3>
-        <p>Add account now lets you pick any Google account, and never quietly saves one that's already in Sonara. Switching between them keeps each one's library.</p>
-        <div class="acct" aria-hidden="true">
-          <div class="ar on"><i style="--c:#7b4ac8">A</i><div><b>Alex</b><small>alex@example.com</small></div><span class="ok">✓</span></div>
-          <div class="ar"><i style="--c:#1f8a70">S</i><div><b>Sam</b><small>sam@example.com</small></div></div>
-          <div class="ar"><i style="--c:#c0392b">A</i><div><b>Alex Plays</b><small>Brand channel</small></div></div>
-        </div>
-        <div class="big">One tap</div>
-      </div>
-      <figure class="tile shot"><img src="screenshots/2.2.0/library-imported.jpg" alt="Library's Imported tab" loading="lazy" width="720" height="1438"><figcaption>Library, sorted</figcaption></figure>
-      <div class="tile"><h3>Lyrics that glow</h3><p>Choose how sung words glow: on held notes, the whole line, or off, with a strength slider.</p></div>
-      <div class="tile"><h3>A longer welcome</h3><p>A tour of the player's gestures on first launch, and a Flow lyrics screen.</p></div>
-      <div class="tile fill2"><h3>Sonara in the car</h3><p>Android Auto gets Sonara's own Home with a greeting for the time of day, and lyrics that follow the song.</p></div>
-      <figure class="tile shot"><img src="screenshots/2.2.0/player-turntable.jpg" alt="The Turntable player style" loading="lazy" width="720" height="1438"><figcaption>Eight player styles</figcaption></figure>
-      <div class="tile"><h3>Search and Explore</h3><p>A new search page and mood and genre tiles to browse by.</p></div>
-      <div class="tile"><h3>Islands and lock screens</h3><p>Vendor status-bar islands and lock-screen players connect, including vivo's music card.</p></div>
-      <div class="tile wide"><h3>The desktop catches up</h3><p>The same Library tabs and import counts, Settings in categories with picks for you, and lyrics that find their match on the song's real length.</p></div>
-    </div>
-    <div class="timeline">
-      <div class="rel"><b>2.2.0</b><p>Eight player styles, Library tabs with import counts, Settings in categories, Sonara's own Android Auto app, and Add account that never re-adds the same one.</p></div>
-      <div class="rel"><b>2.1.9</b><p>Add account picks the right account, an Android Auto overhaul with Lyrics, Shuffle, Explore and Listen Together in the car, and your Pass back after a reinstall.</p></div>
-      <div class="rel"><b>2.1.7</b><p>Karaoke with sing-along lyrics, DLNA speakers, Hide from Home, Export as CSV, automatic cache cleanup.</p></div>
-      <div class="rel"><b>2.1.6</b><p>Rename your Sonara Pass, Reset Sonara, and every theme in view in Appearance.</p></div>
-    </div>
-  </section>
-
-  <section id="tour" aria-labelledby="th">
-    <h2 id="th">A look around</h2>
-    <p class="h2sub">Real screens from a phone running Sonara. Swipe for more.</p>
-    <div class="strip">
-      <figure><div class="phone"><img src="screenshots/site/player.jpg" alt="Now Playing" loading="lazy" width="720" height="1359"></div><figcaption>Now Playing<span>The cover runs edge to edge</span></figcaption></figure>
-      <figure><div class="phone"><img src="screenshots/site/lyrics.jpg" alt="Word-synced lyrics" loading="lazy" width="720" height="1439"></div><figcaption>Lyrics<span>Lit word by word as it's sung</span></figcaption></figure>
-      <figure><div class="phone"><img src="screenshots/site/queue.jpg" alt="The queue" loading="lazy" width="720" height="1359"></div><figcaption>Queue<span>AutoPlay picks what's next</span></figcaption></figure>
-      <figure><div class="phone"><img src="screenshots/site/search.jpg" alt="Search results" loading="lazy" width="720" height="1439"></div><figcaption>Search<span>Songs, videos, albums, artists</span></figcaption></figure>
-      <figure><div class="phone"><img src="screenshots/site/explore.jpg" alt="Explore moods and genres" loading="lazy" width="720" height="1439"></div><figcaption>Explore<span>50 moods and genres</span></figcaption></figure>
-      <figure><div class="phone"><img src="screenshots/site/radio.jpg" alt="Radio mixes" loading="lazy" width="720" height="1439"></div><figcaption>Radio<span>Your mixes, endless</span></figcaption></figure>
-      <figure><div class="phone"><img src="screenshots/site/library.jpg" alt="Library with the Sonara Pass" loading="lazy" width="720" height="1439"></div><figcaption>Library<span>Your Pass and listening stats</span></figcaption></figure>
-      <figure><div class="phone"><img src="screenshots/site/replay.jpg" alt="Replay year story" loading="lazy" width="720" height="1277"></div><figcaption>Replay<span>Your year, as a story</span></figcaption></figure>
-    </div>
-  </section>
-
-  <section id="styles" aria-labelledby="sh">
-    <span class="kicker soon">New in 2.2.0</span>
-    <h2 id="sh">Eight ways to see a song.</h2>
-    <p class="h2sub">The player comes in eight styles, from Apple-Music-style Classic to a record player and a bedside clock. Change it any time from the player's own ⋯ menu.</p>
-    <div class="styles">
-      <div class="stage"><div class="phone" id="stylePhone">
-        <img src="screenshots/2.2.0/player-classic.jpg" alt="The Classic player style" width="720" height="1358" class="on" data-style="classic">
-        <img src="screenshots/2.2.0/player-flow.jpg" alt="The Flow player style" width="720" height="1438" loading="lazy" data-style="flow">
-        <img src="screenshots/2.2.0/player-turntable.jpg" alt="The Turntable player style" width="720" height="1438" loading="lazy" data-style="turntable">
-        <img src="screenshots/2.2.0/player-poster.jpg" alt="The Poster player style" width="720" height="1438" loading="lazy" data-style="poster">
-        <img src="screenshots/2.2.0/player-timeline.jpg" alt="The Timeline player style" width="720" height="1438" loading="lazy" data-style="timeline">
-        <img src="screenshots/2.2.0/player-lyrics-stage.jpg" alt="The Lyrics stage player style" width="720" height="1438" loading="lazy" data-style="lyrics-stage">
-        <img src="screenshots/2.2.0/player-big-clock.jpg" alt="The Big clock player style" width="720" height="1438" loading="lazy" data-style="big-clock">
-        <img src="screenshots/2.2.0/player-click-wheel.jpg" alt="The Click wheel player style" width="720" height="1438" loading="lazy" data-style="click-wheel">
-      </div></div>
-      <div>
-        <ul class="stylelist" id="styleList">
-        <li><button type="button" data-style="classic" aria-pressed="true"><span class="n">1</span><div><b>Classic</b><span>The cover with the controls under it; lyrics and the queue open in place</span></div></button></li>
-        <li><button type="button" data-style="flow" aria-pressed="false"><span class="n">2</span><div><b>Flow</b><span>The cover across the screen, the lyrics large over it, the controls down the right</span></div></button></li>
-        <li><button type="button" data-style="turntable" aria-pressed="false"><span class="n">3</span><div><b>Turntable</b><span>The cover is the record’s label and the arm is the seek bar; drag the record to move it</span></div></button></li>
-        <li><button type="button" data-style="poster" aria-pressed="false"><span class="n">4</span><div><b>Poster</b><span>The cover cut into a great circle, the words big beneath it; seek along its rim</span></div></button></li>
-        <li><button type="button" data-style="timeline" aria-pressed="false"><span class="n">5</span><div><b>Timeline</b><span>The screen split into played and left, the times riding the line</span></div></button></li>
-        <li><button type="button" data-style="lyrics-stage" aria-pressed="false"><span class="n">6</span><div><b>Lyrics stage</b><span>The current line sung through letter by letter over the timeline</span></div></button></li>
-        <li><button type="button" data-style="big-clock" aria-pressed="false"><span class="n">7</span><div><b>Big clock</b><span>A big quiet clock for the nightstand, the song small under it</span></div></button></li>
-        <li><button type="button" data-style="click-wheel" aria-pressed="false"><span class="n">8</span><div><b>Click wheel</b><span>Run a finger round the wheel to seek; its sides play, skip and open the menu</span></div></button></li>
-        </ul>
-        <div class="howto">
-          <div class="mini"><img src="screenshots/2.2.0/player-menu.jpg" alt="The player's ⋯ menu with Player style" loading="lazy" width="720" height="1438"><img src="screenshots/2.2.0/player-style-picker.jpg" alt="The Player style list" loading="lazy" width="720" height="1438"></div>
-          <p><b>⋯ → Player style</b><br>Pick a style and the open player changes on the spot. It's also in Settings → Appearance.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="library" aria-labelledby="lbh">
-    <span class="kicker soon">New in 2.2.0</span>
-    <h2 id="lbh">Your library, wherever it came from.</h2>
-    <p class="h2sub">Library sorts into All, On device, Imported and Together. Imported counts what came over from Spotify, Apple Music, Amazon Music and YouTube Music, and the desktop app gets the same tabs, plus Settings in categories.</p>
-    <div class="libgrid">
-      <figure class="ph"><div class="phone"><img src="screenshots/2.2.0/library-tabs.jpg" alt="Library with the Sonara Pass and its four tabs" loading="lazy" width="720" height="1438"></div><figcaption>Library<span>Your Pass, your time, four tabs</span></figcaption></figure>
-      <figure class="ph"><div class="phone"><img src="screenshots/2.2.0/library-imported.jpg" alt="The Imported tab with a count per service" loading="lazy" width="720" height="1438"></div><figcaption>Imported<span>A tally for every service</span></figcaption></figure>
-      <figure class="win">
-        <div class="winpair">
-          <div class="window"><div class="bar"><i></i><i></i><i></i><em>Sonara · Library</em></div><img src="screenshots/2.2.0/desktop-library-imported.jpg" alt="The desktop Library's Imported tab" loading="lazy" width="1600" height="1105"></div>
-          <div class="window"><div class="bar"><i></i><i></i><i></i></div><img src="screenshots/2.2.0/desktop-settings-sidebar.jpg" alt="Desktop Settings in categories with Recommended for you" loading="lazy" width="600" height="1200"></div>
-        </div>
-        <figcaption>On the desktop<span>The same tabs, and Settings in categories with picks for you</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="looks" aria-labelledby="lh">
-    <h2 id="lh">Pick your look</h2>
-    <p class="h2sub">Five themes in the app, each with its own sky, type and home-screen icon (Settings → Appearance → Theme). Tap one to dress this page in it too.</p>
-    <div class="lookgrid">
-      <button class="lk" data-pick="sonara"><div class="phone"><img src="screenshots/site/home-sonara.jpg" alt="Home in the Sonara theme" loading="lazy" width="720" height="1439"></div><div class="cap"><img src="screenshots/app/icons/icon-sonara.png" alt="" width="34" height="34"><div><b>Sonara</b><span>Red on black, the original</span></div></div></button>
-      <button class="lk" data-pick="vice"><div class="phone"><img src="screenshots/site/home-vice.jpg" alt="Home in the Vice theme" loading="lazy" width="720" height="1439"></div><div class="cap"><img src="screenshots/app/icons/icon-vice.png" alt="" width="34" height="34"><div><b>Vice</b><span>A synthwave sun over palms</span></div></div></button>
-      <button class="lk" data-pick="doom"><div class="phone"><img src="screenshots/site/home-doom.jpg" alt="Home in the Doom theme" loading="lazy" width="720" height="1439"></div><div class="cap"><img src="screenshots/app/icons/icon-doom.png" alt="" width="34" height="34"><div><b>Doom</b><span>Cold steel, emerald glow</span></div></div></button>
-      <button class="lk" data-pick="winter"><div class="phone"><img src="screenshots/site/home-winter.jpg" alt="Home in the Winter theme" loading="lazy" width="720" height="1439"></div><div class="cap"><img src="screenshots/app/icons/icon-winter-night.png" alt="" width="34" height="34"><div><b>Winter</b><span>A live aurora over glaciers</span></div></div></button>
-      <button class="lk" data-pick="space"><div class="phone"><img src="screenshots/site/home-space.jpg" alt="Home in the Space theme" loading="lazy" width="720" height="1439"></div><div class="cap"><img src="screenshots/app/icons/icon-space.png" alt="" width="34" height="34"><div><b>Space</b><span>A ray-traced black hole</span></div></div></button>
-    </div>
-  </section>
-
-  <section id="platforms" aria-labelledby="ph">
-    <h2 id="ph">Get Sonara</h2>
-    <p class="h2sub">Tap a button and the download starts straight away. Android builds install over any earlier Sonara or BitChord PlusPC, keeping your data.</p>
-    <div class="grid" id="grid"></div>
-    <div class="ios" id="ios" hidden>Sonara doesn't have an iPhone or iPad app yet. The Android, desktop and web builds are all here; grab one for another device.</div>
-    <div class="qr"><img src="assets/sonara-qr.png" alt="QR code that opens this page" width="112" height="112"><p>On a computer? Scan this with your phone to get the Android app.</p></div>
-  </section>
-
-  <footer class="foot">
-    <p>Sonara is free, open source (GPL-3.0) and not affiliated with YouTube, Google, Apple or Spotify. It builds on <a class="u" href="https://github.com/kushagrasinghx/BitChord" rel="noopener">BitChord</a> by Kushagra Singh.</p>
-    <nav>
-      <a class="pill" href="start.html">How to run it</a>
-      <a class="pill" id="notes" href="https://github.com/Inventor365/Sonara/releases" rel="noopener">Release notes</a>
-      <a class="pill" href="privacy.html">Privacy</a>
-      <a class="pill" href="terms.html">Terms</a>
-      <a class="pill" href="https://github.com/Inventor365" rel="noopener">@Inventor365</a>
-    </nav>
-  </footer>
-</div>
-
-<script>
-/* Page looks: the site wears the app's themes. Stored per visitor; the page works without storage. */
-(function () {
-  var KEY = "sonara-site-look";
-  var HOME = { sonara: "home-sonara", vice: "home-vice", doom: "home-doom", winter: "home-winter", space: "home-space", daylight: "home-sonara" };
-  var BAR = { sonara: "#0b0910", vice: "#140920", doom: "#080d0b", winter: "#06101b", space: "#050506", daylight: "#f5f3f8" };
-  function apply(look, save) {
-    if (!HOME[look]) look = "sonara";
-    document.documentElement.setAttribute("data-look", look);
-    var img = document.getElementById("heroHome");
-    var src = "screenshots/site/" + HOME[look] + ".jpg";
-    if (img && img.getAttribute("src") !== src) img.setAttribute("src", src);
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", BAR[look]);
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === look));
-    });
-    if (save) { try { localStorage.setItem(KEY, look); } catch (e) {} }
-  }
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
-  // A shared link can carry a look (?look=winter); it shows without becoming the visitor's choice.
-  var linked = (/[?&]look=([a-z]+)/.exec(location.search) || [])[1];
-  apply((linked && HOME[linked]) ? linked : (saved || document.documentElement.getAttribute("data-look") || "sonara"), false);
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-pick]");
-    if (b) apply(b.getAttribute("data-pick"), true);
-  });
-})();
-</script>
-
-<div class="sheet" id="sheet" role="dialog" aria-labelledby="sheetT" aria-hidden="true">
-  <div class="in">
-    <button class="x" type="button" id="sheetX" aria-label="Close">×</button>
-    <h3 id="sheetT"><i></i><span>Download started</span></h3>
-    <p class="fn" id="sheetF"></p>
-    <ol id="sheetS"></ol>
-    <div class="cmd" id="sheetC" hidden><code id="sheetCode"></code><button type="button" id="sheetCopy">Copy</button></div>
+    <a class="star" href="https://github.com/Inventor365/Sonara" rel="noopener"><svg class="i"><use href="#i-gh"/></svg>GitHub<b id="stars"></b></a>
+    <a class="btn solid navcta" href="#get">Get Sonara</a>
   </div>
-</div>
-<div class="toast" id="toast" role="status"></div>
+</nav>
 
-<!-- ======================= CORE (pure logic, no DOM) ======================= -->
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="tag"><span id="heroVer">v2.2.2</span>, free and open source</p>
+      <h1 id="h1" class="sing" aria-label="Your music, lit up word by word.">
+        <span class="w">Your</span> <span class="w">music,</span><br><span class="w">lit</span> <span class="w">up</span> <span class="w">word</span><br><span class="w">by</span> <span class="w">word.</span>
+      </h1>
+      <p class="lede">Sonara is a music player with an Apple Music soul: lyrics that follow the singer, eight ways to see a song, six looks, lossless audio and a Replay of your year. On your phone, TV, watch, car and desktop.</p>
+      <div class="ctas">
+        <a class="btn solid" id="heroGet" href="#get"><svg class="i"><use href="#i-dl"/></svg><span id="heroGetLabel">Get Sonara</span></a>
+        <a class="btn ghost" href="#tour">Take the tour</a>
+      </div>
+      <p class="fine" id="heroFine">No ads, no tracking, no account needed.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="phone p1"><img src="screenshots/site/lyrics.jpg" alt="" width="720" height="1439"></div>
+      <div class="phone p2"><img id="heroPhone" src="screenshots/site/player.jpg" alt="" width="720" height="1359"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tour" class="sec" aria-labelledby="tour-h">
+  <div class="wrap tour">
+    <div>
+      <div class="sechead">
+        <p class="tag">A look around</p>
+        <h2 id="tour-h">Everything in its place, nothing in your way.</h2>
+      </div>
+      <p class="lede">Pick a screen. These are real screenshots from Sonara 2.2.2 on a phone.</p>
+      <div class="tablist" role="tablist" aria-label="Sonara's screens" id="tabs"></div>
+    </div>
+    <div class="tourphone"><div class="phone"><img id="tourImg" src="screenshots/site/home-sonara.jpg" alt="Home" width="720" height="1439"></div></div>
+  </div>
+</section>
+
+<section id="engine" class="sec" aria-labelledby="engine-h">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="tag">Inside Sonara</p>
+      <h2 id="engine-h">Made for people who listen closely.</h2>
+      <p class="lede">Every card here works the way the setting does in the app. Try them.</p>
+    </div>
+    <div class="bento">
+      <article class="cell c-lyr">
+        <p class="tag">Word-synced lyrics</p>
+        <h3>The line you're singing, as you sing it.</h3>
+        <p class="d">Each word lights as it's sung, and held notes glow for as long as they last. Tap any line to jump there.</p>
+        <div class="panel"><div class="lyr" id="lyr"></div></div>
+        <div class="row"><label for="glow">Glow</label><input id="glow" type="range" min="0" max="100" value="55" aria-label="Lyrics glow strength"><span class="xval" id="glowv">55%</span></div>
+      </article>
+      <article class="cell c-hum">
+        <p class="tag">Humour <span id="humTime"></span></p>
+        <h3>Home says hello in your tone.</h3>
+        <div class="panel" aria-live="polite"><p class="greet" id="greet">Good evening</p><p class="quote" id="quote"></p></div>
+        <div class="stops" id="stops" role="group" aria-label="Humour level"></div>
+        <p class="d" id="humNote">Playful is what Sonara always said. The rest are new in 2.2.2.</p>
+      </article>
+      <article class="cell c-sty">
+        <p class="tag">Player styles</p>
+        <h3>Eight ways to see a song.</h3>
+        <div class="sty">
+          <div><div class="chips" id="chips" role="group" aria-label="Player style"></div><p class="d" id="styd" style="margin-top:14px"></p></div>
+          <div class="mini"><img id="styImg" src="screenshots/2.2.0/player-classic.jpg" alt="The Classic player style" width="720" height="1358"></div>
+        </div>
+      </article>
+      <article class="cell c-q">
+        <p class="tag">Audio quality</p>
+        <h3>Lossless at home, lighter on the go.</h3>
+        <div class="row"><div class="seg" role="group" aria-label="Connection"><button type="button" aria-pressed="true" data-net="wifi">Wi-Fi</button><button type="button" aria-pressed="false" data-net="mobile">Mobile data</button></div></div>
+        <div class="qlist" id="qlist" role="group" aria-label="Quality"></div>
+      </article>
+      <article class="cell c-x">
+        <p class="tag">Crossfade and Automix</p>
+        <h3>One song melts into the next.</h3>
+        <p class="d">Set a fixed crossfade, or let Automix read each song's tempo, energy and structure and choose the moment itself.</p>
+        <div class="panel"><div class="waves" id="waves"><div class="wv a" id="wa"></div><div class="wv b" id="wb"></div></div></div>
+        <div class="row"><label for="xf">Crossfade</label><input id="xf" type="range" min="0" max="12" step="1" value="6"><span class="xval" id="xfv">6 s</span></div>
+      </article>
+      <article class="cell c-plat">
+        <p class="tag">Everywhere you listen</p>
+        <h3>One app, every screen you own.</h3>
+        <div class="plats">
+          <a class="plat" href="#get" data-os="android"><svg class="i"><use href="#i-phone"/></svg><b>Phone</b><span>Android 8+</span></a>
+          <a class="plat" href="#get" data-os="tv"><svg class="i"><use href="#i-tv"/></svg><b>TV</b><span>Android TV</span></a>
+          <a class="plat" href="#get" data-os="wear"><svg class="i"><use href="#i-watch"/></svg><b>Watch</b><span>Wear OS</span></a>
+          <a class="plat" href="#get" data-os="android"><svg class="i"><use href="#i-car"/></svg><b>Car</b><span>Android Auto</span></a>
+          <a class="plat" href="#get" data-os="windows"><svg class="i"><use href="#i-win"/></svg><b>Desktop</b><span>Win · Mac · Linux</span></a>
+          <a class="plat" href="https://github.com/Inventor365/Sonara/tree/main/web" rel="noopener"><svg class="i"><use href="#i-web"/></svg><b>Web</b><span>Player + extension</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="new" class="sec" aria-labelledby="new-h">
+  <div class="wrap new">
+    <div class="newphone"><div class="phone"><img src="screenshots/app/2.2.2/update-successful.jpg" alt="Update successful, showing Sonara 2.2.2, build 61" width="720" height="1531" loading="lazy"></div></div>
+    <div>
+      <div class="sechead">
+        <p class="tag">New in 2.2.2</p>
+        <h2 id="new-h">It tells you what changed, and it keeps playing.</h2>
+      </div>
+      <div class="note">
+        <header><span class="av">P</span><div><b>A note from Pranav</b><p class="tag" style="margin-top:4px">shown after every update</p></div></header>
+        <p>This update was powered by an irresponsible amount of coffee, one (1) existential crisis and a test phone that has played Sweet Dreams so many times it now hums it in standby.</p>
+        <p>The Windows app now updates itself, which makes it officially more responsible than me.</p>
+        <p class="sig">— Pranav</p>
+      </div>
+      <ul class="changes">
+        <li><span>Fixed</span><div><b>Music keeps playing when YouTube refuses your sign-in.</b><p>No more "YouTube Music rejected the request" on every screen. Sonara carries on signed out and asks you once to sign in again.</p></div></li>
+        <li><span>New</span><div><b>Update successful.</b><p>The version and build you now have, a note from Pranav and what changed. Settings › Miscellaneous › Show changelog brings it back.</p></div></li>
+        <li><span>New</span><div><b>Humour.</b><p>Five levels for Home's greeting, from Polite to Dark. Try the dial above.</p></div></li>
+        <li><span>Desktop</span><div><b>Windows updates itself; Macs get their own builds.</b><p>Downloads in the background and installs when you quit. Apple silicon and Intel Macs each get a build signed all the way in.</p></div></li>
+        <li><span>Also</span><div><b>Tabs that glide, Resync lyrics, Artist radio, Mono, Swedish and Persian.</b><p>And decoder priority, Dolby Atmos detection and ListenBrainz Jams.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="looks" class="sec" aria-labelledby="looks-h">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="tag">Looks</p>
+      <h2 id="looks-h">Six looks. Each one changes everything.</h2>
+      <p class="lede">Its own sky, colours, type and app icon. Pick one and this page wears it too.</p>
+    </div>
+    <div class="looks" id="lookgrid"></div>
+  </div>
+</section>
+
+<section id="desktop" class="sec" aria-labelledby="desk-h">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="tag">On the desktop</p>
+      <h2 id="desk-h">Room to spread out.</h2>
+      <p class="lede">The same Sonara on Windows, macOS and Linux, with a sidebar, a lyrics panel and your whole Home at once.</p>
+    </div>
+    <div class="desktabs" role="group" aria-label="Desktop screen">
+      <button class="pill on" type="button" data-desk="home" aria-pressed="true">Home</button>
+      <button class="pill" type="button" data-desk="explore" aria-pressed="false">Explore</button>
+      <button class="pill" type="button" data-desk="playlist" aria-pressed="false">Playlist</button>
+    </div>
+    <div class="desk"><div class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></div><img id="deskImg" src="screenshots/app/2.2.2/desktop-home.jpg" alt="Sonara's desktop Home" width="1440" height="900" loading="lazy"></div>
+  </div>
+</section>
+
+<div class="paper">
+<section id="releases" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="sechead" style="text-align:center;justify-items:center">
+      <p class="tag">Releases</p>
+      <h2 id="rel-h">Shipped, one build at a time.</h2>
+      <p class="lede">Straight from GitHub. Every build installs over the last and keeps your library.</p>
+    </div>
+    <div class="tl" id="tl"><p class="tag">Loading releases…</p></div>
+    <div class="more"><a class="btn ghost" href="https://github.com/Inventor365/Sonara/releases" rel="noopener">Every release on GitHub</a></div>
+  </div>
+</section>
+
+<section id="get" class="sec" aria-labelledby="get-h">
+  <div class="wrap get">
+    <div>
+      <div class="sechead">
+        <p class="tag">Get Sonara</p>
+        <h2 id="get-h">Free, for every screen.</h2>
+        <p class="lede">No store, no account and no ads. Updates arrive inside the app.</p>
+      </div>
+      <div class="getcard" id="getcard">
+        <p class="dev"><i></i><span id="devname">Finding the right file…</span></p>
+        <a class="btn solid mainbtn" id="mainbtn" href="https://github.com/Inventor365/Sonara/releases/latest"><svg class="i"><use href="#i-dl"/></svg><span id="mainlabel">Open the latest release</span></a>
+        <p class="file" id="mainfile"></p>
+        <p class="alt" id="mainalt"></p>
+        <div id="stepsWrap"></div>
+        <noscript><p class="alt">JavaScript is off. <a href="https://github.com/Inventor365/Sonara/releases/latest">Open the latest release</a> and pick your file.</p></noscript>
+      </div>
+    </div>
+    <div>
+      <p class="tag" style="margin:6px 0 14px">Another device</p>
+      <div class="devices" id="devices"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top" style="display:flex"><img src="assets/sonara-logo-120.png" alt="" width="28" height="28">Sonara</a>
+        <p>A free, open-source music player for phone, TV, watch, car and desktop, made by Pranav.</p>
+      </div>
+      <div><h4>Sonara</h4><a href="#tour">Tour</a><a href="#engine">Inside</a><a href="#looks">Looks</a><a href="#get">Download</a></div>
+      <div><h4>Project</h4><a href="https://github.com/Inventor365/Sonara" rel="noopener">Source code</a><a href="https://github.com/Inventor365/Sonara/releases" rel="noopener">Releases</a><a href="https://github.com/Inventor365/Sonara/blob/main/docs/RELEASE_NOTES.md" rel="noopener">Release notes</a><a href="https://github.com/Inventor365/Sonara/issues" rel="noopener">Report a problem</a></div>
+      <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/Inventor365/Sonara/blob/main/LICENSE" rel="noopener">GPL-3.0</a></div>
+    </div>
+    <p class="legal">Sonara is not affiliated with YouTube, Google, Apple or Spotify. It started from <a href="https://github.com/kushagrasinghx/BitChord" rel="noopener">BitChord</a>.</p>
+  </div>
+</footer>
+</div>
+</main>
 <script id="core">
 var SONARA = (function () {
   var REPO = "Inventor365/Sonara";
@@ -616,299 +638,352 @@ var SONARA = (function () {
   return api;
 })();
 </script>
-
-<!-- ======================= UI ======================= -->
 <script id="ui">
 (function () {
   var S = SONARA, $ = function (id) { return document.getElementById(id); };
-  var ICONS = {
-    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
-    tv: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
-    watch: '<rect x="7" y="6" width="10" height="12" rx="3.5"/><path d="M9 6l.8-3h4.4L15 6M9 18l.8 3h4.4l.8-3"/>',
-    win: '<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/>',
-    laptop: '<rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 19h19"/>',
-    term: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15h4"/>',
-    down: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>'
-  };
-  function icon(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg>'; }
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-
-  var OSES = [
-    { id: "android", title: "Android", sub: "Phone, tablet & Android Auto · Android 8+", icon: "phone" },
-    { id: "tv", title: "Android TV / Fire TV", sub: "Sideload the TV build", icon: "tv" },
-    { id: "wear", title: "Wear OS", sub: "Wear OS 3+ · also bundled in the phone app", icon: "watch" },
-    { id: "windows", title: "Windows", sub: "Windows 10 / 11 · x64", icon: "win" },
-    { id: "macos", title: "macOS", sub: "macOS 12+ · Apple Silicon & Intel", icon: "laptop" },
-    { id: "linux", title: "Linux", sub: "x86_64 · any distro", icon: "term" }
-  ];
-  var LABEL = {
-    android: { universal: "Universal APK (works on every device)", "arm64-v8a": "arm64-v8a — smaller, most phones", "armeabi-v7a": "armeabi-v7a — older 32-bit phones", x86_64: "x86_64 — emulators & Chromebooks" },
-    tv: { universal: "Universal APK (works on every TV)", "arm64-v8a": "arm64-v8a — smaller", "armeabi-v7a": "armeabi-v7a — older boxes", x86_64: "x86_64" },
-    wear: { universal: "Wear OS APK (adb install)" },
-    windows: { exe: "Installer (.exe) — recommended", msi: "MSI package", portable: "Portable (.zip)" },
-    macos: { "arm64.dmg": "Apple Silicon (M1–M4) · .dmg", "x64.dmg": "Intel · .dmg", "arm64.pkg": "Apple Silicon · .pkg", "x64.pkg": "Intel · .pkg", "arm64.zip": "Apple Silicon · .zip", "x64.zip": "Intel · .zip" },
-    linux: { appimage: "AppImage — any distro", deb: "Debian / Ubuntu (.deb)", rpm: "Fedora / RHEL / openSUSE (.rpm)" }
-  };
-  var ORDER = {
-    android: ["universal", "arm64-v8a", "armeabi-v7a", "x86_64"], tv: ["universal", "arm64-v8a", "armeabi-v7a", "x86_64"], wear: ["universal"],
-    windows: ["exe", "msi", "portable"], macos: ["arm64.dmg", "x64.dmg", "arm64.pkg", "x64.pkg", "arm64.zip", "x64.zip"], linux: ["appimage", "deb", "rpm"]
-  };
-  var PRIMARY_DEFAULT = { android: ["universal"], tv: ["universal"], wear: ["universal"], windows: ["exe"], macos: ["arm64.dmg", "x64.dmg"], linux: ["appimage"] };
-  var NICE = { android: "Android", tv: "Android TV", wear: "Wear OS", windows: "Windows", macos: "macOS", linux: "Linux" };
-
-  var state = { rel: null, info: null };
-
-  /* ---------- detect ---------- */
-  function getInfo() {
-    var h = {};
-    var info = S.detect(navigator.userAgent, h, navigator.platform, navigator.maxTouchPoints);
-    return info;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function el(tag, attrs, html) {
+    var e = document.createElement(tag);
+    for (var k in (attrs || {})) e.setAttribute(k, attrs[k]);
+    if (html != null) e.innerHTML = html;
+    return e;
   }
-  function refineWithHints(info, cb) {
-    var uad = navigator.userAgentData;
-    if (!uad || !uad.getHighEntropyValues) return cb(info);
-    var done = false, t = setTimeout(function () { if (!done) { done = true; cb(info); } }, 600);
-    uad.getHighEntropyValues(["architecture", "bitness", "platform"]).then(function (h) {
-      if (done) return; done = true; clearTimeout(t);
-      cb(S.detect(navigator.userAgent, h, navigator.platform, navigator.maxTouchPoints));
-    }).catch(function () { if (!done) { done = true; clearTimeout(t); cb(info); } });
-  }
-
-  /* ---------- load release (API -> ota.json -> releases page) ---------- */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function icon(id) { return '<svg class="i"><use href="#i-' + id + '"/></svg>'; }
   function timeoutFetch(url, ms) {
-    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, ms);
-    return fetch(url, { signal: c.signal, headers: { Accept: "application/vnd.github+json" } })
-      .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error(r.status); return r.json(); });
-  }
-  function loadRelease() {
-    try {
-      var c = JSON.parse(sessionStorage.getItem("sonara.rel") || "null");
-      if (c && Date.now() - c.t < 10 * 60 * 1000 && c.rel) return Promise.resolve(c.rel);
-    } catch (e) {}
-    function remember(rel) { try { sessionStorage.setItem("sonara.rel", JSON.stringify({ t: Date.now(), rel: rel })); } catch (e) {} return rel; }
-    return timeoutFetch("https://api.github.com/repos/" + S.REPO + "/releases/latest", 6000)
-      .then(function (j) { var r = S.fromApi(j); if (!r) throw 0; return remember(r); })
-      .catch(function () {
-        return timeoutFetch("https://raw.githubusercontent.com/" + S.REPO + "/main/ota.json", 6000)
-          .then(function (j) { var r = S.fromOta(j); if (!r) throw 0; return remember(r); });
-      })
-      .catch(function () { return null; });
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, ms);
+    return fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) { clearTimeout(t); if (!r.ok) throw new Error(r.status); return r.json(); });
   }
 
-  /* ---------- helpers ---------- */
-  function ago(iso) {
-    if (!iso) return "";
-    var s = (Date.now() - new Date(iso).getTime()) / 1000, f = typeof Intl !== "undefined" && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat("en", { numeric: "auto" }) : null;
-    if (!f || !isFinite(s)) return "";
-    if (s < 3600) return f.format(-Math.max(1, Math.round(s / 60)), "minute");
-    if (s < 86400) return f.format(-Math.round(s / 3600), "hour");
-    if (s < 86400 * 60) return f.format(-Math.round(s / 86400), "day");
-    return f.format(-Math.round(s / 86400 / 30), "month");
-  }
-  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("on"); }, 1800); }
-  function copy(text, msg) {
-    var done = function () { toast(msg || "Copied"); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
-    else { fallbackCopy(text); done(); }
-  }
-  function fallbackCopy(text) { var ta = el("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); }
+  /* ---------- nav ---------- */
+  var nav = $("nav");
+  function onScroll() { nav.classList.toggle("solid", window.scrollY > 24); }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  function dl(entry, os, variant, cls, html) {
-    var a = el("a", cls + " dl");
-    a.href = entry ? entry.url : S.RELEASES;
-    a.rel = "noopener";
-    if (entry) { a.dataset.os = os; a.dataset.variant = variant; a.dataset.name = entry.name; }
-    a.innerHTML = html;
-    return a;
-  }
-
-  /* ---------- CTA ---------- */
-  function renderCta() {
-    var box = $("cta"), info = state.info, rel = state.rel; box.innerHTML = "";
-    var cat = rel ? rel.catalog : null;
-    if (info.os === "ios") { $("ios").hidden = false; box.innerHTML = ""; box.appendChild(el("p", "note", "No iPhone or iPad build yet — pick another device from the list below.")); return; }
-    if (!cat) {
-      box.appendChild(dl(null, "", "", "btn", icon("down") + "Open the latest release"));
-      box.appendChild(el("span", "sub", "Couldn't reach GitHub just now. The releases page lists every file."));
-      return;
-    }
-    var rec = S.recommend(info, cat);
-    if (!rec.entries.length) { box.appendChild(el("p", "note", "Pick your platform below — every download starts instantly.")); return; }
-
-    var det = el("div", "det"); det.appendChild(el("i"));
-    var what = NICE[info.os] || "";
-    if (info.os === "android" || info.os === "tv") what += info.abi ? " · " + info.abi : "";
-    if (info.os === "macos") what += info.arch ? (info.arch === "arm64" ? " · Apple Silicon" : " · Intel") : "";
-    det.appendChild(el("span", "", "Detected: " + what));
-    box.appendChild(det);
-
-    if (rec.ask) {
-      box.appendChild(el("p", "note", "Which Mac do you have? (Apple menu → About This Mac)"));
-      var row = el("div", "btnrow"); row.style.marginTop = "12px";
-      rec.entries.forEach(function (r) {
-        var isArm = r.variant.indexOf("arm64") === 0;
-        row.appendChild(dl(r.e, r.os, r.variant, "btn", (isArm ? "Apple Silicon" : "Intel") + "<small>" + (isArm ? "M1 · M2 · M3 · M4" : "Intel Mac") + (r.e.size ? " · " + S.fmtSize(r.e.size) : "") + "</small>"));
-      });
-      box.appendChild(row);
-      return;
-    }
-    var r0 = rec.entries[0];
-    box.appendChild(dl(r0.e, r0.os, r0.variant, "btn", icon("down") + "Download for " + NICE[info.os]));
-    var meta = el("p", "meta");
-    meta.appendChild(document.createTextNode(r0.e.name + (r0.e.size ? " · " + S.fmtSize(r0.e.size) : "")));
-    if (r0.e.digest && /^sha256:/.test(r0.e.digest)) {
-      meta.appendChild(document.createTextNode(" · "));
-      var b = el("button", "", "SHA-256 " + r0.e.digest.slice(7, 15) + "…"); b.type = "button"; b.title = "Copy the full SHA-256 to verify your download";
-      b.addEventListener("click", function () { copy(r0.e.digest.slice(7), "SHA-256 copied"); });
-      meta.appendChild(b);
-    }
-    box.appendChild(meta);
-    if ((info.os === "android" || info.os === "tv") && !rec.abiKnown && rec.alt.length) {
-      var a = rec.alt[0];
-      box.appendChild(dl(a.e, a.os, a.variant, "btn ghost", "Smaller download" + (a.e.size ? " · " + S.fmtSize(a.e.size) : "") + " (most phones since ~2017)"));
-    }
-    var more = el("a", "sub", "Different device? Choose below ↓"); more.href = "#platforms"; box.appendChild(more);
-  }
-
-  /* ---------- platform grid ---------- */
-  function renderGrid() {
-    var grid = $("grid"), cat = state.rel ? state.rel.catalog : null, info = state.info; grid.innerHTML = "";
-    var list = OSES.slice();
-    list.sort(function (a, b) { return (b.id === info.os) - (a.id === info.os); });
-    list.forEach(function (o) {
-      var me = o.id === info.os;
-      var card = el("div", "card" + (me ? " me" : ""));
-      if (me) card.appendChild(el("span", "tagme", "Your device"));
-      var head = el("div", "ch");
-      var ic = el("div", "ic"); ic.innerHTML = icon(o.icon);
-      var tx = el("div"); tx.appendChild(el("div", "ct", o.title)); tx.appendChild(el("div", "cs", o.sub));
-      head.appendChild(ic); head.appendChild(tx); card.appendChild(head);
-
-      var entries = cat ? cat[o.id] : {};
-      var have = ORDER[o.id].filter(function (v) { return entries[v]; });
-      if (!have.length) {
-        card.appendChild(dl(null, "", "", "btn ghost", icon("down") + "Open releases page"));
-        grid.appendChild(card); return;
-      }
-      var prim = PRIMARY_DEFAULT[o.id].filter(function (v) { return entries[v]; });
-      if (me) {
-        var r = S.recommend(info, cat);
-        if (r.entries.length && !r.ask) prim = [r.entries[0].variant];
-      }
-      if (!prim.length) prim = [have[0]];
-      if (prim.length === 2) {
-        var row = el("div", "btnrow");
-        prim.forEach(function (v) { var e = entries[v], arm = v.indexOf("arm64") === 0;
-          row.appendChild(dl(e, o.id, v, "btn", (arm ? "Apple Silicon" : "Intel") + "<small>" + (arm ? "M1 – M4" : "Intel Mac") + (e.size ? " · " + S.fmtSize(e.size) : "") + "</small>")); });
-        card.appendChild(row);
-      } else {
-        var e = entries[prim[0]];
-        card.appendChild(dl(e, o.id, prim[0], "btn", icon("down") + "Download" + (e.size ? " · " + S.fmtSize(e.size) : "")));
-      }
-      var rest = have.filter(function (v) { return prim.indexOf(v) < 0; });
-      if (rest.length) {
-        var d = el("details"); d.appendChild(el("summary", "", "More formats"));
-        var more = el("div", "more");
-        rest.forEach(function (v) {
-          var e = entries[v], a = dl(e, o.id, v, "row", "<span></span><span>" + S.fmtSize(e.size) + "</span>");
-          a.firstChild.textContent = LABEL[o.id][v] || e.name; more.appendChild(a);
-        });
-        d.appendChild(more); card.appendChild(d);
-      }
-      grid.appendChild(card);
+  /* ---------- hero: the headline sings once ---------- */
+  var words = Array.prototype.slice.call(document.querySelectorAll("#h1 .w"));
+  function sing() {
+    words.forEach(function (w) { w.style.setProperty("--d", "0s"); w.classList.remove("lit"); });
+    if (reduce) { words.forEach(function (w) { w.classList.add("lit"); }); return; }
+    var beats = [0.34, 0.5, 0.3, 0.3, 0.42, 0.28, 0.9], t = 350;
+    words.forEach(function (w, i) {
+      setTimeout(function () { w.style.setProperty("--d", beats[i] + "s"); w.classList.add("lit"); }, t);
+      t += beats[i] * 1000 + 60;
     });
   }
+  requestAnimationFrame(function () { setTimeout(sing, 250); });
+  $("h1").addEventListener("click", sing);
 
-  /* ---------- after-download sheet ---------- */
-  function hint(os, v, name) {
-    var H = { title: "Download started", steps: [], cmd: null };
-    if (os === "android") {
-      H.steps = ["Open the file from your notifications or the Files app.", "If Android asks, allow installs from this browser, then tap Install.", "Already have BitChord PlusPC or an earlier Sonara? It installs over it and keeps your data. If you see “App not installed”, uninstall the conflicting build once and try again."];
-    } else if (os === "tv") {
-      H.steps = ["Get the APK onto your TV with Downloader, LocalSend or a USB drive — or from a computer run:"]; H.cmd = "adb install -r " + name;
-    } else if (os === "wear") {
-      H.steps = ["Easiest: in the Sonara phone app open Settings → Wear OS and push the watch app over Wi-Fi debugging.", "Or with adb:"]; H.cmd = "adb -s <watch-ip>:<port> install -r " + name;
-    } else if (os === "windows") {
-      H.steps = v === "portable" ? ["Unzip anywhere and run Sonara\\Sonara.exe — it writes nothing outside its folder."]
-        : v === "msi" ? ["Double-click the MSI to install."] : ["Run the installer. It installs for your user and won't ask for admin rights."];
-      H.steps.push("If Automix never analyses a track, install the Microsoft Visual C++ 2015–2022 Redistributable (x64).");
-    } else if (os === "macos") {
-      H.steps = [/\.dmg$/.test(v) ? "Open the .dmg and drag Sonara into Applications." : /\.pkg$/.test(v) ? "Open the .pkg and follow the installer." : "Unzip it and move Sonara.app into Applications.",
-        "If macOS says it's damaged or from an unidentified developer (builds aren't notarized), run:"]; H.cmd = "xattr -cr /Applications/Sonara.app";
-    } else if (os === "linux") {
-      if (v === "deb") { H.steps = ["Install it with apt:"]; H.cmd = "sudo apt install ./" + name; }
-      else if (v === "rpm") { H.steps = ["Install it with dnf:"]; H.cmd = "sudo dnf install ./" + name; }
-      else { H.steps = ["Make it executable and run it — nothing to install.", "Ubuntu 24.04+ and it won't start? Run: sudo apt install libfuse2t64"]; H.cmd = "chmod +x " + name + " && ./" + name; }
+  /* ---------- tour ---------- */
+  var TOUR = [
+    ["home", "Home", "A greeting for the time of day, your picks and your recent plays.", "screenshots/site/home-sonara.jpg", 1439],
+    ["play", "Now Playing", "The cover runs edge to edge; the colours follow it.", "screenshots/site/player.jpg", 1359],
+    ["quote", "Lyrics", "Lit word by word, with the line you're on held centre.", "screenshots/site/lyrics.jpg", 1439],
+    ["list", "Queue", "AutoPlay picks what's next and learns what you skip.", "screenshots/site/queue.jpg", 1359],
+    ["grid", "Explore", "Every mood and genre, with covers to match.", "screenshots/site/explore.jpg", 1439],
+    ["lib", "Library", "Your Sonara Pass, listening time and everything you've imported.", "screenshots/site/library.jpg", 1439]
+  ];
+  var tabs = $("tabs"), tourImg = $("tourImg");
+  TOUR.forEach(function (t, i) {
+    var b = el("button", { role: "tab", class: "tab", type: "button", "aria-selected": i === 0 ? "true" : "false", "aria-controls": "tourImg" },
+      icon(t[0]) + "<b>" + t[1] + "</b><span>" + t[2] + "</span>");
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(tabs.children, function (c) { c.setAttribute("aria-selected", "false"); });
+      b.setAttribute("aria-selected", "true");
+      tourImg.style.opacity = 0;
+      setTimeout(function () { tourImg.src = t[3]; tourImg.alt = t[1]; tourImg.height = t[4]; tourImg.onload = function () { tourImg.style.opacity = 1; }; }, reduce ? 0 : 180);
+    });
+    tabs.appendChild(b);
+  });
+  TOUR.forEach(function (t) { var im = new Image(); im.src = t[3]; });
+
+  /* ---------- lyrics ---------- */
+  var LYR = [
+    "Headlights on the empty road",
+    "Every song I never wrote",
+    "Turn it up and let it go",
+    "We were never moving slow",
+    "Hold on, hold on",
+    "Till the morning comes"
+  ];
+  var lyr = $("lyr"), lines = [], cur = 0, wi = 0, timer = null;
+  LYR.forEach(function (text, i) {
+    var b = el("button", { type: "button", class: "ln", "aria-label": "Jump to: " + text },
+      text.split(" ").map(function (w) { return '<span class="wd">' + esc(w) + "</span>"; }).join(" "));
+    b.addEventListener("click", function () { play(i); });
+    lyr.appendChild(b); lines.push(b);
+  });
+  function show(i) {
+    lines.forEach(function (l, k) { l.classList.toggle("now", k === i); l.classList.toggle("past", k < i); });
+    var top = lines[i].offsetTop - lines[0].offsetTop - 60;
+    lyr.scrollTo ? lyr.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" }) : (lyr.scrollTop = top);
+  }
+  function play(i) {
+    clearTimeout(timer); cur = i; wi = 0;
+    Array.prototype.forEach.call(lyr.querySelectorAll(".wd"), function (w) { w.classList.remove("on"); });
+    show(i); step();
+  }
+  function step() {
+    var ws = lines[cur].querySelectorAll(".wd");
+    if (wi < ws.length) {
+      ws[wi].classList.add("on");
+      var held = wi === ws.length - 1 ? 1100 : 0;
+      wi++; timer = setTimeout(step, 380 + held);
+    } else {
+      timer = setTimeout(function () { play((cur + 1) % lines.length); }, 500);
     }
-    return H;
   }
-  var sheetTimer;
-  function showSheet(os, v, name) {
-    var H = hint(os, v, name);
-    $("sheetT").lastChild.textContent = H.title;
-    $("sheetF").textContent = name;
-    var ol = $("sheetS"); ol.innerHTML = ""; H.steps.forEach(function (s) { ol.appendChild(el("li", "", s)); });
-    var c = $("sheetC"); c.hidden = !H.cmd; if (H.cmd) $("sheetCode").textContent = H.cmd;
-    var sh = $("sheet"); sh.classList.add("on"); sh.setAttribute("aria-hidden", "false");
-  }
-  function hideSheet() { var sh = $("sheet"); sh.classList.remove("on"); sh.setAttribute("aria-hidden", "true"); }
-
-  /* ---------- wire up ---------- */
-  document.addEventListener("click", function (ev) {
-    var a = ev.target.closest && ev.target.closest("a.dl");
-    if (a && a.dataset.name) { setTimeout(function () { showSheet(a.dataset.os, a.dataset.variant, a.dataset.name); }, 350); }
-  });
-  $("sheetX").addEventListener("click", hideSheet);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideSheet(); });
-  $("sheetCopy").addEventListener("click", function () { copy($("sheetCode").textContent, "Command copied"); });
-  $("share").addEventListener("click", function () {
-    var data = { title: "Sonara", text: "Sonara — open-source music client for every platform", url: location.href.split("#")[0] };
-    if (navigator.share) navigator.share(data).catch(function () {}); else copy(data.url, "Link copied");
-  });
-
-  // live star count (non-critical)
-  try {
-    var sc = JSON.parse(sessionStorage.getItem("sonara.stars") || "null");
-    if (sc && Date.now() - sc.t < 600000) $("starn").textContent = " · " + sc.n;
-    else timeoutFetch("https://api.github.com/repos/" + S.REPO, 5000).then(function (j) {
-      if (typeof j.stargazers_count === "number") { $("starn").textContent = " · " + j.stargazers_count; try { sessionStorage.setItem("sonara.stars", JSON.stringify({ t: Date.now(), n: j.stargazers_count })); } catch (e) {} }
-    }).catch(function () {});
-  } catch (e) {}
-
-  state.info = getInfo();
-  Promise.all([loadRelease(), new Promise(function (res) { refineWithHints(state.info, res); })]).then(function (r) {
-    state.rel = r[0]; state.info = r[1];
-    var tag = $("tagver");
-    if (state.rel && state.rel.tag) {
-      var when = ago(state.rel.date);
-      tag.textContent = state.rel.tag + (when ? " · " + when : "");
-      if (state.rel.page) $("notes").href = state.rel.page;
-    } else { tag.textContent = "Latest release"; }
-    renderCta(); renderGrid();
-  });
-})();
-</script>
-<script>
-/* Player styles: step through the eight on their own until the visitor picks one. */
-(function () {
-  var phone = document.getElementById("stylePhone"), list = document.getElementById("styleList");
-  if (!phone || !list) return;
-  var imgs = phone.querySelectorAll("img"), btns = list.querySelectorAll("button"), i = 0, timer = null;
-  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function show(k) {
-    imgs.forEach(function (im) { var on = im.getAttribute("data-style") === k; if (on) im.loading = "eager"; im.classList.toggle("on", on); });
-    btns.forEach(function (b, n) { var on = b.getAttribute("data-style") === k; b.setAttribute("aria-pressed", on ? "true" : "false"); if (on) i = n; });
-  }
-  function next() { show(btns[(i + 1) % btns.length].getAttribute("data-style")); }
-  btns.forEach(function (b) { b.addEventListener("click", function () { clearInterval(timer); timer = null; show(b.getAttribute("data-style")); }); });
-  if (still || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(function (es) {
+  var lyrStarted = false;
+  var io = window.IntersectionObserver ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      if (e.isIntersecting && timer === null && !phone.dataset.picked) timer = setInterval(next, 3200);
-      if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+      if (e.isIntersecting && !lyrStarted) { lyrStarted = true; play(0); }
+      if (!e.isIntersecting && lyrStarted) { clearTimeout(timer); lyrStarted = false; }
     });
-  }, { threshold: .35 }).observe(phone);
-  list.addEventListener("click", function () { phone.dataset.picked = "1"; });
+  }, { threshold: .4 }) : null;
+  if (io) io.observe(lyr); else play(0);
+  var glow = $("glow");
+  function setGlow() { lyr.style.setProperty("--g", glow.value / 100); $("glowv").textContent = glow.value + "%"; }
+  glow.addEventListener("input", setGlow); setGlow();
+
+  /* ---------- humour ---------- */
+  var HUM = {"morning": {"1": ["Good morning", "Rise and shine"], "2": ["Good morning", "Rise and shine", "Coffee first", "Up and at ’em", "Fresh start", "Alarm survivor"], "3": ["Look who’s vertical", "Bold of you to wake up", "Technically awake", "Running on snooze", "Caffeine-dependent", "Hair: undecided"], "4": ["Goblin mode: booting", "Feral and caffeinated", "Morning, cryptid", "Raccoon energy rising", "Screaming internally, politely", "Unhinged and on time"], "5": ["Rise and dread", "Morning, mortal", "The void says hi", "Back to the simulation", "Rent’s still due", "Existential dread: brewed"]}, "afternoon": {"1": ["Good afternoon", "Post-lunch vibes"], "2": ["Good afternoon", "Post-lunch vibes", "Halfway there", "Still going strong", "Hey there", "Peak procrastination"], "3": ["Afternoon slump champion", "Out of office in spirit", "Snack o’clock", "Productivity: pending", "Lunch digested, ambition not", "Stealth-listening at work"], "4": ["Feral by 3 p.m.", "Chaos in business casual", "Spiritually a raccoon", "Running on spite and snacks", "Vibing against my will", "Gremlin hours"], "5": ["Halfway to the inevitable", "Inbox full, soul empty", "Capitalism hours", "The void is on lunch too", "Productivity is a myth", "Dread, served warm"]}, "evening": {"1": ["Good evening", "Golden hour"], "2": ["Good evening", "Golden hour", "Kick back", "Wind-down time", "Lights low", "Main character hours"], "3": ["Evening, menace", "Couch commander", "Off the clock, on the aux", "Responsibilities: postponed", "Sweatpants certified", "Social battery at 3%"], "4": ["Goblin mode engaged", "Sweatpants and sorcery", "Emotionally a disco ball", "Rat in a nice jacket", "Feral elegance", "Chaos, but make it cosy"], "5": ["The abyss is open late", "Evening, fellow doomed", "Survived another one", "The void and chill", "Dread, but cosy", "Bills, then bangers"]}, "night": {"1": ["Up late", "Night owl hours"], "2": ["Up late", "Night owl hours", "Still awake", "Burning the midnight oil", "Sleep can wait", "Overthinking hours"], "3": ["Go to sleep", "Tomorrow’s problem", "Bedtime is a suggestion", "Insomnia DJ", "Midnight snack thief", "Awake for no reason"], "4": ["Cryptid hours", "3 a.m. raccoon summit", "Feral and unsupervised", "Sleep is for NPCs", "Haunting your own kitchen", "The moon is listening"], "5": ["The void is awake too", "Staring into the abyss", "Entropy hours", "Haunted by past cringe", "Still thinking about 2014", "The moon judges you"]}, "quotes": {"1": ["Skip responsibly.", "Today’s forecast: 100% chance of bangers.", "Headphones on. World off.", "No skips were harmed in the making of this playlist.", "Some days you need one song. Some days, forty.", "Your taste is excellent. We checked."], "2": ["Skip responsibly.", "Today’s forecast: 100% chance of bangers.", "Headphones on. World off.", "No skips were harmed in the making of this playlist.", "Some days you need one song. Some days, forty.", "Your taste is excellent. We checked.", "Volume up, worries down.", "It’s not a phase. It’s a playlist."], "3": ["Your playlist has trust issues.", "We saw that guilty pleasure. Respect.", "Your earbuds have heard things.", "Bold of you to call that a “chill mix”.", "Productivity called. You let it go to voicemail.", "Your algorithm thinks you’re going through something.", "Another “one last song”. Sure.", "That breakup song isn’t going to listen to itself."], "4": ["The raccoons have chosen your playlist. Do not resist.", "Dance like your landlord is watching.", "This song was approved by three crows and a haunted toaster.", "Your headphones are now load-bearing.", "Scream into the void. Rhythmically.", "Somewhere a goose is vibing to this. Be the goose.", "Bass so heavy it has its own postcode.", "Your neighbours started a fan club. Or a petition. Unclear."], "5": ["Life is short. Songs are about three minutes. Plan accordingly.", "Everything ends, including this song. Enjoy it anyway.", "Your lifespan, measured in albums: limited.", "Nothing matters, so you might as well dance.", "One day you’ll be a memory. Make it a loud one.", "The heat death of the universe is coming. Shuffle on.", "Rent’s due, the planet’s warming, and this song slaps.", "Your future is uncertain. Your playlist isn’t."]}};
+  var LEVELS = ["Polite", "Playful", "Cheeky", "Unhinged", "Dark"];
+  var h = new Date().getHours();
+  var part = h < 5 ? "night" : h < 12 ? "morning" : h < 17 ? "afternoon" : h < 22 ? "evening" : "night";
+  $("humTime").textContent = "· this " + (part === "night" ? "late at night" : part);
+  var level = 2, stops = $("stops");
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function greet() {
+    var g = pick(HUM[part][String(level)]), q = pick(HUM.quotes[String(level)]);
+    $("greet").textContent = g + ", you";
+    $("quote").textContent = level === 1 ? "" : q;
+  }
+  LEVELS.forEach(function (name, i) {
+    var b = el("button", { type: "button", "aria-pressed": i + 1 === level ? "true" : "false" }, name);
+    b.addEventListener("click", function () {
+      level = i + 1;
+      Array.prototype.forEach.call(stops.children, function (c, k) { c.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      greet();
+    });
+    stops.appendChild(b);
+  });
+  greet();
+
+  /* ---------- player styles ---------- */
+  var STY = [
+    ["Classic", "classic", "Controls under the cover; lyrics and the queue open in place.", 1358],
+    ["Flow", "flow", "Lyrics large across the screen, the controls down the right.", 1438],
+    ["Turntable", "turntable", "The cover is the record's label, and the arm is the seek bar.", 1438],
+    ["Poster", "poster", "The cover cut into a circle; seek along its edge.", 1438],
+    ["Timeline", "timeline", "The screen split into played and left.", 1438],
+    ["Lyrics stage", "lyrics-stage", "The current line sung through, the timeline under it.", 1438],
+    ["Big clock", "big-clock", "A big quiet clock for the nightstand.", 1438],
+    ["Click wheel", "click-wheel", "Run a finger round the wheel to seek; press it to play.", 1438]
+  ];
+  var chips = $("chips"), styImg = $("styImg");
+  STY.forEach(function (s, i) {
+    var b = el("button", { type: "button", class: "pill", "aria-pressed": i === 0 ? "true" : "false" }, s[0]);
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(chips.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      styImg.src = "screenshots/2.2.0/player-" + s[1] + ".jpg"; styImg.alt = "The " + s[0] + " player style"; styImg.height = s[3];
+      $("styd").textContent = s[2];
+    });
+    chips.appendChild(b);
+  });
+  $("styd").textContent = STY[0][2];
+
+  /* ---------- quality ---------- */
+  var Q = [
+    ["Low", "about 64 kbps, the smallest download", "29 MB/hr"],
+    ["Medium", "best available, about 171 kbps Opus", "77 MB/hr"],
+    ["High", "up to 320 kbps", "144 MB/hr"],
+    ["Lossless", "bit-exact where your sources have it", "300+ MB/hr"]
+  ];
+  var choice = { wifi: 3, mobile: 1 }, net = "wifi", qlist = $("qlist");
+  function drawQ() {
+    qlist.innerHTML = "";
+    Q.forEach(function (q, i) {
+      var b = el("button", { type: "button", class: "q", "aria-pressed": choice[net] === i ? "true" : "false" },
+        '<i class="dot"></i><div><b>' + q[0] + "</b><br><span>" + q[1] + "</span></div><em>" + q[2] + "</em>");
+      b.addEventListener("click", function () { choice[net] = i; drawQ(); });
+      qlist.appendChild(b);
+    });
+  }
+  document.querySelectorAll("[data-net]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      net = b.getAttribute("data-net");
+      document.querySelectorAll("[data-net]").forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+      drawQ();
+    });
+  });
+  drawQ();
+
+  /* ---------- crossfade ---------- */
+  function bars(node, seed) {
+    var html = "", x = seed;
+    for (var i = 0; i < 64; i++) { x = (x * 9301 + 49297) % 233280; var v = 18 + (x / 233280) * 72 * (0.55 + 0.45 * Math.sin(i / 6 + seed)); html += '<i style="height:' + Math.max(8, Math.min(92, v)).toFixed(0) + '%"></i>'; }
+    node.innerHTML = html;
+  }
+  bars($("wa"), 3); bars($("wb"), 7);
+  var xf = $("xf");
+  function setX() {
+    var s = +xf.value, pct = s / 12 * 38;
+    $("wa").style.right = (50 - pct / 2) + "%"; $("wb").style.left = (50 - pct / 2) + "%";
+    $("waves").style.setProperty("--fade", (s ? 30 + s * 4 : 0) + "%");
+    $("xfv").textContent = s ? s + " s" : "Off";
+  }
+  xf.addEventListener("input", setX); setX();
+
+  /* ---------- looks ---------- */
+  var LOOKS = [
+    ["sonara", "Sonara", "the original", "icon-sonara"],
+    ["vice", "Vice", "neon dusk", "icon-vice"],
+    ["doom", "Doom", "cold steel", "icon-doom"],
+    ["winter", "Winter", "a live aurora", "icon-winter-night"],
+    ["space", "Space", "a ray-traced black hole", "icon-space"],
+    ["mono", "Mono", "black and white", "icon-mono"]
+  ];
+  var root = document.documentElement, grid = $("lookgrid");
+  function setLook(id, save) {
+    root.setAttribute("data-look", id);
+    var hp = $("heroPhone");
+    if (id === "sonara") { hp.src = "screenshots/site/player.jpg"; hp.height = 1359; }
+    else { hp.src = "screenshots/site/home-" + id + ".jpg"; hp.height = 1439; }
+    Array.prototype.forEach.call(grid.children, function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-look") === id ? "true" : "false"); });
+    if (save) try { localStorage.setItem("sonara-site-look", id); } catch (e) {}
+  }
+  LOOKS.forEach(function (l) {
+    var b = el("button", { type: "button", class: "look", "data-look": l[0], "aria-pressed": "false", "aria-label": l[1] + " look: " + l[2] },
+      '<div class="phone"><img src="screenshots/site/home-' + l[0] + '.jpg" alt="" width="720" height="1439" loading="lazy"></div>' +
+      '<div class="lab"><img src="screenshots/app/icons/' + l[3] + '.png" alt="" width="24" height="24" loading="lazy"><div><b>' + l[1] + "</b><span>" + l[2] + "</span></div></div>");
+    b.addEventListener("click", function () { setLook(l[0], true); });
+    grid.appendChild(b);
+  });
+  setLook(root.getAttribute("data-look") || "sonara", false);
+
+  /* ---------- desktop ---------- */
+  document.querySelectorAll("[data-desk]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-desk");
+      document.querySelectorAll("[data-desk]").forEach(function (c) { var on = c === b; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on ? "true" : "false"); });
+      $("deskImg").src = "screenshots/app/2.2.2/desktop-" + k + ".jpg";
+      $("deskImg").alt = "Sonara's desktop " + b.textContent;
+    });
+  });
+
+  /* ---------- stars ---------- */
+  timeoutFetch("https://api.github.com/repos/" + S.REPO, 5000).then(function (j) {
+    if (typeof j.stargazers_count === "number") $("stars").textContent = j.stargazers_count;
+  }).catch(function () {});
+
+  /* ---------- releases ---------- */
+  function ago(iso) {
+    var d = (Date.now() - new Date(iso).getTime()) / 86400000;
+    if (d < 1) return "today"; if (d < 2) return "yesterday"; if (d < 30) return Math.floor(d) + " days ago";
+    var m = Math.floor(d / 30); return m < 12 ? m + (m === 1 ? " month ago" : " months ago") : Math.floor(m / 12) + "y ago";
+  }
+  function summary(body) {
+    var m = /^\*\*(.+?)\*\*\s*$/m.exec(body || "");
+    var s = m ? m[1] : ((body || "").split("\n").filter(function (l) { return /^- /.test(l); })[0] || "").replace(/^- /, "");
+    return s.replace(/\*\*|`|\[([^\]]+)\]\([^)]*\)/g, "$1").slice(0, 220);
+  }
+  function drawReleases(list) {
+    var tl = $("tl"); tl.innerHTML = "";
+    list.slice(0, 5).forEach(function (r, i) {
+      var dls = (r.assets || []).reduce(function (n, a) { return n + (a.download_count || 0); }, 0);
+      var apk = (r.assets || []).filter(function (a) { return /^Sonara-v[\d.]+\.apk$/.test(a.name); })[0];
+      var card = el("article", { class: "rel" + (i === 0 ? " latest" : "") },
+        '<div class="meta"><span class="vt">' + esc(r.tag_name) + "</span>" + (i === 0 ? '<span class="latestb">Latest</span>' : "") +
+        '<span class="when">' + new Date(r.published_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) + ", " + ago(r.published_at) + "</span></div>" +
+        "<h3>" + esc(r.name || r.tag_name) + "</h3><p>" + esc(summary(r.body)) + "</p>" +
+        '<div class="acts">' + (apk ? '<a href="' + esc(apk.browser_download_url) + '">Android APK <span class="when">' + S.fmtSize(apk.size) + "</span></a>" : "") +
+        '<a href="' + esc(r.html_url) + '" rel="noopener">All files and notes</a><span class="dl">' + (dls ? dls.toLocaleString() + " downloads" : "") + "</span></div>");
+      tl.appendChild(card);
+    });
+  }
+  timeoutFetch("https://api.github.com/repos/" + S.REPO + "/releases?per_page=6", 7000).then(function (list) {
+    list = list.filter(function (r) { return !r.draft && !r.prerelease; });
+    if (list.length) drawReleases(list); else throw new Error("none");
+  }).catch(function () {
+    $("tl").innerHTML = '<p class="lede">Releases could not be loaded here. <a href="https://github.com/Inventor365/Sonara/releases" rel="noopener">See them on GitHub</a>.</p>';
+  });
+
+  /* ---------- downloads ---------- */
+  var NAMES = { android: "Android phone", tv: "Android TV", wear: "Wear OS", windows: "Windows", macos: "Mac", linux: "Linux", ios: "iPhone or iPad", chromeos: "Chromebook", other: "this device" };
+  var ICON = { android: "phone", tv: "tv", wear: "watch", windows: "win", macos: "apple", linux: "linux" };
+  var VARIANT = {
+    universal: "Universal APK, any phone", "arm64-v8a": "64-bit ARM, most phones", "armeabi-v7a": "32-bit ARM, older phones", x86_64: "x86_64, emulators and Chromebooks",
+    exe: "Installer (.exe)", msi: "Windows Installer (.msi), updates itself", portable: "Portable (.zip)",
+    "arm64.dmg": "Apple silicon (M1 and later), .dmg", "x64.dmg": "Intel, .dmg", "arm64.pkg": "Apple silicon, .pkg", "x64.pkg": "Intel, .pkg", "arm64.zip": "Apple silicon, .zip", "x64.zip": "Intel, .zip",
+    appimage: "AppImage, any distribution", deb: "Debian and Ubuntu (.deb)", rpm: "Fedora and openSUSE (.rpm)"
+  };
+  var STEPS = {
+    android: ["Open the file from your notifications or Files.", "If Android asks, allow installs from this browser, then tap Install.", "Already on Sonara or BitChord PlusPC? It installs over it and keeps your data."],
+    macos: ["Open the DMG and drag Sonara onto Applications.", "Open it. macOS asks first: System Settings › Privacy & Security › Open Anyway.", "You only do that once; updates come inside the app."],
+    windows: ["Run the installer.", "If SmartScreen appears, choose More info › Run anyway.", "From then on Sonara updates itself."]
+  };
+  function stepsHtml(os) {
+    var s = STEPS[os === "tv" || os === "wear" ? "android" : os]; if (!s) return "";
+    return '<div class="steps">' + s.map(function (t, i) { return '<div class="step"><b>Step ' + (i + 1) + "</b><p>" + esc(t) + "</p></div>"; }).join("") + "</div>";
+  }
+  function drawDevices(cat) {
+    var box = $("devices"); box.innerHTML = "";
+    ["android", "tv", "wear", "windows", "macos", "linux"].forEach(function (os) {
+      var files = cat[os] || {}, keys = Object.keys(files);
+      if (!keys.length) return;
+      var d = el("details", { class: "device" });
+      d.innerHTML = "<summary>" + icon(ICON[os]) + NAMES[os] + '<svg class="i chev"><use href="#i-down"/></svg></summary><div class="files">' +
+        keys.map(function (k) { var f = files[k]; return '<a href="' + esc(f.url) + '">' + icon("dl") + esc(VARIANT[k] || k) + "<span>" + S.fmtSize(f.size) + "</span></a>"; }).join("") +
+        (os === "macos" ? "<p>Not sure which Mac? Apple menu › About This Mac: “Chip: Apple M…” means Apple silicon.</p>" : "") + "</div>";
+      box.appendChild(d);
+    });
+  }
+  function drawMain(rel, info) {
+    var rec = S.recommend(info, rel.catalog), e = rec.entries[0];
+    $("heroVer").textContent = rel.tag;
+    $("devname").textContent = "Detected: " + NAMES[info.os] + (info.os === "macos" && info.arch ? (info.arch === "arm64" ? " with Apple silicon" : " with Intel") : "");
+    drawDevices(rel.catalog);
+    if (!e) {
+      $("mainlabel").textContent = "Pick your device";
+      $("mainbtn").href = "#devices";
+      $("mainalt").textContent = info.os === "ios" ? "Sonara isn't on iPhone or iPad yet. Try the web player, or pick another device." : "Choose a device on the right.";
+      return;
+    }
+    var label = "Download for " + NAMES[info.os];
+    $("mainlabel").textContent = label; $("mainbtn").href = e.e.url;
+    $("heroGetLabel").textContent = label; $("heroGet").href = e.e.url;
+    $("heroFine").textContent = e.e.name + (e.e.size ? ", " + S.fmtSize(e.e.size) : "") + ". No ads, no tracking.";
+    $("mainfile").textContent = e.e.name + (e.e.size ? " · " + S.fmtSize(e.e.size) : "") + (e.e.digest ? " · " + e.e.digest.replace("sha256:", "SHA-256 ").slice(0, 26) + "…" : "");
+    if (rec.ask && rec.entries[1]) $("mainalt").innerHTML = 'Apple silicon Mac. On an Intel Mac, <a href="' + esc(rec.entries[1].e.url) + '">get the Intel build</a>.';
+    else if (rec.alt && rec.alt[0]) $("mainalt").innerHTML = 'Works on every phone. Smaller: <a href="' + esc(rec.alt[0].e.url) + '">the 64-bit ARM build</a>.';
+    $("stepsWrap").innerHTML = stepsHtml(info.os);
+  }
+  function detect(cb) {
+    var uad = navigator.userAgentData, info = S.detect(navigator.userAgent, {}, navigator.platform, navigator.maxTouchPoints);
+    if (uad && uad.getHighEntropyValues) {
+      uad.getHighEntropyValues(["architecture", "bitness"]).then(function (h) { cb(S.detect(navigator.userAgent, h, navigator.platform, navigator.maxTouchPoints)); }, function () { cb(info); });
+    } else cb(info);
+  }
+  var relP = timeoutFetch("https://api.github.com/repos/" + S.REPO + "/releases/latest", 6000).then(S.fromApi)
+    .then(function (r) { if (!r) throw new Error("empty"); return r; })
+    .catch(function () { return timeoutFetch("https://raw.githubusercontent.com/" + S.REPO + "/main/ota.json", 6000).then(S.fromOta); });
+  relP.then(function (rel) {
+    if (!rel) throw new Error("no release");
+    detect(function (info) { drawMain(rel, info); });
+  }).catch(function () {
+    $("devname").textContent = "Couldn't reach GitHub just now";
+    $("mainalt").textContent = "The button opens the latest release, where every file is listed.";
+  });
+  document.querySelectorAll(".plat[data-os]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      setTimeout(function () {
+        var d = Array.prototype.filter.call(document.querySelectorAll("#devices summary"), function (s) { return s.textContent.indexOf(NAMES[a.getAttribute("data-os")]) === 0; })[0];
+        if (d) d.parentNode.open = true;
+      }, 400);
+    });
+  });
 })();
 </script>
 </body>
