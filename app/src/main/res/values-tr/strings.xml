@@ -2076,4 +2076,5 @@
     <string name="humour_english_only">Şımarık, Çılgın ve Kara yalnızca İngilizce. Bu dilde ana sayfa Oyuncu kalır.</string>
     <string name="show_changelog">Değişiklikleri göster</string>
     <string name="show_changelog_subtitle">Sonara %1$s\'deki yenilikler ve Pranav\'dan bir not</string>
+    <string name="youtube_session_refused">YouTube Music oturumunu kabul etmedi, bu yüzden Sonara oturum açmadan çalıyor. Kitaplığını geri almak için yeniden oturum aç.</string>
 </resources>

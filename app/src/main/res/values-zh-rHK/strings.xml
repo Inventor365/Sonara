@@ -2062,4 +2062,5 @@
     <string name="humour_english_only">嘴貧、放飛和黑色幽默只有英文。在此語言下首頁維持「俏皮」。</string>
     <string name="show_changelog">查看更新日誌</string>
     <string name="show_changelog_subtitle">Sonara %1$s 的新功能，以及 Pranav 的留言</string>
+    <string name="youtube_session_refused">YouTube Music 未接受你的登入，Sonara 正以未登入狀態播放。重新登入即可找回你的音樂庫。</string>
 </resources>

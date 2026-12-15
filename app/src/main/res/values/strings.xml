@@ -1998,4 +1998,5 @@
     <string name="humour_english_only">Cheeky, Unhinged and Dark are written in English. In this language Home stays Playful.</string>
     <string name="show_changelog">Show changelog</string>
     <string name="show_changelog_subtitle">What’s new in Sonara %1$s, and a note from Pranav</string>
+    <string name="youtube_session_refused">YouTube Music didn’t accept your sign-in, so Sonara is playing signed out. Sign in again to get your library back.</string>
 </resources>

@@ -2065,4 +2065,5 @@
     <string name="humour_english_only">Atrevido, Desatado y Negro solo están en inglés. En este idioma, Inicio sigue en Juguetón.</string>
     <string name="show_changelog">Ver novedades</string>
     <string name="show_changelog_subtitle">Lo nuevo de Sonara %1$s y una nota de Pranav</string>
+    <string name="youtube_session_refused">YouTube Music no aceptó tu sesión, así que Sonara reproduce sin sesión. Vuelve a iniciar sesión para recuperar tu biblioteca.</string>
 </resources>

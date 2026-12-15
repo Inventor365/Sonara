@@ -2093,4 +2093,5 @@
     <string name="humour_english_only">Frech, Durchgeknallt und Schwarz gibt es nur auf Englisch. In dieser Sprache bleibt die Startseite verspielt.</string>
     <string name="show_changelog">Änderungen anzeigen</string>
     <string name="show_changelog_subtitle">Neu in Sonara %1$s, und eine Notiz von Pranav</string>
+    <string name="youtube_session_refused">YouTube Music hat deine Anmeldung nicht akzeptiert, Sonara spielt deshalb abgemeldet. Melde dich erneut an, um deine Mediathek zurückzubekommen.</string>
 </resources>

@@ -2064,4 +2064,5 @@
     <string name="humour_english_only">Usil, Liar, dan Gelap hanya ada dalam bahasa Inggris. Dalam bahasa ini Beranda tetap Jenaka.</string>
     <string name="show_changelog">Lihat catatan perubahan</string>
     <string name="show_changelog_subtitle">Yang baru di Sonara %1$s, dan catatan dari Pranav</string>
+    <string name="youtube_session_refused">YouTube Music tidak menerima login Anda, jadi Sonara memutar tanpa login. Login lagi untuk mendapatkan kembali koleksi Anda.</string>
 </resources>

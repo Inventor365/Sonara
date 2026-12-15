@@ -2101,4 +2101,5 @@
     <string name="humour_english_only">Atrevido, Sem noção e Ácido estão só em inglês. Neste idioma o Início continua Brincalhão.</string>
     <string name="show_changelog">Ver novidades</string>
     <string name="show_changelog_subtitle">Novidades do Sonara %1$s e um recado do Pranav</string>
+    <string name="youtube_session_refused">O YouTube Music não aceitou o seu login, por isso o Sonara está tocando sem conta. Entre de novo para recuperar sua biblioteca.</string>
 </resources>

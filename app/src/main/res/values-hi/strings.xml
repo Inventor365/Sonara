@@ -2093,4 +2093,5 @@
     <string name="humour_english_only">शरारती, बेलगाम और डार्क सिर्फ़ अंग्रेज़ी में हैं। इस भाषा में होम चंचल ही रहेगा।</string>
     <string name="show_changelog">बदलाव देखें</string>
     <string name="show_changelog_subtitle">Sonara %1$s में नया क्या है, और Pranav का एक नोट</string>
+    <string name="youtube_session_refused">YouTube Music ने आपका साइन-इन स्वीकार नहीं किया, इसलिए Sonara बिना साइन-इन के चल रहा है। अपनी लाइब्रेरी वापस पाने के लिए फिर से साइन इन करें।</string>
 </resources>

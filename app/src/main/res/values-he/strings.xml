@@ -2098,4 +2098,5 @@
     <string name="humour_english_only">חצוף, משוגע ושחור כתובים באנגלית בלבד. בשפה זו מסך הבית נשאר שובב.</string>
     <string name="show_changelog">הצגת השינויים</string>
     <string name="show_changelog_subtitle">מה חדש ב-Sonara %1$s, והודעה מ-Pranav</string>
+    <string name="youtube_session_refused">YouTube Music לא קיבל את ההתחברות שלך, ולכן Sonara מנגן בלי חשבון. התחבר שוב כדי לקבל את הספרייה שלך בחזרה.</string>
 </resources>

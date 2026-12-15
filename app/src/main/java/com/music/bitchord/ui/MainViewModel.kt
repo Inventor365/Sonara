@@ -2128,6 +2128,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     init {
+        // YouTube refused the signed-in session and Sonara carried on signed out (see
+        // Innertube.sessionRefused): say so once, rather than an error on every screen.
+        viewModelScope.launch {
+            Innertube.sessionRefused.collect { refused ->
+                if (refused && _signedIn.value) {
+                    android.widget.Toast.makeText(getApplication(), R.string.youtube_session_refused, android.widget.Toast.LENGTH_LONG).show()
+                }
+            }
+        }
         startSearchPipeline()
         startSuggestPipeline()
         startTypeaheadMediaPipeline()

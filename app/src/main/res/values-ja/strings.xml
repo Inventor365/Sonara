@@ -2065,4 +2065,5 @@
     <string name="humour_english_only">生意気・はっちゃけ・ブラックは英語のみです。この言語ではホームは「おちゃめ」のままです。</string>
     <string name="show_changelog">変更履歴を見る</string>
     <string name="show_changelog_subtitle">Sonara %1$s の新機能と Pranav からのひとこと</string>
+    <string name="youtube_session_refused">YouTube Music がログインを受け付けなかったため、Sonara はログアウト状態で再生しています。ライブラリを戻すにはもう一度ログインしてください。</string>
 </resources>

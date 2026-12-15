@@ -2137,4 +2137,5 @@
     <string name="humour_english_only">Дерзко, Безбашенно и Чёрный есть только на английском. На этом языке главная остаётся игривой.</string>
     <string name="show_changelog">Показать изменения</string>
     <string name="show_changelog_subtitle">Что нового в Sonara %1$s и записка от Pranav</string>
+    <string name="youtube_session_refused">YouTube Music не принял ваш вход, поэтому Sonara играет без аккаунта. Войдите снова, чтобы вернуть свою медиатеку.</string>
 </resources>

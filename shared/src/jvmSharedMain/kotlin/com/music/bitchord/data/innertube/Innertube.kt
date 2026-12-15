@@ -142,6 +142,7 @@ object Innertube {
                 // A `dataSyncId` from one login sent under another's cookie is
                 // answered with 401 on every request, so it goes with it.
                 channelOverride = null
+                sessionRefused.value = false
             }
             field = value
         }
@@ -2155,7 +2156,9 @@ object Innertube {
         if (cookie != null) ensureSessionScope()
         val session = scope
         val clientVersion = webRemixVersion
-        val request: suspend () -> JsonObject = {
+        // [scoped] false leaves out which channel and session the request is for: the recovery
+        // below asks that way when YouTube refuses the session's ids.
+        val send: suspend (Boolean) -> JsonObject = { scoped ->
             checkIdentity()
             val transport = if (retry) client else coverUploadClient
             transport.post("$musicBaseUrl/$endpoint") {
@@ -2180,7 +2183,7 @@ object Innertube {
                     // Both were fixed at "the first one" before — see
                     // [SessionScope].
                     header("X-Goog-AuthUser", authUserFor(session))
-                    pageIdFor(session)?.let { header("X-Goog-PageId", it) }
+                    if (scoped) pageIdFor(session)?.let { header("X-Goog-PageId", it) }
                     sapisidFrom(c)?.let { header("Authorization", sapisidHash(it)) }
                 } ?: bearerHeaders()
                 setBody(
@@ -2202,7 +2205,7 @@ object Innertube {
                                 // whole app down rather than just history.
                                 // Never for a native sign-in: its token is already bound
                                 // to the channel picked on Google's consent screen.
-                                if (includeOnBehalfOfUser && activeBearer == null) {
+                                if (scoped && includeOnBehalfOfUser && activeBearer == null) {
                                     dataSyncIdFor(session)?.let { put("onBehalfOfUser", it) }
                                 }
                             }
@@ -2214,12 +2217,62 @@ object Innertube {
             }.body<JsonObject>()
         }
 
-        val response = withFreshBearer { if (retry) withRetry(block = request) else request() }
+        val request: suspend () -> JsonObject = { send(true) }
+        val response = try {
+            withFreshBearer { if (retry) withRetry(block = request) else request() }.also {
+                // The session was accepted again: the "sign in again" notice can go.
+                if (cookie != null && endpoint in READ_ENDPOINTS) sessionRefused.value = false
+            }
+        } catch (e: ResponseException) {
+            val status = e.response.status.value
+            if ((status != 401 && status != 403) || cookie == null || !retry || endpoint !in READ_ENDPOINTS) throw e
+            recoverRefusedRead(endpoint, query, region, send, bodyExtras, e)
+        }
         if (visitorData == null) {
             visitorData = response["responseContext"]?.jsonObject
                 ?.get("visitorData")?.jsonPrimitive?.content
         }
         return response
+    }
+
+    /**
+     * Set when YouTube refused the signed-in session outright and Sonara carried on signed out:
+     * Home, Search and playback keep working, and the app asks the user to sign in again. Cleared
+     * when the session changes or is accepted again.
+     */
+    val sessionRefused = kotlinx.coroutines.flow.MutableStateFlow(false)
+
+    /** Requests that only read. A refused session must not stop someone finding and playing music. */
+    private val READ_ENDPOINTS = setOf("browse", "next", "search", "music/get_search_suggestions", "music/get_queue")
+
+    /**
+     * A read refused with 401 or 403 while signed in. Users saw "YouTube Music rejected the
+     * request" on every screen and could not reach a song.
+     *
+     * First the same request without the channel and session ids: Google answers ids it cannot
+     * tie to the cookie with 401 on every request. If that works, the ids are learnt again. If the
+     * cookie itself is refused, the read goes signed out, so music still plays, and
+     * [sessionRefused] tells the app to ask for a new sign-in.
+     */
+    private suspend fun recoverRefusedRead(
+        endpoint: String,
+        query: Map<String, String>,
+        region: String?,
+        send: suspend (Boolean) -> JsonObject,
+        bodyExtras: JsonObjectBuilder.() -> Unit,
+        refusal: ResponseException,
+    ): JsonObject {
+        runCatching { send(false) }.getOrNull()?.let { unscoped ->
+            scope = null
+            return unscoped
+        }
+        val anonymous = try {
+            postMusicAnonymous(endpoint, query, region, bodyExtras = bodyExtras)
+        } catch (_: Exception) {
+            throw refusal
+        }
+        sessionRefused.value = true
+        return anonymous
     }
 
     /**

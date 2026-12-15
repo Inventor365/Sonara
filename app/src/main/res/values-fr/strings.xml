@@ -2094,4 +2094,5 @@
     <string name="humour_english_only">Effronté, Déjanté et Noir n\'existent qu\'en anglais. Dans cette langue, l\'accueil reste Joueur.</string>
     <string name="show_changelog">Voir les nouveautés</string>
     <string name="show_changelog_subtitle">Les nouveautés de Sonara %1$s, et un mot de Pranav</string>
+    <string name="youtube_session_refused">YouTube Music n’a pas accepté ta connexion : Sonara joue donc sans compte. Reconnecte-toi pour retrouver ta bibliothèque.</string>
 </resources>

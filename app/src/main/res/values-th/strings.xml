@@ -2073,4 +2073,5 @@
     <string name="humour_english_only">กวน หลุดโลก และตลกร้ายมีเฉพาะภาษาอังกฤษ ในภาษานี้หน้าแรกจะยังเป็นแบบขี้เล่น</string>
     <string name="show_changelog">ดูบันทึกการเปลี่ยนแปลง</string>
     <string name="show_changelog_subtitle">มีอะไรใหม่ใน Sonara %1$s และข้อความจาก Pranav</string>
+    <string name="youtube_session_refused">YouTube Music ไม่ยอมรับการลงชื่อเข้าใช้ของคุณ Sonara จึงเล่นแบบไม่ลงชื่อเข้าใช้ ลงชื่อเข้าใช้อีกครั้งเพื่อดึงคลังเพลงกลับมา</string>
 </resources>
