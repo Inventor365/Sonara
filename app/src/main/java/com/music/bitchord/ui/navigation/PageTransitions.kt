@@ -7,9 +7,11 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.unit.IntOffset
 import com.music.bitchord.ui.components.Motion
 
@@ -29,19 +31,28 @@ object PageTransitions {
     val None: ContentTransform = EnterTransition.None togetherWith ExitTransition.None
 
     /**
-     * A tab change: the new page eases in from the side the tab bar moved towards while the
-     * old one clears quickly the other way — a fade-through with direction.
+     * A tab change, the way Apple Music does it: no travel, because the tab bar already says
+     * where you went. The old page clears fast while the new one fades in and settles from a
+     * hair smaller, so the switch reads as the content changing in place rather than a cut.
+     * [forward] is kept for callers; a tab change has no direction to show.
+     *
+     * With Reduce animation on, the settle goes and a gentle crossfade stays: a fade is not
+     * motion, and a bare 120 ms swap on a full page read as the app jumping.
      */
+    @Suppress("UNUSED_PARAMETER")
     fun tab(forward: Boolean, reduced: Boolean): ContentTransform {
-        if (reduced) return reducedFade()
-        val dir = if (forward) 1 else -1
+        if (reduced) {
+            return fadeIn(tween(Motion.TAB_REDUCED_MS, easing = Motion.EmphasizedDecelerate)) togetherWith
+                fadeOut(tween(Motion.TAB_REDUCED_MS / 2, easing = LinearEasing))
+        }
         return (
-            slideInHorizontally(tween(Motion.TAB_ENTER_MS, easing = Motion.EmphasizedDecelerate)) { (it * Motion.TAB_SHIFT).toInt() * dir } +
-                fadeIn(tween(Motion.TAB_ENTER_MS - Motion.ENTER_DELAY_MS, delayMillis = Motion.ENTER_DELAY_MS, easing = Motion.EmphasizedDecelerate))
-            ) togetherWith (
-            slideOutHorizontally(tween(Motion.EXIT_MS, easing = Motion.EmphasizedAccelerate)) { -(it * Motion.TAB_SHIFT / 2).toInt() * dir } +
-                fadeOut(tween(Motion.EXIT_MS, easing = LinearEasing))
-            )
+            fadeIn(tween(Motion.TAB_ENTER_MS - Motion.ENTER_DELAY_MS, delayMillis = Motion.ENTER_DELAY_MS, easing = Motion.EmphasizedDecelerate)) +
+                scaleIn(
+                    tween(Motion.TAB_ENTER_MS, easing = Motion.EmphasizedDecelerate),
+                    initialScale = Motion.TAB_SETTLE_SCALE,
+                    transformOrigin = TransformOrigin(0.5f, 0f),
+                )
+            ) togetherWith fadeOut(tween(Motion.EXIT_MS, easing = LinearEasing))
     }
 
     /**

@@ -65,6 +65,12 @@ object Motion {
     /** How far a tab's page travels, as a share of the width: says which way, sweeps nothing. */
     const val TAB_SHIFT = 0.08f
 
+    /** A tab's page settles in from this scale (Apple Music's tab change): felt more than seen. */
+    const val TAB_SETTLE_SCALE = 0.985f
+
+    /** A tab change with Reduce animation on: a crossfade long enough to read as one. */
+    const val TAB_REDUCED_MS = 200
+
     /** How far a pushed page travels in. */
     const val PAGE_SHIFT = 0.12f
 
