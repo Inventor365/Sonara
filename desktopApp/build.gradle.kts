@@ -610,3 +610,49 @@ compose.desktop {
     }
 
 }
+
+/**
+ * Authenticode-signs what Windows runs from the app image — Sonara.exe and every .exe and .dll
+ * that is not signed already — before jpackage folds the image into the MSI and setup.exe.
+ * Unsigned, a new build has no SmartScreen reputation and antivirus heuristics weigh it as
+ * unknown code; signed, it carries the publisher's name and reputation builds per certificate
+ * rather than per release.
+ *
+ * It runs inside createDistributable, so Gradle records the signed files as the task's output
+ * and packageMsi/packageExe (which take the image with --app-image) do not rebuild it unsigned.
+ * Only when SONARA_SIGNTOOL and SONARA_SIGN_PFX are set — release.yml sets them when the
+ * WINDOWS_CERT_PFX_BASE64 secret exists — so local and unsigned builds are unchanged.
+ */
+tasks.matching { it.name == "createDistributable" }.configureEach {
+    val signtool = providers.environmentVariable("SONARA_SIGNTOOL").orNull
+    val pfx = providers.environmentVariable("SONARA_SIGN_PFX").orNull
+    val password = providers.environmentVariable("SONARA_SIGN_PASSWORD").orNull
+    val timestamp = providers.environmentVariable("SONARA_SIGN_TIMESTAMP").orNull ?: "http://timestamp.digicert.com"
+    val image = layout.buildDirectory.dir("compose/binaries/main/app")
+    doLast {
+        if (targetOs != "windows" || !hostIsWindows || signtool.isNullOrBlank() || pfx.isNullOrBlank()) return@doLast
+        val candidates = image.get().asFile.walkTopDown()
+            .filter { it.isFile && (it.extension.equals("exe", true) || it.extension.equals("dll", true)) }
+            .filter { file ->
+                // Already signed (the JDK's own binaries are): leave the vendor's signature alone.
+                providers.exec {
+                    commandLine(signtool, "verify", "/pa", "/q", file.absolutePath)
+                    isIgnoreExitValue = true
+                }.result.get().exitValue != 0
+            }
+            .toList()
+        logger.lifecycle("Signing ${candidates.size} Windows binaries in the app image")
+        candidates.chunked(20).forEach { batch ->
+            providers.exec {
+                commandLine(
+                    buildList {
+                        addAll(listOf(signtool, "sign", "/fd", "sha256", "/td", "sha256", "/tr", timestamp, "/f", pfx))
+                        if (!password.isNullOrEmpty()) addAll(listOf("/p", password))
+                        addAll(listOf("/d", "Sonara"))
+                        addAll(batch.map { it.absolutePath })
+                    },
+                )
+            }.result.get().assertNormalExitValue()
+        }
+    }
+}

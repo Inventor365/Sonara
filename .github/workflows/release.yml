@@ -269,6 +269,27 @@ jobs:
       - name: Tests
         run: .\gradlew.bat :shared:jvmTest :desktopUi:jvmTest :desktopApp:test "-Pbitchord.version=${{ steps.version.outputs.value }}"
 
+      # Authenticode signing, on when the WINDOWS_CERT_PFX_BASE64 secret (a code-signing
+      # certificate exported as .pfx, base64) and WINDOWS_CERT_PASSWORD exist. Without them the
+      # build is unchanged and unsigned. See docs/WINDOWS_SIGNING.md.
+      - name: Code-signing certificate
+        id: signing
+        shell: pwsh
+        env:
+          PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          PFX_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          if (-not $env:PFX_BASE64) { "No certificate secret: Windows files stay unsigned."; "enabled=false" >> $env:GITHUB_OUTPUT; exit 0 }
+          $pfx = Join-Path $env:RUNNER_TEMP "sonara-signing.pfx"
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX_BASE64))
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |
+            Sort-Object { [version]($_.Directory.Parent.Name) } | Select-Object -Last 1
+          if (-not $signtool) { throw "signtool.exe not found in the Windows SDK" }
+          "SONARA_SIGNTOOL=$($signtool.FullName)" >> $env:GITHUB_ENV
+          "SONARA_SIGN_PFX=$pfx" >> $env:GITHUB_ENV
+          "SONARA_SIGN_PASSWORD=$env:PFX_PASSWORD" >> $env:GITHUB_ENV
+          "enabled=true" >> $env:GITHUB_OUTPUT
+
       - name: Build msi, exe and the app image
         run: |
           .\gradlew.bat :desktopApp:packageMsi :desktopApp:packageExe :desktopApp:createDistributable "-Pbitchord.version=${{ steps.version.outputs.value }}"
@@ -291,6 +312,23 @@ jobs:
           7z a -tzip -mx=5 "dist/Sonara-$v-windows-x64-portable.zip" `
             "desktopApp/build/compose/binaries/main/app/Sonara/*" | Out-Null
           Get-ChildItem dist | Format-Table Name, Length
+
+      # The installers themselves, after the files inside them were signed during
+      # createDistributable. Signed before upload, so SHA256SUMS.txt (made in the publish job)
+      # lists the signed bytes the in-app updater checks against.
+      - name: Sign and verify the installers
+        if: steps.signing.outputs.enabled == 'true'
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem dist -Include *.msi, *.exe -Recurse
+          & $env:SONARA_SIGNTOOL sign /fd sha256 /td sha256 /tr http://timestamp.digicert.com /f $env:SONARA_SIGN_PFX /p $env:SONARA_SIGN_PASSWORD /d Sonara $files.FullName
+          if ($LASTEXITCODE -ne 0) { throw "signing the installers failed" }
+          & $env:SONARA_SIGNTOOL verify /pa /v $files.FullName
+          if ($LASTEXITCODE -ne 0) { throw "a signed installer does not verify" }
+          $exe = "desktopApp/build/compose/binaries/main/app/Sonara/Sonara.exe"
+          & $env:SONARA_SIGNTOOL verify /pa $exe
+          if ($LASTEXITCODE -ne 0) { throw "Sonara.exe inside the image is not signed" }
+          Remove-Item $env:SONARA_SIGN_PFX
 
       - uses: actions/upload-artifact@v4
         with:
