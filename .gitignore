@@ -54,3 +54,10 @@ AGENTS.md
 
 # Sonara Desktop (Rust) build output
 desktop-rs/**/target/
+
+# Local-only notes and tool files: never on the public repo
+CLAUDE.md
+.claude/
+.opencode/
+__pycache__/
+*.pyc

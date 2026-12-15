@@ -9,8 +9,8 @@ class ChosenAccountTest {
 
     @Test
     fun aHandleFromTheAccountMenuIsAccepted() {
-        assertTrue(isSameChosenAccount("@pranav", "pranav@gmail.com"))
-        assertTrue(isSameChosenAccount("@Inventor365", "pranavinventor365@gmail.com"))
+        assertTrue(isSameChosenAccount("@alex", "alex@gmail.com"))
+        assertTrue(isSameChosenAccount("@MusicLover365", "musiclover365@gmail.com"))
     }
 
     @Test
@@ -21,11 +21,11 @@ class ChosenAccountTest {
 
     @Test
     fun theSameAddressIsAcceptedInAnyCase() {
-        assertTrue(isSameChosenAccount("Pranav.Tehlan7@gmail.com", "pranav.tehlan7@gmail.com"))
+        assertTrue(isSameChosenAccount("Alex.Rivera7@gmail.com", "alex.rivera7@gmail.com"))
     }
 
     @Test
     fun anotherAddressIsRefused() {
-        assertFalse(isSameChosenAccount("inventoanotheralt@gmail.com", "pranav.tehlan7@gmail.com"))
+        assertFalse(isSameChosenAccount("someoneelse@gmail.com", "alex.rivera7@gmail.com"))
     }
 }
