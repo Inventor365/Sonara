@@ -1176,32 +1176,104 @@ class EphemeralKeychain:
             self._tmp_dir.cleanup()
 
 
+MACHO_MAGICS = (b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"\xca\xfe\xba\xbe", b"\xce\xfa\xed\xfe")
+ENTITLEMENTS = Path(__file__).resolve().parents[2] / "desktopApp" / "packaging" / "macos" / "Sonara.entitlements"
+
+
+def _is_macho(data: bytes) -> bool:
+    """
+    True for a Mach-O header. Needs the first 8 bytes: a universal binary starts with CAFEBABE,
+    the same as a Java class file, but then gives its architecture count (a handful), where a
+    class file gives its version (45 or more).
+    """
+    if data[:4] != b"\xca\xfe\xba\xbe":
+        return data[:4] in MACHO_MAGICS
+    return len(data) >= 8 and 0 < int.from_bytes(data[4:8], "big") < 45
+
+
+def _codesign(path: Path, identity: str, entitlements: bool = False) -> None:
+    cmd = ["codesign", "--force", "--sign", identity]
+    if identity != "-":
+        # Notarization needs the hardened runtime and a secure timestamp on every binary.
+        cmd += ["--options", "runtime", "--timestamp"]
+        if entitlements:
+            cmd += ["--entitlements", str(ENTITLEMENTS)]
+    subprocess.run(cmd + [str(path)], check=True)
+
+
+def sign_natives_in_jars(app_dir: Path, identity: str) -> int:
+    """
+    Signs the Mach-O libraries packed inside the app's jars (FFmpeg, ONNX Runtime, SQLite, …).
+    Apple's notary service opens jars and rejects any unsigned binary it finds in them, and the
+    bundle's own signature does not cover their contents. Each jar is rewritten with its entries
+    in the same order and with the same compression; only the signed libraries change.
+    """
+    import zipfile
+
+    signed = 0
+    for jar in sorted((app_dir / "Contents" / "app").glob("*.jar")):
+        with zipfile.ZipFile(jar) as zin:
+            infos = zin.infolist()
+            natives = [i for i in infos if not i.is_dir() and _is_macho(zin.open(i).read(8))]
+            if not natives:
+                continue
+            if any(i.filename.upper().startswith("META-INF/") and i.filename.upper().endswith(".SF") for i in infos):
+                # A JAR-signed jar would fail its own digest check once a library in it changed.
+                print(f"  warning: {jar.name} is JAR-signed; its native libraries are left as they are")
+                continue
+            names = {i.filename for i in infos}
+            with tempfile.TemporaryDirectory() as tmp:
+                replaced: Dict[str, bytes] = {}
+                for info in natives:
+                    target = Path(tmp) / f"{len(replaced)}-{Path(info.filename).name}"
+                    target.write_bytes(zin.read(info))
+                    _codesign(target, identity)
+                    replaced[info.filename] = target.read_bytes()
+                    # Skiko ships `<lib>.sha256` beside its library; keep it true to the new bytes.
+                    digest_name = info.filename + ".sha256"
+                    if digest_name in names:
+                        old = zin.read(digest_name).decode("utf-8", "replace")
+                        new_hex = hashlib.sha256(replaced[info.filename]).hexdigest()
+                        replaced[digest_name] = (new_hex + old[64:] if len(old) >= 64 else new_hex).encode()
+                rewritten = jar.with_suffix(".jar.signing")
+                with zipfile.ZipFile(rewritten, "w") as zout:
+                    for info in infos:
+                        data = replaced.get(info.filename)
+                        zout.writestr(info, data if data is not None else zin.read(info))
+        rewritten.replace(jar)
+        signed += len(natives)
+        print(f"  signed {len(natives)} native libraries inside {jar.name}")
+    return signed
+
+
 def sign_app_native_macos(app_dir: Path, sign_identity: str) -> bool:
+    """
+    Signs inside out: the libraries in the jars, every Mach-O in the bundle (the JDK runtime
+    included), then the bundle. With a Developer ID that is hardened-runtime signing with the
+    JVM's entitlements, ready for notarization; without one, an ad-hoc signature, which Apple
+    Silicon needs to run the app at all.
+    """
     for ds in app_dir.rglob(".DS_Store"):
         ds.unlink(missing_ok=True)
-    if sign_identity and sign_identity != "-":
-        print(f"Signing {app_dir.name} with Developer ID identity: {sign_identity}")
-        runtime_dir = app_dir / "Contents" / "runtime"
-        if runtime_dir.is_dir():
-            for p in sorted(runtime_dir.rglob("*"), reverse=True):
-                if not p.is_symlink() and p.is_file() and (p.suffix in (".dylib", ".jnilib") or os.access(p, os.X_OK)):
-                    if p.read_bytes()[:4] in (b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"\xca\xfe\xba\xbe"):
-                        subprocess.run(
-                            ["codesign", "--force", "--options", "runtime", "--timestamp", "--sign", sign_identity, str(p)],
-                            check=True,
-                        )
-        subprocess.run(
-            ["codesign", "--force", "--deep", "--options", "runtime", "--timestamp", "--sign", sign_identity, str(app_dir)],
-            check=True,
+    identity = sign_identity if sign_identity and sign_identity != "-" else "-"
+    if identity == "-":
+        print(
+            f"Notice: MACOS_SIGN_IDENTITY not configured — ad-hoc signing {app_dir.name}. Gatekeeper will "
+            "ask the user to allow it once (System Settings › Privacy & Security › Open Anyway)."
         )
-        return True
-
-    print(
-        f"Notice: MACOS_SIGN_IDENTITY not configured — applying clean ad-hoc ('-') signature to {app_dir.name} "
-        "(unsigned for Gatekeeper)."
-    )
-    subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(app_dir)], check=True)
-    return False
+    else:
+        print(f"Signing {app_dir.name} with Developer ID identity: {identity}")
+    sign_natives_in_jars(app_dir, identity)
+    main_exe = app_dir / "Contents" / "MacOS" / "Sonara"
+    for p in sorted((app_dir / "Contents").rglob("*"), key=lambda q: len(q.parts), reverse=True):
+        if p.is_symlink() or not p.is_file() or p == main_exe:
+            continue
+        with p.open("rb") as fh:
+            if not _is_macho(fh.read(8)):
+                continue
+        _codesign(p, identity, entitlements=os.access(p, os.X_OK) and p.suffix not in (".dylib", ".jnilib", ".so"))
+    _codesign(app_dir, identity, entitlements=True)
+    return identity != "-"
 
 
 def verify_native_macos_artifacts(produced: Sequence[Path], bundle_id: str) -> None:
