@@ -1,43 +1,46 @@
 {
-  "version": "2.2.1",
-  "versionCode": 60,
-  "tvVersionCode": 60,
-  "releaseUrl": "https://github.com/Inventor365/Sonara/releases/tag/v2.2.1",
+  "version": "2.2.2",
+  "versionCode": 61,
+  "tvVersionCode": 61,
+  "releaseUrl": "https://github.com/Inventor365/Sonara/releases/tag/v2.2.2",
   "changelogUrl": "https://raw.githubusercontent.com/Inventor365/Bitchord-OTA/refs/heads/main/changelogs.txt",
   "changelog": [
-    "## Sonara v2.2.1",
-    "![The Flow, Turntable, Poster and Click wheel player styles, and Library's Imported tab](https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.0/strip.jpg)",
-    "- **Songs start at once again when you're signed in.** No more 30 to 90 seconds of loading before each song at High or Lossless quality.",
-    "- Everything from 2.2.0: eight player styles, Library tabs, Settings in categories and Sonara in the car."
+    "## Sonara v2.2.2",
+    "![Update successful, the Humour setting, Resync lyrics, Artist radio and Mono](https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.2/strip.jpg)",
+    "- **Music keeps playing when YouTube refuses your sign-in.** No more \"YouTube Music rejected the request\" on every screen: Sonara carries on signed out and asks you once to sign in again.",
+    "- **Update successful** after every update, with a note from Pranav. Settings › Miscellaneous › Show changelog brings it back.",
+    "- **Humour**: five levels for Home's greeting, from Polite to Dark.",
+    "- **The Windows app updates itself**, and the Mac downloads are signed all the way in, for Apple silicon and Intel.",
+    "- Tabs that glide, Resync lyrics, Artist radio, Swedish and Persian, and more."
   ],
-  "downloadUrl": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-v2.2.1.apk",
+  "downloadUrl": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-v2.2.2.apk",
   "downloads": {
     "android": {
-      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-v2.2.1.apk",
-      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-v2.2.1_arm64-v8a.apk",
-      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-v2.2.1_armeabi-v7a.apk",
-      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-v2.2.1_x86_64.apk"
+      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-v2.2.2.apk",
+      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-v2.2.2_arm64-v8a.apk",
+      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-v2.2.2_armeabi-v7a.apk",
+      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-v2.2.2_x86_64.apk"
     },
     "tv": {
-      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/SonaraTV-v2.2.1.apk",
-      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/SonaraTV-v2.2.1_arm64-v8a.apk",
-      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/SonaraTV-v2.2.1_armeabi-v7a.apk",
-      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/SonaraTV-v2.2.1_x86_64.apk"
+      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/SonaraTV-v2.2.2.apk",
+      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/SonaraTV-v2.2.2_arm64-v8a.apk",
+      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/SonaraTV-v2.2.2_armeabi-v7a.apk",
+      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/SonaraTV-v2.2.2_x86_64.apk"
     },
-    "wear": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/SonaraWear-v2.2.1.apk",
+    "wear": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/SonaraWear-v2.2.2.apk",
     "windows": {
-      "exe": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-2.2.1-windows-x64-setup.exe",
-      "msi": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-2.2.1-windows-x64.msi",
-      "portable": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-2.2.1-windows-x64-portable.zip"
+      "exe": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-2.2.2-windows-x64-setup.exe",
+      "msi": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-2.2.2-windows-x64.msi",
+      "portable": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-2.2.2-windows-x64-portable.zip"
     },
     "macos": {
-      "arm64": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-2.2.1-macos-x64.dmg",
-      "x64": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-2.2.1-macos-x64.dmg"
+      "arm64": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-2.2.2-macos-arm64.dmg",
+      "x64": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-2.2.2-macos-x64.dmg"
     },
     "linux": {
-      "appimage": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-2.2.1-linux-x86_64.AppImage",
-      "deb": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-2.2.1-linux-amd64.deb",
-      "rpm": "https://github.com/Inventor365/Sonara/releases/download/v2.2.1/Sonara-2.2.1-linux-x86_64.rpm"
+      "appimage": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-2.2.2-linux-x86_64.AppImage",
+      "deb": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-2.2.2-linux-amd64.deb",
+      "rpm": "https://github.com/Inventor365/Sonara/releases/download/v2.2.2/Sonara-2.2.2-linux-x86_64.rpm"
     }
   }
 }
