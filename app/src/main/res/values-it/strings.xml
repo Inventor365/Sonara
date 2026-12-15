@@ -2017,4 +2017,17 @@
     <string name="view_stats">Vedi statistiche</string>
     <string name="unit_hours_short">h</string>
     <string name="unit_minutes_short">min</string>
+    <string name="update_success_title">Aggiornamento riuscito</string>
+    <string name="update_success_build">Sonara %1$s · build %2$d</string>
+    <string name="update_note_from">Una nota di Pranav</string>
+    <string name="update_whats_new">Novità</string>
+    <string name="update_continue">Andiamo</string>
+    <string name="humour_title">Umorismo</string>
+    <string name="humour_subtitle">Quanto è sfacciato il saluto della Home</string>
+    <string name="humour_polite">Educato</string>
+    <string name="humour_playful">Giocoso</string>
+    <string name="humour_cheeky">Sfacciato</string>
+    <string name="humour_unhinged">Scatenato</string>
+    <string name="humour_dark">Nero</string>
+    <string name="humour_english_only">Sfacciato, Scatenato e Nero sono solo in inglese. In questa lingua la Home resta Giocosa.</string>
 </resources>

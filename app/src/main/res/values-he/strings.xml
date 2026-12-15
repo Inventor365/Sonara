@@ -2083,4 +2083,17 @@
     <string name="view_stats">הצגת נתונים</string>
     <string name="unit_hours_short">ש׳</string>
     <string name="unit_minutes_short">דק׳</string>
+    <string name="update_success_title">העדכון הצליח</string>
+    <string name="update_success_build">Sonara %1$s · גרסת build %2$d</string>
+    <string name="update_note_from">הודעה מ-Pranav</string>
+    <string name="update_whats_new">מה חדש</string>
+    <string name="update_continue">יאללה</string>
+    <string name="humour_title">הומור</string>
+    <string name="humour_subtitle">כמה חצוף יהיה הברכה במסך הבית</string>
+    <string name="humour_polite">מנומס</string>
+    <string name="humour_playful">שובב</string>
+    <string name="humour_cheeky">חצוף</string>
+    <string name="humour_unhinged">משוגע</string>
+    <string name="humour_dark">שחור</string>
+    <string name="humour_english_only">חצוף, משוגע ושחור כתובים באנגלית בלבד. בשפה זו מסך הבית נשאר שובב.</string>
 </resources>

@@ -2079,4 +2079,17 @@
     <string name="view_stats">Voir les stats</string>
     <string name="unit_hours_short">h</string>
     <string name="unit_minutes_short">min</string>
+    <string name="update_success_title">Mise à jour réussie</string>
+    <string name="update_success_build">Sonara %1$s · build %2$d</string>
+    <string name="update_note_from">Un mot de Pranav</string>
+    <string name="update_whats_new">Nouveautés</string>
+    <string name="update_continue">C\'est parti</string>
+    <string name="humour_title">Humour</string>
+    <string name="humour_subtitle">À quel point le message d\'accueil est espiègle</string>
+    <string name="humour_polite">Poli</string>
+    <string name="humour_playful">Joueur</string>
+    <string name="humour_cheeky">Effronté</string>
+    <string name="humour_unhinged">Déjanté</string>
+    <string name="humour_dark">Noir</string>
+    <string name="humour_english_only">Effronté, Déjanté et Noir n\'existent qu\'en anglais. Dans cette langue, l\'accueil reste Joueur.</string>
 </resources>

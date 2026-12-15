@@ -116,4 +116,9 @@
     <string name="d_update_auto">Обновлять автоматически</string>
     <string name="d_update_auto_sub">Скачивать новые версии в фоне, проверять их и устанавливать при закрытии Sonara</string>
     <string name="d_update_auto_sub_manual">Сообщать о выходе новой версии. Эта копия обновляется скачиванием новой</string>
+    <string name="d_update_success_title">Обновление установлено</string>
+    <string name="d_update_success_build">Sonara %1$s · сборка %2$s</string>
+    <string name="d_update_note_from">Записка от Pranav</string>
+    <string name="d_update_whats_new">Что нового</string>
+    <string name="d_update_continue">Поехали</string>
 </resources>

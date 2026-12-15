@@ -2047,4 +2047,17 @@
     <string name="view_stats">查看統計</string>
     <string name="unit_hours_short">小時</string>
     <string name="unit_minutes_short">分鐘</string>
+    <string name="update_success_title">更新成功</string>
+    <string name="update_success_build">Sonara %1$s · 版本號 %2$d</string>
+    <string name="update_note_from">Pranav 的留言</string>
+    <string name="update_whats_new">新功能</string>
+    <string name="update_continue">開始吧</string>
+    <string name="humour_title">幽默</string>
+    <string name="humour_subtitle">首頁問候語的調皮程度</string>
+    <string name="humour_polite">禮貌</string>
+    <string name="humour_playful">俏皮</string>
+    <string name="humour_cheeky">嘴貧</string>
+    <string name="humour_unhinged">放飛</string>
+    <string name="humour_dark">黑色幽默</string>
+    <string name="humour_english_only">嘴貧、放飛和黑色幽默只有英文。在此語言下首頁維持「俏皮」。</string>
 </resources>

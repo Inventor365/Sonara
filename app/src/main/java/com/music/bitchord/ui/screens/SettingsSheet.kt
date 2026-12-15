@@ -2789,6 +2789,10 @@ fun SettingsScreen(
         // No footer: it only restated the stop-on-close row's own subtitle,
         // which sits four rows above it and says the same thing in fewer words.
         if (shows(SettingsCategory.MISCELLANEOUS)) SearchableSettingsGroup(search, header = stringResource(R.string.miscellaneous)) {
+            val humourTitle = stringResource(R.string.humour_title)
+            row(humourTitle, "humor", "greeting", "jokes", "funny", "dark") {
+                HumourSettingRow(humourTitle)
+            }
             val playNextOnSwipeTitle = stringResource(R.string.play_next_on_swipe)
             row(playNextOnSwipeTitle, "swipe", "queue") {
                 SettingsRow(
@@ -5164,3 +5168,42 @@ private fun modeStatus(trigger: ModeTrigger?): String = when (trigger) {
 internal fun batteryUnrestricted(context: android.content.Context): Boolean =
     context.getSystemService(android.os.PowerManager::class.java)
         ?.isIgnoringBatteryOptimizations(context.packageName) == true
+
+/**
+ * Settings › Miscellaneous › Humour: five steps from Polite to Dark for Home's greeting and the
+ * line under it, with one of the chosen level's greetings shown as it is dragged.
+ */
+@Composable
+private fun HumourSettingRow(title: String) {
+    val level by AppSettings.humourLevel.collectAsStateWithLifecycle()
+    val names = listOf(
+        stringResource(R.string.humour_polite),
+        stringResource(R.string.humour_playful),
+        stringResource(R.string.humour_cheeky),
+        stringResource(R.string.humour_unhinged),
+        stringResource(R.string.humour_dark),
+    )
+    val language = androidx.compose.ui.text.intl.Locale.current.language
+    val shown = com.music.bitchord.ui.screens.GreetingHumour.effective(level, language)
+    val hour = remember { java.time.LocalTime.now().hour }
+    val sample = com.music.bitchord.ui.screens.GreetingHumour.trim(
+        org.jetbrains.compose.resources.stringArrayResource(com.music.bitchord.ui.screens.GreetingHumour.greetings(hour, shown)),
+        shown,
+        quotes = false,
+    ).let { lines -> lines.getOrNull(Math.floorMod(level * 7 + hour, lines.size.coerceAtLeast(1))) }
+    val subtitle = buildString {
+        append(stringResource(R.string.humour_subtitle))
+        if (sample != null) append("\n\u201C").append(sample).append("\u201D")
+        if (shown != level) append("\n").append(stringResource(R.string.humour_english_only))
+    }
+    SliderRow(
+        icon = SfIcons.AutoAwesome,
+        title = title,
+        value = names[level - 1],
+        sliderValue = level.toFloat(),
+        onSliderValue = { AppSettings.setHumourLevel(kotlin.math.round(it).toInt()) },
+        valueRange = 1f..5f,
+        steps = 3,
+        subtitle = subtitle,
+    )
+}

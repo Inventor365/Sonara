@@ -1847,4 +1847,17 @@
     <string name="view_stats">Visa statistik</string>
     <string name="unit_hours_short">h</string>
     <string name="unit_minutes_short">min</string>
+    <string name="update_success_title">Uppdateringen lyckades</string>
+    <string name="update_success_build">Sonara %1$s · bygge %2$d</string>
+    <string name="update_note_from">En hälsning från Pranav</string>
+    <string name="update_whats_new">Nyheter</string>
+    <string name="update_continue">Kör</string>
+    <string name="humour_title">Humor</string>
+    <string name="humour_subtitle">Hur fräck hälsningen på Hem är</string>
+    <string name="humour_polite">Artig</string>
+    <string name="humour_playful">Lekfull</string>
+    <string name="humour_cheeky">Fräck</string>
+    <string name="humour_unhinged">Galen</string>
+    <string name="humour_dark">Svart</string>
+    <string name="humour_english_only">Fräck, Galen och Svart finns bara på engelska. På det här språket förblir Hem Lekfull.</string>
 </resources>

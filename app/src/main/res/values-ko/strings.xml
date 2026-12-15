@@ -1926,4 +1926,17 @@
     <string name="view_stats">통계 보기</string>
     <string name="unit_hours_short">시간</string>
     <string name="unit_minutes_short">분</string>
+    <string name="update_success_title">업데이트 완료</string>
+    <string name="update_success_build">Sonara %1$s · 빌드 %2$d</string>
+    <string name="update_note_from">Pranav의 한마디</string>
+    <string name="update_whats_new">새로운 기능</string>
+    <string name="update_continue">시작하기</string>
+    <string name="humour_title">유머</string>
+    <string name="humour_subtitle">홈 인사말이 얼마나 짓궂을지</string>
+    <string name="humour_polite">점잖게</string>
+    <string name="humour_playful">장난스럽게</string>
+    <string name="humour_cheeky">짓궂게</string>
+    <string name="humour_unhinged">막 나가게</string>
+    <string name="humour_dark">블랙</string>
+    <string name="humour_english_only">짓궂게, 막 나가게, 블랙은 영어로만 쓰여 있습니다. 이 언어에서는 홈이 장난스럽게로 유지됩니다.</string>
 </resources>

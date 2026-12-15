@@ -2078,4 +2078,17 @@
     <string name="view_stats">Statistiken ansehen</string>
     <string name="unit_hours_short">Std.</string>
     <string name="unit_minutes_short">Min.</string>
+    <string name="update_success_title">Update erfolgreich</string>
+    <string name="update_success_build">Sonara %1$s · Build %2$d</string>
+    <string name="update_note_from">Eine Notiz von Pranav</string>
+    <string name="update_whats_new">Neuigkeiten</string>
+    <string name="update_continue">Los geht\'s</string>
+    <string name="humour_title">Humor</string>
+    <string name="humour_subtitle">Wie frech die Begrüßung auf der Startseite ist</string>
+    <string name="humour_polite">Höflich</string>
+    <string name="humour_playful">Verspielt</string>
+    <string name="humour_cheeky">Frech</string>
+    <string name="humour_unhinged">Durchgeknallt</string>
+    <string name="humour_dark">Schwarz</string>
+    <string name="humour_english_only">Frech, Durchgeknallt und Schwarz gibt es nur auf Englisch. In dieser Sprache bleibt die Startseite verspielt.</string>
 </resources>

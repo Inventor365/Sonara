@@ -2050,4 +2050,17 @@
     <string name="view_stats">Ver estadísticas</string>
     <string name="unit_hours_short">h</string>
     <string name="unit_minutes_short">min</string>
+    <string name="update_success_title">Actualización completada</string>
+    <string name="update_success_build">Sonara %1$s · compilación %2$d</string>
+    <string name="update_note_from">Una nota de Pranav</string>
+    <string name="update_whats_new">Novedades</string>
+    <string name="update_continue">Vamos</string>
+    <string name="humour_title">Humor</string>
+    <string name="humour_subtitle">Lo atrevido que es el saludo de Inicio</string>
+    <string name="humour_polite">Educado</string>
+    <string name="humour_playful">Juguetón</string>
+    <string name="humour_cheeky">Atrevido</string>
+    <string name="humour_unhinged">Desatado</string>
+    <string name="humour_dark">Negro</string>
+    <string name="humour_english_only">Atrevido, Desatado y Negro solo están en inglés. En este idioma, Inicio sigue en Juguetón.</string>
 </resources>

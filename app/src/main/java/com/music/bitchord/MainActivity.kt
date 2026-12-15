@@ -7094,6 +7094,9 @@ private fun BitChordApp(
             }
         }
 
+        // ---- Update successful: once, on the first launch of a new build ----
+        UpdateSuccessHost(onboardingComplete)
+
         // ---- Google sign-in (full screen WebView) ----
         webSession?.let { mode ->
             YtMusicSignInOverlay(
@@ -8281,6 +8284,23 @@ private fun YtMusicSignInOverlay(
                 },
             )
         }
+    }
+}
+
+/** "Update successful" and the changelog. Its own function, for the same method-size reason as below. */
+@Composable
+private fun UpdateSuccessHost(onboardingComplete: Boolean) {
+    val justUpdated by AppSettings.justUpdated.collectAsStateWithLifecycle()
+    androidx.compose.animation.AnimatedVisibility(
+        visible = justUpdated && onboardingComplete,
+        enter = fadeIn(tween(320)) + slideInVertically(tween(420)) { it / 10 },
+        exit = fadeOut(tween(260)) + slideOutVertically(tween(420)) { it },
+    ) {
+        com.music.bitchord.ui.sonara.UpdateSuccessScreen(
+            versionName = BuildConfig.VERSION_NAME,
+            versionCode = BuildConfig.VERSION_CODE,
+            onDone = AppSettings::dismissUpdateSuccess,
+        )
     }
 }
 

@@ -116,4 +116,9 @@
     <string name="d_update_auto">Perbarui otomatis</string>
     <string name="d_update_auto_sub">Unduh versi baru di latar belakang, periksa, dan pasang saat Sonara ditutup</string>
     <string name="d_update_auto_sub_manual">Beri tahu saat ada versi baru. Salinan ini diperbarui dengan mengunduh yang baru</string>
+    <string name="d_update_success_title">Pembaruan berhasil</string>
+    <string name="d_update_success_build">Sonara %1$s · build %2$s</string>
+    <string name="d_update_note_from">Catatan dari Pranav</string>
+    <string name="d_update_whats_new">Yang baru</string>
+    <string name="d_update_continue">Ayo</string>
 </resources>

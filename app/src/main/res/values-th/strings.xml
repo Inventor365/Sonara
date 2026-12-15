@@ -2058,4 +2058,17 @@
     <string name="view_stats">ดูสถิติ</string>
     <string name="unit_hours_short">ชม.</string>
     <string name="unit_minutes_short">นาที</string>
+    <string name="update_success_title">อัปเดตสำเร็จ</string>
+    <string name="update_success_build">Sonara %1$s · บิลด์ %2$d</string>
+    <string name="update_note_from">ข้อความจาก Pranav</string>
+    <string name="update_whats_new">มีอะไรใหม่</string>
+    <string name="update_continue">ไปกันเลย</string>
+    <string name="humour_title">อารมณ์ขัน</string>
+    <string name="humour_subtitle">คำทักทายในหน้าแรกจะกวนแค่ไหน</string>
+    <string name="humour_polite">สุภาพ</string>
+    <string name="humour_playful">ขี้เล่น</string>
+    <string name="humour_cheeky">กวน</string>
+    <string name="humour_unhinged">หลุดโลก</string>
+    <string name="humour_dark">ตลกร้าย</string>
+    <string name="humour_english_only">กวน หลุดโลก และตลกร้ายมีเฉพาะภาษาอังกฤษ ในภาษานี้หน้าแรกจะยังเป็นแบบขี้เล่น</string>
 </resources>

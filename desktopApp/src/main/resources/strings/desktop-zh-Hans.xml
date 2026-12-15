@@ -116,4 +116,9 @@
     <string name="d_update_auto">自动更新</string>
     <string name="d_update_auto_sub">在后台下载新版本、校验，并在 Sonara 关闭时安装</string>
     <string name="d_update_auto_sub_manual">有新版本时通知你。此副本需下载新版本来更新</string>
+    <string name="d_update_success_title">更新成功</string>
+    <string name="d_update_success_build">Sonara %1$s · 版本号 %2$s</string>
+    <string name="d_update_note_from">Pranav 的留言</string>
+    <string name="d_update_whats_new">新功能</string>
+    <string name="d_update_continue">开始吧</string>
 </resources>

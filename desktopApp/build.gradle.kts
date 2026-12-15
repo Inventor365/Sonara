@@ -509,6 +509,8 @@ compose.desktop {
         jvmArgs("-Xmx512m")
         jvmArgs("-XX:+UseG1GC", "-XX:G1PeriodicGCInterval=20000", "-XX:G1PeriodicGCSystemLoadThreshold=0")
         jvmArgs("-Dbitchord.version=$appVersion")
+        // The build number "Update successful" shows.
+        jvmArgs("-Dbitchord.versionCode=$desktopVersionCode")
         if (desktopOtaUrl.isNotBlank()) {
             jvmArgs("-Dbitchord.ota.url=$desktopOtaUrl")
         }

@@ -1983,4 +1983,17 @@
     <string name="view_stats">View stats</string>
     <string name="unit_hours_short">h</string>
     <string name="unit_minutes_short">m</string>
+    <string name="update_success_title">Update successful</string>
+    <string name="update_success_build">Sonara %1$s · build %2$d</string>
+    <string name="update_note_from">A note from Pranav</string>
+    <string name="update_whats_new">What\'s new</string>
+    <string name="update_continue">Let\'s go</string>
+    <string name="humour_title">Humour</string>
+    <string name="humour_subtitle">How cheeky Home’s greeting gets</string>
+    <string name="humour_polite">Polite</string>
+    <string name="humour_playful">Playful</string>
+    <string name="humour_cheeky">Cheeky</string>
+    <string name="humour_unhinged">Unhinged</string>
+    <string name="humour_dark">Dark</string>
+    <string name="humour_english_only">Cheeky, Unhinged and Dark are written in English. In this language Home stays Playful.</string>
 </resources>

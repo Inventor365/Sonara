@@ -2122,4 +2122,17 @@
     <string name="view_stats">Статистика</string>
     <string name="unit_hours_short">ч</string>
     <string name="unit_minutes_short">мин</string>
+    <string name="update_success_title">Обновление установлено</string>
+    <string name="update_success_build">Sonara %1$s · сборка %2$d</string>
+    <string name="update_note_from">Записка от Pranav</string>
+    <string name="update_whats_new">Что нового</string>
+    <string name="update_continue">Поехали</string>
+    <string name="humour_title">Юмор</string>
+    <string name="humour_subtitle">Насколько дерзко приветствие на главной</string>
+    <string name="humour_polite">Вежливо</string>
+    <string name="humour_playful">Игриво</string>
+    <string name="humour_cheeky">Дерзко</string>
+    <string name="humour_unhinged">Безбашенно</string>
+    <string name="humour_dark">Чёрный</string>
+    <string name="humour_english_only">Дерзко, Безбашенно и Чёрный есть только на английском. На этом языке главная остаётся игривой.</string>
 </resources>

@@ -2130,4 +2130,17 @@
     <string name="view_stats">Zobacz statystyki</string>
     <string name="unit_hours_short">godz.</string>
     <string name="unit_minutes_short">min</string>
+    <string name="update_success_title">Aktualizacja zakończona</string>
+    <string name="update_success_build">Sonara %1$s · kompilacja %2$d</string>
+    <string name="update_note_from">Słowo od Pranava</string>
+    <string name="update_whats_new">Co nowego</string>
+    <string name="update_continue">Zaczynamy</string>
+    <string name="humour_title">Humor</string>
+    <string name="humour_subtitle">Jak zadziorne jest powitanie na stronie głównej</string>
+    <string name="humour_polite">Uprzejmy</string>
+    <string name="humour_playful">Figlarny</string>
+    <string name="humour_cheeky">Zadziorny</string>
+    <string name="humour_unhinged">Szalony</string>
+    <string name="humour_dark">Czarny</string>
+    <string name="humour_english_only">Zadziorny, Szalony i Czarny są tylko po angielsku. W tym języku strona główna zostaje Figlarna.</string>
 </resources>

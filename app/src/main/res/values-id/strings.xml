@@ -2049,4 +2049,17 @@
     <string name="view_stats">Lihat statistik</string>
     <string name="unit_hours_short">j</string>
     <string name="unit_minutes_short">m</string>
+    <string name="update_success_title">Pembaruan berhasil</string>
+    <string name="update_success_build">Sonara %1$s · build %2$d</string>
+    <string name="update_note_from">Catatan dari Pranav</string>
+    <string name="update_whats_new">Yang baru</string>
+    <string name="update_continue">Ayo</string>
+    <string name="humour_title">Humor</string>
+    <string name="humour_subtitle">Seberapa usil sapaan di Beranda</string>
+    <string name="humour_polite">Sopan</string>
+    <string name="humour_playful">Jenaka</string>
+    <string name="humour_cheeky">Usil</string>
+    <string name="humour_unhinged">Liar</string>
+    <string name="humour_dark">Gelap</string>
+    <string name="humour_english_only">Usil, Liar, dan Gelap hanya ada dalam bahasa Inggris. Dalam bahasa ini Beranda tetap Jenaka.</string>
 </resources>

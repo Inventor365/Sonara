@@ -48,6 +48,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
@@ -620,14 +621,10 @@ private fun HomeTitle(
         // The page greets whoever opened it, by the hour and by name when it knows one — in one of
         // a handful of ways for each part of the day, and a different one each visit.
         val hour = remember { java.time.LocalTime.now().hour }
-        val greetings = stringArrayResource(
-            when (hour) {
-                in 5..11 -> Res.array.greetings_morning
-                in 12..16 -> Res.array.greetings_afternoon
-                in 17..21 -> Res.array.greetings_evening
-                else -> Res.array.greetings_night
-            },
-        )
+        // As cheeky as the listener asked for in Settings › Miscellaneous › Humour.
+        val chosenHumour by GreetingHumour.level.collectAsState()
+        val humour = GreetingHumour.effective(chosenHumour, androidx.compose.ui.text.intl.Locale.current.language)
+        val greetings = GreetingHumour.trim(stringArrayResource(GreetingHumour.greetings(hour, humour)), humour, quotes = false)
         val greeting = greetings.pick(seed)
         val firstName = listenerName?.trim()?.substringBefore(' ')?.takeIf { it.isNotBlank() }
         val greetingLine = if (firstName != null) stringResource(Res.string.greeting_named, greeting, firstName) else greeting
@@ -652,8 +649,9 @@ private fun HomeTitle(
         // A line under it — funny, a little sarcastic, now and then sincere — that changes with
         // every visit. Stepped by a prime so it doesn't move in lockstep with the greeting.
         // Now and then the line is about the listener's own week instead — true, and a little pointed.
-        val quotes = stringArrayResource(Res.array.home_quotes)
-        val quote = if (personalLines.isNotEmpty() && Math.floorMod(seed, 3) == 0) {
+        val quotes = GreetingHumour.trim(stringArrayResource(GreetingHumour.quotes(humour)), humour, quotes = true)
+        // Polite leaves out the pointed lines about the listener's own week.
+        val quote = if (humour != GreetingHumour.POLITE && personalLines.isNotEmpty() && Math.floorMod(seed, 3) == 0) {
             personalLines.pick(seed / 3)
         } else {
             quotes.pick(seed * QUOTE_STRIDE + 3)

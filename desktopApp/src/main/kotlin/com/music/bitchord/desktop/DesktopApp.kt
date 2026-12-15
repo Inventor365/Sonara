@@ -531,7 +531,10 @@ fun BitChordDesktopApp() {
     var personalPlayingStash by remember { mutableStateOf(false) }
     val persistence = remember { DesktopPersistence() }
     // Checks now and every few hours; on Windows it also downloads and installs — see DesktopUpdater.
-    LaunchedEffect(Unit) { DesktopUpdater.start() }
+    LaunchedEffect(Unit) {
+        DesktopUpdateSuccess.start()
+        DesktopUpdater.start()
+    }
     var destination by remember { mutableStateOf(DesktopDestination.LISTEN_NOW) }
     var query by remember { mutableStateOf("") }
     var searchFilter by remember { mutableStateOf(SearchFilter.ALL) }
@@ -2675,6 +2678,7 @@ fun BitChordDesktopApp() {
         DesktopWindowsMedia.stop()
     }
     DesktopUpdateDialog()
+    DesktopUpdateSuccessDialog()
     LaunchedEffect(selectedSong, playback.isPlaying) {
         val title = selectedSong?.let { "${it.title} — ${it.artist}" }
         tray.update(title = title, isPlaying = playback.isPlaying)

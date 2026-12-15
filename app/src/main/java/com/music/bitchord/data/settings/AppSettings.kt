@@ -1609,6 +1609,19 @@ object AppSettings {
         reduceAnimationPref.value = prefs.getBoolean(KEY_REDUCE_ANIMATION, false)
         showNavLabels.value = prefs.getBoolean(KEY_NAV_LABELS, true)
         onboardingComplete.value = prefs.getBoolean(KEY_ONBOARDING_COMPLETE, false)
+        humourLevel.value = prefs.getInt(KEY_HUMOUR_LEVEL, com.music.bitchord.ui.screens.GreetingHumour.PLAYFUL)
+            .coerceIn(com.music.bitchord.ui.screens.GreetingHumour.LEVELS)
+        com.music.bitchord.ui.screens.GreetingHumour.level.value = humourLevel.value
+        // The first launch of a new build shows "Update successful". A fresh install never sees it:
+        // with no build on record and the welcome still to do, this build is recorded as seen.
+        // A build on record that is older, or none on record behind a finished welcome (an
+        // update from before this existed), means Sonara was just updated.
+        val lastRunBuild = prefs.getInt(KEY_LAST_RUN_BUILD, -1)
+        justUpdated.value = com.music.bitchord.BuildConfig.VERSION_CODE > lastRunBuild &&
+            (lastRunBuild != -1 || onboardingComplete.value)
+        if (lastRunBuild == -1 && !onboardingComplete.value) {
+            prefs.edit().putInt(KEY_LAST_RUN_BUILD, com.music.bitchord.BuildConfig.VERSION_CODE).apply()
+        }
         highPerformanceMode.value = prefs.getBoolean(KEY_HIGH_PERFORMANCE_MODE, false)
         refreshRatePreference.value = com.music.bitchord.ui.performance.RefreshRatePreference
             .fromKey(prefs.getString(KEY_REFRESH_RATE_PREFERENCE, null))
@@ -2339,6 +2352,25 @@ object AppSettings {
     fun resetOnboarding() {
         onboardingComplete.value = false
         prefs.edit().putBoolean(KEY_ONBOARDING_COMPLETE, false).apply()
+    }
+
+    /** Home's greeting, from 1 (Polite) to 5 (Dark); 2 is the voice Sonara always had. */
+    val humourLevel = MutableStateFlow(com.music.bitchord.ui.screens.GreetingHumour.PLAYFUL)
+
+    fun setHumourLevel(level: Int) {
+        val clamped = level.coerceIn(com.music.bitchord.ui.screens.GreetingHumour.LEVELS)
+        humourLevel.value = clamped
+        com.music.bitchord.ui.screens.GreetingHumour.level.value = clamped
+        prefs.edit().putInt(KEY_HUMOUR_LEVEL, clamped).apply()
+    }
+
+    /** Whether this launch is the first since Sonara was updated; see [dismissUpdateSuccess]. */
+    val justUpdated = MutableStateFlow(false)
+
+    /** The "Update successful" screen was read: it does not come back until the next update. */
+    fun dismissUpdateSuccess() {
+        justUpdated.value = false
+        prefs.edit().putInt(KEY_LAST_RUN_BUILD, com.music.bitchord.BuildConfig.VERSION_CODE).apply()
     }
 
     fun setOnboardingComplete() {
@@ -3566,6 +3598,8 @@ object AppSettings {
     private const val KEY_WINTER_NIGHT_AFTER_SUNSET = "winter_night_after_sunset"
     private const val KEY_ICON_BEFORE_THEME = "icon_before_theme"
     private const val KEY_PENDING_ICON = "pending_icon"
+    private const val KEY_HUMOUR_LEVEL = "humour_level"
+    private const val KEY_LAST_RUN_BUILD = "last_run_build"
     private const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
     private const val KEY_HIGH_PERFORMANCE_MODE = "high_performance_mode"
     private const val KEY_REFRESH_RATE_PREFERENCE = "refresh_rate_preference"

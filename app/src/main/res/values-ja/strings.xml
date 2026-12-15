@@ -2050,4 +2050,17 @@
     <string name="view_stats">統計を見る</string>
     <string name="unit_hours_short">時間</string>
     <string name="unit_minutes_short">分</string>
+    <string name="update_success_title">アップデート完了</string>
+    <string name="update_success_build">Sonara %1$s · ビルド %2$d</string>
+    <string name="update_note_from">Pranav からのひとこと</string>
+    <string name="update_whats_new">新機能</string>
+    <string name="update_continue">はじめる</string>
+    <string name="humour_title">ユーモア</string>
+    <string name="humour_subtitle">ホームのあいさつの毒っ気</string>
+    <string name="humour_polite">丁寧</string>
+    <string name="humour_playful">おちゃめ</string>
+    <string name="humour_cheeky">生意気</string>
+    <string name="humour_unhinged">はっちゃけ</string>
+    <string name="humour_dark">ブラック</string>
+    <string name="humour_english_only">生意気・はっちゃけ・ブラックは英語のみです。この言語ではホームは「おちゃめ」のままです。</string>
 </resources>

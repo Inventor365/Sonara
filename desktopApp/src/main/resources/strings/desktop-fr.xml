@@ -116,4 +116,9 @@
     <string name="d_update_auto">Mettre à jour automatiquement</string>
     <string name="d_update_auto_sub">Télécharger les nouvelles versions en arrière-plan, les vérifier et les installer à la fermeture de Sonara</string>
     <string name="d_update_auto_sub_manual">Vous prévenir quand une nouvelle version sort. Cette copie se met à jour en téléchargeant la nouvelle</string>
+    <string name="d_update_success_title">Mise à jour réussie</string>
+    <string name="d_update_success_build">Sonara %1$s · build %2$s</string>
+    <string name="d_update_note_from">Un mot de Pranav</string>
+    <string name="d_update_whats_new">Nouveautés</string>
+    <string name="d_update_continue">C\'est parti</string>
 </resources>

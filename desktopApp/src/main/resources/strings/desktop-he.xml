@@ -116,4 +116,9 @@
     <string name="d_update_auto">עדכון אוטומטי</string>
     <string name="d_update_auto_sub">להוריד גרסאות חדשות ברקע, לבדוק אותן ולהתקין כש-Sonara נסגרת</string>
     <string name="d_update_auto_sub_manual">להודיע כשיוצאת גרסה חדשה. עותק זה מתעדכן בהורדת הגרסה החדשה</string>
+    <string name="d_update_success_title">העדכון הצליח</string>
+    <string name="d_update_success_build">Sonara %1$s · גרסת build %2$s</string>
+    <string name="d_update_note_from">הודעה מ-Pranav</string>
+    <string name="d_update_whats_new">מה חדש</string>
+    <string name="d_update_continue">יאללה</string>
 </resources>

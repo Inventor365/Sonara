@@ -1991,4 +1991,17 @@
     <string name="view_stats">Xem thống kê</string>
     <string name="unit_hours_short">giờ</string>
     <string name="unit_minutes_short">phút</string>
+    <string name="update_success_title">Cập nhật thành công</string>
+    <string name="update_success_build">Sonara %1$s · bản dựng %2$d</string>
+    <string name="update_note_from">Lời nhắn từ Pranav</string>
+    <string name="update_whats_new">Có gì mới</string>
+    <string name="update_continue">Bắt đầu thôi</string>
+    <string name="humour_title">Hài hước</string>
+    <string name="humour_subtitle">Lời chào ở Trang chủ lầy đến mức nào</string>
+    <string name="humour_polite">Lịch sự</string>
+    <string name="humour_playful">Tinh nghịch</string>
+    <string name="humour_cheeky">Lầy</string>
+    <string name="humour_unhinged">Điên rồ</string>
+    <string name="humour_dark">Hài đen</string>
+    <string name="humour_english_only">Lầy, Điên rồ và Hài đen chỉ có bằng tiếng Anh. Ở ngôn ngữ này Trang chủ vẫn Tinh nghịch.</string>
 </resources>

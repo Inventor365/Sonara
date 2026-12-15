@@ -116,4 +116,9 @@
     <string name="d_update_auto">Atualizar automaticamente</string>
     <string name="d_update_auto_sub">Baixar novas versões em segundo plano, verificá-las e instalá-las quando o Sonara fechar</string>
     <string name="d_update_auto_sub_manual">Avisar quando sair uma nova versão. Esta cópia é atualizada baixando a nova</string>
+    <string name="d_update_success_title">Atualização concluída</string>
+    <string name="d_update_success_build">Sonara %1$s · build %2$s</string>
+    <string name="d_update_note_from">Um recado do Pranav</string>
+    <string name="d_update_whats_new">Novidades</string>
+    <string name="d_update_continue">Bora</string>
 </resources>

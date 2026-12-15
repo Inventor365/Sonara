@@ -442,6 +442,175 @@
         <item>Whatever you’re going through, there’s a song that already knows.</item>
         <item>We don’t judge the 2 a.m. queue. We just remember it.</item>
     </string-array>
+    <!-- Humour levels 3–5 (Cheeky, Unhinged, Dark): English only; other languages keep Playful's lines. -->
+    <string-array name="greetings_morning_cheeky">
+        <item>Look who’s vertical</item>
+        <item>Bold of you to wake up</item>
+        <item>Technically awake</item>
+        <item>Running on snooze</item>
+        <item>Caffeine-dependent</item>
+        <item>Hair: undecided</item>
+        <item>Up before your excuses</item>
+        <item>Morning, sunshine-adjacent</item>
+    </string-array>
+    <string-array name="greetings_afternoon_cheeky">
+        <item>Afternoon slump champion</item>
+        <item>Out of office in spirit</item>
+        <item>Snack o’clock</item>
+        <item>Productivity: pending</item>
+        <item>Lunch digested, ambition not</item>
+        <item>Stealth-listening at work</item>
+        <item>Mute button expert</item>
+        <item>That meeting was an email</item>
+    </string-array>
+    <string-array name="greetings_evening_cheeky">
+        <item>Evening, menace</item>
+        <item>Couch commander</item>
+        <item>Off the clock, on the aux</item>
+        <item>Responsibilities: postponed</item>
+        <item>Sweatpants certified</item>
+        <item>Social battery at 3%</item>
+        <item>Plans cancelled, thankfully</item>
+        <item>Dinner can wait</item>
+    </string-array>
+    <string-array name="greetings_night_cheeky">
+        <item>Go to sleep</item>
+        <item>Tomorrow’s problem</item>
+        <item>Bedtime is a suggestion</item>
+        <item>Insomnia DJ</item>
+        <item>Midnight snack thief</item>
+        <item>Awake for no reason</item>
+        <item>Doomscroll survivor</item>
+        <item>Making questionable choices</item>
+    </string-array>
+    <string-array name="greetings_morning_unhinged">
+        <item>Goblin mode: booting</item>
+        <item>Feral and caffeinated</item>
+        <item>Morning, cryptid</item>
+        <item>Raccoon energy rising</item>
+        <item>Screaming internally, politely</item>
+        <item>Unhinged and on time</item>
+        <item>Chaos breakfast served</item>
+        <item>Gremlin awakening</item>
+    </string-array>
+    <string-array name="greetings_afternoon_unhinged">
+        <item>Feral by 3 p.m.</item>
+        <item>Chaos in business casual</item>
+        <item>Spiritually a raccoon</item>
+        <item>Running on spite and snacks</item>
+        <item>Vibing against my will</item>
+        <item>Gremlin hours</item>
+        <item>Possessed by a bassline</item>
+        <item>Side quest in progress</item>
+    </string-array>
+    <string-array name="greetings_evening_unhinged">
+        <item>Goblin mode engaged</item>
+        <item>Sweatpants and sorcery</item>
+        <item>Emotionally a disco ball</item>
+        <item>Rat in a nice jacket</item>
+        <item>Feral elegance</item>
+        <item>Chaos, but make it cosy</item>
+        <item>Dramatic exit hours</item>
+        <item>Gremlin gala</item>
+    </string-array>
+    <string-array name="greetings_night_unhinged">
+        <item>Cryptid hours</item>
+        <item>3 a.m. raccoon summit</item>
+        <item>Feral and unsupervised</item>
+        <item>Sleep is for NPCs</item>
+        <item>Haunting your own kitchen</item>
+        <item>The moon is listening</item>
+        <item>Gremlins only past this point</item>
+        <item>Night goblin certified</item>
+    </string-array>
+    <string-array name="greetings_morning_dark">
+        <item>Rise and dread</item>
+        <item>Morning, mortal</item>
+        <item>The void says hi</item>
+        <item>Back to the simulation</item>
+        <item>Rent’s still due</item>
+        <item>Existential dread: brewed</item>
+        <item>Another lap around the sun</item>
+        <item>Coffee, the legal coping mechanism</item>
+    </string-array>
+    <string-array name="greetings_afternoon_dark">
+        <item>Halfway to the inevitable</item>
+        <item>Inbox full, soul empty</item>
+        <item>Capitalism hours</item>
+        <item>The void is on lunch too</item>
+        <item>Productivity is a myth</item>
+        <item>Dread, served warm</item>
+        <item>Clock-watching the abyss</item>
+        <item>Slowly turning into a meeting</item>
+    </string-array>
+    <string-array name="greetings_evening_dark">
+        <item>The abyss is open late</item>
+        <item>Evening, fellow doomed</item>
+        <item>Survived another one</item>
+        <item>The void and chill</item>
+        <item>Dread, but cosy</item>
+        <item>Bills, then bangers</item>
+        <item>Sunset, like all things</item>
+        <item>Lights low, standards lower</item>
+    </string-array>
+    <string-array name="greetings_night_dark">
+        <item>The void is awake too</item>
+        <item>Staring into the abyss</item>
+        <item>Entropy hours</item>
+        <item>Haunted by past cringe</item>
+        <item>Still thinking about 2014</item>
+        <item>The moon judges you</item>
+        <item>3 a.m. thoughts loading</item>
+        <item>Sleep is for the hopeful</item>
+    </string-array>
+    <string-array name="home_quotes_cheeky">
+        <item>Your playlist has trust issues.</item>
+        <item>We saw that guilty pleasure. Respect.</item>
+        <item>Your earbuds have heard things.</item>
+        <item>Bold of you to call that a “chill mix”.</item>
+        <item>Productivity called. You let it go to voicemail.</item>
+        <item>Your algorithm thinks you’re going through something.</item>
+        <item>Another “one last song”. Sure.</item>
+        <item>That breakup song isn’t going to listen to itself.</item>
+        <item>Singing along counts as networking.</item>
+        <item>Shuffle knows what you did.</item>
+        <item>If the bass doesn’t rattle the windows, did it even play?</item>
+        <item>Volume at 100? Your ears filed a complaint.</item>
+        <item>Your car speakers deserve a raise.</item>
+        <item>Skipping songs won’t fix your life. Try anyway.</item>
+    </string-array>
+    <string-array name="home_quotes_unhinged">
+        <item>The raccoons have chosen your playlist. Do not resist.</item>
+        <item>Dance like your landlord is watching.</item>
+        <item>This song was approved by three crows and a haunted toaster.</item>
+        <item>Your headphones are now load-bearing.</item>
+        <item>Scream into the void. Rhythmically.</item>
+        <item>Somewhere a goose is vibing to this. Be the goose.</item>
+        <item>Bass so heavy it has its own postcode.</item>
+        <item>Your neighbours started a fan club. Or a petition. Unclear.</item>
+        <item>Feral listening is still listening.</item>
+        <item>Every skip feeds a gremlin. Choose wisely.</item>
+        <item>The moon told me to tell you: turn it up.</item>
+        <item>Emotional support playlist, deployed.</item>
+        <item>Hydrate, then cause a scene.</item>
+        <item>Legally this counts as a rave.</item>
+    </string-array>
+    <string-array name="home_quotes_dark">
+        <item>Life is short. Songs are about three minutes. Plan accordingly.</item>
+        <item>Everything ends, including this song. Enjoy it anyway.</item>
+        <item>Your lifespan, measured in albums: limited.</item>
+        <item>Nothing matters, so you might as well dance.</item>
+        <item>One day you’ll be a memory. Make it a loud one.</item>
+        <item>The heat death of the universe is coming. Shuffle on.</item>
+        <item>Rent’s due, the planet’s warming, and this song slaps.</item>
+        <item>Your future is uncertain. Your playlist isn’t.</item>
+        <item>Dread pairs well with a good bassline.</item>
+        <item>We’re all just stardust with a Wi-Fi password.</item>
+        <item>Someday the servers go dark. Today is not that day.</item>
+        <item>Mortality is undefeated. So is this chorus.</item>
+        <item>Inbox: full. Soul: empty. Queue: excellent.</item>
+        <item>Existential crisis? There’s a playlist for that.</item>
+    </string-array>
     <string name="queue_selected_count">%1$d selected</string>
     <string name="queue_select_all">Select all</string>
     <string name="queue_select">Select</string>

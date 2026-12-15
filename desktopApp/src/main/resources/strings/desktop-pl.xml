@@ -116,4 +116,9 @@
     <string name="d_update_auto">Aktualizuj automatycznie</string>
     <string name="d_update_auto_sub">Pobieraj nowe wersje w tle, sprawdzaj je i instaluj przy zamykaniu Sonary</string>
     <string name="d_update_auto_sub_manual">Powiadamiaj o nowej wersji. Ta kopia aktualizuje się przez pobranie nowej</string>
+    <string name="d_update_success_title">Aktualizacja zakończona</string>
+    <string name="d_update_success_build">Sonara %1$s · kompilacja %2$s</string>
+    <string name="d_update_note_from">Słowo od Pranava</string>
+    <string name="d_update_whats_new">Co nowego</string>
+    <string name="d_update_continue">Zaczynamy</string>
 </resources>

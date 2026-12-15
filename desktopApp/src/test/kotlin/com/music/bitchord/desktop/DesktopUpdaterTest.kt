@@ -103,4 +103,23 @@ class DesktopUpdaterTest {
         val none = Json.parseToJsonElement("""{"version":"2.2.2"}""").jsonObject
         assertNull(DesktopUpdateChecker.parseOtaPayload(none)?.windowsMsiUrl)
     }
+
+    @Test
+    fun `update successful shows once after an update and never on a fresh install`() {
+        assertTrue(DesktopUpdateSuccess.shouldShow(last = "2.2.1", current = "2.2.2", existingUser = true))
+        assertFalse(DesktopUpdateSuccess.shouldShow(last = "2.2.2", current = "2.2.2", existingUser = true))
+        assertFalse(DesktopUpdateSuccess.shouldShow(last = "", current = "2.2.2", existingUser = false))
+        // Updated from a version that kept no record, but with settings saved: an update.
+        assertTrue(DesktopUpdateSuccess.shouldShow(last = "", current = "2.2.2", existingUser = true))
+        assertTrue(DesktopUpdateSuccess.shouldShow(last = "2.2.2-beta1", current = "2.2.2", existingUser = true))
+    }
+
+    @Test
+    fun `every release in whats new has a note and something in it`() {
+        com.music.bitchord.data.whatsnew.WhatsNew.releases.forEach { release ->
+            assertTrue(release.note.isNotBlank())
+            assertTrue(release.sections.all { it.items.isNotEmpty() })
+        }
+        assertEquals("2.2.2", com.music.bitchord.data.whatsnew.WhatsNew.forVersion("9.9.9").version)
+    }
 }

@@ -1847,4 +1847,17 @@
     <string name="view_stats">دیدن آمار</string>
     <string name="unit_hours_short">ساعت</string>
     <string name="unit_minutes_short">دقیقه</string>
+    <string name="update_success_title">به‌روزرسانی موفق بود</string>
+    <string name="update_success_build">Sonara %1$s · بیلد %2$d</string>
+    <string name="update_note_from">یادداشتی از Pranav</string>
+    <string name="update_whats_new">تازه‌ها</string>
+    <string name="update_continue">بزن بریم</string>
+    <string name="humour_title">شوخ‌طبعی</string>
+    <string name="humour_subtitle">سلام صفحهٔ خانه چقدر شیطنت داشته باشد</string>
+    <string name="humour_polite">مؤدب</string>
+    <string name="humour_playful">بازیگوش</string>
+    <string name="humour_cheeky">شیطون</string>
+    <string name="humour_unhinged">دیوانه‌وار</string>
+    <string name="humour_dark">تلخ</string>
+    <string name="humour_english_only">شیطون، دیوانه‌وار و تلخ فقط به انگلیسی نوشته شده‌اند. در این زبان خانه بازیگوش می‌ماند.</string>
 </resources>

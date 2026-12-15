@@ -116,4 +116,9 @@
     <string name="d_update_auto">Otomatik güncelle</string>
     <string name="d_update_auto_sub">Yeni sürümleri arka planda indir, doğrula ve Sonara kapanırken kur</string>
     <string name="d_update_auto_sub_manual">Yeni sürüm çıkınca haber ver. Bu kopya yenisi indirilerek güncellenir</string>
+    <string name="d_update_success_title">Güncelleme başarılı</string>
+    <string name="d_update_success_build">Sonara %1$s · derleme %2$s</string>
+    <string name="d_update_note_from">Pranav\'dan bir not</string>
+    <string name="d_update_whats_new">Yenilikler</string>
+    <string name="d_update_continue">Hadi</string>
 </resources>

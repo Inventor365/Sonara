@@ -2061,4 +2061,17 @@
     <string name="view_stats">İstatistikleri gör</string>
     <string name="unit_hours_short">sa</string>
     <string name="unit_minutes_short">dk</string>
+    <string name="update_success_title">Güncelleme başarılı</string>
+    <string name="update_success_build">Sonara %1$s · derleme %2$d</string>
+    <string name="update_note_from">Pranav\'dan bir not</string>
+    <string name="update_whats_new">Yenilikler</string>
+    <string name="update_continue">Hadi</string>
+    <string name="humour_title">Mizah</string>
+    <string name="humour_subtitle">Ana sayfadaki selamlamanın ne kadar şımarık olacağı</string>
+    <string name="humour_polite">Kibar</string>
+    <string name="humour_playful">Oyuncu</string>
+    <string name="humour_cheeky">Şımarık</string>
+    <string name="humour_unhinged">Çılgın</string>
+    <string name="humour_dark">Kara</string>
+    <string name="humour_english_only">Şımarık, Çılgın ve Kara yalnızca İngilizce. Bu dilde ana sayfa Oyuncu kalır.</string>
 </resources>
