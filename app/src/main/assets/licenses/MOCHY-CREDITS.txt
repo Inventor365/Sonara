@@ -40,6 +40,8 @@ Adapted from Mochy
   - Remembering for a week that no lyrics source had anything for a song, so it is not asked
     again on every play (Mochy's lyrics cache keeps such a miss for seven days). Sonara keeps it
     per set of enabled sources and only when a lyrics server actually answered.
+  - Keeping cached covers out of Android's cache folder, which some phones empty whenever the app
+    closes (Mochy moved its covers to the no-backup folder for the same reason).
 
 Sonara keeps its own layout throughout: the Apple Music-style player, the player bar, the tab bar
 and the liquid glass.

@@ -346,8 +346,18 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
                     .build()
             }
             .diskCache {
+                // Not in the cache folder: some phones empty it whenever the
+                // app closes, and every cover then went grey offline. The
+                // no-backup folder is never emptied behind the app's back and
+                // stays out of backups and phone transfers. The loader still
+                // caps it below, and "Clear image cache" still empties it.
+                // Covers saved before the move go along (a rename on one disk).
+                val coverDir = noBackupFilesDir.resolve("image_cache")
+                cacheDir.resolve("image_cache").let { old ->
+                    if (old.exists() && !coverDir.exists()) old.renameTo(coverDir)
+                }
                 DiskCache.Builder()
-                    .directory(cacheDir.resolve("image_cache"))
+                    .directory(coverDir)
                     .maxSizeBytes(100L * 1024 * 1024)
                     .build()
             }
