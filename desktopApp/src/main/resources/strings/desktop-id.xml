@@ -93,4 +93,27 @@
     <string name="settings_cat_library">Koleksi &amp; sumber</string>
     <string name="settings_cat_lyrics">Lirik &amp; bahasa</string>
     <string name="settings_cat_more">Lainnya</string>
+    <string name="d_update_available">Pembaruan tersedia</string>
+    <string name="d_update_intro">Sonara %1$s sudah rilis — Anda memakai %2$s.</string>
+    <string name="d_update_hide">Sembunyikan</string>
+    <string name="d_later">Nanti</string>
+    <string name="d_update_up_to_date">Sonara %1$s adalah versi terbaru</string>
+    <string name="d_update_checking">Mencari pembaruan…</string>
+    <string name="d_update_check">Periksa pembaruan</string>
+    <string name="d_update_downloading">Mengunduh</string>
+    <string name="d_update_verifying">Memeriksa unduhan…</string>
+    <string name="d_update_ready">Sudah diunduh dan diverifikasi. Akan terpasang sendiri saat Anda keluar dari Sonara, atau sekarang — tanpa jendela pemasang, dan Sonara terbuka lagi setelah selesai.</string>
+    <string name="d_update_ready_manual">Sudah diunduh dan diverifikasi. Sonara ditutup, memasangnya, lalu terbuka lagi.</string>
+    <string name="d_update_installing">Memasang…</string>
+    <string name="d_update_failed">Pembaruan tidak dapat dipasang</string>
+    <string name="d_update_last_failed">Terakhir kali pembaruan tidak terpasang. Sonara akan mencoba lagi.</string>
+    <string name="d_download">Unduh</string>
+    <string name="d_update_cancel">Batal</string>
+    <string name="d_update_restart">Mulai ulang untuk memperbarui</string>
+    <string name="d_update_open_log">Buka log</string>
+    <string name="d_update_retry">Coba lagi</string>
+    <string name="d_update_section">Pembaruan perangkat lunak</string>
+    <string name="d_update_auto">Perbarui otomatis</string>
+    <string name="d_update_auto_sub">Unduh versi baru di latar belakang, periksa, dan pasang saat Sonara ditutup</string>
+    <string name="d_update_auto_sub_manual">Beri tahu saat ada versi baru. Salinan ini diperbarui dengan mengunduh yang baru</string>
 </resources>

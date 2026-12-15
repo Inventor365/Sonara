@@ -93,4 +93,27 @@
     <string name="settings_cat_library">Kitaplık ve kaynaklar</string>
     <string name="settings_cat_lyrics">Şarkı sözleri ve dil</string>
     <string name="settings_cat_more">Daha fazla</string>
+    <string name="d_update_available">Güncelleme var</string>
+    <string name="d_update_intro">Sonara %1$s çıktı — sizdeki %2$s.</string>
+    <string name="d_update_hide">Gizle</string>
+    <string name="d_later">Sonra</string>
+    <string name="d_update_up_to_date">Sonara %1$s en son sürüm</string>
+    <string name="d_update_checking">Güncellemeler aranıyor…</string>
+    <string name="d_update_check">Güncellemeleri denetle</string>
+    <string name="d_update_downloading">İndiriliyor</string>
+    <string name="d_update_verifying">İndirme doğrulanıyor…</string>
+    <string name="d_update_ready">İndirildi ve doğrulandı. Sonara\'yı kapattığınızda kendiliğinden kurulur ya da hemen şimdi — kurulum penceresi yok, bitince Sonara yeniden açılır.</string>
+    <string name="d_update_ready_manual">İndirildi ve doğrulandı. Sonara kapanır, kurar ve yeniden açılır.</string>
+    <string name="d_update_installing">Kuruluyor…</string>
+    <string name="d_update_failed">Güncelleme kurulamadı</string>
+    <string name="d_update_last_failed">Geçen sefer güncelleme kurulmadı. Sonara yeniden deneyecek.</string>
+    <string name="d_download">İndir</string>
+    <string name="d_update_cancel">İptal</string>
+    <string name="d_update_restart">Güncellemek için yeniden başlat</string>
+    <string name="d_update_open_log">Günlüğü aç</string>
+    <string name="d_update_retry">Yeniden dene</string>
+    <string name="d_update_section">Yazılım güncellemesi</string>
+    <string name="d_update_auto">Otomatik güncelle</string>
+    <string name="d_update_auto_sub">Yeni sürümleri arka planda indir, doğrula ve Sonara kapanırken kur</string>
+    <string name="d_update_auto_sub_manual">Yeni sürüm çıkınca haber ver. Bu kopya yenisi indirilerek güncellenir</string>
 </resources>

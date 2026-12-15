@@ -93,4 +93,27 @@
     <string name="settings_cat_library">Biblioteca e fontes</string>
     <string name="settings_cat_lyrics">Letras e idioma</string>
     <string name="settings_cat_more">Mais</string>
+    <string name="d_update_available">Atualização disponível</string>
+    <string name="d_update_intro">Saiu o Sonara %1$s — você tem o %2$s.</string>
+    <string name="d_update_hide">Ocultar</string>
+    <string name="d_later">Mais tarde</string>
+    <string name="d_update_up_to_date">Sonara %1$s é a versão mais recente</string>
+    <string name="d_update_checking">Procurando atualizações…</string>
+    <string name="d_update_check">Procurar atualizações</string>
+    <string name="d_update_downloading">Baixando</string>
+    <string name="d_update_verifying">Verificando o download…</string>
+    <string name="d_update_ready">Baixada e verificada. Ela se instala sozinha quando você fechar o Sonara, ou agora mesmo — sem janelas de instalação, e o Sonara abre de novo ao terminar.</string>
+    <string name="d_update_ready_manual">Baixada e verificada. O Sonara fecha, instala e abre de novo.</string>
+    <string name="d_update_installing">Instalando…</string>
+    <string name="d_update_failed">Não foi possível instalar a atualização</string>
+    <string name="d_update_last_failed">Da última vez a atualização não foi instalada. O Sonara vai tentar de novo.</string>
+    <string name="d_download">Baixar</string>
+    <string name="d_update_cancel">Cancelar</string>
+    <string name="d_update_restart">Reiniciar para atualizar</string>
+    <string name="d_update_open_log">Abrir log</string>
+    <string name="d_update_retry">Tentar de novo</string>
+    <string name="d_update_section">Atualização de software</string>
+    <string name="d_update_auto">Atualizar automaticamente</string>
+    <string name="d_update_auto_sub">Baixar novas versões em segundo plano, verificá-las e instalá-las quando o Sonara fechar</string>
+    <string name="d_update_auto_sub_manual">Avisar quando sair uma nova versão. Esta cópia é atualizada baixando a nova</string>
 </resources>

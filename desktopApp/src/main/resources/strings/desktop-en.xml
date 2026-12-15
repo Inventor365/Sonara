@@ -95,4 +95,27 @@
     <string name="settings_cat_library">Library &amp; sources</string>
     <string name="settings_cat_lyrics">Lyrics &amp; language</string>
     <string name="settings_cat_more">More</string>
+    <string name="d_update_available">Update available</string>
+    <string name="d_update_intro">Sonara %1$s is out — you have %2$s.</string>
+    <string name="d_update_hide">Hide</string>
+    <string name="d_later">Later</string>
+    <string name="d_update_up_to_date">Sonara %1$s is the latest version</string>
+    <string name="d_update_checking">Checking for updates…</string>
+    <string name="d_update_check">Check for updates</string>
+    <string name="d_update_downloading">Downloading</string>
+    <string name="d_update_verifying">Checking the download…</string>
+    <string name="d_update_ready">Downloaded and verified. It installs by itself when you quit Sonara, or right now — no installer windows, and Sonara opens again when it is done.</string>
+    <string name="d_update_ready_manual">Downloaded and verified. Sonara closes, installs it and opens again.</string>
+    <string name="d_update_installing">Installing…</string>
+    <string name="d_update_failed">The update could not be installed</string>
+    <string name="d_update_last_failed">Last time the update did not install. Sonara will try again.</string>
+    <string name="d_download">Download</string>
+    <string name="d_update_cancel">Cancel</string>
+    <string name="d_update_restart">Restart to update</string>
+    <string name="d_update_open_log">Open log</string>
+    <string name="d_update_retry">Try again</string>
+    <string name="d_update_section">Software update</string>
+    <string name="d_update_auto">Update automatically</string>
+    <string name="d_update_auto_sub">Download new versions in the background, check them and install them when Sonara closes</string>
+    <string name="d_update_auto_sub_manual">Tell you when a new version is out. This copy is updated by downloading the new one</string>
 </resources>

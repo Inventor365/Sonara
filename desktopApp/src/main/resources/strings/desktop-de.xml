@@ -93,4 +93,27 @@
     <string name="settings_cat_library">Mediathek &amp; Quellen</string>
     <string name="settings_cat_lyrics">Songtexte &amp; Sprache</string>
     <string name="settings_cat_more">Mehr</string>
+    <string name="d_update_available">Update verfügbar</string>
+    <string name="d_update_intro">Sonara %1$s ist da – du hast %2$s.</string>
+    <string name="d_update_hide">Ausblenden</string>
+    <string name="d_later">Später</string>
+    <string name="d_update_up_to_date">Sonara %1$s ist die neueste Version</string>
+    <string name="d_update_checking">Suche nach Updates…</string>
+    <string name="d_update_check">Nach Updates suchen</string>
+    <string name="d_update_downloading">Wird heruntergeladen</string>
+    <string name="d_update_verifying">Download wird geprüft…</string>
+    <string name="d_update_ready">Heruntergeladen und geprüft. Es wird automatisch installiert, wenn du Sonara beendest, oder sofort – ohne Installationsfenster, und Sonara startet danach neu.</string>
+    <string name="d_update_ready_manual">Heruntergeladen und geprüft. Sonara wird geschlossen, installiert das Update und startet neu.</string>
+    <string name="d_update_installing">Wird installiert…</string>
+    <string name="d_update_failed">Das Update konnte nicht installiert werden</string>
+    <string name="d_update_last_failed">Beim letzten Mal wurde das Update nicht installiert. Sonara versucht es erneut.</string>
+    <string name="d_download">Herunterladen</string>
+    <string name="d_update_cancel">Abbrechen</string>
+    <string name="d_update_restart">Neu starten und aktualisieren</string>
+    <string name="d_update_open_log">Protokoll öffnen</string>
+    <string name="d_update_retry">Erneut versuchen</string>
+    <string name="d_update_section">Softwareupdate</string>
+    <string name="d_update_auto">Automatisch aktualisieren</string>
+    <string name="d_update_auto_sub">Neue Versionen im Hintergrund laden, prüfen und beim Schließen von Sonara installieren</string>
+    <string name="d_update_auto_sub_manual">Benachrichtigen, wenn eine neue Version da ist. Diese Kopie wird durch Herunterladen der neuen aktualisiert</string>
 </resources>

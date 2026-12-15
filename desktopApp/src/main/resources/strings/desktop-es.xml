@@ -93,4 +93,27 @@
     <string name="settings_cat_library">Biblioteca y fuentes</string>
     <string name="settings_cat_lyrics">Letras e idioma</string>
     <string name="settings_cat_more">Más</string>
+    <string name="d_update_available">Actualización disponible</string>
+    <string name="d_update_intro">Ya está Sonara %1$s; tienes la %2$s.</string>
+    <string name="d_update_hide">Ocultar</string>
+    <string name="d_later">Más tarde</string>
+    <string name="d_update_up_to_date">Sonara %1$s es la versión más reciente</string>
+    <string name="d_update_checking">Buscando actualizaciones…</string>
+    <string name="d_update_check">Buscar actualizaciones</string>
+    <string name="d_update_downloading">Descargando</string>
+    <string name="d_update_verifying">Comprobando la descarga…</string>
+    <string name="d_update_ready">Descargada y verificada. Se instala sola cuando cierres Sonara, o ahora mismo: sin ventanas de instalación, y Sonara se vuelve a abrir al terminar.</string>
+    <string name="d_update_ready_manual">Descargada y verificada. Sonara se cierra, la instala y se vuelve a abrir.</string>
+    <string name="d_update_installing">Instalando…</string>
+    <string name="d_update_failed">No se pudo instalar la actualización</string>
+    <string name="d_update_last_failed">La última vez la actualización no se instaló. Sonara lo intentará de nuevo.</string>
+    <string name="d_download">Descargar</string>
+    <string name="d_update_cancel">Cancelar</string>
+    <string name="d_update_restart">Reiniciar y actualizar</string>
+    <string name="d_update_open_log">Abrir registro</string>
+    <string name="d_update_retry">Reintentar</string>
+    <string name="d_update_section">Actualización de software</string>
+    <string name="d_update_auto">Actualizar automáticamente</string>
+    <string name="d_update_auto_sub">Descargar las nuevas versiones en segundo plano, comprobarlas e instalarlas al cerrar Sonara</string>
+    <string name="d_update_auto_sub_manual">Avisarte cuando haya una versión nueva. Esta copia se actualiza descargando la nueva</string>
 </resources>

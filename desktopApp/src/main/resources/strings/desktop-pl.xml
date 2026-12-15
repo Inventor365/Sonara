@@ -93,4 +93,27 @@
     <string name="settings_cat_library">Biblioteka i źródła</string>
     <string name="settings_cat_lyrics">Teksty i język</string>
     <string name="settings_cat_more">Więcej</string>
+    <string name="d_update_available">Dostępna aktualizacja</string>
+    <string name="d_update_intro">Jest już Sonara %1$s — masz %2$s.</string>
+    <string name="d_update_hide">Ukryj</string>
+    <string name="d_later">Później</string>
+    <string name="d_update_up_to_date">Sonara %1$s to najnowsza wersja</string>
+    <string name="d_update_checking">Szukanie aktualizacji…</string>
+    <string name="d_update_check">Sprawdź aktualizacje</string>
+    <string name="d_update_downloading">Pobieranie</string>
+    <string name="d_update_verifying">Sprawdzanie pobranego pliku…</string>
+    <string name="d_update_ready">Pobrano i zweryfikowano. Zainstaluje się sama po zamknięciu Sonary albo od razu — bez okien instalatora, a Sonara uruchomi się ponownie.</string>
+    <string name="d_update_ready_manual">Pobrano i zweryfikowano. Sonara zamknie się, zainstaluje aktualizację i uruchomi ponownie.</string>
+    <string name="d_update_installing">Instalowanie…</string>
+    <string name="d_update_failed">Nie udało się zainstalować aktualizacji</string>
+    <string name="d_update_last_failed">Ostatnio aktualizacja się nie zainstalowała. Sonara spróbuje ponownie.</string>
+    <string name="d_download">Pobierz</string>
+    <string name="d_update_cancel">Anuluj</string>
+    <string name="d_update_restart">Uruchom ponownie, aby zaktualizować</string>
+    <string name="d_update_open_log">Otwórz dziennik</string>
+    <string name="d_update_retry">Spróbuj ponownie</string>
+    <string name="d_update_section">Aktualizacja oprogramowania</string>
+    <string name="d_update_auto">Aktualizuj automatycznie</string>
+    <string name="d_update_auto_sub">Pobieraj nowe wersje w tle, sprawdzaj je i instaluj przy zamykaniu Sonary</string>
+    <string name="d_update_auto_sub_manual">Powiadamiaj o nowej wersji. Ta kopia aktualizuje się przez pobranie nowej</string>
 </resources>

@@ -93,4 +93,27 @@
     <string name="settings_cat_library">Медиатека и источники</string>
     <string name="settings_cat_lyrics">Тексты и язык</string>
     <string name="settings_cat_more">Ещё</string>
+    <string name="d_update_available">Доступно обновление</string>
+    <string name="d_update_intro">Вышла Sonara %1$s — у вас %2$s.</string>
+    <string name="d_update_hide">Скрыть</string>
+    <string name="d_later">Позже</string>
+    <string name="d_update_up_to_date">Sonara %1$s — последняя версия</string>
+    <string name="d_update_checking">Поиск обновлений…</string>
+    <string name="d_update_check">Проверить обновления</string>
+    <string name="d_update_downloading">Загрузка</string>
+    <string name="d_update_verifying">Проверка загрузки…</string>
+    <string name="d_update_ready">Загружено и проверено. Установится само, когда вы закроете Sonara, или прямо сейчас — без окон установщика, после чего Sonara откроется снова.</string>
+    <string name="d_update_ready_manual">Загружено и проверено. Sonara закроется, установит обновление и откроется снова.</string>
+    <string name="d_update_installing">Установка…</string>
+    <string name="d_update_failed">Не удалось установить обновление</string>
+    <string name="d_update_last_failed">В прошлый раз обновление не установилось. Sonara попробует снова.</string>
+    <string name="d_download">Скачать</string>
+    <string name="d_update_cancel">Отмена</string>
+    <string name="d_update_restart">Перезапустить и обновить</string>
+    <string name="d_update_open_log">Открыть журнал</string>
+    <string name="d_update_retry">Повторить</string>
+    <string name="d_update_section">Обновление программы</string>
+    <string name="d_update_auto">Обновлять автоматически</string>
+    <string name="d_update_auto_sub">Скачивать новые версии в фоне, проверять их и устанавливать при закрытии Sonara</string>
+    <string name="d_update_auto_sub_manual">Сообщать о выходе новой версии. Эта копия обновляется скачиванием новой</string>
 </resources>

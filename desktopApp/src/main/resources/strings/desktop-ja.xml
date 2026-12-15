@@ -93,4 +93,27 @@
     <string name="settings_cat_library">ライブラリとソース</string>
     <string name="settings_cat_lyrics">歌詞と言語</string>
     <string name="settings_cat_more">その他</string>
+    <string name="d_update_available">アップデートがあります</string>
+    <string name="d_update_intro">Sonara %1$s が公開されました（現在 %2$s）。</string>
+    <string name="d_update_hide">隠す</string>
+    <string name="d_later">後で</string>
+    <string name="d_update_up_to_date">Sonara %1$s は最新バージョンです</string>
+    <string name="d_update_checking">アップデートを確認中…</string>
+    <string name="d_update_check">アップデートを確認</string>
+    <string name="d_update_downloading">ダウンロード中</string>
+    <string name="d_update_verifying">ダウンロードを検証中…</string>
+    <string name="d_update_ready">ダウンロードと検証が完了しました。Sonara を終了すると自動でインストールされます。今すぐでも可能です。インストーラー画面は出ず、完了後に Sonara が再び開きます。</string>
+    <string name="d_update_ready_manual">ダウンロードと検証が完了しました。Sonara を閉じてインストールし、再び開きます。</string>
+    <string name="d_update_installing">インストール中…</string>
+    <string name="d_update_failed">アップデートをインストールできませんでした</string>
+    <string name="d_update_last_failed">前回はアップデートがインストールされませんでした。Sonara がもう一度試します。</string>
+    <string name="d_download">ダウンロード</string>
+    <string name="d_update_cancel">キャンセル</string>
+    <string name="d_update_restart">再起動してアップデート</string>
+    <string name="d_update_open_log">ログを開く</string>
+    <string name="d_update_retry">再試行</string>
+    <string name="d_update_section">ソフトウェアアップデート</string>
+    <string name="d_update_auto">自動でアップデート</string>
+    <string name="d_update_auto_sub">新しいバージョンをバックグラウンドでダウンロード・検証し、Sonara の終了時にインストールします</string>
+    <string name="d_update_auto_sub_manual">新しいバージョンが出たらお知らせします。このコピーは新しいものをダウンロードして更新します</string>
 </resources>

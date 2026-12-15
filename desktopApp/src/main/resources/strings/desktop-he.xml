@@ -93,4 +93,27 @@
     <string name="settings_cat_library">ספרייה ומקורות</string>
     <string name="settings_cat_lyrics">מילים ושפה</string>
     <string name="settings_cat_more">עוד</string>
+    <string name="d_update_available">יש עדכון</string>
+    <string name="d_update_intro">Sonara %1$s יצאה — אצלך %2$s.</string>
+    <string name="d_update_hide">הסתר</string>
+    <string name="d_later">אחר כך</string>
+    <string name="d_update_up_to_date">Sonara %1$s היא הגרסה העדכנית</string>
+    <string name="d_update_checking">מחפש עדכונים…</string>
+    <string name="d_update_check">בדיקת עדכונים</string>
+    <string name="d_update_downloading">מוריד</string>
+    <string name="d_update_verifying">בודק את ההורדה…</string>
+    <string name="d_update_ready">הורד ואומת. הוא יותקן מעצמו כשתסגרו את Sonara, או עכשיו — בלי חלונות התקנה, ו-Sonara תיפתח שוב בסיום.</string>
+    <string name="d_update_ready_manual">הורד ואומת. Sonara תיסגר, תתקין אותו ותיפתח שוב.</string>
+    <string name="d_update_installing">מתקין…</string>
+    <string name="d_update_failed">לא ניתן היה להתקין את העדכון</string>
+    <string name="d_update_last_failed">בפעם הקודמת העדכון לא הותקן. Sonara תנסה שוב.</string>
+    <string name="d_download">הורדה</string>
+    <string name="d_update_cancel">ביטול</string>
+    <string name="d_update_restart">הפעלה מחדש לעדכון</string>
+    <string name="d_update_open_log">פתיחת היומן</string>
+    <string name="d_update_retry">נסה שוב</string>
+    <string name="d_update_section">עדכון תוכנה</string>
+    <string name="d_update_auto">עדכון אוטומטי</string>
+    <string name="d_update_auto_sub">להוריד גרסאות חדשות ברקע, לבדוק אותן ולהתקין כש-Sonara נסגרת</string>
+    <string name="d_update_auto_sub_manual">להודיע כשיוצאת גרסה חדשה. עותק זה מתעדכן בהורדת הגרסה החדשה</string>
 </resources>

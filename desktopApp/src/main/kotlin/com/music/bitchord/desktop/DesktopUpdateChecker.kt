@@ -30,6 +30,12 @@ internal object DesktopUpdateChecker {
         /** The installer for this platform, or null when the release has none. */
         val downloadUrl: String?,
         val notes: String?,
+        /**
+         * The Windows MSI, which [DesktopUpdater] installs silently in place. The setup.exe is a
+         * wrapper that unpacks this same MSI into Temp and runs it — the pattern antivirus
+         * heuristics distrust most — so the updater goes to the MSI itself.
+         */
+        val windowsMsiUrl: String? = null,
     )
 
     private const val DEFAULT_RELEASE_PAGE =
@@ -129,6 +135,7 @@ internal object DesktopUpdateChecker {
             releaseUrl = normalizeRepoUrl(url),
             downloadUrl = resolveDesktopDownloadUrl(obj)?.let(::normalizeRepoUrl),
             notes = notes,
+            windowsMsiUrl = resolveWindowsMsiUrl(obj)?.let(::normalizeRepoUrl),
         )
     }
 
@@ -177,6 +184,17 @@ internal object DesktopUpdateChecker {
             }?.takeIf { it.isNotEmpty() }?.let { return it }
         }
         return installerUrl(obj)
+    }
+
+    /** `downloads.windows.msi` in an OTA manifest, or the release asset ending `-windows-x64.msi`. */
+    private fun resolveWindowsMsiUrl(obj: JsonObject): String? {
+        val node = (obj["downloads"] as? JsonObject)?.get("windows") ?: obj["windows"]
+        (node as? JsonObject)?.string("msi")?.takeIf { it.endsWith(".msi", ignoreCase = true) }?.let { return it }
+        val assets = runCatching { obj["assets"]?.jsonArray }.getOrNull()?.mapNotNull { it as? JsonObject }.orEmpty()
+        return assets.firstOrNull { asset ->
+            asset.string("name")?.endsWith("-windows-x64.msi", ignoreCase = true) == true &&
+                asset.string("state") == "uploaded"
+        }?.string("browser_download_url")
     }
 
     private fun JsonObject.string(key: String): String? =

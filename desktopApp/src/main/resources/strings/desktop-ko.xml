@@ -95,4 +95,27 @@
     <string name="settings_cat_library">보관함 및 소스</string>
     <string name="settings_cat_lyrics">가사 및 언어</string>
     <string name="settings_cat_more">더 보기</string>
+    <string name="d_update_available">업데이트 가능</string>
+    <string name="d_update_intro">Sonara %1$s이(가) 나왔습니다 — 현재 %2$s 사용 중.</string>
+    <string name="d_update_hide">숨기기</string>
+    <string name="d_later">나중에</string>
+    <string name="d_update_up_to_date">Sonara %1$s이(가) 최신 버전입니다</string>
+    <string name="d_update_checking">업데이트 확인 중…</string>
+    <string name="d_update_check">업데이트 확인</string>
+    <string name="d_update_downloading">다운로드 중</string>
+    <string name="d_update_verifying">다운로드 확인 중…</string>
+    <string name="d_update_ready">다운로드 및 검증 완료. Sonara를 종료하면 자동으로 설치되며, 지금 바로 설치할 수도 있습니다. 설치 창이 뜨지 않고 끝나면 Sonara가 다시 열립니다.</string>
+    <string name="d_update_ready_manual">다운로드 및 검증 완료. Sonara가 닫히고 설치한 뒤 다시 열립니다.</string>
+    <string name="d_update_installing">설치 중…</string>
+    <string name="d_update_failed">업데이트를 설치할 수 없습니다</string>
+    <string name="d_update_last_failed">지난번에 업데이트가 설치되지 않았습니다. Sonara가 다시 시도합니다.</string>
+    <string name="d_download">다운로드</string>
+    <string name="d_update_cancel">취소</string>
+    <string name="d_update_restart">재시작하여 업데이트</string>
+    <string name="d_update_open_log">로그 열기</string>
+    <string name="d_update_retry">다시 시도</string>
+    <string name="d_update_section">소프트웨어 업데이트</string>
+    <string name="d_update_auto">자동 업데이트</string>
+    <string name="d_update_auto_sub">새 버전을 백그라운드에서 다운로드·검증하고 Sonara를 닫을 때 설치합니다</string>
+    <string name="d_update_auto_sub_manual">새 버전이 나오면 알려 줍니다. 이 사본은 새 버전을 다운로드해 업데이트합니다</string>
 </resources>

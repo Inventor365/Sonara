@@ -93,4 +93,27 @@
     <string name="settings_cat_library">Libreria e fonti</string>
     <string name="settings_cat_lyrics">Testi e lingua</string>
     <string name="settings_cat_more">Altro</string>
+    <string name="d_update_available">Aggiornamento disponibile</string>
+    <string name="d_update_intro">È uscito Sonara %1$s — hai la %2$s.</string>
+    <string name="d_update_hide">Nascondi</string>
+    <string name="d_later">Più tardi</string>
+    <string name="d_update_up_to_date">Sonara %1$s è la versione più recente</string>
+    <string name="d_update_checking">Ricerca aggiornamenti…</string>
+    <string name="d_update_check">Cerca aggiornamenti</string>
+    <string name="d_update_downloading">Download in corso</string>
+    <string name="d_update_verifying">Verifica del download…</string>
+    <string name="d_update_ready">Scaricato e verificato. Si installa da solo quando chiudi Sonara, oppure subito: nessuna finestra di installazione, e Sonara si riapre alla fine.</string>
+    <string name="d_update_ready_manual">Scaricato e verificato. Sonara si chiude, lo installa e si riapre.</string>
+    <string name="d_update_installing">Installazione…</string>
+    <string name="d_update_failed">Impossibile installare l\'aggiornamento</string>
+    <string name="d_update_last_failed">L\'ultima volta l\'aggiornamento non è stato installato. Sonara riproverà.</string>
+    <string name="d_download">Scarica</string>
+    <string name="d_update_cancel">Annulla</string>
+    <string name="d_update_restart">Riavvia per aggiornare</string>
+    <string name="d_update_open_log">Apri il registro</string>
+    <string name="d_update_retry">Riprova</string>
+    <string name="d_update_section">Aggiornamento software</string>
+    <string name="d_update_auto">Aggiorna automaticamente</string>
+    <string name="d_update_auto_sub">Scarica le nuove versioni in background, verificale e installale alla chiusura di Sonara</string>
+    <string name="d_update_auto_sub_manual">Avvisa quando esce una nuova versione. Questa copia si aggiorna scaricando quella nuova</string>
 </resources>

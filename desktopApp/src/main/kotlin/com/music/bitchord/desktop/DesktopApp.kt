@@ -530,31 +530,8 @@ fun BitChordDesktopApp() {
     var personalPositionStash by remember { mutableStateOf(0L) }
     var personalPlayingStash by remember { mutableStateOf(false) }
     val persistence = remember { DesktopPersistence() }
-    var availableUpdate by remember { mutableStateOf<DesktopUpdateChecker.UpdateInfo?>(null) }
-    LaunchedEffect(Unit) { availableUpdate = DesktopUpdateChecker.check() }
-    availableUpdate?.let { update ->
-        AlertDialog(
-            onDismissRequest = { availableUpdate = null },
-            title = { Text(DesktopStrings["d_update_available", "Update available"]) },
-            text = {
-                Text(
-                    "Sonara ${update.version} is out — you have ${DesktopUpdateChecker.currentVersion}." +
-                        (update.notes?.takeIf { it.isNotBlank() }?.let { "\n\n${it.take(600)}" } ?: ""),
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    DesktopExternalLinks.open(update.downloadUrl ?: update.releaseUrl)
-                    availableUpdate = null
-                }) { Text(DesktopStrings["d_download", "Download"]) }
-            },
-            dismissButton = {
-                TextButton(onClick = { availableUpdate = null }) {
-                    Text(DesktopStrings["d_later", "Later"])
-                }
-            },
-        )
-    }
+    // Checks now and every few hours; on Windows it also downloads and installs — see DesktopUpdater.
+    LaunchedEffect(Unit) { DesktopUpdater.start() }
     var destination by remember { mutableStateOf(DesktopDestination.LISTEN_NOW) }
     var query by remember { mutableStateOf("") }
     var searchFilter by remember { mutableStateOf(SearchFilter.ALL) }
@@ -2692,6 +2669,12 @@ fun BitChordDesktopApp() {
             },
         )
     }
+    // "Restart to update" quits the same careful way the tray's Quit does.
+    DesktopUpdater.beforeExit = {
+        playbackEngine.shutdown()
+        DesktopWindowsMedia.stop()
+    }
+    DesktopUpdateDialog()
     LaunchedEffect(selectedSong, playback.isPlaying) {
         val title = selectedSong?.let { "${it.title} — ${it.artist}" }
         tray.update(title = title, isPlaying = playback.isPlaying)
@@ -6909,6 +6892,20 @@ private fun DesktopSettingsScreen(
                 }
             }
             if (section == DesktopSettingsSection.MISCELLANEOUS) item {
+                SettingsGroup(DesktopStrings["d_update_section", "Software update"]) {
+                    val autoUpdate by DesktopUpdater.autoUpdate.collectAsState()
+                    SettingsToggle(
+                        DesktopStrings["d_update_auto", "Update automatically"],
+                        if (DesktopUpdater.installsInPlace) {
+                            DesktopStrings["d_update_auto_sub", "Download new versions in the background, check them and install them when Sonara closes"]
+                        } else {
+                            DesktopStrings["d_update_auto_sub_manual", "Tell you when a new version is out. This copy is updated by downloading the new one"]
+                        },
+                        autoUpdate,
+                        DesktopUpdater::setAutoUpdate,
+                    )
+                    DesktopUpdateStatus()
+                }
                 SettingsGroup(DesktopStrings["miscellaneous", "Miscellaneous"]) {
                     SettingsToggle(
                         DesktopStrings["d_dont_repeat_songs_in_current_session", "Don\u2019t repeat songs in current session"],

@@ -93,4 +93,27 @@
     <string name="settings_cat_library">लाइब्रेरी और स्रोत</string>
     <string name="settings_cat_lyrics">बोल और भाषा</string>
     <string name="settings_cat_more">और</string>
+    <string name="d_update_available">अपडेट उपलब्ध है</string>
+    <string name="d_update_intro">Sonara %1$s आ गया है — आपके पास %2$s है।</string>
+    <string name="d_update_hide">छिपाएँ</string>
+    <string name="d_later">बाद में</string>
+    <string name="d_update_up_to_date">Sonara %1$s नवीनतम संस्करण है</string>
+    <string name="d_update_checking">अपडेट खोजे जा रहे हैं…</string>
+    <string name="d_update_check">अपडेट की जाँच करें</string>
+    <string name="d_update_downloading">डाउनलोड हो रहा है</string>
+    <string name="d_update_verifying">डाउनलोड की जाँच हो रही है…</string>
+    <string name="d_update_ready">डाउनलोड और सत्यापित। Sonara बंद करने पर यह अपने आप इंस्टॉल हो जाएगा, या अभी — कोई इंस्टॉलर विंडो नहीं, और पूरा होने पर Sonara फिर खुल जाएगा।</string>
+    <string name="d_update_ready_manual">डाउनलोड और सत्यापित। Sonara बंद होगा, इसे इंस्टॉल करेगा और फिर खुलेगा।</string>
+    <string name="d_update_installing">इंस्टॉल हो रहा है…</string>
+    <string name="d_update_failed">अपडेट इंस्टॉल नहीं हो सका</string>
+    <string name="d_update_last_failed">पिछली बार अपडेट इंस्टॉल नहीं हुआ। Sonara फिर कोशिश करेगा।</string>
+    <string name="d_download">डाउनलोड</string>
+    <string name="d_update_cancel">रद्द करें</string>
+    <string name="d_update_restart">अपडेट के लिए रीस्टार्ट करें</string>
+    <string name="d_update_open_log">लॉग खोलें</string>
+    <string name="d_update_retry">फिर से कोशिश करें</string>
+    <string name="d_update_section">सॉफ़्टवेयर अपडेट</string>
+    <string name="d_update_auto">अपने आप अपडेट करें</string>
+    <string name="d_update_auto_sub">नए संस्करण बैकग्राउंड में डाउनलोड करें, जाँचें और Sonara बंद होने पर इंस्टॉल करें</string>
+    <string name="d_update_auto_sub_manual">नया संस्करण आने पर बताएँ। यह कॉपी नया संस्करण डाउनलोड करके अपडेट होती है</string>
 </resources>

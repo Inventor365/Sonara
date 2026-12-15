@@ -93,4 +93,27 @@
     <string name="settings_cat_library">資料庫與來源</string>
     <string name="settings_cat_lyrics">歌詞與語言</string>
     <string name="settings_cat_more">更多</string>
+    <string name="d_update_available">有可用的更新</string>
+    <string name="d_update_intro">Sonara %1$s 已推出——你目前是 %2$s。</string>
+    <string name="d_update_hide">隱藏</string>
+    <string name="d_later">稍後</string>
+    <string name="d_update_up_to_date">Sonara %1$s 已是最新版本</string>
+    <string name="d_update_checking">正在檢查更新…</string>
+    <string name="d_update_check">檢查更新</string>
+    <string name="d_update_downloading">正在下載</string>
+    <string name="d_update_verifying">正在驗證下載…</string>
+    <string name="d_update_ready">已下載並驗證。結束 Sonara 時會自動安裝，也可以立即安裝——不會跳出安裝視窗，完成後 Sonara 會重新開啟。</string>
+    <string name="d_update_ready_manual">已下載並驗證。Sonara 將關閉、安裝並重新開啟。</string>
+    <string name="d_update_installing">正在安裝…</string>
+    <string name="d_update_failed">無法安裝更新</string>
+    <string name="d_update_last_failed">上次更新未能安裝，Sonara 會再試一次。</string>
+    <string name="d_download">下載</string>
+    <string name="d_update_cancel">取消</string>
+    <string name="d_update_restart">重新啟動以更新</string>
+    <string name="d_update_open_log">開啟記錄</string>
+    <string name="d_update_retry">重試</string>
+    <string name="d_update_section">軟體更新</string>
+    <string name="d_update_auto">自動更新</string>
+    <string name="d_update_auto_sub">在背景下載新版本、驗證，並在 Sonara 關閉時安裝</string>
+    <string name="d_update_auto_sub_manual">有新版本時通知你。此副本需下載新版本來更新</string>
 </resources>

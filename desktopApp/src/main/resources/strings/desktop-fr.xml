@@ -93,4 +93,27 @@
     <string name="settings_cat_library">Bibliothèque et sources</string>
     <string name="settings_cat_lyrics">Paroles et langue</string>
     <string name="settings_cat_more">Plus</string>
+    <string name="d_update_available">Mise à jour disponible</string>
+    <string name="d_update_intro">Sonara %1$s est sorti — vous avez la %2$s.</string>
+    <string name="d_update_hide">Masquer</string>
+    <string name="d_later">Plus tard</string>
+    <string name="d_update_up_to_date">Sonara %1$s est la dernière version</string>
+    <string name="d_update_checking">Recherche de mises à jour…</string>
+    <string name="d_update_check">Rechercher des mises à jour</string>
+    <string name="d_update_downloading">Téléchargement</string>
+    <string name="d_update_verifying">Vérification du téléchargement…</string>
+    <string name="d_update_ready">Téléchargée et vérifiée. Elle s\'installe toute seule quand vous quittez Sonara, ou tout de suite : aucune fenêtre d\'installation, et Sonara se rouvre ensuite.</string>
+    <string name="d_update_ready_manual">Téléchargée et vérifiée. Sonara se ferme, l\'installe et se rouvre.</string>
+    <string name="d_update_installing">Installation…</string>
+    <string name="d_update_failed">La mise à jour n\'a pas pu être installée</string>
+    <string name="d_update_last_failed">La dernière fois, la mise à jour ne s\'est pas installée. Sonara va réessayer.</string>
+    <string name="d_download">Télécharger</string>
+    <string name="d_update_cancel">Annuler</string>
+    <string name="d_update_restart">Redémarrer pour mettre à jour</string>
+    <string name="d_update_open_log">Ouvrir le journal</string>
+    <string name="d_update_retry">Réessayer</string>
+    <string name="d_update_section">Mise à jour du logiciel</string>
+    <string name="d_update_auto">Mettre à jour automatiquement</string>
+    <string name="d_update_auto_sub">Télécharger les nouvelles versions en arrière-plan, les vérifier et les installer à la fermeture de Sonara</string>
+    <string name="d_update_auto_sub_manual">Vous prévenir quand une nouvelle version sort. Cette copie se met à jour en téléchargeant la nouvelle</string>
 </resources>
