@@ -592,13 +592,18 @@ jobs:
           gh api -X PATCH "repos/${REPO}/git/refs/tags/$TAG" \
             -f sha="${{ github.sha }}" -F force=true || true
 
+      # Only this version's notes: the whole RELEASE_NOTES.md buried the downloads under
+      # years of screenshots.
+      - name: Write the release page
+        run: python3 scripts/release/release-body.py "${{ github.ref_type == 'tag' && github.ref_name || inputs.version }}" > "$RUNNER_TEMP/release-body.md"
+
       - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:
           repository: ${{ github.repository }}
           tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', inputs.version) }}
           name: Sonara ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', inputs.version) }}
-          body_path: docs/RELEASE_NOTES.md
+          body_path: ${{ runner.temp }}/release-body.md
           draft: ${{ github.event_name == 'workflow_dispatch' && inputs.draft || false }}
           prerelease: false
           files: dist/*
