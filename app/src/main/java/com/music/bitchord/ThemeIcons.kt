@@ -33,8 +33,8 @@ object ThemeIcons {
         // Winter has a polar-night icon and a snow-day one, following the app's light or dark.
         ThemeId.WINTER -> if (dark) AppIcon.ThemeWinter else AppIcon.ThemeWinterLight
         ThemeId.SPACE -> AppIcon.ThemeSpace
-        // Mono keeps whichever icon the listener chose.
-        ThemeId.MONO -> null
+        // Mono wears the monochrome Sonara mark, the same black-and-white as the app.
+        ThemeId.MONO -> AppIcon.Monochrome
     }
 
     private val themeIcons = setOf(AppIcon.ThemeVice, AppIcon.ThemeDoom, AppIcon.ThemeWinter, AppIcon.ThemeWinterLight, AppIcon.ThemeSpace)
@@ -58,7 +58,11 @@ object ThemeIcons {
      */
     fun follow(context: Context, theme: ThemeId, dark: Boolean = appIsDark(context)): Boolean {
         val current = AppIcon.current(context)
-        if (current !in themeIcons) AppSettings.iconBeforeTheme = current.name
+        // The monochrome mark is also an icon anyone can pick by hand, so it only counts as
+        // Mono's while a theme has put an icon aside (picking by hand clears that record).
+        val setByTheme = current in themeIcons ||
+            (current == AppIcon.Monochrome && AppSettings.iconBeforeTheme != null)
+        if (!setByTheme) AppSettings.iconBeforeTheme = current.name
         val wanted = iconFor(theme, dark).takeIf { AppSettings.themeIcon.value }
             ?: AppIcon.entries.firstOrNull { it.name == AppSettings.iconBeforeTheme }
             ?: AppIcon.Default

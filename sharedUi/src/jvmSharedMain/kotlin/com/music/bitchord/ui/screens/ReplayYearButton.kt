@@ -98,7 +98,11 @@ fun ReplayYearButton(badge: ReplayYearBadge, height: Dp, modifier: Modifier = Mo
 private fun ReplayYearPill(badge: ReplayYearBadge, height: Dp, modifier: Modifier) {
     val reduceMotion by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     val glyphs = remember(badge.year) { "REPLAY'" + (badge.year % 100).toString().padStart(2, '0') }
-    val fill = pillColor(rememberArtworkColors(badge.artworkUrl).colors)
+    val artworkFill = pillColor(rememberArtworkColors(badge.artworkUrl).colors)
+    // Mono draws no colour of its own, so its badge is the theme's raised grey, like its
+    // other pills, rather than a tint lifted from the year's top song.
+    val mono = com.music.bitchord.ui.theme.LocalThemeTokens.current.id == com.music.bitchord.ui.theme.ThemeId.MONO
+    val fill = if (mono) com.music.bitchord.ui.theme.MonoColors.Raised else artworkFill
 
     // Time into the roll-in and the roll-out, in ms.
     val rollIn = remember { Animatable(0f) }
