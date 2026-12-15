@@ -17,7 +17,7 @@
 
 <br/>
 
-[**Overview**](#1-project-overview) · [**From BitChord**](#2-from-bitchord-to-sonara) · [**Install**](#4-installation-instructions) · [**Collaborative Playlists**](#9-collaborative-playlists--contributor-attribution) · [**Build from Source**](#13-building-from-source) · [**Backend**](#15-backend-configuration) · [**Signing & Releases**](#16-release-and-signing-information) · [**Troubleshooting**](#18-troubleshooting) · [**Credits**](#19-credits-and-license)
+[**Overview**](#1-project-overview) · [**From BitChord**](#2-from-bitchord-to-sonara) · [**Install**](#4-installation-instructions) · [**Collaborative Playlists**](#9-collaborative-playlists--contributor-attribution) · [**Build from Source**](#12-building-from-source) · [**Backend**](#14-backend-configuration) · [**Signing & Releases**](#15-release-and-signing-information) · [**Troubleshooting**](#17-troubleshooting) · [**Credits**](#18-credits-and-license)
 
 </div>
 
@@ -188,13 +188,12 @@
 
 ## 2. From BitChord to Sonara
 
-Sonara began as **BitChord PlusPC**, a fork of Kushagra Singh's [`kushagrasinghx/BitChord`](https://github.com/kushagrasinghx/BitChord) that added native desktop apps, collaborative playlists and a great deal of repair work. It has since grown its own identity, design and roadmap, so from `v2.0.0` it carries its own name and is developed by **Pranav ([`@Inventor365`](https://github.com/Inventor365))**.
+Sonara was called **BitChord PlusPC** until `v2.0.0`. It is designed, built and maintained by **Pranav ([`@Inventor365`](https://github.com/Inventor365))**, with its own identity, design and roadmap.
 
 What that means in practice:
 
 - **Nothing is lost.** Sonara installs over BitChord PlusPC `v1.10.x` in place on Android, Windows and Linux: same application id, same signing certificate, same data. Your library, downloads, settings and sign-in carry over.
-- **The foundation is BitChord's.** The player core, lyrics, streaming and much of the interface are the work of Kushagra Singh and the BitChord contributors, used under the GPL-3.0 and credited in full in [Credits and License](#19-credits-and-license). Sonara would not exist without it.
-- **Design inspiration from Mochy.** 2.2.0's player styles, Library tally, Search and Settings rows are adapted from [Mochy Music](https://github.com/realidkroo/Mochy-Music) by realidkroo, credited in [Credits and License](#19-credits-and-license).
+- **Design inspiration from Mochy.** 2.2.0's player styles, Library tally, Search and Settings rows are adapted from [Mochy Music](https://github.com/realidkroo/Mochy-Music) by realidkroo, credited in [Credits and License](#18-credits-and-license).
 - **What Sonara adds**: native macOS, Windows and Linux apps built and install-tested on those systems; collaborative playlists on real YouTube Music playlists (create, convert, invite, join, edit title and cover); a refreshed look with consistent motion; and continued maintenance.
 
 ## 3. Supported Platforms
@@ -315,13 +314,7 @@ Every track added to a collaborative playlist is stamped **server-side** from th
 
 ---
 
-## 12. Upstream Project & Attribution
-
-Sonara is an actively maintained fork of **[`kushagrasinghx/BitChord`](https://github.com/kushagrasinghx/BitChord)** created by **[Kushagra Singh](https://bitchord.kushagrasingh.in/)**. Every integrated upstream commit and community pull request preserves original contributor credit — see **[`CHANGELOG.md`](CHANGELOG.md)** for PR-by-PR attribution.
-
----
-
-## 13. Building from Source
+## 12. Building from Source
 
 ```bash
 git clone https://github.com/Inventor365/Sonara.git
@@ -346,7 +339,7 @@ cd Sonara
 
 ---
 
-## 14. Development Environment
+## 13. Development Environment
 
 - **JDK**: Eclipse Temurin **21** (required for Gradle + `jpackage`; targets JVM 17 bytecode).
 - **Android SDK / NDK**: `compileSdk 37`, `targetSdk 36`, `minSdk 26`, CMake `3.22.1+`, Android NDK.
@@ -364,7 +357,7 @@ LASTFM_SECRET=...
 
 ---
 
-## 15. Backend Configuration
+## 14. Backend Configuration
 
 `backend/` is a single self-contained Go binary serving Listen Together (`/ws`, `/invite/`), Presence (`/api/stats/`), and Collaborative Playlists (`/api/collab/*`, `/ws/collab`, `/collab/invite/`):
 
@@ -381,7 +374,7 @@ See [`docs/COLLABORATIVE_PLAYLISTS.md`](docs/COLLABORATIVE_PLAYLISTS.md) and [`b
 
 ---
 
-## 16. Release and Signing Information
+## 15. Release and Signing Information
 
 - **Android Signing & Upgrade Verification**: Documented in **[`docs/SIGNING.md`](docs/SIGNING.md)** and enforced by `scripts/verify-android-upgrade.sh`.
 - **macOS DMG & PKG Packaging**: Documented in **[`docs/MACOS_PACKAGING.md`](docs/MACOS_PACKAGING.md)** and verified by `scripts/macos/verify-macos-artifacts.py`.
@@ -389,7 +382,7 @@ See [`docs/COLLABORATIVE_PLAYLISTS.md`](docs/COLLABORATIVE_PLAYLISTS.md) and [`b
 
 ---
 
-## 17. Known Limitations
+## 16. Known Limitations
 
 - **macOS Notarization**: Without paid Apple Developer ID credentials configured in CI secrets, macOS `.dmg` / `.pkg` / `.zip` builds use ad-hoc Mach-O code signatures and require a one-time right-click → **Open** (or `xattr -cr /Applications/Sonara.app`) on first launch.
 - **Collaborative Playlists Server Requirement**: Collaborative Playlists require a reachable Sonara backend instance (`COLLAB_SERVER` / Settings → Collaboration Server URL) and a Google OAuth 2.0 Client ID configured on both server and client.
@@ -397,20 +390,20 @@ See [`docs/COLLABORATIVE_PLAYLISTS.md`](docs/COLLABORATIVE_PLAYLISTS.md) and [`b
 
 ---
 
-## 18. Troubleshooting
+## 17. Troubleshooting
 
-- **Android says `"App not installed as package conflicts with an existing package"`**: You have an APK signed with a different key installed (e.g. upstream `kushagrasinghx/BitChord` or a local debug build). Export any local playlists, uninstall the conflicting package once, and install the PlusPC release APK — future PlusPC updates will install in place cleanly.
+- **Android says `"App not installed as package conflicts with an existing package"`**: You have an APK signed with a different key installed (e.g. upstream `kushagrasinghx/BitChord` or a local debug build). Export any local playlists, uninstall the conflicting package once, and install the Sonara release APK — future Sonara updates will install in place cleanly.
 - **macOS says `"Sonara is damaged and can't be opened"` or `"unidentified developer"`**: Run `xattr -cr /Applications/Sonara.app` in Terminal after dragging `Sonara.app` to `/Applications`.
 - **Collaborative Sign-In says `"Configure Collaboration Server URL / Google Client ID"`**: Open **Library → Collab Account** (or **Settings → Collaborative Playlists** on Web) and enter your backend HTTPS URL and Google OAuth Client ID.
 - **Linux AppImage does not launch on Ubuntu 24.04+**: Install FUSE2 (`sudo apt install libfuse2t64`) or run with `--appimage-extract-and-run`, or install the native `.deb` package instead.
 
 ---
 
-## 19. Credits and License
+## 18. Credits and License
 
 ### Sonara
 
-**Sonara is designed, built and maintained independently by Pranav ([`@Inventor365`](https://github.com/Inventor365))** as a solo project. Since the fork from BitChord, that work includes:
+**Sonara is designed, built and maintained independently by Pranav ([`@Inventor365`](https://github.com/Inventor365))** as a solo project. That work includes:
 
 - **Sonara's identity and design**: the Apple-Music-style player and Library, the Sonara Pass, Replay, the welcome, the Sonara, Vice, Doom, Winter, Space and Mono themes with their own app icons, and this site.
 - **The eight player styles** and the Player style picker in the player's menu; the Library tabs with the import tally; Settings in categories.
@@ -430,9 +423,9 @@ No Mochy name, mascot, icons or other assets are used; the code was written for 
 
 The experimental native desktop app ([`desktop-rs/`](desktop-rs)) shows Sonara's interface too; its engine (renderer, YouTube Music client, lyrics and audio) began as **[Mochy Desktop](https://github.com/ryukeicii/Mochy-Desktop) by [ryukeicii](https://github.com/ryukeicii)** (GPL-3.0). What comes from it and what is Sonara's is in [`desktop-rs/NOTICE.md`](desktop-rs/NOTICE.md).
 
-### BitChord and everyone else
+### Thanks
 
-- **Original Author & Upstream Creator**: **[Kushagra Singh (`@kushagrasinghx`)](https://bitchord.kushagrasingh.in/)**, creator of [`kushagrasinghx/BitChord`](https://github.com/kushagrasinghx/BitChord), the Liquid Glass UI, the Automix engine, and the Android, TV, Wear and Web foundations Sonara is built on.
-- **Lyrics & Ecosystem Acknowledgements**: **[binimum (`am-lyrics`)](https://github.com/binimum/am-lyrics)** and all upstream open-source contributors credited in [`CHANGELOG.md`](CHANGELOG.md).
+- Sonara started from [BitChord](https://github.com/kushagrasinghx/BitChord) by Kushagra Singh.
+- Lyrics thanks to [binimum (`am-lyrics`)](https://github.com/binimum/am-lyrics); community contributors are credited in [`CHANGELOG.md`](CHANGELOG.md).
 
 Licensed under the **GNU General Public License v3.0 (GPLv3)** — see [`LICENSE`](LICENSE).
