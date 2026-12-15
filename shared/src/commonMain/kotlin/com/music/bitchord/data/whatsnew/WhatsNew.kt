@@ -65,6 +65,7 @@ object WhatsNew {
                 Section(
                     "Fixed",
                     listOf(
+                        "\"YouTube Music rejected the request\" no longer stops the music: Sonara carries on signed out and asks you once to sign in again.",
                         "Chromecast volume works with Sonara in the background.",
                         "Shorter gaps before lyrics start, and LRC lyrics show their punctuation properly.",
                         "Songs whose titles are only symbols are found again.",

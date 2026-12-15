@@ -4,7 +4,7 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 
 ---
 
-## [Unreleased]
+## [2.2.2] - 2026-12-15
 
 ### Added
 - **"Update successful" after every update**, on the phone and the desktop. It shows the version and build now installed, a note from Pranav, the new features in pictures, then the changelog. It appears once, on the first launch of a new build, and never on a fresh install. **Show changelog** (Settings › Miscellaneous on the phone, Settings › More on the desktop) opens it again at any time.
@@ -21,6 +21,8 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 - **Swedish and Persian**, translated in full. Better Korean. The Sonara Pass and the Library page are translated into every language.
 
 ### Fixed
+- **A refused YouTube Music sign-in no longer stops playback.** A read refused with 401 or 403 is asked again without the session's channel ids, then signed out, and the app asks once for a new sign-in. 2.2.1 showed "YouTube Music rejected the request" on every screen.
+- **The release page shows only that release's notes**, one picture and a table of which file to download, instead of every past version's screenshots.
 - **macOS packages are signed inside out.** The native libraries packed in the app's jars are signed too, every binary in the bundle is signed for the hardened runtime with the JVM's entitlements, and each release checks the DMG, zip and pkg the way a Mac user gets them: quarantined, with every binary built for that Mac's architecture. This is what notarization needs once there is a Developer ID certificate.
 - Chromecast volume works with Sonara in the background.
 - Shorter gaps before lyrics start; LRC lyrics show escaped punctuation properly.

@@ -48,13 +48,18 @@
 
 <br/><br/>
 
+<h3>Sonara 2.2.2, as it looks today</h3>
+<sub>Straight from the app on a phone: no mockups.</sub>
+
+<br/><br/>
+
 <table>
   <tr>
-    <td width="20%" align="center"><img src="docs/screenshots/site/player.jpg" alt="Now Playing" width="100%" /><br/><sub><b>Now Playing</b><br/>the cover edge to edge</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/site/lyrics.jpg" alt="Lyrics" width="100%" /><br/><sub><b>Lyrics</b><br/>lit word by word</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/site/queue.jpg" alt="Queue" width="100%" /><br/><sub><b>Queue</b><br/>AutoPlay picks what's next</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/site/explore.jpg" alt="Explore" width="100%" /><br/><sub><b>Explore</b><br/>50 moods and genres</sub></td>
-    <td width="20%" align="center"><img src="docs/screenshots/site/library.jpg" alt="Library" width="100%" /><br/><sub><b>Library</b><br/>your Sonara Pass and listening time</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/app/2.2.2/home.jpg" alt="Home" width="100%" /><br/><sub><b>Home</b><br/>a greeting in your chosen humour</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/app/2.2.2/player.jpg" alt="Now Playing" width="100%" /><br/><sub><b>Now Playing</b><br/>the cover edge to edge</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/app/2.2.2/lyrics.jpg" alt="Lyrics" width="100%" /><br/><sub><b>Lyrics</b><br/>lit word by word</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/app/2.2.2/queue.jpg" alt="Queue" width="100%" /><br/><sub><b>Queue</b><br/>AutoPlay picks what's next</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/app/2.2.2/explore.jpg" alt="Explore" width="100%" /><br/><sub><b>Explore</b><br/>moods and genres</sub></td>
   </tr>
 </table>
 
@@ -62,10 +67,11 @@
 
 <table>
   <tr>
-    <td width="25%" align="center"><img src="docs/screenshots/site/search.jpg" alt="Search" width="100%" /><br/><sub><b>Search</b><br/>songs, videos, albums, artists</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/site/radio.jpg" alt="Radio" width="100%" /><br/><sub><b>Radio</b><br/>your mixes, endless</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/site/replay.jpg" alt="Replay" width="100%" /><br/><sub><b>Replay</b><br/>your year, as a story</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/site/home-sonara.jpg" alt="Play all" width="100%" /><br/><sub><b>Play all</b><br/>a whole shelf in one tap</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/app/2.2.2/library.jpg" alt="Library" width="100%" /><br/><sub><b>Library</b><br/>your Sonara Pass and listening time</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/app/2.2.2/radio.jpg" alt="Radio" width="100%" /><br/><sub><b>Radio</b><br/>your mixes, endless</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/app/2.2.2/search.jpg" alt="Search" width="100%" /><br/><sub><b>Search</b><br/>recent searches and moods</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/app/2.2.2/update-successful.jpg" alt="Update successful" width="100%" /><br/><sub><b>Update successful</b><br/>after every update</sub></td>
+    <td width="20%" align="center"><img src="docs/screenshots/app/2.2.2/update-note.jpg" alt="A note from Pranav" width="100%" /><br/><sub><b>A note from Pranav</b><br/>and the changelog</sub></td>
   </tr>
 </table>
 
@@ -129,18 +135,19 @@
 <br/><br/>
 <br/>
 
+<h3>On the desktop</h3>
+<sub>The Windows, macOS and Linux app, rendered from the real app with YouTube Music's live Home.</sub>
+
+<br/><br/>
+
+<img src="docs/screenshots/app/2.2.2/desktop-home.jpg" alt="Sonara on the desktop: Home" width="100%" />
+
+<br/><br/>
+
 <table>
   <tr>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/macos.png" alt="Sonara for macOS — Home Feed & Word-Synced Lyrics" width="100%" />
-      <br/>
-      <sub><b>macOS (Apple Silicon & Intel)</b> — Native traffic-light toolbar, Home shelves & word-synced lyrics side panel</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/linux.png" alt="Sonara for Linux & Windows — Full-Screen Now Playing & Queue" width="100%" />
-      <br/>
-      <sub><b>Linux & Windows</b> — Full-window landscape Now Playing with motion canvas, mesh backdrop & live queue</sub>
-    </td>
+    <td width="50%" align="center"><img src="docs/screenshots/app/2.2.2/desktop-explore.jpg" alt="Explore on the desktop" width="100%" /><br/><sub><b>Explore</b><br/>every mood and genre at once</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/app/2.2.2/desktop-playlist.jpg" alt="A playlist playing on the desktop" width="100%" /><br/><sub><b>Playlists</b><br/>with what's playing in the toolbar</sub></td>
   </tr>
 </table>
 
@@ -214,13 +221,12 @@ What that means in practice:
 
 ### macOS (`.dmg`, `.pkg`, and `.zip`)
 1. Pick **`arm64`** for Apple Silicon (`M1`/`M2`/`M3`/`M4`) or **`x64`** for Intel Macs:
-   - **`.dmg` (Recommended)**: Open `Sonara-2.1.9-macos-<arch>.dmg` and drag **Sonara** to **Applications**.
-   - **`.pkg` (Installer)**: Open `Sonara-2.1.9-macos-<arch>.pkg` and follow the macOS Installer wizard to install `/Applications/Sonara.app`.
-   - **`.zip` (Portable)**: Extract `Sonara-2.1.9-macos-<arch>.zip` and move `Sonara.app` to `/Applications`.
-2. **First Launch (Unsigned Build Note)**: Community builds are ad-hoc Mach-O signed (`LC_CODE_SIGNATURE`) and not Apple-notarized. If macOS Gatekeeper blocks the first launch, right-click `Sonara.app` → **Open**, or run:
-   ```bash
-   xattr -cr /Applications/Sonara.app
-   ```
+   - **`.dmg` (Recommended)**: Open `Sonara-2.2.2-macos-<arch>.dmg` and drag **Sonara** to **Applications**.
+   - **`.pkg` (Installer)**: Open `Sonara-2.2.2-macos-<arch>.pkg` and follow the macOS Installer wizard to install `/Applications/Sonara.app`.
+   - **`.zip` (Portable)**: Extract `Sonara-2.2.2-macos-<arch>.zip` and move `Sonara.app` to `/Applications`.
+2. **The first time you open it**, macOS says it can't check Sonara for malicious software, because Sonara isn't notarized by Apple (that needs a paid Apple Developer membership). Open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to Sonara, then confirm. You only do this once. (On macOS 14 and earlier, right-click `Sonara.app` › **Open** also works.)
+   - If macOS ever says Sonara "is damaged", the download was changed on the way; download it again. As a last resort, `xattr -cr /Applications/Sonara.app` in Terminal clears the quarantine flag.
+3. An Apple Silicon Mac can run the `x64` build only through Rosetta, slower; pick `arm64`.
 
 ### Windows
 - **Installer (`.exe` / `.msi`)**: Run `Sonara-2.1.9-windows-x64-setup.exe` or `Sonara-2.1.9-windows-x64.msi`.

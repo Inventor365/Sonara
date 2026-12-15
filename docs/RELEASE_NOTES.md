@@ -1,3 +1,26 @@
+# Sonara `v2.2.2` (`versionCode = 61`)
+
+**Music keeps playing when YouTube refuses your sign-in, a Windows app that updates itself, and a note from Pranav.**
+
+![Sonara 2.2.2: Update successful, the Humour setting, Resync lyrics, Artist radio and Mono](https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.2.2/strip.jpg)
+
+## What's fixed in 2.2.2
+
+- **"YouTube Music rejected the request. Try signing in again."** no longer locks you out. When YouTube refuses your session, Sonara retries without the session ids it can't match; if it still says no, Sonara carries on signed out, so Home, Search and playback keep working, and asks you once to sign in again.
+- **Mac downloads are signed all the way in**, every library included, and each release is installed, opened and checked on an Apple silicon and an Intel Mac before it goes out. Both builds are here again: pick `arm64` for M1 and later.
+
+## What's new in 2.2.2
+
+- **Update successful.** After an update Sonara shows what you now have, the build number, a note from Pranav and what changed. **Settings › Miscellaneous › Show changelog** brings it back.
+- **Humour**, in Settings › Miscellaneous: Home's greeting on five levels, from Polite to Dark.
+- **The Windows app updates itself**: it downloads in the background, checks the file and installs when you quit.
+- **Tabs glide** the way Apple Music's do. **Mono** wears the monochrome icon.
+- **Resync** in the lyrics, **Artist radio**, **M3U8 export**, **audio decoder priority**, **Dolby Atmos** detection, ListenBrainz **Jams** and **Swedish and Persian** in full.
+
+Installs over 2.2.1 and every earlier Sonara or BitChord PlusPC build in place: same app, same signature, same data.
+
+---
+
 # Sonara `v2.2.1` (`versionCode = 60`)
 
 **Songs start at once again when you're signed in.**
