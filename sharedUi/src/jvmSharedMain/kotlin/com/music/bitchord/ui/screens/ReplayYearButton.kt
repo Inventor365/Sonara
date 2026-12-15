@@ -85,6 +85,17 @@ class ReplayYearBadge(
  */
 @Composable
 fun ReplayYearButton(badge: ReplayYearBadge, height: Dp, modifier: Modifier = Modifier) {
+    // A word mark, not a sentence: it reads REPLAY'26 in every language. Laid out
+    // right to left (Persian, Hebrew) the row would put the letters in reverse.
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr,
+    ) {
+        ReplayYearPill(badge, height, modifier)
+    }
+}
+
+@Composable
+private fun ReplayYearPill(badge: ReplayYearBadge, height: Dp, modifier: Modifier) {
     val reduceMotion by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     val glyphs = remember(badge.year) { "REPLAY'" + (badge.year % 100).toString().padStart(2, '0') }
     val fill = pillColor(rememberArtworkColors(badge.artworkUrl).colors)
