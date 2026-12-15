@@ -1973,4 +1973,6 @@
     <string name="upgrade_downloads_none" translatable="false">All downloaded tracks are already at target quality</string>
     <string name="download_prefer_lossless" translatable="false">Always prioritize lossless for downloads</string>
     <string name="download_prefer_lossless_subtitle" translatable="false">Fetch FLAC/lossless sources for downloads independently of streaming quality</string>
+    <string name="listenbrainz_jams_shelf" translatable="false">ListenBrainz Jams</string>
+    <string name="listenbrainz_jams_subtitle" translatable="false">Daily &amp; Weekly personalized mixes</string>
 </resources>
