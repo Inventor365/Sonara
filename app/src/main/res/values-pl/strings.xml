@@ -2143,4 +2143,6 @@
     <string name="humour_unhinged">Szalony</string>
     <string name="humour_dark">Czarny</string>
     <string name="humour_english_only">Zadziorny, Szalony i Czarny są tylko po angielsku. W tym języku strona główna zostaje Figlarna.</string>
+    <string name="show_changelog">Pokaż zmiany</string>
+    <string name="show_changelog_subtitle">Co nowego w Sonarze %1$s i słowo od Pranava</string>
 </resources>

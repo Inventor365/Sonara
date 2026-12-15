@@ -68,6 +68,11 @@ internal object DesktopUpdateSuccess {
         persistence.saveString(KEY_LAST_RUN, current)
     }
 
+    /** Settings › More › Show changelog. */
+    fun open() {
+        _show.value = true
+    }
+
     fun dismiss() {
         _show.value = false
     }

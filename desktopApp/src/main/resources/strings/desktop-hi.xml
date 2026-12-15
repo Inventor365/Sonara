@@ -121,4 +121,6 @@
     <string name="d_update_note_from">Pranav का एक नोट</string>
     <string name="d_update_whats_new">नया क्या है</string>
     <string name="d_update_continue">चलिए शुरू करें</string>
+    <string name="d_show_changelog">बदलाव देखें</string>
+    <string name="d_show_changelog_subtitle">Sonara %1$s में नया क्या है, और Pranav का एक नोट</string>
 </resources>

@@ -121,4 +121,6 @@
     <string name="d_update_note_from">Записка от Pranav</string>
     <string name="d_update_whats_new">Что нового</string>
     <string name="d_update_continue">Поехали</string>
+    <string name="d_show_changelog">Показать изменения</string>
+    <string name="d_show_changelog_subtitle">Что нового в Sonara %1$s и записка от Pranav</string>
 </resources>

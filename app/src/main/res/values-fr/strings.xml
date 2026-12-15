@@ -2092,4 +2092,6 @@
     <string name="humour_unhinged">Déjanté</string>
     <string name="humour_dark">Noir</string>
     <string name="humour_english_only">Effronté, Déjanté et Noir n\'existent qu\'en anglais. Dans cette langue, l\'accueil reste Joueur.</string>
+    <string name="show_changelog">Voir les nouveautés</string>
+    <string name="show_changelog_subtitle">Les nouveautés de Sonara %1$s, et un mot de Pranav</string>
 </resources>

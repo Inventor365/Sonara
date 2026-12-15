@@ -2091,4 +2091,6 @@
     <string name="humour_unhinged">बेलगाम</string>
     <string name="humour_dark">डार्क</string>
     <string name="humour_english_only">शरारती, बेलगाम और डार्क सिर्फ़ अंग्रेज़ी में हैं। इस भाषा में होम चंचल ही रहेगा।</string>
+    <string name="show_changelog">बदलाव देखें</string>
+    <string name="show_changelog_subtitle">Sonara %1$s में नया क्या है, और Pranav का एक नोट</string>
 </resources>

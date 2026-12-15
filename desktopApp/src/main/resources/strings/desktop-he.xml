@@ -121,4 +121,6 @@
     <string name="d_update_note_from">הודעה מ-Pranav</string>
     <string name="d_update_whats_new">מה חדש</string>
     <string name="d_update_continue">יאללה</string>
+    <string name="d_show_changelog">הצגת השינויים</string>
+    <string name="d_show_changelog_subtitle">מה חדש ב-Sonara %1$s, והודעה מ-Pranav</string>
 </resources>

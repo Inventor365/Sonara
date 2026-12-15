@@ -1860,4 +1860,6 @@
     <string name="humour_unhinged">Galen</string>
     <string name="humour_dark">Svart</string>
     <string name="humour_english_only">Fräck, Galen och Svart finns bara på engelska. På det här språket förblir Hem Lekfull.</string>
+    <string name="show_changelog">Visa ändringar</string>
+    <string name="show_changelog_subtitle">Nyheter i Sonara %1$s och en hälsning från Pranav</string>
 </resources>

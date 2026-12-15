@@ -2071,4 +2071,6 @@
     <string name="humour_unhinged">หลุดโลก</string>
     <string name="humour_dark">ตลกร้าย</string>
     <string name="humour_english_only">กวน หลุดโลก และตลกร้ายมีเฉพาะภาษาอังกฤษ ในภาษานี้หน้าแรกจะยังเป็นแบบขี้เล่น</string>
+    <string name="show_changelog">ดูบันทึกการเปลี่ยนแปลง</string>
+    <string name="show_changelog_subtitle">มีอะไรใหม่ใน Sonara %1$s และข้อความจาก Pranav</string>
 </resources>

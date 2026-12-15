@@ -121,4 +121,6 @@
     <string name="d_update_note_from">Catatan dari Pranav</string>
     <string name="d_update_whats_new">Yang baru</string>
     <string name="d_update_continue">Ayo</string>
+    <string name="d_show_changelog">Lihat catatan perubahan</string>
+    <string name="d_show_changelog_subtitle">Yang baru di Sonara %1$s, dan catatan dari Pranav</string>
 </resources>

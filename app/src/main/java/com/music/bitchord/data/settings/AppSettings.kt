@@ -2367,6 +2367,11 @@ object AppSettings {
     /** Whether this launch is the first since Sonara was updated; see [dismissUpdateSuccess]. */
     val justUpdated = MutableStateFlow(false)
 
+    /** Settings › Miscellaneous › Show changelog: the same screen, whenever it is asked for. */
+    fun showChangelog() {
+        justUpdated.value = true
+    }
+
     /** The "Update successful" screen was read: it does not come back until the next update. */
     fun dismissUpdateSuccess() {
         justUpdated.value = false

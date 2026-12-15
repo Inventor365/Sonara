@@ -2030,4 +2030,6 @@
     <string name="humour_unhinged">Scatenato</string>
     <string name="humour_dark">Nero</string>
     <string name="humour_english_only">Sfacciato, Scatenato e Nero sono solo in inglese. In questa lingua la Home resta Giocosa.</string>
+    <string name="show_changelog">Mostra le novità</string>
+    <string name="show_changelog_subtitle">Le novità di Sonara %1$s e una nota di Pranav</string>
 </resources>

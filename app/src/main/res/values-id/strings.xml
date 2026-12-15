@@ -2062,4 +2062,6 @@
     <string name="humour_unhinged">Liar</string>
     <string name="humour_dark">Gelap</string>
     <string name="humour_english_only">Usil, Liar, dan Gelap hanya ada dalam bahasa Inggris. Dalam bahasa ini Beranda tetap Jenaka.</string>
+    <string name="show_changelog">Lihat catatan perubahan</string>
+    <string name="show_changelog_subtitle">Yang baru di Sonara %1$s, dan catatan dari Pranav</string>
 </resources>

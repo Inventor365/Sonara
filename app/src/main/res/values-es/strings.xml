@@ -2063,4 +2063,6 @@
     <string name="humour_unhinged">Desatado</string>
     <string name="humour_dark">Negro</string>
     <string name="humour_english_only">Atrevido, Desatado y Negro solo están en inglés. En este idioma, Inicio sigue en Juguetón.</string>
+    <string name="show_changelog">Ver novedades</string>
+    <string name="show_changelog_subtitle">Lo nuevo de Sonara %1$s y una nota de Pranav</string>
 </resources>

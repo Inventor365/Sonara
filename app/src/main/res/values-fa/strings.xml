@@ -1860,4 +1860,6 @@
     <string name="humour_unhinged">دیوانه‌وار</string>
     <string name="humour_dark">تلخ</string>
     <string name="humour_english_only">شیطون، دیوانه‌وار و تلخ فقط به انگلیسی نوشته شده‌اند. در این زبان خانه بازیگوش می‌ماند.</string>
+    <string name="show_changelog">نمایش تغییرات</string>
+    <string name="show_changelog_subtitle">تازه‌های Sonara %1$s و یادداشتی از Pranav</string>
 </resources>

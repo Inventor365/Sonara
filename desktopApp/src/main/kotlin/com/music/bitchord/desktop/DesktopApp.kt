@@ -6909,6 +6909,16 @@ private fun DesktopSettingsScreen(
                         DesktopUpdater::setAutoUpdate,
                     )
                     DesktopUpdateStatus()
+                    SettingsRow(
+                        BitChordIcons.Star,
+                        DesktopStrings["d_show_changelog", "Show changelog"],
+                        DesktopStrings.format(
+                            "d_show_changelog_subtitle",
+                            DesktopUpdateChecker.currentVersion,
+                            fallback = "What's new in Sonara %1\$s, and a note from Pranav",
+                        ),
+                        DesktopUpdateSuccess::open,
+                    )
                 }
                 SettingsGroup(DesktopStrings["miscellaneous", "Miscellaneous"]) {
                     SettingsToggle(

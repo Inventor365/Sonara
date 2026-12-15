@@ -25,13 +25,15 @@ object WhatsNew {
             note = """
                 Hi, it's Pranav.
 
-                This update was built on dangerous amounts of chai, one (1) existential crisis and a test phone that has played Sweet Dreams more times than any phone should. If it had feelings, it would have filed a complaint.
+                This update was powered by an irresponsible amount of coffee, one (1) existential crisis and a test phone that has played Sweet Dreams so many times it now hums it in standby. My barista knows my order, my name and, I suspect, my commit history.
 
-                The Windows app now updates itself, which makes it officially more responsible than me. I have had "Restart to install updates" on my own laptop since March.
+                The Windows app now updates itself, which makes it officially more responsible than me. My own laptop has said "Restart to install updates" since March. We don't talk about it.
 
-                I fixed the bugs you found, the ones you didn't, and probably made two new ones so we both have something to look forward to. If anything breaks, it was a feature. If it breaks twice, it's a tradition.
+                I squashed the bugs you found, the ones you didn't, and probably planted two new ones so we both have something to look forward to. If anything breaks, it's a feature. If it breaks twice, it's a tradition. Three times? That's lore.
 
-                Now go play something loud. Your neighbours called — they asked for the bass.
+                Oh, and there's a Humour setting now. If you pick Dark, that's between you and your playlist.
+
+                Now go play something loud. Your neighbours called. They asked for more bass.
             """.trimIndent(),
             sections = listOf(
                 Section(
@@ -39,6 +41,7 @@ object WhatsNew {
                     listOf(
                         "Tabs change the way Apple Music's do: the new page fades in and settles into place instead of jumping.",
                         "Humour, in Settings › Miscellaneous: five levels for Home's greeting, from Polite through Playful (the one you know) and Cheeky to Unhinged and Dark.",
+                        "This screen, which comes back whenever you like: Settings › Miscellaneous › Show changelog.",
                         "The Windows app updates itself. It downloads in the background, checks the file, installs quietly when you quit and opens again. No installer windows.",
                         "Mono puts the monochrome Sonara icon on your home screen and draws its Replay badge in grey.",
                         "Resync: scroll away in the lyrics and one tap brings you back to the line that's playing. Lyrics also open on the current line.",

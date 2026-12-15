@@ -2099,4 +2099,6 @@
     <string name="humour_unhinged">放飞</string>
     <string name="humour_dark">黑色幽默</string>
     <string name="humour_english_only">嘴贫、放飞和黑色幽默只有英文。在此语言下首页保持“俏皮”。</string>
+    <string name="show_changelog">查看更新日志</string>
+    <string name="show_changelog_subtitle">Sonara %1$s 的新功能，以及 Pranav 的留言</string>
 </resources>

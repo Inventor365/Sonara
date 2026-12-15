@@ -121,4 +121,6 @@
     <string name="d_update_note_from">Słowo od Pranava</string>
     <string name="d_update_whats_new">Co nowego</string>
     <string name="d_update_continue">Zaczynamy</string>
+    <string name="d_show_changelog">Pokaż zmiany</string>
+    <string name="d_show_changelog_subtitle">Co nowego w Sonarze %1$s i słowo od Pranava</string>
 </resources>

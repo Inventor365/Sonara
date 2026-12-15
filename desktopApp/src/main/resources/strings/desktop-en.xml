@@ -123,4 +123,6 @@
     <string name="d_update_note_from">A note from Pranav</string>
     <string name="d_update_whats_new">What\'s new</string>
     <string name="d_update_continue">Let\'s go</string>
+    <string name="d_show_changelog">Show changelog</string>
+    <string name="d_show_changelog_subtitle">What’s new in Sonara %1$s, and a note from Pranav</string>
 </resources>

@@ -2135,4 +2135,6 @@
     <string name="humour_unhinged">Безбашенно</string>
     <string name="humour_dark">Чёрный</string>
     <string name="humour_english_only">Дерзко, Безбашенно и Чёрный есть только на английском. На этом языке главная остаётся игривой.</string>
+    <string name="show_changelog">Показать изменения</string>
+    <string name="show_changelog_subtitle">Что нового в Sonara %1$s и записка от Pranav</string>
 </resources>

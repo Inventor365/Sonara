@@ -121,4 +121,6 @@
     <string name="d_update_note_from">Um recado do Pranav</string>
     <string name="d_update_whats_new">Novidades</string>
     <string name="d_update_continue">Bora</string>
+    <string name="d_show_changelog">Ver novidades</string>
+    <string name="d_show_changelog_subtitle">Novidades do Sonara %1$s e um recado do Pranav</string>
 </resources>

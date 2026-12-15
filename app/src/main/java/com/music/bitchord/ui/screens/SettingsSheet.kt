@@ -2793,6 +2793,15 @@ fun SettingsScreen(
             row(humourTitle, "humor", "greeting", "jokes", "funny", "dark") {
                 HumourSettingRow(humourTitle)
             }
+            val changelogTitle = stringResource(R.string.show_changelog)
+            row(changelogTitle, "whats new", "release notes", "update", "version") {
+                SettingsRow(
+                    icon = SfIcons.Upgrade,
+                    title = changelogTitle,
+                    subtitle = stringResource(R.string.show_changelog_subtitle, com.music.bitchord.BuildConfig.VERSION_NAME),
+                    onClick = AppSettings::showChangelog,
+                )
+            }
             val playNextOnSwipeTitle = stringResource(R.string.play_next_on_swipe)
             row(playNextOnSwipeTitle, "swipe", "queue") {
                 SettingsRow(
