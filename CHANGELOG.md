@@ -7,7 +7,7 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 ## [Unreleased]
 
 ### Added
-- **"Update successful" after every update**, on the phone and the desktop. It shows the version and build now installed, a note from Pranav, the new features in pictures, then the changelog. It appears once, on the first launch of a new build, and never on a fresh install.
+- **"Update successful" after every update**, on the phone and the desktop. It shows the version and build now installed, a note from Pranav, the new features in pictures, then the changelog. It appears once, on the first launch of a new build, and never on a fresh install. **Show changelog** (Settings › Miscellaneous on the phone, Settings › More on the desktop) opens it again at any time.
 - **Humour** (Settings › Miscellaneous): five levels for Home's greeting and the line under it: Polite, Playful (what Sonara always said, and the default), Cheeky, Unhinged and Dark. The car's Home greeting follows the same setting. Cheeky, Unhinged and Dark are written in English; in other languages Home stays Playful.
 - **The Windows app updates itself.** Installs from the MSI download the new version in the background. Before running it, Sonara checks it against the release's `SHA256SUMS.txt`. It then installs silently with `msiexec`, with no installer windows and no admin prompt, when you quit Sonara or press *Restart to update*, and Sonara opens again afterwards. The dialog shows the download as it comes in, and Settings › More has *Update automatically* and *Check for updates*.
 - **Windows code signing** in the release workflow. It turns on once a certificate is added as a secret; see `docs/WINDOWS_SIGNING.md`.
@@ -21,6 +21,7 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 - **Swedish and Persian**, translated in full. Better Korean. The Sonara Pass and the Library page are translated into every language.
 
 ### Fixed
+- **macOS packages are signed inside out.** The native libraries packed in the app's jars are signed too, every binary in the bundle is signed for the hardened runtime with the JVM's entitlements, and each release checks the DMG, zip and pkg the way a Mac user gets them: quarantined, with every binary built for that Mac's architecture. This is what notarization needs once there is a Developer ID certificate.
 - Chromecast volume works with Sonara in the background.
 - Shorter gaps before lyrics start; LRC lyrics show escaped punctuation properly.
 - Songs whose titles are only symbols are found again. Playback no longer stalls when two songs load at once.
@@ -35,7 +36,7 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 <table>
   <tr>
     <td width="25%" align="center"><img src="docs/screenshots/2.2.2/update-successful.jpg" alt="Update successful" width="100%" /><br/><sub>Update successful</sub></td>
-    <td width="25%" align="center"><img src="docs/screenshots/2.2.2/update-changelog.jpg" alt="The changelog after an update" width="100%" /><br/><sub>The changelog after an update</sub></td>
+    <td width="25%" align="center"><img src="docs/screenshots/2.2.2/show-changelog.jpg" alt="Show changelog" width="100%" /><br/><sub>Settings › Show changelog</sub></td>
     <td width="25%" align="center"><img src="docs/screenshots/2.2.2/humour-dark-home.jpg" alt="Humour: Dark" width="100%" /><br/><sub>Humour: Dark</sub></td>
     <td width="25%" align="center"><img src="docs/screenshots/2.2.2/humour-setting.jpg" alt="Settings › Humour" width="100%" /><br/><sub>Settings › Humour</sub></td>
   </tr>
