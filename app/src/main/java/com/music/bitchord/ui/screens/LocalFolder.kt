@@ -846,7 +846,7 @@ internal fun LocalFolderSelectionBar(
             color = if (dark) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
-        folder.onPlayNext?.let { playNext ->
+        if (!confirmingDelete) folder.onPlayNext?.let { playNext ->
             SelectionAction(
                 icon = SfIcons.PlayNext,
                 label = stringResource(R.string.play_next),
@@ -855,7 +855,7 @@ internal fun LocalFolderSelectionBar(
                 onClick = { playNext(chosen()) },
             )
         }
-        folder.onAddToQueue?.let { addToQueue ->
+        if (!confirmingDelete) folder.onAddToQueue?.let { addToQueue ->
             SelectionAction(
                 icon = SfIcons.PlayLast,
                 label = stringResource(R.string.add_to_queue),
@@ -864,7 +864,7 @@ internal fun LocalFolderSelectionBar(
                 onClick = { addToQueue(chosen()) },
             )
         }
-        folder.onUpload?.let { upload ->
+        if (!confirmingDelete) folder.onUpload?.let { upload ->
             SelectionAction(
                 icon = Icons.Rounded.FileUpload,
                 label = stringResource(R.string.upload_to_webdav),
@@ -873,7 +873,7 @@ internal fun LocalFolderSelectionBar(
                 onClick = { upload(chosen()) },
             )
         }
-        folder.onDownload?.let { download ->
+        if (!confirmingDelete) folder.onDownload?.let { download ->
             SelectionAction(
                 icon = Icons.Rounded.Download,
                 label = stringResource(R.string.download),
@@ -882,7 +882,7 @@ internal fun LocalFolderSelectionBar(
                 onClick = { download(chosen()) },
             )
         }
-        folder.onRemoveFromCache?.let { remove ->
+        if (!confirmingDelete) folder.onRemoveFromCache?.let { remove ->
             SelectionAction(
                 icon = Icons.Rounded.Delete,
                 label = stringResource(R.string.cached_song_remove),
@@ -903,6 +903,8 @@ internal fun LocalFolderSelectionBar(
                     Text(
                         text = stringResource(R.string.confirm_delete_count, count),
                         color = DESTRUCTIVE,
+                        maxLines = 1,
+                        softWrap = false,
                     )
                 }
             } else {
@@ -915,7 +917,10 @@ internal fun LocalFolderSelectionBar(
                 )
             }
         }
-        TextButton(onClick = state::clear) { Text(stringResource(R.string.cancel)) }
+        // While a delete is being confirmed, Cancel backs out of that and keeps the selection.
+        TextButton(onClick = { if (confirmingDelete) confirmingDelete = false else state.clear() }) {
+            Text(stringResource(R.string.cancel), maxLines = 1, softWrap = false)
+        }
     }
 }
 
@@ -983,10 +988,10 @@ private fun RowDownloadButton(song: Song, palette: ArtworkPalette, onDownload: (
 
 @Composable
 private fun SelectionAction(icon: ImageVector, label: String, color: Color, enabled: Boolean, onClick: () -> Unit) {
-    TextButton(onClick = onClick, enabled = enabled) {
-        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(4.dp))
-        Text(label, color = color)
+    // Icon only: with up to five actions in one 48 dp bar, labels pushed the count and
+    // Cancel off the edge on a phone-width screen. The label stays for TalkBack.
+    IconButton(onClick = onClick, enabled = enabled) {
+        Icon(icon, contentDescription = label, tint = if (enabled) color else color.copy(alpha = 0.38f), modifier = Modifier.size(20.dp))
     }
 }
 
