@@ -178,8 +178,8 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--rose);height:28px}
 
 /* what's new */
 .new{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,90px);align-items:start}
-.newphone{position:relative;width:min(320px,76vw);aspect-ratio:720/1531;justify-self:center}
-.newphone .phone{position:absolute;inset:0;width:100%;aspect-ratio:auto}
+.newshot{margin:0;width:min(400px,86vw);justify-self:center;position:sticky;top:96px}
+.newshot img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 40px 90px -30px color-mix(in srgb,var(--rose) 45%,transparent),0 0 0 1px var(--line)}
 .note{background:var(--ash);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-top:28px}
 .note header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:var(--onrose);font:700 1rem var(--display)}
@@ -192,7 +192,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--rose);height:28px}
 .changes li b{font-weight:600}
 .changes li p{color:var(--haze);font-size:.93rem;margin-top:2px}
 .changes{padding:0}
-@media (max-width:860px){.new{grid-template-columns:1fr}.changes li{grid-template-columns:1fr;gap:4px}}
+@media (max-width:860px){.new{grid-template-columns:1fr}.newshot{position:static}.changes li{grid-template-columns:1fr;gap:4px}}
 
 /* looks */
 .looks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
@@ -319,7 +319,7 @@ footer{padding:clamp(70px,10vw,120px) 0 calc(40px + env(safe-area-inset-bottom))
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <p class="tag"><span id="heroVer">v2.2.2</span>, free and open source</p>
+      <p class="tag"><span id="heroVer">v2.2.2.1</span>, free and open source</p>
       <h1 id="h1" class="sing" aria-label="Your music, lit up word by word.">
         <span class="w">Your</span> <span class="w">music,</span><br><span class="w">lit</span> <span class="w">up</span> <span class="w">word</span><br><span class="w">by</span> <span class="w">word.</span>
       </h1>
@@ -412,24 +412,24 @@ footer{padding:clamp(70px,10vw,120px) 0 calc(40px + env(safe-area-inset-bottom))
 
 <section id="new" class="sec" aria-labelledby="new-h">
   <div class="wrap new">
-    <div class="newphone"><div class="phone"><img src="screenshots/app/2.2.2/update-successful.jpg" alt="Update successful, showing Sonara 2.2.2, build 61" width="720" height="1531" loading="lazy"></div></div>
+    <figure class="newshot"><img src="screenshots/app/2.2.2.1/update-successful-desktop.jpg" alt="Update successful in the desktop app, showing Sonara 2.2.2.1, build 62, and a note from Yuki" width="1120" height="1440" loading="lazy"></figure>
     <div>
       <div class="sechead">
-        <p class="tag">New in 2.2.2</p>
-        <h2 id="new-h">It tells you what changed, and it keeps playing.</h2>
+        <p class="tag">New in 2.2.2.1, a hotfix</p>
+        <h2 id="new-h">Songs that wouldn't start play again.</h2>
       </div>
       <div class="note">
-        <header><span class="av">P</span><div><b>A note from Pranav</b><p class="tag" style="margin-top:4px">shown after every update</p></div></header>
-        <p>This update was powered by an irresponsible amount of coffee, one (1) existential crisis and a test phone that has played Sweet Dreams so many times it now hums it in standby.</p>
-        <p>The Windows app now updates itself, which makes it officially more responsible than me.</p>
-        <p class="sig">— Pranav</p>
+        <header><span class="av">Y</span><div><b>A note from Yuki</b><p class="tag" style="margin-top:4px">shown after the update</p></div></header>
+        <p>Hi, it's Yuki. Pranav has been banned from writing these until the eleventh coffee wears off, so you get me.</p>
+        <p>Some of you pressed play and got a loading spinner doing a slow, smug little dance. It wasn't buffering. It was judging you. We have since had a very long talk with it, and it has agreed to see other people.</p>
+        <p>This is a hotfix, which is developer for "fixed at 2am in pyjamas". Go play something loud.</p>
+        <p class="sig">— Yuki</p>
       </div>
       <ul class="changes">
-        <li><span>Fixed</span><div><b>Music keeps playing when YouTube refuses your sign-in.</b><p>No more "YouTube Music rejected the request" on every screen. Sonara carries on signed out and asks you once to sign in again.</p></div></li>
-        <li><span>New</span><div><b>Update successful.</b><p>The version and build you now have, a note from Pranav and what changed. Settings › Miscellaneous › Show changelog brings it back.</p></div></li>
-        <li><span>New</span><div><b>Humour.</b><p>Five levels for Home's greeting, from Polite to Dark. Try the dial above.</p></div></li>
-        <li><span>Desktop</span><div><b>Windows updates itself; Macs get their own builds.</b><p>Downloads in the background and installs when you quit. Apple silicon and Intel Macs each get a build signed all the way in.</p></div></li>
-        <li><span>Also</span><div><b>Tabs that glide, Resync lyrics, Artist radio, Mono, Swedish and Persian.</b><p>And decoder priority, Dolby Atmos detection and ListenBrainz Jams.</p></div></li>
+        <li><span>Fixed</span><div><b>Songs that sat loading forever play again.</b><p>On some phones every song spun, or stopped a minute in. The part of Sonara that gets songs from YouTube is up to date, and most songs now start in under a second.</p></div></li>
+        <li><span>Fixed</span><div><b>No more endless spinner when YouTube refuses a song.</b><p>Sonara checks every stream first and tries a fresh one. If that fails too, it says so and moves on.</p></div></li>
+        <li><span>Desktop</span><div><b>The same fix on Windows, macOS and Linux.</b><p>The Windows app installs it by itself. Macs and Linux get it from the download page.</p></div></li>
+        <li><span>From 2.2.2</span><div><b>Music plays on when YouTube refuses your sign-in.</b><p>And Update successful, Humour, tabs that glide, Resync lyrics, Artist radio, Mono, Swedish and Persian.</p></div></li>
       </ul>
     </div>
   </div>
