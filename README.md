@@ -24,6 +24,9 @@
 > [!NOTE]
 > **Sonara is the new name of BitChord PlusPC.** It updates over an existing BitChord PlusPC install without losing anything. See [From BitChord to Sonara](#2-from-bitchord-to-sonara).
 
+> [!TIP]
+> **2.2.2.1 is out, a hotfix for songs that sat loading forever.** On some phones every song spun, or stopped a minute in. Sonara's YouTube connection is up to date and most songs now start in under a second, on every platform. Update from inside the app or from [Releases](https://github.com/Inventor365/Sonara/releases/tag/v2.2.2.1). The note on the Update successful screen is from Yuki this time.
+
 > [!IMPORTANT]
 > Sonara is an independent, GPLv3-licensed open-source audio client. It is not affiliated with, endorsed by, or connected to YouTube, Google, Apple, or Spotify.
 
@@ -44,7 +47,7 @@
 
 **More looks:** [Vice](https://sonara.yukiverse.in/?look=vice#looks) · [Doom](https://sonara.yukiverse.in/?look=doom#looks) · [Winter](https://sonara.yukiverse.in/?look=winter#looks) · [Space](https://sonara.yukiverse.in/?look=space#looks)
 
-**See it all on [sonara.yukiverse.in](https://sonara.yukiverse.in/):** [Tour of the app](https://sonara.yukiverse.in/#tour) · [Lyrics, player styles and audio](https://sonara.yukiverse.in/#engine) · [What's new in 2.2.2](https://sonara.yukiverse.in/#new) · [Desktop](https://sonara.yukiverse.in/#desktop) · [Releases](https://sonara.yukiverse.in/#releases) · [Install guide](https://sonara.yukiverse.in/start.html)
+**See it all on [sonara.yukiverse.in](https://sonara.yukiverse.in/):** [Tour of the app](https://sonara.yukiverse.in/#tour) · [Lyrics, player styles and audio](https://sonara.yukiverse.in/#engine) · [What's new in 2.2.2.1](https://sonara.yukiverse.in/#new) · [Desktop](https://sonara.yukiverse.in/#desktop) · [Releases](https://sonara.yukiverse.in/#releases) · [Install guide](https://sonara.yukiverse.in/start.html)
 
 </div>
 
@@ -68,7 +71,7 @@ What that means in practice:
 
 ## 3. Supported Platforms
 
-| Platform | Architectures | Artifacts on [GitHub Releases (latest: `v2.2.1`)](https://github.com/Inventor365/Sonara/releases/latest) |
+| Platform | Architectures | Artifacts on [GitHub Releases (latest: `v2.2.2.1`)](https://github.com/Inventor365/Sonara/releases/latest) |
 | :--- | :--- | :--- |
 | **Android Phone, Tablet & Auto** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `Sonara-v2.2.2.1.apk`, `Sonara-v2.2.2.1_<abi>.apk` |
 | **Android TV / Fire TV** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `SonaraTV-v2.2.2.1.apk`, `SonaraTV-v2.2.2.1_<abi>.apk` |
@@ -263,6 +266,7 @@ See [`docs/COLLABORATIVE_PLAYLISTS.md`](docs/COLLABORATIVE_PLAYLISTS.md) and [`b
 ## 17. Troubleshooting
 
 - **Android says `"App not installed as package conflicts with an existing package"`**: You have an APK signed with a different key installed (e.g. upstream `kushagrasinghx/BitChord` or a local debug build). Export any local playlists, uninstall the conflicting package once, and install the Sonara release APK — future Sonara updates will install in place cleanly.
+- **Songs sit loading forever, or stop about a minute in**: Update to `v2.2.2.1`, which brings Sonara's YouTube connection up to date and checks every stream before playing it. If a song still spins for more than ten seconds, open the player, tap **⋯ → Copy log** and paste it into an [issue](https://github.com/Inventor365/Sonara/issues).
 - **macOS says `"Sonara is damaged and can't be opened"` or `"unidentified developer"`**: Run `xattr -cr /Applications/Sonara.app` in Terminal after dragging `Sonara.app` to `/Applications`.
 - **Collaborative Sign-In says `"Configure Collaboration Server URL / Google Client ID"`**: Open **Library → Collab Account** (or **Settings → Collaborative Playlists** on Web) and enter your backend HTTPS URL and Google OAuth Client ID.
 - **Linux AppImage does not launch on Ubuntu 24.04+**: Install FUSE2 (`sudo apt install libfuse2t64`) or run with `--appimage-extract-and-run`, or install the native `.deb` package instead.
