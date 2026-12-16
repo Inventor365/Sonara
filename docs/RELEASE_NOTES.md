@@ -2,13 +2,29 @@
 
 **A hotfix: songs that sat loading forever play again.**
 
+<p align="center"><img src="https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/app/2.2.2.1/update-successful-desktop.jpg" alt="Update successful in Sonara 2.2.2.1, build 62, with a note from Yuki" width="380"></p>
+
 ## What's fixed in 2.2.2.1
 
 - **Songs that never started on some phones play again.** For some listeners every song sat on the loading spinner, or stopped about a minute in. The part of Sonara that gets songs from YouTube was out of date and YouTube had stopped answering it for most tracks. It's up to date now, and songs start in under a second.
 - **No more endless spinner when YouTube refuses a song.** Sonara now checks every stream before playing it, tries a fresh one when it's refused, and moves on with a message if it still can't play, instead of spinning.
-- **The desktop apps get the same fix**: Windows, macOS and Linux.
+- **The desktop apps get the same fix**: Windows, macOS and Linux. The Windows app installs it by itself.
 
-After updating, the Update successful screen has a note from Yuki this time. Installs over 2.2.2 and every earlier Sonara or BitChord PlusPC build in place: same app, same signature, same data.
+If a song still spins for more than ten seconds, open the player, tap **⋯ › Copy log** and paste it into an [issue](https://github.com/Inventor365/Sonara/issues).
+
+## A note from Yuki
+
+> Hi, it's Yuki. Pranav has been banned from writing these until the eleventh coffee wears off, so you get me.
+>
+> Some of you pressed play and got a loading spinner doing a slow, smug little dance. It wasn't buffering. It was judging you. We have since had a very long talk with it, and it has agreed to see other people.
+>
+> This is a hotfix, which is developer for "fixed at 2am in pyjamas". Go play something loud.
+
+The whole note is on the Update successful screen after you update.
+
+Everything from [2.2.2](https://github.com/Inventor365/Sonara/releases/tag/v2.2.2) is here too: music that keeps playing when YouTube refuses your sign-in, Update successful, Humour, tabs that glide, Resync lyrics, Artist radio, Mono, Swedish and Persian.
+
+Installs over 2.2.2 and every earlier Sonara or BitChord PlusPC build in place: same app, same signature, same data.
 
 ---
 
