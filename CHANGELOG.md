@@ -4,6 +4,20 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 
 ---
 
+## [2.2.2.1] - 2026-12-16
+
+A hotfix for songs that never started.
+
+### Fixed
+- **Songs that sat loading forever on some phones and desktops play again.** InnerTubeX, which turns a song into a stream URL, is updated from v0.7.0 to v0.13.2 (`shared`, `app`, `tv`). Its old client catalog was refused by YouTube for most tracks, which sent them down the slow NewPipe fallback; songs now resolve directly in well under a second.
+- **A refused NewPipe stream no longer spins forever.** The fallback's URL is now probed like every InnerTubeX URL. A refusal costs one fresh extraction, and when every attempt is refused the track fails visibly instead of sitting in BUFFERING.
+
+### Changed
+- **The update note says who wrote it.** `WhatsNew.Release` has an `author`; the label, initial and signature on the phone's and the desktop's Update successful screen and the Show changelog row use it. This one is from Yuki.
+- **macOS bundle versions stay at three numbers** (a hotfix's 2.2.2.1 is 2.2.2 in `Info.plist` and the `.pkg`), as macOS expects; the app's own update check keeps the full version.
+
+---
+
 ## [2.2.2] - 2026-12-15
 
 ### Added

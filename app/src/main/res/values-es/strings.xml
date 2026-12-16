@@ -2052,7 +2052,7 @@
     <string name="unit_minutes_short">min</string>
     <string name="update_success_title">Actualización completada</string>
     <string name="update_success_build">Sonara %1$s · compilación %2$d</string>
-    <string name="update_note_from">Una nota de Pranav</string>
+    <string name="update_note_from">Una nota de %1$s</string>
     <string name="update_whats_new">Novedades</string>
     <string name="update_continue">Vamos</string>
     <string name="humour_title">Humor</string>
@@ -2064,6 +2064,6 @@
     <string name="humour_dark">Negro</string>
     <string name="humour_english_only">Atrevido, Desatado y Negro solo están en inglés. En este idioma, Inicio sigue en Juguetón.</string>
     <string name="show_changelog">Ver novedades</string>
-    <string name="show_changelog_subtitle">Lo nuevo de Sonara %1$s y una nota de Pranav</string>
+    <string name="show_changelog_subtitle">Lo nuevo de Sonara %1$s y una nota de %2$s</string>
     <string name="youtube_session_refused">YouTube Music no aceptó tu sesión, así que Sonara reproduce sin sesión. Vuelve a iniciar sesión para recuperar tu biblioteca.</string>
 </resources>

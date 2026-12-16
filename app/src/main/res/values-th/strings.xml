@@ -2060,7 +2060,7 @@
     <string name="unit_minutes_short">นาที</string>
     <string name="update_success_title">อัปเดตสำเร็จ</string>
     <string name="update_success_build">Sonara %1$s · บิลด์ %2$d</string>
-    <string name="update_note_from">ข้อความจาก Pranav</string>
+    <string name="update_note_from">ข้อความจาก %1$s</string>
     <string name="update_whats_new">มีอะไรใหม่</string>
     <string name="update_continue">ไปกันเลย</string>
     <string name="humour_title">อารมณ์ขัน</string>
@@ -2072,6 +2072,6 @@
     <string name="humour_dark">ตลกร้าย</string>
     <string name="humour_english_only">กวน หลุดโลก และตลกร้ายมีเฉพาะภาษาอังกฤษ ในภาษานี้หน้าแรกจะยังเป็นแบบขี้เล่น</string>
     <string name="show_changelog">ดูบันทึกการเปลี่ยนแปลง</string>
-    <string name="show_changelog_subtitle">มีอะไรใหม่ใน Sonara %1$s และข้อความจาก Pranav</string>
+    <string name="show_changelog_subtitle">มีอะไรใหม่ใน Sonara %1$s และข้อความจาก %2$s</string>
     <string name="youtube_session_refused">YouTube Music ไม่ยอมรับการลงชื่อเข้าใช้ของคุณ Sonara จึงเล่นแบบไม่ลงชื่อเข้าใช้ ลงชื่อเข้าใช้อีกครั้งเพื่อดึงคลังเพลงกลับมา</string>
 </resources>

@@ -1928,7 +1928,7 @@
     <string name="unit_minutes_short">분</string>
     <string name="update_success_title">업데이트 완료</string>
     <string name="update_success_build">Sonara %1$s · 빌드 %2$d</string>
-    <string name="update_note_from">Pranav의 한마디</string>
+    <string name="update_note_from">%1$s의 한마디</string>
     <string name="update_whats_new">새로운 기능</string>
     <string name="update_continue">시작하기</string>
     <string name="humour_title">유머</string>
@@ -1940,6 +1940,6 @@
     <string name="humour_dark">블랙</string>
     <string name="humour_english_only">짓궂게, 막 나가게, 블랙은 영어로만 쓰여 있습니다. 이 언어에서는 홈이 장난스럽게로 유지됩니다.</string>
     <string name="show_changelog">변경 사항 보기</string>
-    <string name="show_changelog_subtitle">Sonara %1$s의 새로운 기능과 Pranav의 한마디</string>
+    <string name="show_changelog_subtitle">Sonara %1$s의 새로운 기능과 %2$s의 한마디</string>
     <string name="youtube_session_refused">YouTube Music에서 로그인을 받아들이지 않아 Sonara가 로그아웃 상태로 재생 중입니다. 보관함을 되찾으려면 다시 로그인하세요.</string>
 </resources>

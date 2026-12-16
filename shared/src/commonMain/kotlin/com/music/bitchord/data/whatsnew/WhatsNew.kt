@@ -2,7 +2,7 @@ package com.music.bitchord.data.whatsnew
 
 /**
  * What the "Update successful" screen shows after Sonara has been updated, on the phone and the
- * desktop: a note from Pranav, then the changelog. The newest release goes first.
+ * desktop: a note from [Release.author], then the changelog. The newest release goes first.
  *
  * Kept in English, like CHANGELOG.md, which these lines summarise. The screen's own labels
  * ("Update successful", "What's new", …) are translated.
@@ -16,9 +16,39 @@ object WhatsNew {
         val title: String,
         val note: String,
         val sections: List<Section>,
+        /** Who signs the note: its label, initial and signature. */
+        val author: String = "Pranav",
     )
 
     val releases: List<Release> = listOf(
+        Release(
+            version = "2.2.2.1",
+            author = "Yuki",
+            title = "Songs that wouldn't start play again",
+            note = """
+                Hi, it's Yuki. Pranav has been banned from writing these until the eleventh coffee wears off, so you get me.
+
+                Some of you pressed play and got a loading spinner doing a slow, smug little dance. It wasn't buffering. It was judging you. We have since had a very long talk with it, and it has agreed to see other people.
+
+                Here's what actually happened. The part of Sonara that asks YouTube for your songs was three months old, which in YouTube years is a fossil. YouTube changed the locks, our key still had September written on it, and Sonara stood at the door knocking, politely, forever. New key. Door open. Music.
+
+                Also: when YouTube slammed a door, Sonara used to hand the player the slammed door and say "good luck". It now checks the door first, tries another one, and if they're all shut it moves on instead of spinning until the heat death of the universe. Growth.
+
+                Enormous thanks to the friend whose phone refused to play a single song and who sent screen recordings instead of a one-star review. You are the entire QA department. We cannot pay you. We could name a bug after you. We won't. But we could.
+
+                This is a hotfix, which is developer for "fixed at 2am in pyjamas". Go play something loud. If it spins, it's dancing. If it dances for more than ten seconds, open the player, tap ⋯ › Copy log and send it to us. We read every one. Out loud. With voices.
+            """.trimIndent(),
+            sections = listOf(
+                Section(
+                    "Fixed",
+                    listOf(
+                        "Songs that sat loading forever on some phones play again. The part of Sonara that gets songs from YouTube is up to date, so most songs now start in under a second.",
+                        "When YouTube refuses a song's stream, Sonara tries a fresh one, and if that fails too it says so and moves on instead of spinning.",
+                        "The same fix is in the Windows, macOS and Linux apps.",
+                    ),
+                ),
+            ),
+        ),
         Release(
             version = "2.2.2",
             title = "Tabs that glide, a Windows app that updates itself, and Sonara in Swedish and Persian",

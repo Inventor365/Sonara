@@ -67,7 +67,7 @@ private val SHOTS = listOf(
 
 /**
  * Shown once, on the first launch after Sonara was updated: a tick, the version and build that
- * are now installed, a note from Pranav, the new things in pictures, then the changelog.
+ * are now installed, a note from the release's author, the new things in pictures, then the changelog.
  */
 @Composable
 fun UpdateSuccessScreen(versionName: String, versionCode: Int, onDone: () -> Unit) {
@@ -134,7 +134,7 @@ fun UpdateSuccessScreen(versionName: String, versionCode: Int, onDone: () -> Uni
                     )
                 }
             }
-            item { NoteFromPranav(release.note) }
+            item { NoteFrom(release.author, release.note) }
             item {
                 SectionHeading(stringResource(R.string.update_whats_new))
                 LazyRow(
@@ -195,7 +195,7 @@ fun UpdateSuccessScreen(versionName: String, versionCode: Int, onDone: () -> Uni
 }
 
 @Composable
-private fun NoteFromPranav(note: String) {
+private fun NoteFrom(author: String, note: String) {
     val tokens = LocalThemeTokens.current
     Column(
         Modifier
@@ -215,10 +215,10 @@ private fun NoteFromPranav(note: String) {
                     .background(Brush.linearGradient(listOf(tokens.accent2, tokens.accent))),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("P", color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                Text(author.take(1), color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
             }
             Spacer(Modifier.width(12.dp))
-            MonoLabel(stringResource(R.string.update_note_from), color = Color.White.copy(alpha = 0.75f), size = 11.sp)
+            MonoLabel(stringResource(R.string.update_note_from, author), color = Color.White.copy(alpha = 0.75f), size = 11.sp)
         }
         Spacer(Modifier.height(14.dp))
         Text(
@@ -228,7 +228,7 @@ private fun NoteFromPranav(note: String) {
         )
         Spacer(Modifier.height(12.dp))
         Text(
-            "— Pranav",
+            "— $author",
             modifier = Modifier.align(Alignment.End),
             style = MaterialTheme.typography.titleMedium,
             fontStyle = FontStyle.Italic,

@@ -2798,7 +2798,11 @@ fun SettingsScreen(
                 SettingsRow(
                     icon = SfIcons.Upgrade,
                     title = changelogTitle,
-                    subtitle = stringResource(R.string.show_changelog_subtitle, com.music.bitchord.BuildConfig.VERSION_NAME),
+                    subtitle = stringResource(
+                        R.string.show_changelog_subtitle,
+                        com.music.bitchord.BuildConfig.VERSION_NAME,
+                        com.music.bitchord.data.whatsnew.WhatsNew.forVersion(com.music.bitchord.BuildConfig.VERSION_NAME).author,
+                    ),
                     onClick = AppSettings::showChangelog,
                 )
             }

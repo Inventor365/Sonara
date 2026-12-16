@@ -1993,7 +1993,7 @@
     <string name="unit_minutes_short">phút</string>
     <string name="update_success_title">Cập nhật thành công</string>
     <string name="update_success_build">Sonara %1$s · bản dựng %2$d</string>
-    <string name="update_note_from">Lời nhắn từ Pranav</string>
+    <string name="update_note_from">Lời nhắn từ %1$s</string>
     <string name="update_whats_new">Có gì mới</string>
     <string name="update_continue">Bắt đầu thôi</string>
     <string name="humour_title">Hài hước</string>
@@ -2005,6 +2005,6 @@
     <string name="humour_dark">Hài đen</string>
     <string name="humour_english_only">Lầy, Điên rồ và Hài đen chỉ có bằng tiếng Anh. Ở ngôn ngữ này Trang chủ vẫn Tinh nghịch.</string>
     <string name="show_changelog">Xem nhật ký thay đổi</string>
-    <string name="show_changelog_subtitle">Có gì mới trong Sonara %1$s và lời nhắn từ Pranav</string>
+    <string name="show_changelog_subtitle">Có gì mới trong Sonara %1$s và lời nhắn từ %2$s</string>
     <string name="youtube_session_refused">YouTube Music không chấp nhận lần đăng nhập của bạn nên Sonara đang phát khi chưa đăng nhập. Hãy đăng nhập lại để lấy lại thư viện.</string>
 </resources>

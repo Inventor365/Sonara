@@ -1,3 +1,17 @@
+# Sonara `v2.2.2.1` (`versionCode = 62`)
+
+**A hotfix: songs that sat loading forever play again.**
+
+## What's fixed in 2.2.2.1
+
+- **Songs that never started on some phones play again.** For some listeners every song sat on the loading spinner, or stopped about a minute in. The part of Sonara that gets songs from YouTube was out of date and YouTube had stopped answering it for most tracks. It's up to date now, and songs start in under a second.
+- **No more endless spinner when YouTube refuses a song.** Sonara now checks every stream before playing it, tries a fresh one when it's refused, and moves on with a message if it still can't play, instead of spinning.
+- **The desktop apps get the same fix**: Windows, macOS and Linux.
+
+After updating, the Update successful screen has a note from Yuki this time. Installs over 2.2.2 and every earlier Sonara or BitChord PlusPC build in place: same app, same signature, same data.
+
+---
+
 # Sonara `v2.2.2` (`versionCode = 61`)
 
 **Music keeps playing when YouTube refuses your sign-in, a Windows app that updates itself, and a note from Pranav.**

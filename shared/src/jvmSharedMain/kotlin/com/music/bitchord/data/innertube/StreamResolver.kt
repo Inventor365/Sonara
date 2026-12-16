@@ -1143,7 +1143,18 @@ object StreamResolver {
         repeat(EXTRACTION_ATTEMPTS) { attempt ->
             if (attempt > 0) delay(EXTRACTION_RETRY_MS * attempt)
             try {
-                return extractStream(videoId, select)
+                val stream = extractStream(videoId, select)
+                // Checked like every InnerTubeX URL is. Unprobed, a URL googlevideo
+                // refuses went straight to the player and the track spun forever:
+                // seen live, a 403 on the first byte of a NewPipe URL, 2026-12-16.
+                // A fresh extraction mints a fresh URL, so a refusal is worth the
+                // next attempt rather than the end of the walk.
+                if (isLiveUrl(stream.url)) return stream
+                val verdict = timed("$videoId NewPipe probe") { probe(stream.url) }
+                if (verdict == Probe.OK) return stream
+                TrackLog.w(TAG, "NewPipe minted an unusable URL for $videoId: $verdict")
+                failure = IOException("YouTube refused the stream for $videoId ($verdict)")
+                return@repeat
             } catch (e: CancellationException) {
                 throw e
             } catch (e: LinkageError) {

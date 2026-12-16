@@ -35,6 +35,7 @@ import importlib.util
 import os
 import platform
 import plistlib
+import re
 import shutil
 import stat
 import struct
@@ -135,8 +136,8 @@ def update_app_cfg_and_plist(
     clean_ver = version.strip().lstrip("v")
 
     info["CFBundleIdentifier"] = bundle_id
-    info["CFBundleShortVersionString"] = clean_ver
-    info["CFBundleVersion"] = clean_ver
+    info["CFBundleShortVersionString"] = apple_version(clean_ver)
+    info["CFBundleVersion"] = apple_version(clean_ver)
     info_path.write_bytes(plistlib.dumps(info, fmt=plistlib.FMT_XML, sort_keys=True))
 
     cfg_path = contents / "app" / f"{exec_name}.cfg"
@@ -964,6 +965,15 @@ def build_odc_cpio_and_bom(payload_root: Path, mtime: int = DETERMINISTIC_UNIX_M
     return cpio_raw, bytes(bom_body), len(nodes), max(1, (total_512 + 1) // 2)
 
 
+def apple_version(version: str) -> str:
+    """macOS bundle versions are at most three integers: a hotfix's 2.2.2.1 is 2.2.2 there.
+
+    The app's own update check reads the full version from its launcher options, not the plist.
+    """
+    nums = re.findall(r"\d+", version.split("-")[0])[:3]
+    return ".".join(nums) if nums else version
+
+
 def pack_xar_pkg(out_pkg: Path, app_dir: Path, version: str, bundle_id: str = "com.music.bitchord") -> None:
     clean_ver = version.strip().lstrip("v")
     with tempfile.TemporaryDirectory(prefix="bitchord-pkg-") as tmp:
@@ -980,7 +990,7 @@ def pack_xar_pkg(out_pkg: Path, app_dir: Path, version: str, bundle_id: str = "c
             f'generator-version="SonaraPackager-2.0" install-location="/Applications" auth="root">\n'
             f'    <payload numberOfFiles="{num_files}" installKBytes="{install_kb}"/>\n'
             f'    <bundle id="{bundle_id}" CFBundleIdentifier="{bundle_id}" path="./Sonara.app" '
-            f'CFBundleVersion="{clean_ver}" CFBundleShortVersionString="{clean_ver}"/>\n'
+            f'CFBundleVersion="{apple_version(clean_ver)}" CFBundleShortVersionString="{apple_version(clean_ver)}"/>\n'
             f'    <bundle-version><bundle id="{bundle_id}"/></bundle-version>\n'
             "</pkg-info>\n"
         ).encode("utf-8")

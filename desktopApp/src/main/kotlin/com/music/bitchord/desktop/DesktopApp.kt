@@ -6915,7 +6915,8 @@ private fun DesktopSettingsScreen(
                         DesktopStrings.format(
                             "d_show_changelog_subtitle",
                             DesktopUpdateChecker.currentVersion,
-                            fallback = "What's new in Sonara %1\$s, and a note from Pranav",
+                            com.music.bitchord.data.whatsnew.WhatsNew.forVersion(DesktopUpdateChecker.currentVersion).author,
+                            fallback = "What's new in Sonara %1\$s, and a note from %2\$s",
                         ),
                         DesktopUpdateSuccess::open,
                     )

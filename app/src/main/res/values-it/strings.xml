@@ -2019,7 +2019,7 @@
     <string name="unit_minutes_short">min</string>
     <string name="update_success_title">Aggiornamento riuscito</string>
     <string name="update_success_build">Sonara %1$s · build %2$d</string>
-    <string name="update_note_from">Una nota di Pranav</string>
+    <string name="update_note_from">Una nota di %1$s</string>
     <string name="update_whats_new">Novità</string>
     <string name="update_continue">Andiamo</string>
     <string name="humour_title">Umorismo</string>
@@ -2031,6 +2031,6 @@
     <string name="humour_dark">Nero</string>
     <string name="humour_english_only">Sfacciato, Scatenato e Nero sono solo in inglese. In questa lingua la Home resta Giocosa.</string>
     <string name="show_changelog">Mostra le novità</string>
-    <string name="show_changelog_subtitle">Le novità di Sonara %1$s e una nota di Pranav</string>
+    <string name="show_changelog_subtitle">Le novità di Sonara %1$s e una nota di %2$s</string>
     <string name="youtube_session_refused">YouTube Music non ha accettato il tuo accesso, quindi Sonara riproduce senza account. Accedi di nuovo per riavere la tua libreria.</string>
 </resources>

@@ -118,9 +118,9 @@
     <string name="d_update_auto_sub_manual">有新版本時通知你。此副本需下載新版本來更新</string>
     <string name="d_update_success_title">更新成功</string>
     <string name="d_update_success_build">Sonara %1$s · 版本號 %2$s</string>
-    <string name="d_update_note_from">Pranav 的留言</string>
+    <string name="d_update_note_from">%1$s 的留言</string>
     <string name="d_update_whats_new">新功能</string>
     <string name="d_update_continue">開始吧</string>
     <string name="d_show_changelog">查看更新日誌</string>
-    <string name="d_show_changelog_subtitle">Sonara %1$s 的新功能，以及 Pranav 的留言</string>
+    <string name="d_show_changelog_subtitle">Sonara %1$s 的新功能，以及 %2$s 的留言</string>
 </resources>

@@ -2081,7 +2081,7 @@
     <string name="unit_minutes_short">min</string>
     <string name="update_success_title">Mise à jour réussie</string>
     <string name="update_success_build">Sonara %1$s · build %2$d</string>
-    <string name="update_note_from">Un mot de Pranav</string>
+    <string name="update_note_from">Un mot de %1$s</string>
     <string name="update_whats_new">Nouveautés</string>
     <string name="update_continue">C\'est parti</string>
     <string name="humour_title">Humour</string>
@@ -2093,6 +2093,6 @@
     <string name="humour_dark">Noir</string>
     <string name="humour_english_only">Effronté, Déjanté et Noir n\'existent qu\'en anglais. Dans cette langue, l\'accueil reste Joueur.</string>
     <string name="show_changelog">Voir les nouveautés</string>
-    <string name="show_changelog_subtitle">Les nouveautés de Sonara %1$s, et un mot de Pranav</string>
+    <string name="show_changelog_subtitle">Les nouveautés de Sonara %1$s, et un mot de %2$s</string>
     <string name="youtube_session_refused">YouTube Music n’a pas accepté ta connexion : Sonara joue donc sans compte. Reconnecte-toi pour retrouver ta bibliothèque.</string>
 </resources>

@@ -2052,7 +2052,7 @@
     <string name="unit_minutes_short">分</string>
     <string name="update_success_title">アップデート完了</string>
     <string name="update_success_build">Sonara %1$s · ビルド %2$d</string>
-    <string name="update_note_from">Pranav からのひとこと</string>
+    <string name="update_note_from">%1$s からのひとこと</string>
     <string name="update_whats_new">新機能</string>
     <string name="update_continue">はじめる</string>
     <string name="humour_title">ユーモア</string>
@@ -2064,6 +2064,6 @@
     <string name="humour_dark">ブラック</string>
     <string name="humour_english_only">生意気・はっちゃけ・ブラックは英語のみです。この言語ではホームは「おちゃめ」のままです。</string>
     <string name="show_changelog">変更履歴を見る</string>
-    <string name="show_changelog_subtitle">Sonara %1$s の新機能と Pranav からのひとこと</string>
+    <string name="show_changelog_subtitle">Sonara %1$s の新機能と %2$s からのひとこと</string>
     <string name="youtube_session_refused">YouTube Music がログインを受け付けなかったため、Sonara はログアウト状態で再生しています。ライブラリを戻すにはもう一度ログインしてください。</string>
 </resources>

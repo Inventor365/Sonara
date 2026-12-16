@@ -120,6 +120,9 @@ class DesktopUpdaterTest {
             assertTrue(release.note.isNotBlank())
             assertTrue(release.sections.all { it.items.isNotEmpty() })
         }
-        assertEquals("2.2.2", com.music.bitchord.data.whatsnew.WhatsNew.forVersion("9.9.9").version)
+        assertEquals("2.2.2.1", com.music.bitchord.data.whatsnew.WhatsNew.forVersion("9.9.9").version)
+        // The hotfix's note is Yuki's; the release before keeps Pranav's.
+        assertEquals("Yuki", com.music.bitchord.data.whatsnew.WhatsNew.forVersion("2.2.2.1").author)
+        assertEquals("Pranav", com.music.bitchord.data.whatsnew.WhatsNew.forVersion("2.2.2").author)
     }
 }

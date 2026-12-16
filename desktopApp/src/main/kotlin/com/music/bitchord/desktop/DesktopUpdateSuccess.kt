@@ -149,10 +149,10 @@ internal fun DesktopUpdateSuccessDialog() {
                         Box(
                             Modifier.size(32.dp).clip(CircleShape).background(Brush.linearGradient(listOf(Color(0xFFFF7A59), Color(0xFFFA2D48)))),
                             contentAlignment = Alignment.Center,
-                        ) { Text("P", color = Color.White, fontWeight = FontWeight.Bold) }
+                        ) { Text(release.author.take(1), color = Color.White, fontWeight = FontWeight.Bold) }
                         Spacer(Modifier.width(10.dp))
                         Text(
-                            DesktopStrings["d_update_note_from", "A note from Pranav"].uppercase(),
+                            DesktopStrings.format("d_update_note_from", release.author, fallback = "A note from %1\$s").uppercase(),
                             style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.2.sp),
                             color = Color.White.copy(alpha = 0.75f),
                         )
@@ -160,7 +160,7 @@ internal fun DesktopUpdateSuccessDialog() {
                     Spacer(Modifier.height(12.dp))
                     Text(release.note, style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = Color.White.copy(alpha = 0.9f))
                     Spacer(Modifier.height(8.dp))
-                    Text("— Pranav", Modifier.align(Alignment.End), fontStyle = FontStyle.Italic, color = Color(0xFFFA2D48), style = MaterialTheme.typography.titleSmall)
+                    Text("— ${release.author}", Modifier.align(Alignment.End), fontStyle = FontStyle.Italic, color = Color(0xFFFA2D48), style = MaterialTheme.typography.titleSmall)
                 }
 
                 Text(

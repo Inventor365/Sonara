@@ -2080,7 +2080,7 @@
     <string name="unit_minutes_short">Min.</string>
     <string name="update_success_title">Update erfolgreich</string>
     <string name="update_success_build">Sonara %1$s · Build %2$d</string>
-    <string name="update_note_from">Eine Notiz von Pranav</string>
+    <string name="update_note_from">Eine Notiz von %1$s</string>
     <string name="update_whats_new">Neuigkeiten</string>
     <string name="update_continue">Los geht\'s</string>
     <string name="humour_title">Humor</string>
@@ -2092,6 +2092,6 @@
     <string name="humour_dark">Schwarz</string>
     <string name="humour_english_only">Frech, Durchgeknallt und Schwarz gibt es nur auf Englisch. In dieser Sprache bleibt die Startseite verspielt.</string>
     <string name="show_changelog">Änderungen anzeigen</string>
-    <string name="show_changelog_subtitle">Neu in Sonara %1$s, und eine Notiz von Pranav</string>
+    <string name="show_changelog_subtitle">Neu in Sonara %1$s, und eine Notiz von %2$s</string>
     <string name="youtube_session_refused">YouTube Music hat deine Anmeldung nicht akzeptiert, Sonara spielt deshalb abgemeldet. Melde dich erneut an, um deine Mediathek zurückzubekommen.</string>
 </resources>

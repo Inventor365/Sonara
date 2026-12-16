@@ -118,9 +118,9 @@
     <string name="d_update_auto_sub_manual">新しいバージョンが出たらお知らせします。このコピーは新しいものをダウンロードして更新します</string>
     <string name="d_update_success_title">アップデート完了</string>
     <string name="d_update_success_build">Sonara %1$s · ビルド %2$s</string>
-    <string name="d_update_note_from">Pranav からのひとこと</string>
+    <string name="d_update_note_from">%1$s からのひとこと</string>
     <string name="d_update_whats_new">新機能</string>
     <string name="d_update_continue">はじめる</string>
     <string name="d_show_changelog">変更履歴を見る</string>
-    <string name="d_show_changelog_subtitle">Sonara %1$s の新機能と Pranav からのひとこと</string>
+    <string name="d_show_changelog_subtitle">Sonara %1$s の新機能と %2$s からのひとこと</string>
 </resources>
