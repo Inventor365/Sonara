@@ -1910,6 +1910,14 @@
     <string name="native_sign_in_fallback">Login Google tidak tersedia, jadi login web dibuka</string>
     <string name="hide_trending">Sembunyikan rekomendasi tren</string>
     <string name="hide_trending_subtitle">Menghapus lagu yang sedang tren dan playlist komunitas dari Beranda</string>
+    <string name="zen_mode">Mode zen</string>
+    <string name="zen_mode_subtitle">Beranda yang tenang: tanpa video, tren, rilisan baru, atau suasana hati</string>
+    <string name="hide_home_new_releases">Sembunyikan rilisan baru</string>
+    <string name="hide_home_new_releases_subtitle">Hapus album dan single baru dari Beranda</string>
+    <string name="preferred_music_languages">Bahasa musik</string>
+    <string name="preferred_music_languages_subtitle">Beranda menampilkan pilihan dan tren dalam bahasa ini sebagai ganti tangga lagu YouTube</string>
+    <string name="shelf_language_picks">Pilihan dalam bahasa Anda</string>
+    <string name="shelf_language_trending">Tren dalam bahasa Anda</string>
     <string name="clear_listening_history">Hapus riwayat di perangkat</string>
     <string name="extend_animated_artwork">Perluas hanya sampul animasi</string>
     <string name="extend_animated_artwork_subtitle">Sampul animasi meluas ke tepi pemutar, sampul diam tetap persegi</string>

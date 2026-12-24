@@ -1946,6 +1946,14 @@
     <string name="native_sign_in_fallback">הכניסה עם Google לא זמינה, לכן נפתחה הכניסה דרך האינטרנט</string>
     <string name="hide_trending">הסתר המלצות פופולריות</string>
     <string name="hide_trending_subtitle">מסיר שירים פופולריים ופלייליסטים קהילתיים מדף הבית</string>
+    <string name="zen_mode">מצב זן</string>
+    <string name="zen_mode_subtitle">דף בית רגוע: בלי סרטונים, להיטים, חדשים ומצבי רוח</string>
+    <string name="hide_home_new_releases">הסתרת חדשים</string>
+    <string name="hide_home_new_releases_subtitle">מסיר אלבומים וסינגלים חדשים מדף הבית</string>
+    <string name="preferred_music_languages">שפות מוזיקה</string>
+    <string name="preferred_music_languages_subtitle">דף הבית מציג המלצות ולהיטים בשפות האלה במקום המצעדים של YouTube</string>
+    <string name="shelf_language_picks">המלצות בשפות שלך</string>
+    <string name="shelf_language_trending">להיטים בשפות שלך</string>
     <string name="clear_listening_history">מחיקת ההיסטוריה במכשיר</string>
     <string name="extend_animated_artwork">להרחיב רק עטיפות מונפשות</string>
     <string name="extend_animated_artwork_subtitle">עטיפות מונפשות נפרשות עד קצות הנגן, וסטטיות נשארות ריבועיות</string>

@@ -1913,6 +1913,14 @@
     <string name="native_sign_in_fallback">Google 登录不可用，已改为打开网页登录</string>
     <string name="hide_trending">隐藏热门趋势推荐</string>
     <string name="hide_trending_subtitle">从主页移除热门趋势歌曲和社区播放列表</string>
+    <string name="zen_mode">禅模式</string>
+    <string name="zen_mode_subtitle">安静的首页：没有视频、热门、新发行和心情</string>
+    <string name="hide_home_new_releases">隐藏新发行</string>
+    <string name="hide_home_new_releases_subtitle">从首页移除新专辑和单曲</string>
+    <string name="preferred_music_languages">音乐语言</string>
+    <string name="preferred_music_languages_subtitle">首页显示这些语言的精选和热门歌曲，代替 YouTube 排行榜</string>
+    <string name="shelf_language_picks">你的语言精选</string>
+    <string name="shelf_language_trending">你的语言热门</string>
     <string name="clear_listening_history">清除设备上的历史记录</string>
     <string name="search_source_youtube" translatable="false">YouTube</string>
     <string name="tester_code_title" translatable="false">Tester code</string>

@@ -1787,6 +1787,14 @@
     <string name="native_sign_in_fallback">Google 로그인을 쓸 수 없어 웹 로그인을 열었어요</string>
     <string name="hide_trending">인기 급상승 추천 숨기기</string>
     <string name="hide_trending_subtitle">홈에서 인기 급상승 곡 및 커뮤니티 재생목록을 제거합니다</string>
+    <string name="zen_mode">젠 모드</string>
+    <string name="zen_mode_subtitle">동영상, 인기 급상승, 새 음악, 기분 없이 차분한 홈</string>
+    <string name="hide_home_new_releases">새 음악 숨기기</string>
+    <string name="hide_home_new_releases_subtitle">홈에서 새 앨범과 싱글을 뺍니다</string>
+    <string name="preferred_music_languages">음악 언어</string>
+    <string name="preferred_music_languages_subtitle">YouTube 차트 대신 이 언어의 추천곡과 인기곡을 홈에 보여줍니다</string>
+    <string name="shelf_language_picks">내 언어 추천곡</string>
+    <string name="shelf_language_trending">내 언어 인기곡</string>
     <string name="clear_listening_history">기기 내 기록 지우기</string>
     <string name="extend_animated_artwork">움직이는 아트워크만 확장</string>
     <string name="extend_animated_artwork_subtitle">움직이는 아트워크는 플레이어 가장자리까지 넓히고 정지 커버는 정사각형으로 둡니다</string>

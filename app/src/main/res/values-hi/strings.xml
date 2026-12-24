@@ -1939,6 +1939,14 @@
     <string name="native_sign_in_fallback">Google साइन-इन उपलब्ध नहीं है, इसलिए वेब साइन-इन खुला</string>
     <string name="hide_trending">ट्रेंडिंग सुझाव छिपाएं</string>
     <string name="hide_trending_subtitle">होम से ट्रेंडिंग गाने और कम्युनिटी प्लेलिस्ट हटाता है</string>
+    <string name="zen_mode">ज़ेन मोड</string>
+    <string name="zen_mode_subtitle">शांत होम: बिना वीडियो, ट्रेंडिंग, नई रिलीज़ और मूड के</string>
+    <string name="hide_home_new_releases">नई रिलीज़ छिपाएँ</string>
+    <string name="hide_home_new_releases_subtitle">होम से नए एल्बम और सिंगल हटाता है</string>
+    <string name="preferred_music_languages">संगीत की भाषाएँ</string>
+    <string name="preferred_music_languages_subtitle">होम पर YouTube चार्ट की जगह इन भाषाओं के चुने हुए और ट्रेंडिंग गाने दिखते हैं</string>
+    <string name="shelf_language_picks">आपकी भाषाओं में चुने हुए गाने</string>
+    <string name="shelf_language_trending">आपकी भाषाओं में ट्रेंडिंग</string>
     <string name="clear_listening_history">डिवाइस पर इतिहास साफ़ करें</string>
     <string name="extend_animated_artwork">केवल एनिमेटेड आर्टवर्क फैलाएँ</string>
     <string name="extend_animated_artwork_subtitle">एनिमेटेड आर्टवर्क प्लेयर के किनारों तक फैलता है, स्थिर कवर चौकोर रहते हैं</string>

@@ -1922,6 +1922,14 @@
     <string name="native_sign_in_fallback">Google girişi kullanılamıyor, bu yüzden web girişi açıldı</string>
     <string name="hide_trending">Trend önerilerini gizle</string>
     <string name="hide_trending_subtitle">Ana sayfadan trend şarkıları ve topluluk çalma listelerini kaldırır</string>
+    <string name="zen_mode">Zen modu</string>
+    <string name="zen_mode_subtitle">Sakin bir Ana sayfa: video, trend, yeni çıkan ve ruh hali yok</string>
+    <string name="hide_home_new_releases">Yeni çıkanları gizle</string>
+    <string name="hide_home_new_releases_subtitle">Yeni albümleri ve single’ları Ana sayfadan kaldırır</string>
+    <string name="preferred_music_languages">Müzik dilleri</string>
+    <string name="preferred_music_languages_subtitle">Ana sayfa, YouTube listeleri yerine bu dillerdeki önerileri ve trendleri gösterir</string>
+    <string name="shelf_language_picks">Dillerindeki öneriler</string>
+    <string name="shelf_language_trending">Dillerindeki trendler</string>
     <string name="clear_listening_history">Cihazdaki geçmişi temizle</string>
     <string name="extend_animated_artwork">Yalnızca hareketli kapakları genişlet</string>
     <string name="extend_animated_artwork_subtitle">Hareketli kapaklar oynatıcının kenarlarına uzanır, sabit kapaklar kare kalır</string>

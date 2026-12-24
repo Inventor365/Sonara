@@ -175,9 +175,6 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.isUnresolvedSpotify
 import com.music.bitchord.data.model.openableArtists
 import com.music.bitchord.data.model.UiState
-import com.music.bitchord.data.model.withoutBlocked
-import com.music.bitchord.data.model.withoutVideos
-import com.music.bitchord.data.model.withoutTrending
 import com.music.bitchord.data.model.UserPlaylist
 import com.music.bitchord.data.model.EntityType
 import com.music.bitchord.data.model.SearchHistoryEntity
@@ -1115,31 +1112,10 @@ private fun BitChordApp(
         value = com.music.bitchord.data.stats.HomeLines.forThisWeek(homeLinesContext)
     }
     val hideRecents by AppSettings.hideRecents.collectAsStateWithLifecycle()
-    val hideHomeVideos by AppSettings.hideHomeVideos.collectAsStateWithLifecycle()
-    val blockedFeedItems by AppSettings.blockedFeedItems.collectAsStateWithLifecycle()
     val hideTopPicks by AppSettings.hideTopPicks.collectAsStateWithLifecycle()
-    val hideHomeMoods by AppSettings.hideHomeMoods.collectAsStateWithLifecycle()
-    val hideTrending by AppSettings.hideTrending.collectAsStateWithLifecycle()
+    val hideHomeMoods = com.music.bitchord.ui.screens.rememberMoodsHidden()
     // Only what Home draws: Top Picks reads the unfiltered feed from the view model.
-    val visibleHomeState = remember(homeState, hideHomeVideos, hideRecents, hideTrending, blockedFeedItems) {
-        val loaded = homeState as? UiState.Success
-        if (loaded != null && (hideHomeVideos || hideRecents || hideTrending || blockedFeedItems.isNotEmpty())) {
-            var shelves = loaded.data
-            if (hideRecents) shelves = shelves.filterNot { it.title == YtMusicRepository.RECENT_TITLE }
-            if (hideHomeVideos) shelves = shelves.withoutVideos()
-            if (hideTrending) shelves = shelves.withoutTrending()
-            if (blockedFeedItems.isNotEmpty()) {
-                val blockedKeys = blockedFeedItems.mapTo(HashSet()) { it.key }
-                val blockedArtists = blockedFeedItems
-                    .filter { it.kind == "ARTIST" }
-                    .mapNotNullTo(HashSet()) { it.title.trim().lowercase().takeIf(String::isNotEmpty) }
-                shelves = shelves.withoutBlocked(blockedKeys, blockedArtists)
-            }
-            UiState.Success(shelves)
-        } else {
-            homeState
-        }
-    }
+    val visibleHomeState = com.music.bitchord.ui.screens.rememberVisibleHome(homeState, viewModel.languageShelves)
     val homeLoadingMore by viewModel.homeLoadingMore.collectAsStateWithLifecycle()
     val homeRecentlyPlayedLoading by viewModel.homeRecentlyPlayedLoading.collectAsStateWithLifecycle()
     val topPicks by viewModel.topPicks.collectAsStateWithLifecycle()

@@ -1919,6 +1919,14 @@
     <string name="native_sign_in_fallback">ใช้การลงชื่อเข้าใช้ Google ไม่ได้ จึงเปิดการลงชื่อเข้าใช้ทางเว็บแทน</string>
     <string name="hide_trending">ซ่อนการแนะนำที่กำลังเป็นกระแส</string>
     <string name="hide_trending_subtitle">ลบเพลงที่กำลังมาแรงและเพลย์利สต์ของชุมชนออกจากหน้าแรก</string>
+    <string name="zen_mode">โหมดเซน</string>
+    <string name="zen_mode_subtitle">หน้าแรกที่สงบ: ไม่มีวิดีโอ เพลงมาแรง เพลงใหม่ หรืออารมณ์</string>
+    <string name="hide_home_new_releases">ซ่อนเพลงออกใหม่</string>
+    <string name="hide_home_new_releases_subtitle">นำอัลบั้มและซิงเกิลใหม่ออกจากหน้าแรก</string>
+    <string name="preferred_music_languages">ภาษาของเพลง</string>
+    <string name="preferred_music_languages_subtitle">หน้าแรกแสดงเพลงแนะนำและเพลงมาแรงในภาษาเหล่านี้แทนชาร์ตของ YouTube</string>
+    <string name="shelf_language_picks">เพลงแนะนำในภาษาของคุณ</string>
+    <string name="shelf_language_trending">เพลงมาแรงในภาษาของคุณ</string>
     <string name="clear_listening_history">ล้างประวัติในอุปกรณ์</string>
     <string name="extend_animated_artwork">ขยายเฉพาะภาพปกเคลื่อนไหว</string>
     <string name="extend_animated_artwork_subtitle">ภาพปกเคลื่อนไหวขยายเต็มขอบเพลเยอร์ ส่วนภาพนิ่งยังเป็นสี่เหลี่ยมจัตุรัส</string>

@@ -1993,6 +1993,14 @@
     <string name="native_sign_in_fallback">Logowanie Google jest niedostępne, więc otwarto logowanie w przeglądarce</string>
     <string name="hide_trending">Ukryj rekomendacje z trendów</string>
     <string name="hide_trending_subtitle">Usuwa utwory z trendów i playlisty społeczności ze strony głównej</string>
+    <string name="zen_mode">Tryb zen</string>
+    <string name="zen_mode_subtitle">Spokojna strona główna: bez teledysków, trendów, nowości i nastrojów</string>
+    <string name="hide_home_new_releases">Ukryj nowości</string>
+    <string name="hide_home_new_releases_subtitle">Usuwa nowe albumy i single ze strony głównej</string>
+    <string name="preferred_music_languages">Języki muzyki</string>
+    <string name="preferred_music_languages_subtitle">Strona główna pokazuje propozycje i trendy w tych językach zamiast list YouTube</string>
+    <string name="shelf_language_picks">Propozycje w Twoich językach</string>
+    <string name="shelf_language_trending">Trendy w Twoich językach</string>
     <string name="clear_listening_history">Wyczyść historię na urządzeniu</string>
     <string name="extend_animated_artwork">Rozciągaj tylko animowane okładki</string>
     <string name="extend_animated_artwork_subtitle">Animowane okładki sięgają krawędzi odtwarzacza, nieruchome pozostają kwadratowe</string>

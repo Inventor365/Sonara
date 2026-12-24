@@ -1753,6 +1753,14 @@
     <string name="native_sign_in_fallback">ورود با Google در دسترس نیست، پس ورود وب باز شد</string>
     <string name="hide_trending">پنهان کردن پیشنهادهای پرطرفدار</string>
     <string name="hide_trending_subtitle">آهنگ‌های پرطرفدار و قفسه‌های جامعه را از خانه حذف می‌کند</string>
+    <string name="zen_mode">حالت ذن</string>
+    <string name="zen_mode_subtitle">خانه‌ای آرام: بدون ویدیو، پرطرفدارها، تازه‌ها و حال‌وهوا</string>
+    <string name="hide_home_new_releases">پنهان کردن تازه‌ها</string>
+    <string name="hide_home_new_releases_subtitle">آلبوم‌ها و تک‌آهنگ‌های تازه را از خانه حذف می‌کند</string>
+    <string name="preferred_music_languages">زبان‌های موسیقی</string>
+    <string name="preferred_music_languages_subtitle">خانه به‌جای جدول‌های YouTube، پیشنهادها و پرطرفدارهای این زبان‌ها را نشان می‌دهد</string>
+    <string name="shelf_language_picks">پیشنهادها به زبان‌های شما</string>
+    <string name="shelf_language_trending">پرطرفدارها به زبان‌های شما</string>
     <string name="clear_listening_history">پاک کردن تاریخچهٔ روی دستگاه</string>
     <string name="lastfm_authorize_in_browser">باز کردن Last.fm در مرورگر</string>
     <string name="lastfm_complete_connection">تکمیل اتصال</string>

@@ -1927,6 +1927,14 @@
     <string name="native_sign_in_fallback">Google 登入無法使用，已改為開啟網頁登入</string>
     <string name="hide_trending">隱藏熱門趨勢推薦</string>
     <string name="hide_trending_subtitle">從首頁移除熱門趨勢歌曲和社群播放清單</string>
+    <string name="zen_mode">禪模式</string>
+    <string name="zen_mode_subtitle">安靜的首頁：沒有影片、熱門、新發行和心情</string>
+    <string name="hide_home_new_releases">隱藏新發行</string>
+    <string name="hide_home_new_releases_subtitle">從首頁移除新專輯和單曲</string>
+    <string name="preferred_music_languages">音樂語言</string>
+    <string name="preferred_music_languages_subtitle">首頁顯示這些語言的精選和熱門歌曲，取代 YouTube 排行榜</string>
+    <string name="shelf_language_picks">你的語言精選</string>
+    <string name="shelf_language_trending">你的語言熱門</string>
     <string name="clear_listening_history">清除裝置上的記錄</string>
     <string name="extend_animated_artwork">僅延伸動態封面</string>
     <string name="extend_animated_artwork_subtitle">動態封面延伸到播放器邊緣，靜態封面維持方形</string>

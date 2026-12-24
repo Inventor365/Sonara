@@ -1,5 +1,6 @@
 package com.music.bitchord.data.settings
 
+import com.music.bitchord.data.MusicLanguage
 import com.music.bitchord.data.webdav.update
 import com.music.bitchord.ui.components.VideoThumbnails
 import android.content.Context
@@ -802,6 +803,15 @@ object AppSettings {
     /** Home's Find Your Mood shelf. Explore's moods are a page the listener opened, so they stay. */
     val hideHomeMoods = MutableStateFlow(false)
     val hideTrending = MutableStateFlow(false)
+
+    /** Home's rows of new albums and singles. */
+    val hideHomeNewReleases = MutableStateFlow(false)
+
+    /** A calm Home: no videos, trending, new releases or moods, whatever their own switches say. */
+    val zenMode = MutableStateFlow(false)
+
+    /** Languages Home leans towards, see [com.music.bitchord.data.LanguageShelves]. */
+    val preferredLanguages = MutableStateFlow<List<MusicLanguage>>(emptyList())
 
     /** Music videos are square wherever they show — see [com.music.bitchord.ui.components.VideoThumbnails]. */
     val squareVideoThumbnails = MutableStateFlow(false)
@@ -1679,6 +1689,9 @@ object AppSettings {
         hideTopPicks.value = prefs.getBoolean(KEY_HIDE_TOP_PICKS, false)
         hideHomeMoods.value = prefs.getBoolean(KEY_HIDE_HOME_MOODS, false)
         hideTrending.value = prefs.getBoolean(KEY_HIDE_TRENDING, false)
+        hideHomeNewReleases.value = prefs.getBoolean(KEY_HIDE_HOME_NEW_RELEASES, false)
+        zenMode.value = prefs.getBoolean(KEY_ZEN_MODE, false)
+        preferredLanguages.value = MusicLanguage.parseCsv(prefs.getString(KEY_PREFERRED_LANGUAGES, "").orEmpty())
         squareVideoThumbnails.value = prefs.getBoolean(KEY_SQUARE_VIDEO_THUMBNAILS, false)
         VideoThumbnails.square = squareVideoThumbnails.value
         smartVersionAlignment.value = prefs.getBoolean(KEY_SMART_VERSION_ALIGNMENT, true)
@@ -2521,6 +2534,23 @@ object AppSettings {
     fun setHideHomeMoods(value: Boolean) {
         hideHomeMoods.value = value
         prefs.edit().putBoolean(KEY_HIDE_HOME_MOODS, value).apply()
+    }
+
+    fun setHideHomeNewReleases(value: Boolean) {
+        hideHomeNewReleases.value = value
+        prefs.edit().putBoolean(KEY_HIDE_HOME_NEW_RELEASES, value).apply()
+    }
+
+    fun setZenMode(value: Boolean) {
+        zenMode.value = value
+        prefs.edit().putBoolean(KEY_ZEN_MODE, value).apply()
+    }
+
+    fun togglePreferredLanguage(language: MusicLanguage) {
+        val now = preferredLanguages.value
+        val next = if (language in now) now - language else now + language
+        preferredLanguages.value = next
+        prefs.edit().putString(KEY_PREFERRED_LANGUAGES, MusicLanguage.toCsv(next)).apply()
     }
 
     fun setHideTrending(value: Boolean) {
@@ -3659,6 +3689,9 @@ object AppSettings {
         KEY_HIDE_TOP_PICKS,
         KEY_HIDE_HOME_MOODS,
         KEY_HIDE_TRENDING,
+        KEY_HIDE_HOME_NEW_RELEASES,
+        KEY_ZEN_MODE,
+        KEY_PREFERRED_LANGUAGES,
         KEY_SQUARE_VIDEO_THUMBNAILS,
         KEY_SMART_VERSION_ALIGNMENT,
         KEY_REDUCE_BLUR,
@@ -3904,6 +3937,9 @@ object AppSettings {
     private const val KEY_HIDE_HOME_VIDEOS = "hide_home_videos"
     private const val KEY_HIDE_TOP_PICKS = "hide_top_picks"
     private const val KEY_HIDE_HOME_MOODS = "hide_home_moods"
+    private const val KEY_HIDE_HOME_NEW_RELEASES = "content_hide_home_new_releases"
+    private const val KEY_ZEN_MODE = "content_zen_mode"
+    private const val KEY_PREFERRED_LANGUAGES = "content_preferred_languages"
     private const val KEY_HIDE_TRENDING = "hide_trending"
     private const val KEY_SQUARE_VIDEO_THUMBNAILS = "square_video_thumbnails"
     private const val KEY_SMART_VERSION_ALIGNMENT = "smart_version_alignment"

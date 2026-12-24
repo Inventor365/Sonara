@@ -1985,6 +1985,14 @@
     <string name="native_sign_in_fallback">Вход через Google недоступен, поэтому открыт вход через веб</string>
     <string name="hide_trending">Скрыть рекомендации в тренде</string>
     <string name="hide_trending_subtitle">Удаляет популярные треки и плейлисты сообщества с главной</string>
+    <string name="zen_mode">Дзен-режим</string>
+    <string name="zen_mode_subtitle">Спокойная главная: без клипов, трендов, новинок и настроений</string>
+    <string name="hide_home_new_releases">Скрыть новинки</string>
+    <string name="hide_home_new_releases_subtitle">Убирает новые альбомы и синглы с главной</string>
+    <string name="preferred_music_languages">Языки музыки</string>
+    <string name="preferred_music_languages_subtitle">Вместо чартов YouTube главная показывает подборку и тренды на этих языках</string>
+    <string name="shelf_language_picks">Подборка на ваших языках</string>
+    <string name="shelf_language_trending">В тренде на ваших языках</string>
     <string name="clear_listening_history">Очистить историю на устройстве</string>
     <string name="extend_animated_artwork">Растягивать только анимированные обложки</string>
     <string name="extend_animated_artwork_subtitle">Анимированные обложки растягиваются до краёв плеера, обычные остаются квадратными</string>

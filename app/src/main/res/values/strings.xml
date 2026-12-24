@@ -1828,6 +1828,14 @@
     <string name="native_sign_in_fallback">Google sign-in isn\'t available, so the web sign-in opened instead</string>
     <string name="hide_trending">Hide Trending recommendations</string>
     <string name="hide_trending_subtitle">Removes trending songs and community shelves from Home</string>
+    <string name="zen_mode">Zen Mode</string>
+    <string name="zen_mode_subtitle">A calm Home: no videos, trending, new releases or moods</string>
+    <string name="hide_home_new_releases">Hide new releases</string>
+    <string name="hide_home_new_releases_subtitle">Remove new albums and singles from Home</string>
+    <string name="preferred_music_languages">Music languages</string>
+    <string name="preferred_music_languages_subtitle">Home adds picks and trending songs in these, in place of YouTube\'s charts</string>
+    <string name="shelf_language_picks">Picks in your languages</string>
+    <string name="shelf_language_trending">Trending in your languages</string>
     <string name="clear_listening_history">Clear on-device history</string>
     <string name="lastfm_authorize_in_browser">Open Last.fm in browser</string>
     <string name="lastfm_complete_connection">Complete connection</string>

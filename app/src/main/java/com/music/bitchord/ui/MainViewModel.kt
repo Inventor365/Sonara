@@ -21,6 +21,8 @@ import com.music.bitchord.data.HistorySelection
 import com.music.bitchord.data.LocalHistoryRepository
 import com.music.bitchord.data.LocalMediaRepository
 import com.music.bitchord.data.LikeState
+import com.music.bitchord.data.LanguageShelves
+import com.music.bitchord.data.MusicLanguage
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.selectHistory
 import com.music.bitchord.data.TopPicks
@@ -183,6 +185,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _homeRecentlyPlayedLoading = MutableStateFlow(false)
     val homeRecentlyPlayedLoading: StateFlow<Boolean> = _homeRecentlyPlayedLoading.asStateFlow()
     private val homeLoadGeneration = AtomicLong(0L)
+
+    /** Home's rows in the listener's preferred languages, kept beside the feed so each reloads on its own. */
+    private val _languageShelves = MutableStateFlow<List<HomeShelf>>(emptyList())
+    val languageShelves: StateFlow<List<HomeShelf>> = _languageShelves.asStateFlow()
 
     /**
      * Home's "Top Picks for You" row: null until built, empty if there was
@@ -2172,6 +2178,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         viewModelScope.launch {
+            AppSettings.preferredLanguages.debounce(400).collectLatest { loadLanguageShelves(it) }
+        }
+        viewModelScope.launch {
             AppSettings.filterNonMusicAudio.drop(1).collect {
                 if (_detailStack.value.any { page -> page.browseId == "local:all" }) {
                     reloadLocalDetail("local:all")
@@ -2636,14 +2645,25 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    private suspend fun loadLanguageShelves(languages: List<MusicLanguage>, fresh: Boolean = false) {
+        val rows = LanguageShelves.load(languages, fresh)
+        val shelves = listOfNotNull(
+            LanguageShelves.shelf(text(R.string.shelf_language_picks), rows.picks),
+            LanguageShelves.shelf(text(R.string.shelf_language_trending), rows.trending),
+        )
+        // A refresh that found nothing leaves the rows already up.
+        if (shelves.isNotEmpty() || languages.isEmpty()) _languageShelves.value = shelves
+    }
+
     /** This app's own Replay chart for the month — Top Picks' second opinion, and all it has signed out. */
     private suspend fun localTaste(): TopPicks.LocalTaste {
+        val languageHints = MusicLanguage.moodHints(AppSettings.preferredLanguages.value)
         val month = runCatching { ListeningStats.summary(ReplayPeriod.THIS_MONTH) }.getOrNull()
-            ?: return TopPicks.LocalTaste()
+            ?: return TopPicks.LocalTaste(genres = languageHints)
         return TopPicks.LocalTaste(
             artists = month.artists.take(10).map { ArtistRef(name = it.title, browseId = it.browseId) },
             songs = month.songs.take(5).map { it.song },
-            genres = month.genres.take(3).map { it.title },
+            genres = (month.genres.take(3).map { it.title } + languageHints).distinct(),
             artistPlays = month.artists.mapNotNull { entry ->
                 entry.browseId?.let { it to entry.plays }
             }.toMap(),
@@ -2713,6 +2733,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         recent?.await()?.onSuccess { shelf ->
             if (identity == listenerKey()) shelf?.let { publishHomeShelves(listOf(it), prepend = true) }
         }
+        val languages = AppSettings.preferredLanguages.value
+        if (languages.isNotEmpty()) launch { loadLanguageShelves(languages, fresh = true) }
         loadDaylistShelf(identity) { identity == listenerKey() }
         loadPlaylistsShelf(identity) { identity == listenerKey() }
     }

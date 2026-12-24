@@ -1939,6 +1939,14 @@
     <string name="native_sign_in_fallback">Die Google-Anmeldung ist nicht verfügbar, daher wurde die Web-Anmeldung geöffnet</string>
     <string name="hide_trending">Trends ausblenden</string>
     <string name="hide_trending_subtitle">Entfernt Trends und Community-Playlists von der Startseite</string>
+    <string name="zen_mode">Zen-Modus</string>
+    <string name="zen_mode_subtitle">Eine ruhige Startseite: ohne Videos, Trends, Neuerscheinungen und Stimmungen</string>
+    <string name="hide_home_new_releases">Neuerscheinungen ausblenden</string>
+    <string name="hide_home_new_releases_subtitle">Entfernt neue Alben und Singles von der Startseite</string>
+    <string name="preferred_music_languages">Musiksprachen</string>
+    <string name="preferred_music_languages_subtitle">Die Startseite zeigt Empfehlungen und Trends in diesen Sprachen statt der YouTube-Charts</string>
+    <string name="shelf_language_picks">Empfehlungen in deinen Sprachen</string>
+    <string name="shelf_language_trending">Trends in deinen Sprachen</string>
     <string name="clear_listening_history">Geräteverlauf löschen</string>
     <string name="extend_animated_artwork">Nur animierte Cover erweitern</string>
     <string name="extend_animated_artwork_subtitle">Animierte Cover reichen bis an die Ränder des Players, unbewegte bleiben quadratisch</string>

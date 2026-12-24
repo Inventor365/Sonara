@@ -1947,6 +1947,14 @@
     <string name="native_sign_in_fallback">O login do Google não está disponível, então o login pela web foi aberto</string>
     <string name="hide_trending">Ocultar recomendações em alta</string>
     <string name="hide_trending_subtitle">Remove músicas em alta e playlists da comunidade da página inicial</string>
+    <string name="zen_mode">Modo zen</string>
+    <string name="zen_mode_subtitle">Um Início tranquilo: sem vídeos, tendências, lançamentos nem climas</string>
+    <string name="hide_home_new_releases">Ocultar lançamentos</string>
+    <string name="hide_home_new_releases_subtitle">Remove novos álbuns e singles do Início</string>
+    <string name="preferred_music_languages">Idiomas da música</string>
+    <string name="preferred_music_languages_subtitle">O Início mostra escolhas e tendências nesses idiomas no lugar das paradas do YouTube</string>
+    <string name="shelf_language_picks">Escolhas nos seus idiomas</string>
+    <string name="shelf_language_trending">Em alta nos seus idiomas</string>
     <string name="clear_listening_history">Limpar histórico no dispositivo</string>
     <string name="extend_animated_artwork">Expandir só as capas animadas</string>
     <string name="extend_animated_artwork_subtitle">As capas animadas vão até as bordas do player e as fixas continuam quadradas</string>

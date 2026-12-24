@@ -1753,6 +1753,14 @@
     <string name="native_sign_in_fallback">Google-inloggning är inte tillgänglig, så webbinloggningen öppnades i stället</string>
     <string name="hide_trending">Dölj trendande rekommendationer</string>
     <string name="hide_trending_subtitle">Tar bort trendande låtar och gemenskapshyllor från Hem</string>
+    <string name="zen_mode">Zen-läge</string>
+    <string name="zen_mode_subtitle">Ett lugnt Hem: utan videor, trender, nyheter och stämningar</string>
+    <string name="hide_home_new_releases">Dölj nyheter</string>
+    <string name="hide_home_new_releases_subtitle">Tar bort nya album och singlar från Hem</string>
+    <string name="preferred_music_languages">Musikspråk</string>
+    <string name="preferred_music_languages_subtitle">Hem visar förslag och trender på de här språken i stället för YouTubes topplistor</string>
+    <string name="shelf_language_picks">Förslag på dina språk</string>
+    <string name="shelf_language_trending">Trender på dina språk</string>
     <string name="clear_listening_history">Rensa historiken på enheten</string>
     <string name="lastfm_authorize_in_browser">Öppna Last.fm i webbläsaren</string>
     <string name="lastfm_complete_connection">Slutför anslutningen</string>

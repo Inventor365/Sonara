@@ -397,6 +397,8 @@ fun SettingsScreen(
     val hideTopPicks by AppSettings.hideTopPicks.collectAsStateWithLifecycle()
     val hideHomeMoods by AppSettings.hideHomeMoods.collectAsStateWithLifecycle()
     val hideTrending by AppSettings.hideTrending.collectAsStateWithLifecycle()
+    val hideHomeNewReleases by AppSettings.hideHomeNewReleases.collectAsStateWithLifecycle()
+    val zenMode by AppSettings.zenMode.collectAsStateWithLifecycle()
     val smartVersionAlignment by AppSettings.smartVersionAlignment.collectAsStateWithLifecycle()
     val filterNonMusicAudio by AppSettings.filterNonMusicAudio.collectAsStateWithLifecycle()
     val localMusicFolderUri by AppSettings.localMusicFolderUri.collectAsStateWithLifecycle()
@@ -1530,6 +1532,25 @@ fun SettingsScreen(
                     onClick = { AppSettings.setIncognitoMode(!incognitoMode) },
                 )
             }
+            val zenModeTitle = stringResource(R.string.zen_mode)
+            row(zenModeTitle, "zen", "calm", "minimal", "clean", "focus", "home", "feed") {
+                SettingsRow(
+                    icon = SfIcons.AutoAwesome,
+                    title = zenModeTitle,
+                    subtitle = stringResource(R.string.zen_mode_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = zenMode,
+                            onCheckedChange = AppSettings::setZenMode,
+                        )
+                    },
+                    onClick = { AppSettings.setZenMode(!zenMode) },
+                )
+            }
+            val preferredLanguagesTitle = stringResource(R.string.preferred_music_languages)
+            row(preferredLanguagesTitle, "language", "hindi", "tamil", "telugu", "malayalam", "kannada", "punjabi", "bengali", "marathi", "english") {
+                PreferredLanguagesRow(preferredLanguagesTitle)
+            }
             val hideHomeVideosTitle = stringResource(R.string.hide_home_videos)
             row(hideHomeVideosTitle, "video", "music video", "feed", "home") {
                 SettingsRow(
@@ -1619,6 +1640,21 @@ fun SettingsScreen(
                         )
                     },
                     onClick = { AppSettings.setHideHomeMoods(!hideHomeMoods) },
+                )
+            }
+            val hideHomeNewReleasesTitle = stringResource(R.string.hide_home_new_releases)
+            row(hideHomeNewReleasesTitle, "new releases", "albums", "singles", "feed", "home") {
+                SettingsRow(
+                    icon = SfIcons.VisibilityOff,
+                    title = hideHomeNewReleasesTitle,
+                    subtitle = stringResource(R.string.hide_home_new_releases_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = hideHomeNewReleases,
+                            onCheckedChange = AppSettings::setHideHomeNewReleases,
+                        )
+                    },
+                    onClick = { AppSettings.setHideHomeNewReleases(!hideHomeNewReleases) },
                 )
             }
             val hideTrendingTitle = stringResource(R.string.hide_trending)
