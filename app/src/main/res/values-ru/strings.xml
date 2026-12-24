@@ -1709,7 +1709,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">Оригинал</string>
     <string name="theme_vice_line">Неоновый закат</string>
-    <string name="theme_doom_line">Холодная сталь</string>
+    <string name="theme_doom_line">Буря конца света</string>
     <string name="theme_preview_greeting">Добрый вечер</string>
     <string name="theme_switch">Сменить тему</string>
     <string name="app_theme_title">Тема</string>
@@ -1724,6 +1724,17 @@
     <string name="winter_effect_aurora">Анимация сияния</string>
     <string name="winter_effect_snow">Снегопад</string>
     <string name="winter_effect_stars">Звёзды и падающие звёзды</string>
+    <string name="christmas_effects">Рождественские эффекты</string>
+    <string name="christmas_effect_lights">Мерцающая гирлянда</string>
+    <string name="christmas_effect_stars">Звёзды и сани</string>
+    <string name="vice_effects">Эффекты Vice</string>
+    <string name="vice_effect_lights">Неон и блики</string>
+    <string name="vice_effect_palms">Качающиеся пальмы</string>
+    <string name="vice_effect_stars">Звёзды и самолёт с баннером</string>
+    <string name="doom_effects">Эффекты Doom</string>
+    <string name="doom_effect_storm">Буря и молнии</string>
+    <string name="doom_effect_ash">Падающий пепел</string>
+    <string name="doom_effect_embers">Взлетающие искры</string>
     <string name="winter_effect_glass">Размытие «жидкое стекло»</string>
     <string name="winter_effect_frost">Иней по краям</string>
     <string name="winter_effects_low_tier">На этом телефоне сначала выключено, чтобы всё было плавно</string>
@@ -1753,6 +1764,8 @@
     <string name="theme_space_line">Пустота</string>
     <string name="theme_mono">Моно</string>
     <string name="theme_mono_line">Чёрно-белый</string>
+    <string name="theme_christmas">Рождество</string>
+    <string name="theme_christmas_line">Сочельник, огни зажжены</string>
     <string name="space_effects">Космические эффекты</string>
     <string name="space_effect_black_hole">Анимация чёрной дыры</string>
     <string name="space_effect_infall">Падающие звёзды и приливные вспышки</string>

@@ -280,6 +280,12 @@ private fun WelcomeBackdrop(page: Int) {
         // Vice's sunset, Doom's crest or Winter's polar night over the ink, as Home will show it.
         val winterArt = if (tokens.motif == com.music.bitchord.ui.theme.ThemeMotif.AURORA) {
             com.music.bitchord.ui.theme.rememberWinterArt(night = true)
+        } else if (tokens.motif == com.music.bitchord.ui.theme.ThemeMotif.EVE) {
+            com.music.bitchord.ui.theme.rememberChristmasArt()
+        } else if (tokens.motif == com.music.bitchord.ui.theme.ThemeMotif.SUNSET) {
+            com.music.bitchord.ui.theme.rememberViceArt()
+        } else if (tokens.motif == com.music.bitchord.ui.theme.ThemeMotif.CREST) {
+            com.music.bitchord.ui.theme.rememberDoomArt()
         } else {
             null
         }

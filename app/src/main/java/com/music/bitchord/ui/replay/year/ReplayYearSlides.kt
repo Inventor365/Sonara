@@ -132,10 +132,15 @@ fun YearSlideContent(slide: YearSlide, year: ReplayYear, palette: MeshPalette) {
 
 // ── Type ────────────────────────────────────────────────────────────────────
 
-private val Setup = TextStyle(fontSize = 30.sp, lineHeight = 34.sp, letterSpacing = (-0.5).sp)
-private val Huge = TextStyle(fontWeight = FontWeight.W900, letterSpacing = (-3).sp, color = Color.White)
-private val Detail = TextStyle(fontSize = 19.sp, lineHeight = 24.sp, fontWeight = FontWeight.W600, color = Color.White)
+// In the app's face (a bare TextStyle draws the system's), at the slides' own sizes.
+private val Setup: TextStyle
+    @Composable get() = androidx.compose.material3.MaterialTheme.typography.bodyLarge.merge(TextStyle(fontSize = 30.sp, lineHeight = 34.sp, letterSpacing = (-0.5).sp))
+private val Huge: TextStyle
+    @Composable get() = androidx.compose.material3.MaterialTheme.typography.displayLarge.merge(TextStyle(fontWeight = FontWeight.W900, letterSpacing = (-3).sp, color = Color.White, fontFeatureSettings = "tnum"))
+private val Detail: TextStyle
+    @Composable get() = androidx.compose.material3.MaterialTheme.typography.bodyLarge.merge(TextStyle(fontSize = 19.sp, lineHeight = 24.sp, fontWeight = FontWeight.W600, color = Color.White))
 
+@Composable
 private fun huge(size: TextUnit) = Huge.copy(fontSize = size, lineHeight = size * 0.95f)
 
 /** A line that sets a card up, arriving word by word from the top of the card. */
@@ -450,7 +455,7 @@ private fun YearGrid(year: ReplayYear, busiest: String, accent: Color, reveal: L
             monthLabels.forEachIndexed { m, label ->
                 Text(
                     label,
-                    style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.W700),
+                    style = androidx.compose.material3.MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.W700),
                     color = Color.White.copy(alpha = 0.6f),
                     modifier = Modifier.weight(1f).enter(clock, 200L + m * 70L, fromY = 0.dp, fromX = (-12).dp),
                 )

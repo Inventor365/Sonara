@@ -1685,7 +1685,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">O original</string>
     <string name="theme_vice_line">Crepúsculo neon</string>
-    <string name="theme_doom_line">Aço frio</string>
+    <string name="theme_doom_line">Tempestade do fim do mundo</string>
     <string name="theme_preview_greeting">Boa noite</string>
     <string name="theme_switch">Mudar tema</string>
     <string name="app_theme_title">Tema</string>
@@ -1700,6 +1700,17 @@
     <string name="winter_effect_aurora">Animação da aurora</string>
     <string name="winter_effect_snow">Neve caindo</string>
     <string name="winter_effect_stars">Estrelas e estrelas cadentes</string>
+    <string name="christmas_effects">Efeitos de Natal</string>
+    <string name="christmas_effect_lights">Luzinhas a piscar</string>
+    <string name="christmas_effect_stars">Estrelas e o trenó</string>
+    <string name="vice_effects">Efeitos de Vice</string>
+    <string name="vice_effect_lights">Néon e reflexos</string>
+    <string name="vice_effect_palms">Palmeiras a balançar</string>
+    <string name="vice_effect_stars">Estrelas e o avião com faixa</string>
+    <string name="doom_effects">Efeitos de Doom</string>
+    <string name="doom_effect_storm">Tempestade e relâmpagos</string>
+    <string name="doom_effect_ash">Cinza a cair</string>
+    <string name="doom_effect_embers">Brasas a subir</string>
     <string name="winter_effect_glass">Desfoque de vidro líquido</string>
     <string name="winter_effect_frost">Bordas congeladas</string>
     <string name="winter_effects_low_tier">Começa desligado neste telefone para manter a fluidez</string>
@@ -1729,6 +1740,8 @@
     <string name="theme_space_line">O vazio</string>
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Preto e branco</string>
+    <string name="theme_christmas">Natal</string>
+    <string name="theme_christmas_line">Véspera de Natal, luzes acesas</string>
     <string name="space_effects">Efeitos espaciais</string>
     <string name="space_effect_black_hole">Animação do buraco negro</string>
     <string name="space_effect_infall">Estrelas caindo e clarões de maré</string>

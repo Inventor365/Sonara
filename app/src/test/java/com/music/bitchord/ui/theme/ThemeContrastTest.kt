@@ -50,9 +50,39 @@ class ThemeContrastTest {
 
     @Test
     fun accentButtonsKeepTheirLabelsReadable() {
-        for (t in listOf(ThemeTokens.Vice, ThemeTokens.Doom, ThemeTokens.WinterNight, ThemeTokens.WinterDay, ThemeTokens.Space)) {
+        for (t in listOf(ThemeTokens.Vice, ThemeTokens.Doom, ThemeTokens.WinterNight, ThemeTokens.WinterDay, ThemeTokens.Space, ThemeTokens.Christmas)) {
             assertAA("${t.id}/${t.motif}", "onAccent on accent", t.onAccent, t.accent)
         }
+    }
+
+    @Test
+    fun viceAndDoomArePaintedLiveScenes_withTheirOwnHeadingFaces() {
+        for (id in listOf(ThemeId.VICE, ThemeId.DOOM)) {
+            val t = themeTokensFor(id)
+            assertTrue("$id is dark-only", t.darkOnly)
+            assertTrue("$id runs its live scene", t.animated)
+            assertTrue("$id has its own heading face", t.headingFamily != null && t.headingFamily != SFProDisplay)
+        }
+        assertEquals(YellowtailFamily, themeTokensFor(ThemeId.VICE).headingFamily)
+        assertEquals(CinzelFamily, themeTokensFor(ThemeId.DOOM).headingFamily)
+    }
+
+    @Test
+    fun christmasIsANightWithRedOnlyWhereYouTap() {
+        val t = ThemeTokens.Christmas
+        val s = themeColorScheme(ThemeId.CHRISTMAS, dark = true)
+        assertTrue("Christmas Eve is a night", t.darkOnly)
+        assertTrue("its scene moves", t.animated)
+        assertEquals(ThemeMotif.EVE, t.motif)
+        assertEquals(t.accent, s.primary)
+        // The page and its surfaces are pine: greener than they are red, never the berry.
+        for ((role, c) in listOf("background" to s.background, "surface" to s.surface, "surfaceVariant" to s.surfaceVariant, "surfaceTint" to s.surfaceTint)) {
+            assertTrue("$role is not pine: $c", c.green >= c.red)
+        }
+        // Gold is for light: the lyric glow and the end of the progress bar.
+        assertEquals(listOf(t.accent, t.accent2), t.progressColors)
+        // Its heading face is set where the app builds its tokens.
+        assertTrue(themeTokensFor(ThemeId.CHRISTMAS, dark = true).headingFamily != null)
     }
 
     @Test
@@ -104,7 +134,7 @@ class ThemeContrastTest {
 
     @Test
     fun storedKeysAreStable_andAnUnknownOneFallsBackToSonara() {
-        assertEquals(listOf("sonara", "vice", "doom", "winter", "space", "mono"), ThemeId.entries.map { it.key })
+        assertEquals(listOf("sonara", "vice", "doom", "winter", "space", "mono", "christmas"), ThemeId.entries.map { it.key })
         assertEquals(ThemeId.VICE, ThemeId.fromKey("vice"))
         assertEquals(ThemeId.SONARA, ThemeId.fromKey(null))
         assertEquals(ThemeId.SONARA, ThemeId.fromKey("removed-theme"))

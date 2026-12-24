@@ -150,6 +150,22 @@ fun WinterScene(
     background: Color,
     modifier: Modifier = Modifier,
 ) {
+    // Christmas shares Winter's clock, effects and place in the window, with its own scene.
+    when (LocalThemeTokens.current.id) {
+        ThemeId.CHRISTMAS -> {
+            ChristmasScene(effects, time, snowScale, background, modifier)
+            return
+        }
+        ThemeId.VICE -> {
+            ViceScene(effects, time, background, modifier)
+            return
+        }
+        ThemeId.DOOM -> {
+            DoomScene(effects, time, snowScale, background, modifier)
+            return
+        }
+        else -> Unit
+    }
     val art = rememberWinterArt(night)
     val density = LocalDensity.current
     // At the plates' own aspect, so the landscape's fade-out always finishes inside the scene: a
@@ -185,10 +201,16 @@ fun WinterScene(
                         shaded[0] = step
                         shaded[1] = mode
                     }
-                    scale(AURORA_SCALE, AURORA_SCALE, pivot = Offset.Zero) { drawLayer(auroraLayer) }
+                    // Lifted, so the curtains hang behind the greeting where they are seen, not
+                    // behind the first shelf.
+                    translate(top = -size.height * AURORA_LIFT) {
+                        scale(AURORA_SCALE, AURORA_SCALE, pivot = Offset.Zero) { drawLayer(auroraLayer) }
+                    }
                 }
             } else {
-                AuroraFrames(night, time, auroraLayer)
+                Box(Modifier.fillMaxSize().graphicsLayer { translationY = -size.height * AURORA_LIFT }) {
+                    AuroraFrames(night, time, auroraLayer)
+                }
             }
         }
 
@@ -218,8 +240,15 @@ fun WinterScene(
         }
 
         if (effects.snow && effects.moving && snowScale > 0f) {
-            val flakes = remember(snowScale) { Snow(snowScale) }
-            Canvas(Modifier.fillMaxSize().graphicsLayer()) { flakes.draw(this, time.value, night) }
+            // Three depths, soft near flakes (never rings), and diamond dust glinting in the air.
+            val flakes = remember(snowScale, night) {
+                DepthFlakes(snowScale, 97, if (night) Color(0xFFEAF4FF) else Color.White, max = 100, alphas = if (night) floatArrayOf(0.42f, 0.62f, 0.20f) else floatArrayOf(0.55f, 0.75f, 0.30f))
+            }
+            val dust = remember { DiamondDust() }
+            Canvas(Modifier.fillMaxSize().graphicsLayer()) {
+                flakes.draw(this, time.value)
+                dust.draw(this, time.value, night)
+            }
         }
     }
 }
@@ -230,6 +259,49 @@ private const val PLATE_ASPECT = 1080f / 1380f
 /** The sky's share of the scene's height: where the stars and shooting stars may be. */
 private const val SKY_SHARE = 0.62f
 private const val AURORA_SCALE = 4f
+
+/** How far the aurora is lifted, as a share of the scene's height. */
+private const val AURORA_LIFT = 0.10f
+
+/**
+ * Diamond dust: ice crystals hanging in the cold air, each catching the light for an instant as a
+ * small four-pointed glint, then gone. Seeded; a pure function of time.
+ */
+private class DiamondDust {
+    private val x = FloatArray(COUNT)
+    private val y = FloatArray(COUNT)
+    private val phase = FloatArray(COUNT)
+    private val rate = FloatArray(COUNT)
+
+    init {
+        val rnd = java.util.Random(2026)
+        for (i in 0 until COUNT) {
+            x[i] = rnd.nextFloat()
+            y[i] = 0.08f + rnd.nextFloat() * 0.55f
+            phase[i] = rnd.nextFloat() * 6.283f
+            rate[i] = 0.35f + rnd.nextFloat() * 0.5f
+        }
+    }
+
+    fun draw(scope: DrawScope, t: Float, night: Boolean) = with(scope) {
+        val c = if (night) Color(0xFFDDF3FF) else Color.White
+        for (i in 0 until COUNT) {
+            // A sharp peak: each crystal glints for a fraction of its cycle.
+            val s = sin(t * rate[i] + phase[i]).coerceAtLeast(0f)
+            val g = s * s * s * s * s * s * s * s
+            if (g < 0.05f) continue
+            val p = Offset(x[i] * size.width, y[i] * size.height + sin(t * 0.2f + phase[i]) * 4f * density)
+            val arm = (2.5f + 3.5f * g) * density
+            drawLine(c.copy(alpha = 0.85f * g), Offset(p.x - arm, p.y), Offset(p.x + arm, p.y), strokeWidth = 0.7f * density, cap = StrokeCap.Round)
+            drawLine(c.copy(alpha = 0.85f * g), Offset(p.x, p.y - arm), Offset(p.x, p.y + arm), strokeWidth = 0.7f * density, cap = StrokeCap.Round)
+            drawCircle(c.copy(alpha = 0.9f * g), 0.9f * density, p)
+        }
+    }
+
+    companion object {
+        const val COUNT = 34
+    }
+}
 private const val AURORA_FPS = 15f
 
 /** Starts the aurora's clock part-way through its pattern, on a good-looking curtain. */
@@ -379,49 +451,6 @@ private class ShootingStars {
     }
 }
 
-/**
- * Fine snow in front of the scene: sparse, small and soft — near flakes larger and more blurred,
- * far ones faint points. Each flake's place is a function of time; nothing moves in memory.
- */
-private class Snow(scale: Float) {
-    private val count = (MAX * scale).toInt()
-    private val x = FloatArray(count)
-    private val y = FloatArray(count)
-    private val r = FloatArray(count)
-    private val fall = FloatArray(count)
-    private val sway = FloatArray(count)
-    private val depth = FloatArray(count)
-
-    init {
-        val rnd = java.util.Random(97)
-        for (i in 0 until count) {
-            depth[i] = rnd.nextFloat()
-            x[i] = rnd.nextFloat()
-            y[i] = rnd.nextFloat()
-            r[i] = 0.5f + depth[i] * depth[i] * 1.5f
-            fall[i] = 0.025f + depth[i] * 0.05f + rnd.nextFloat() * 0.01f
-            sway[i] = rnd.nextFloat() * 6.283f
-        }
-    }
-
-    fun draw(scope: DrawScope, t: Float, night: Boolean) = with(scope) {
-        val base = if (night) Color(0xFFEAF4FF) else Color.White
-        for (i in 0 until count) {
-            val py = ((y[i] + fall[i] * t) % 1f) * size.height
-            val px = x[i] * size.width + sin(t * (0.35f + depth[i] * 0.3f) + sway[i]) * (4f + depth[i] * 8f) * density
-            val fade = (1f - py / size.height).coerceIn(0f, 1f)
-            val radius = r[i] * density
-            val a = (0.25f + 0.45f * depth[i]) * fade
-            drawCircle(base.copy(alpha = a), radius, Offset(px, py))
-            // A soft halo: near flakes look out of focus.
-            drawCircle(base.copy(alpha = a * 0.22f), radius * (1.8f + depth[i] * 1.6f), Offset(px, py))
-        }
-    }
-
-    companion object {
-        const val MAX = 70
-    }
-}
 
 /**
  * The sun by day, at [progress] along its arc (0 sunrise at the left, 1 sunset at the right):
@@ -475,10 +504,18 @@ private fun DrawScope.drawSun(progress: Float) {
 @Composable
 fun Modifier.winterBarGlow(shape: Shape): Modifier {
     val tokens = LocalThemeTokens.current
-    // Winter's touch only: Space has its own (spaceBarGlow).
-    if (!tokens.animated || tokens.id != ThemeId.WINTER) return this
+    // Winter's touch, and Christmas's: Space has its own (spaceBarGlow).
+    if (!tokens.animated || tokens.id == ThemeId.SPACE) return this
     val effects = LocalThemeEffects.current
     if (!effects.glass) return this
+    when (tokens.id) {
+        ThemeId.CHRISTMAS -> return lookBarGlow(shape, Color(0xFF0E2A20), Color(0xFFFFB45A), Color(0xFFFF4D5E), Color(0xFFFFD9A0))
+        // The sunset caught in the glass from below, a cyan neon line along the top.
+        ThemeId.VICE -> return lookBarGlow(shape, Color(0xFF2A0B40), Color(0xFFFF8A3D), Color(0xFFFF3EA5), Color(0xFF7FF4F6))
+        // The storm's emerald along the top, the fires' ember from below.
+        ThemeId.DOOM -> return lookBarGlow(shape, Color(0xFF0B1512), Color(0xFFFF6A2A), Color(0xFF2BE07F), Color(0xFF9CFFD0))
+        else -> Unit
+    }
     val night = tokens.motif == ThemeMotif.AURORA
     val aurora = LocalAuroraLayer.current.takeIf { night && effects.aurora }
     val glow = if (aurora != null) rememberGraphicsLayer() else null
@@ -523,6 +560,37 @@ fun Modifier.winterBarGlow(shape: Shape): Modifier {
 }
 
 private const val BAR_AURORA_ALPHA = 0.42f
+
+/**
+ * A painted look's glass bar (Christmas, Vice, Doom): its light caught in the glass — a wash from
+ * [top] down to [foot], a breath of [ends] at both ends — and a specular [line] along the top.
+ * Still; it costs nothing per frame.
+ */
+private fun Modifier.lookBarGlow(shape: Shape, top: Color, foot: Color, ends: Color, line: Color): Modifier = drawWithContent {
+    val outline = shape.createOutline(size, layoutDirection, this)
+    drawOutline(
+        outline,
+        Brush.verticalGradient(
+            0f to top.copy(alpha = 0.30f),
+            1f to foot.copy(alpha = 0.10f),
+        ),
+    )
+    drawOutline(
+        outline,
+        Brush.horizontalGradient(
+            0f to ends.copy(alpha = 0.08f),
+            0.5f to Color.Transparent,
+            1f to ends.copy(alpha = 0.08f),
+        ),
+    )
+    drawContent()
+    drawLine(
+        Brush.horizontalGradient(listOf(Color.Transparent, line.copy(alpha = 0.55f), Color.Transparent)),
+        Offset(size.height * 0.5f, 0.75f.dp.toPx()),
+        Offset(size.width - size.height * 0.5f, 0.75f.dp.toPx()),
+        strokeWidth = 1.dp.toPx(),
+    )
+}
 
 private fun androidx.compose.ui.graphics.Outline.asPath(): Path = when (this) {
     is androidx.compose.ui.graphics.Outline.Generic -> path

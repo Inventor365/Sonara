@@ -1,0 +1,18 @@
+Christmas theme artwork
+
+Files:
+  sharedUi/src/commonMain/composeResources/drawable/christmas_eve_sky.webp,
+  sharedUi/src/commonMain/composeResources/drawable/christmas_eve_land.webp
+  app/src/main/res/drawable/ic_theme_christmas_{background,foreground,preview}.xml
+
+Source: original work, made for Sonara by scripts/christmas/render_backplates.py (seeded noise,
+procedurally drawn pines, cabin and moon) and scripts/christmas/render_icon.py (the Sonara mark's
+own arcs, with lights and a star). No photographs or third-party images were used. The fairy
+lights, snow, stars, sleigh, window flicker and chimney smoke are drawn live by the app
+(sharedUi/src/jvmSharedMain/.../theme/ChristmasScene.kt).
+
+License: CC0 1.0 Universal (public domain dedication).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+To the extent possible under law, the Sonara authors have waived all copyright and related or
+neighboring rights to this artwork.

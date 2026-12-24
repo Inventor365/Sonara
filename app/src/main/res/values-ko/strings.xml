@@ -1531,7 +1531,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">오리지널</string>
     <string name="theme_vice_line">네온 노을</string>
-    <string name="theme_doom_line">차가운 강철</string>
+    <string name="theme_doom_line">종말의 폭풍</string>
     <string name="theme_preview_greeting">좋은 저녁이에요</string>
     <string name="theme_switch">테마 변경</string>
     <string name="app_theme_title">테마</string>
@@ -1546,6 +1546,17 @@
     <string name="winter_effect_aurora">오로라 애니메이션</string>
     <string name="winter_effect_snow">눈 내림</string>
     <string name="winter_effect_stars">별과 별똥별</string>
+    <string name="christmas_effects">크리스마스 효과</string>
+    <string name="christmas_effect_lights">반짝이는 전구</string>
+    <string name="christmas_effect_stars">별과 썰매</string>
+    <string name="vice_effects">Vice 효과</string>
+    <string name="vice_effect_lights">네온과 물결 반짝임</string>
+    <string name="vice_effect_palms">흔들리는 야자수</string>
+    <string name="vice_effect_stars">별과 배너 비행기</string>
+    <string name="doom_effects">Doom 효과</string>
+    <string name="doom_effect_storm">폭풍과 번개</string>
+    <string name="doom_effect_ash">떨어지는 재</string>
+    <string name="doom_effect_embers">피어오르는 불씨</string>
     <string name="winter_effect_glass">리퀴드 글래스 블러</string>
     <string name="winter_effect_frost">서리 테두리</string>
     <string name="winter_effects_low_tier">이 휴대폰에서는 부드러움을 위해 처음엔 꺼져 있어요</string>
@@ -1575,6 +1586,8 @@
     <string name="theme_space_line">공허</string>
     <string name="theme_mono">모노</string>
     <string name="theme_mono_line">흑백</string>
+    <string name="theme_christmas">크리스마스</string>
+    <string name="theme_christmas_line">크리스마스 이브, 불을 밝히고</string>
     <string name="space_effects">우주 효과</string>
     <string name="space_effect_black_hole">블랙홀 애니메이션</string>
     <string name="space_effect_infall">빨려드는 별과 조석 플레어</string>

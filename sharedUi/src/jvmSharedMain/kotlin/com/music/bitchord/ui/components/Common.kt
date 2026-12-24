@@ -917,10 +917,7 @@ fun SignInBanner(
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 18.dp)) {
             Text(
                 text = "SONARA × YOUTUBE MUSIC",
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
-                    letterSpacing = 1.4.sp,
-                ),
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
                 color = Color.White.copy(alpha = 0.55f),
             )
             Spacer(Modifier.height(6.dp))

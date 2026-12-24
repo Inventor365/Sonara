@@ -8086,7 +8086,9 @@ private object SpaceScroll {
             available: androidx.compose.ui.geometry.Offset,
             source: androidx.compose.ui.input.nestedscroll.NestedScrollSource,
         ): androidx.compose.ui.geometry.Offset {
-            offset.floatValue = (offset.floatValue - consumed.y).coerceIn(0f, 20_000f)
+            // Scrolling up with nothing left to scroll: the page is at its top, whatever was
+            // added up before (a sheet's scroll, a list restored part-way down) — start again from 0.
+            offset.floatValue = if (available.y > 0.5f && consumed.y >= 0f) 0f else (offset.floatValue - consumed.y).coerceIn(0f, 20_000f)
             return androidx.compose.ui.geometry.Offset.Zero
         }
     }

@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
@@ -98,6 +99,14 @@ private const val HOME_HOLE_X = 1010f / HOME_PLATE_W
 private const val HOME_HOLE_Y = 856f / HOME_PLATE_W
 private const val HOME_UNIT = 26f / HOME_PLATE_W
 
+/**
+ * How far Home's plate is lifted, as a share of the width: the hole hangs beside and behind the
+ * greeting, at 0.42 of the width down, so the first shelf follows the greeting with no empty sky
+ * held open under it.
+ */
+private const val HOME_LIFT = 0.323f
+private const val HOME_SHOWN_Y = HOME_HOLE_Y - HOME_LIFT
+
 /** The Player's plate covers x -11..11 M and y -14..14 M about the hole; the art is 13 M across. */
 private const val PLAYER_X0 = -11f
 private const val PLAYER_Y0 = -14f
@@ -144,19 +153,22 @@ private fun rememberDiskArt(a: DrawableResource, b: DrawableResource): SpaceDisk
 
 /** The still Home scene, for the theme picker and the welcome screen. */
 @Immutable
-class SpaceStill(val image: ImageBitmap)
+class SpaceStill(val image: ImageBitmap, val nebula: ImageBitmap)
 
 @Composable
 fun rememberSpaceStill(): SpaceStill {
     val img = imageResource(Res.drawable.space_home_still)
-    return remember(img) { SpaceStill(img) }
+    val nebula = imageResource(Res.drawable.space_home_nebula)
+    return remember(img, nebula) { SpaceStill(img, nebula) }
 }
 
 /** The still scene across this scope's width, for previews that show Space without its live scene. */
 fun DrawScope.drawSpaceStill(still: SpaceStill) {
     val w = size.width
     drawRect(SPACE_FLOOR)
-    drawImage(still.image, dstSize = IntSize(w.toInt(), (w * 1500f / 1152f).toInt()), filterQuality = FilterQuality.Medium)
+    val dst = IntSize(w.toInt(), (w * 1500f / 1152f).toInt())
+    drawImage(still.image, dstSize = dst, filterQuality = FilterQuality.Medium)
+    drawImage(still.nebula, dstSize = dst, filterQuality = FilterQuality.Medium, blendMode = BlendMode.Screen)
 }
 
 // ---- The scene ------------------------------------------------------------------------------------
@@ -215,6 +227,17 @@ fun SpaceScene(
                 if (effects.stars) twinkle.draw(this, t, effects.moving, home, par)
             }
         }
+        if (effects.stars && effects.moving) {
+            // The rare, slow things: a satellite crossing in a straight line, catching the sun for a
+            // moment; and a comet drifting across with its tail streaming away from the hole.
+            val satellite = remember { Satellite() }
+            val comet = remember { Comet() }
+            Canvas(Modifier.fillMaxSize().graphicsLayer()) {
+                val t = paced.value
+                satellite.draw(this, t)
+                if (home) comet.draw(this, t)
+            }
+        }
         if (effects.shootingStars && effects.moving) {
             val meteors = remember { Meteors() }
             Canvas(Modifier.fillMaxSize().graphicsLayer()) {
@@ -230,12 +253,16 @@ fun SpaceScene(
 @Composable
 private fun HomeScene(effects: ThemeEffects, time: State<Float>, layer: GraphicsLayer?, shader: BlackHoleShader, scroll: State<Float>) {
     val plate = imageResource(Res.drawable.space_home)
+    val nebula = imageResource(Res.drawable.space_home_nebula)
     val art = rememberDiskArt(Res.drawable.space_home_lut_a, Res.drawable.space_home_lut_b)
     val disk = remember(art) { DiskRenderer(art) }
     Canvas(Modifier.fillMaxSize().graphicsLayer()) {
         val w = size.width
-        val dy = 0f
-        drawImage(plate, dstOffset = IntOffset(0, dy.toInt()), dstSize = IntSize(w.toInt(), (w * 1500f / HOME_PLATE_W).toInt()), filterQuality = FilterQuality.Medium)
+        val dy = -w * HOME_LIFT
+        val dst = IntSize(w.toInt(), (w * 1500f / HOME_PLATE_W).toInt())
+        drawImage(plate, dstOffset = IntOffset(0, dy.toInt()), dstSize = dst, filterQuality = FilterQuality.Medium)
+        // The Milky Way's band across the dark beside the hole: light only, screened over the sky.
+        drawImage(nebula, dstOffset = IntOffset(0, dy.toInt()), dstSize = dst, filterQuality = FilterQuality.Medium, blendMode = BlendMode.Screen)
     }
     if (effects.movingStars > 0) {
         // Stars drifting behind the hole, seen through it: they swing round it in arcs, stretch
@@ -244,53 +271,28 @@ private fun HomeScene(effects: ThemeEffects, time: State<Float>, layer: Graphics
         val lensed = remember { MovingStars() }
         Canvas(Modifier.fillMaxSize().graphicsLayer()) {
             val w = size.width
-            val c = Offset(w * HOME_HOLE_X, w * HOME_HOLE_Y )
+            val c = Offset(w * HOME_HOLE_X, w * HOME_SHOWN_Y)
             lensed.drawLensed(this, time.value, effects.movingStars, c, w * HOME_UNIT)
         }
     }
     Canvas(Modifier.fillMaxSize().graphicsLayer()) {
         val w = size.width
         val unit = w * HOME_UNIT
-        val c = Offset(w * HOME_HOLE_X, w * HOME_HOLE_Y )
+        val c = Offset(w * HOME_HOLE_X, w * HOME_SHOWN_Y)
         if (c.y + HOME_VIEW.ly1 * unit < 0f) return@Canvas // scrolled away: nothing to shade
         disk.draw(this, HOME_VIEW, c, unit, effects, time.value, layer, shader, energy = 0f, tint = Color.Transparent)
     }
 }
 
 /**
- * Under Home's greeting: room for the black hole, so the first card starts just below its lower
- * ring and nothing sits over its face. Measured once, at Home's top, and kept for the window's
- * width — a header recycled while scrolled would otherwise measure itself somewhere else.
+ * Under Home's greeting, before the first shelf. The hole hangs beside and behind the greeting now
+ * (see [HOME_LIFT]), so this is only a breath of sky — the shelf's top edge just clears the disk's
+ * near side — and not the hole's whole height held open as it once was.
  */
 @Composable
 fun SpaceHeroClearance() {
-    val density = LocalDensity.current
-    val width = LocalWindowInfo.current.containerSize.width
-    val measured = remember(width) { mutableStateOf(heroClearance.takeIf { it.first == width }?.second) }
-    val h = measured.value ?: 0f
-    Spacer(
-        Modifier
-            .fillMaxWidth()
-            .height(with(density) { h.toDp() })
-            .then(
-                if (measured.value != null) {
-                    Modifier
-                } else {
-                    Modifier.onPlaced { coords ->
-                        // The hole's lower ring and its glow end 7.8 M below its centre.
-                        val target = width * (HOME_HOLE_Y + 7.8f * HOME_UNIT)
-                        val top = coords.positionInWindow().y
-                        if (top in 0f..target) {
-                            heroClearance = width to target - top
-                            measured.value = target - top
-                        }
-                    }
-                },
-            ),
-    )
+    Spacer(Modifier.fillMaxWidth().height(14.dp))
 }
-
-private var heroClearance: Pair<Int, Float> = 0 to 0f
 
 @Composable
 private fun LibraryScene(effects: ThemeEffects, time: State<Float>, scroll: State<Float>) {
@@ -365,6 +367,99 @@ private fun DrawScope.drawFloor() {
 }
 
 private val StarTemps = listOf(Color(0xFFBFD3FF), Color(0xFFE5ECFF), Color.White, Color(0xFFFFF1DC), Color(0xFFFFDDB5))
+
+/**
+ * A satellite: a steady point gliding straight across the sky in about 40 s, once every minute or
+ * two, that flares for a moment as a panel catches the sun. Seeded; a pure function of time.
+ */
+private class Satellite {
+    private val starts = FloatArray(24)
+    private val tilt = FloatArray(24)
+    private val period: Float
+
+    init {
+        val rnd = java.util.Random(1957)
+        var at = 14f
+        for (i in starts.indices) {
+            starts[i] = at
+            tilt[i] = 0.10f + rnd.nextFloat() * 0.35f
+            at += 60f + rnd.nextFloat() * 60f
+        }
+        period = at
+    }
+
+    fun draw(scope: DrawScope, t: Float) = with(scope) {
+        val local = t % period
+        val i = starts.indexOfFirst { local >= it && local < it + PASS_S }
+        if (i < 0) return@with
+        val u = (local - starts[i]) / PASS_S
+        val w = size.width
+        val y0 = w * tilt[i]
+        val p = Offset(w * (-0.05f + 1.10f * u), y0 + w * 0.22f * u)
+        // Faint at the ends, as it climbs out of and sinks into the haze of the sky's edge.
+        val a = (sin(u * PI.toFloat())).coerceAtLeast(0f)
+        val flare = exp(-((u - 0.62f) / 0.035f).let { it * it })
+        drawCircle(Color(0xFFEAF0FF).copy(alpha = 0.55f * a + 0.4f * flare), (0.9f + 1.6f * flare) * density, p)
+        if (flare > 0.05f) {
+            drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.35f * flare), Color.Transparent), p, 9f * density), 9f * density, p)
+        }
+    }
+
+    companion object {
+        const val PASS_S = 40f
+    }
+}
+
+/**
+ * A comet, slow and rare: a bright head drifting across the upper left over half a minute, a soft
+ * dust tail curving away behind it and a thin straight ion tail, both pointing away from the
+ * hole's light. Every two to three minutes. Seeded; a pure function of time.
+ */
+private class Comet {
+    private val starts = FloatArray(16)
+    private val period: Float
+
+    init {
+        val rnd = java.util.Random(1910)
+        var at = 30f
+        for (i in starts.indices) {
+            starts[i] = at
+            at += 120f + rnd.nextFloat() * 60f
+        }
+        period = at
+    }
+
+    fun draw(scope: DrawScope, t: Float) = with(scope) {
+        val local = t % period
+        val i = starts.indexOfFirst { local >= it && local < it + PASS_S }
+        if (i < 0) return@with
+        val u = (local - starts[i]) / PASS_S
+        val w = size.width
+        val head = Offset(w * (0.05f + 0.45f * u), w * (0.10f + 0.10f * u))
+        val a = sin(u * PI.toFloat()).coerceAtLeast(0f)
+        // Away from the hole (to the right and below): the tails stream up and to the left.
+        val dir = Offset(-0.86f, -0.51f)
+        val tail = w * 0.16f
+        for (k in 0 until 18) {
+            val f = k / 18f
+            val bend = f * f * w * 0.025f
+            val c = Offset(head.x + dir.x * tail * f - bend * 0.5f, head.y + dir.y * tail * f + bend)
+            drawCircle(Color(0xFFFFE9C8).copy(alpha = 0.16f * a * (1f - f)), (2.2f + 9f * f) * density, c)
+        }
+        drawLine(
+            Brush.linearGradient(listOf(Color(0xFF9CC8FF).copy(alpha = 0.40f * a), Color.Transparent), head, Offset(head.x + dir.x * tail * 1.3f, head.y + dir.y * tail * 1.3f)),
+            head,
+            Offset(head.x + dir.x * tail * 1.3f, head.y + dir.y * tail * 1.3f),
+            strokeWidth = 0.8f * density,
+        )
+        drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.6f * a), Color(0xFFBFE0FF).copy(alpha = 0.15f * a), Color.Transparent), head, 7f * density), 7f * density, head)
+        drawCircle(Color.White.copy(alpha = 0.95f * a), 1.3f * density, head)
+    }
+
+    companion object {
+        const val PASS_S = 34f
+    }
+}
 
 // ---- The disk -------------------------------------------------------------------------------------
 
@@ -645,7 +740,7 @@ private class Twinkle {
     fun draw(scope: DrawScope, t: Float, moving: Boolean, home: Boolean, par: Float) = with(scope) {
         val w = size.width
         val hx = w * HOME_HOLE_X
-        val hy = w * HOME_HOLE_Y - par
+        val hy = w * HOME_SHOWN_Y - par
         val keep = w * HOME_UNIT * 11f
         for (i in 0 until N) {
             val p = Offset(x[i] * w, y[i] * w - par)
@@ -761,7 +856,7 @@ private class MovingStars {
         val w = size.width
         val h = size.height
         val hx = w * HOME_HOLE_X
-        val hy = w * HOME_HOLE_Y - par
+        val hy = w * HOME_SHOWN_Y - par
         val keepX = w * HOME_UNIT * 20f
         val keepY = w * HOME_UNIT * 9f
         // A slow diagonal drift, down and to the left, as if the camera were turning gently.

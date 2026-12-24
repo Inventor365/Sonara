@@ -2140,13 +2140,26 @@ fun SettingsScreen(
 
         // Winter's effects, one switch each, only while Winter is the theme. Each shows what is
         // in force — the listener's choice, or the device tier's default until they make one.
-        if (shows(SettingsCategory.APPEARANCE) && appTheme == com.music.bitchord.ui.theme.ThemeId.WINTER) {
+        // Christmas, Vice and Doom share the same switches under their own names: the first is each
+        // look's lights (aurora, fairy lights, neon, the storm), the second what falls or sways.
+        val christmas = appTheme == com.music.bitchord.ui.theme.ThemeId.CHRISTMAS
+        val vice = appTheme == com.music.bitchord.ui.theme.ThemeId.VICE
+        val doom = appTheme == com.music.bitchord.ui.theme.ThemeId.DOOM
+        val winter = appTheme == com.music.bitchord.ui.theme.ThemeId.WINTER
+        if (shows(SettingsCategory.APPEARANCE) && (winter || christmas || vice || doom)) {
             val tier = remember { com.music.bitchord.ui.performance.DeviceTier.of(context) }
             val winterPrefs by AppSettings.winterEffects.collectAsStateWithLifecycle()
             val inForce = com.music.bitchord.ui.performance.WinterEffectsPolicy.chosen(winterPrefs, tier)
             SearchableSettingsGroup(
                 search,
-                header = stringResource(R.string.winter_effects),
+                header = stringResource(
+                    when {
+                        christmas -> R.string.christmas_effects
+                        vice -> R.string.vice_effects
+                        doom -> R.string.doom_effects
+                        else -> R.string.winter_effects
+                    },
+                ),
                 footer = stringResource(R.string.winter_effects_footer),
                 keepHeaderInPage = true,
             ) {
@@ -2160,22 +2173,42 @@ fun SettingsScreen(
                     )
                 }
                 val lowTierNote = if (tier == com.music.bitchord.ui.performance.DeviceTier.LOW) stringResource(R.string.winter_effects_low_tier) else null
-                val auroraTitle = stringResource(R.string.winter_effect_aurora)
-                row(auroraTitle, "aurora", "northern lights", "winter") {
+                val auroraTitle = stringResource(
+                    when {
+                        christmas -> R.string.christmas_effect_lights
+                        vice -> R.string.vice_effect_lights
+                        doom -> R.string.doom_effect_storm
+                        else -> R.string.winter_effect_aurora
+                    },
+                )
+                row(auroraTitle, "aurora", "northern lights", "fairy lights", "twinkle", "neon", "lightning", "storm", "winter", "christmas") {
                     effectRow(auroraTitle, inForce.aurora, lowTierNote) { winterPrefs.copy(aurora = it) }
                 }
-                val snowTitle = stringResource(R.string.winter_effect_snow)
-                row(snowTitle, "snow", "winter") { effectRow(snowTitle, inForce.snow) { winterPrefs.copy(snow = it) } }
-                val starsTitle = stringResource(R.string.winter_effect_stars)
-                row(starsTitle, "stars", "shooting", "winter") { effectRow(starsTitle, inForce.stars) { winterPrefs.copy(stars = it) } }
+                val snowTitle = stringResource(
+                    when {
+                        vice -> R.string.vice_effect_palms
+                        doom -> R.string.doom_effect_ash
+                        else -> R.string.winter_effect_snow
+                    },
+                )
+                row(snowTitle, "snow", "palms", "ash", "winter") { effectRow(snowTitle, inForce.snow) { winterPrefs.copy(snow = it) } }
+                val starsTitle = stringResource(
+                    when {
+                        christmas -> R.string.christmas_effect_stars
+                        vice -> R.string.vice_effect_stars
+                        doom -> R.string.doom_effect_embers
+                        else -> R.string.winter_effect_stars
+                    },
+                )
+                row(starsTitle, "stars", "shooting", "sleigh", "plane", "embers", "winter", "christmas") { effectRow(starsTitle, inForce.stars) { winterPrefs.copy(stars = it) } }
                 val glassTitle = stringResource(R.string.winter_effect_glass)
                 row(glassTitle, "glass", "blur", "winter") { effectRow(glassTitle, inForce.glass) { winterPrefs.copy(glass = it) } }
                 val frostTitle = stringResource(R.string.winter_effect_frost)
-                row(frostTitle, "frost", "ice", "winter") { effectRow(frostTitle, inForce.frost) { winterPrefs.copy(frost = it) } }
+                if (winter || christmas) row(frostTitle, "frost", "ice", "winter") { effectRow(frostTitle, inForce.frost) { winterPrefs.copy(frost = it) } }
                 // Not an effect but the scene: light mode stays light all day unless this is on.
                 val nightAfterSunset by AppSettings.winterNightSkyAfterSunset.collectAsStateWithLifecycle()
                 val nightTitle = stringResource(R.string.winter_night_after_sunset)
-                row(nightTitle, "night", "sunset", "dark", "winter") {
+                if (winter) row(nightTitle, "night", "sunset", "dark", "winter") {
                     SettingsRow(
                         title = nightTitle,
                         subtitle = stringResource(R.string.winter_night_after_sunset_subtitle),
@@ -4097,10 +4130,10 @@ internal fun SettingsGroup(
     val revealKey = androidx.compose.runtime.currentCompositeKeyHash
     Column(Modifier.reveal(settingsReveal, revealKey)) {
     if (header != null) {
-        // Ticket print rather than iOS's small caps: see [com.music.bitchord.ui.sonara.MonoLabel].
+        // A group's heading as Apple Music sets it: the app's face, sentence case, a step smaller.
         Text(
-            text = header.uppercase(Locale.ROOT),
-            style = MonoStyle.copy(fontSize = 10.5.sp, letterSpacing = 1.5.sp),
+            text = header,
+            style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.W600, letterSpacing = 0.1.sp),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(
                 start = GROUP_INSET + 6.dp,
@@ -5199,8 +5232,13 @@ private fun HumourSettingRow(title: String) {
     val language = androidx.compose.ui.text.intl.Locale.current.language
     val shown = com.music.bitchord.ui.screens.GreetingHumour.effective(level, language)
     val hour = remember { java.time.LocalTime.now().hour }
+    // The sample speaks as Home does: in the Christmas look, its Christmas voice.
+    val christmas = com.music.bitchord.ui.screens.GreetingHumour.christmas(
+        com.music.bitchord.ui.theme.LocalThemeTokens.current.id == com.music.bitchord.ui.theme.ThemeId.CHRISTMAS,
+        language,
+    )
     val sample = com.music.bitchord.ui.screens.GreetingHumour.trim(
-        org.jetbrains.compose.resources.stringArrayResource(com.music.bitchord.ui.screens.GreetingHumour.greetings(hour, shown)),
+        org.jetbrains.compose.resources.stringArrayResource(com.music.bitchord.ui.screens.GreetingHumour.greetings(hour, shown, christmas)),
         shown,
         quotes = false,
     ).let { lines -> lines.getOrNull(Math.floorMod(level * 7 + hour, lines.size.coerceAtLeast(1))) }

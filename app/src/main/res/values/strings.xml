@@ -1581,7 +1581,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">The original</string>
     <string name="theme_vice_line">Neon dusk</string>
-    <string name="theme_doom_line">Cold steel</string>
+    <string name="theme_doom_line">Doomsday storm</string>
     <string name="theme_preview_greeting">Good evening</string>
     <string name="theme_switch">Change theme</string>
     <string name="app_theme_title">Theme</string>
@@ -1596,6 +1596,17 @@
     <string name="winter_effect_aurora">Aurora animation</string>
     <string name="winter_effect_snow">Snowfall</string>
     <string name="winter_effect_stars">Stars and shooting stars</string>
+    <string name="christmas_effects">Christmas effects</string>
+    <string name="christmas_effect_lights">Twinkling fairy lights</string>
+    <string name="christmas_effect_stars">Stars and the sleigh</string>
+    <string name="vice_effects">Vice effects</string>
+    <string name="vice_effect_lights">Neon and shimmer</string>
+    <string name="vice_effect_palms">Swaying palms</string>
+    <string name="vice_effect_stars">Stars and the banner plane</string>
+    <string name="doom_effects">Doom effects</string>
+    <string name="doom_effect_storm">Storm and lightning</string>
+    <string name="doom_effect_ash">Falling ash</string>
+    <string name="doom_effect_embers">Rising embers</string>
     <string name="winter_effect_glass">Liquid-glass blur</string>
     <string name="winter_effect_frost">Frost edges</string>
     <string name="winter_effects_low_tier">Starts off on this phone, to keep it smooth</string>
@@ -1625,6 +1636,8 @@
     <string name="theme_space_line">The void</string>
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Black &amp; white</string>
+    <string name="theme_christmas">Christmas</string>
+    <string name="theme_christmas_line">Christmas Eve, lights on</string>
     <string name="space_effects">Space effects</string>
     <string name="space_effect_black_hole">Black hole animation</string>
     <string name="space_effect_infall">Infalling stars and tidal flares</string>

@@ -1596,7 +1596,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">Bản gốc</string>
     <string name="theme_vice_line">Hoàng hôn neon</string>
-    <string name="theme_doom_line">Thép lạnh</string>
+    <string name="theme_doom_line">Bão tận thế</string>
     <string name="theme_preview_greeting">Chào buổi tối</string>
     <string name="theme_switch">Đổi chủ đề</string>
     <string name="app_theme_title">Chủ đề</string>
@@ -1611,6 +1611,17 @@
     <string name="winter_effect_aurora">Hoạt ảnh cực quang</string>
     <string name="winter_effect_snow">Tuyết rơi</string>
     <string name="winter_effect_stars">Sao và sao băng</string>
+    <string name="christmas_effects">Hiệu ứng Giáng sinh</string>
+    <string name="christmas_effect_lights">Dây đèn lấp lánh</string>
+    <string name="christmas_effect_stars">Sao và xe trượt tuyết</string>
+    <string name="vice_effects">Hiệu ứng Vice</string>
+    <string name="vice_effect_lights">Neon và ánh lấp lánh</string>
+    <string name="vice_effect_palms">Hàng cọ đung đưa</string>
+    <string name="vice_effect_stars">Sao và máy bay kéo băng rôn</string>
+    <string name="doom_effects">Hiệu ứng Doom</string>
+    <string name="doom_effect_storm">Bão và sấm sét</string>
+    <string name="doom_effect_ash">Tro rơi</string>
+    <string name="doom_effect_embers">Tàn lửa bay lên</string>
     <string name="winter_effect_glass">Làm mờ kính lỏng</string>
     <string name="winter_effect_frost">Viền sương giá</string>
     <string name="winter_effects_low_tier">Mặc định tắt trên điện thoại này để giữ mượt</string>
@@ -1640,6 +1651,8 @@
     <string name="theme_space_line">Khoảng không</string>
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Đen trắng</string>
+    <string name="theme_christmas">Giáng sinh</string>
+    <string name="theme_christmas_line">Đêm Giáng sinh, đèn đã sáng</string>
     <string name="space_effects">Hiệu ứng vũ trụ</string>
     <string name="space_effect_black_hole">Hoạt ảnh hố đen</string>
     <string name="space_effect_infall">Sao rơi vào và chớp thủy triều</string>

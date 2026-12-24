@@ -303,13 +303,17 @@ private fun tileTint(item: MoodGenre): Color {
 private val TILE_HEIGHT = 76.dp
 private val TILE_SPACING = 10.dp
 
-/** Ticket print: small, spaced, fixed-width — the same labels as the rest of Sonara. */
-private val MONO_LABEL = TextStyle(
-    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
-    fontWeight = FontWeight.Medium,
-    fontSize = androidx.compose.ui.unit.TextUnit(10.5f, androidx.compose.ui.unit.TextUnitType.Sp),
-    letterSpacing = androidx.compose.ui.unit.TextUnit(1.5f, androidx.compose.ui.unit.TextUnitType.Sp),
-)
+/**
+ * A tile's small label, in the theme's own face (not the system's monospace, which never matched
+ * it), with tabular figures so counts line up.
+ */
+private val MONO_LABEL: TextStyle
+    @androidx.compose.runtime.Composable get() = androidx.compose.material3.MaterialTheme.typography.labelMedium.copy(
+        fontWeight = FontWeight.SemiBold,
+        fontSize = androidx.compose.ui.unit.TextUnit(11.5f, androidx.compose.ui.unit.TextUnitType.Sp),
+        letterSpacing = androidx.compose.ui.unit.TextUnit(0.3f, androidx.compose.ui.unit.TextUnitType.Sp),
+        fontFeatureSettings = "tnum",
+    )
 
 /** How strongly a cover shows through its tile's colour. */
 private const val ART_ALPHA = 0.55f

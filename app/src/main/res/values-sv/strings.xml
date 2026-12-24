@@ -1638,7 +1638,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">Originalet</string>
     <string name="theme_vice_line">Neonskymning</string>
-    <string name="theme_doom_line">Kallt stål</string>
+    <string name="theme_doom_line">Domedagsstorm</string>
     <string name="theme_preview_greeting">God kväll</string>
     <string name="theme_switch">Byt tema</string>
     <string name="app_theme_title">Tema</string>
@@ -1653,6 +1653,17 @@
     <string name="winter_effect_aurora">Norrskensanimation</string>
     <string name="winter_effect_snow">Snöfall</string>
     <string name="winter_effect_stars">Stjärnor och stjärnfall</string>
+    <string name="christmas_effects">Juleffekter</string>
+    <string name="christmas_effect_lights">Tindrande ljusslinga</string>
+    <string name="christmas_effect_stars">Stjärnor och släden</string>
+    <string name="vice_effects">Vice-effekter</string>
+    <string name="vice_effect_lights">Neon och glitter</string>
+    <string name="vice_effect_palms">Vajande palmer</string>
+    <string name="vice_effect_stars">Stjärnor och banderollplanet</string>
+    <string name="doom_effects">Doom-effekter</string>
+    <string name="doom_effect_storm">Storm och blixtar</string>
+    <string name="doom_effect_ash">Fallande aska</string>
+    <string name="doom_effect_embers">Stigande glöd</string>
     <string name="winter_effect_glass">Flytande glas-oskärpa</string>
     <string name="winter_effect_frost">Frostkanter</string>
     <string name="winter_effects_low_tier">Börjar avstängd på den här telefonen, för att hålla det mjukt</string>
@@ -1682,6 +1693,8 @@
     <string name="theme_space_line">Tomrummet</string>
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Svart &amp; vitt</string>
+    <string name="theme_christmas">Jul</string>
+    <string name="theme_christmas_line">Julafton, ljusen tända</string>
     <string name="space_effects">Rymdeffekter</string>
     <string name="space_effect_black_hole">Animation av svart hål</string>
     <string name="space_effect_infall">Infallande stjärnor och tidvattenbloss</string>

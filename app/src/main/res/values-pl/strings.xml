@@ -1717,7 +1717,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">Oryginał</string>
     <string name="theme_vice_line">Neonowy zmierzch</string>
-    <string name="theme_doom_line">Zimna stal</string>
+    <string name="theme_doom_line">Burza końca świata</string>
     <string name="theme_preview_greeting">Dobry wieczór</string>
     <string name="theme_switch">Zmień motyw</string>
     <string name="app_theme_title">Motyw</string>
@@ -1732,6 +1732,17 @@
     <string name="winter_effect_aurora">Animacja zorzy</string>
     <string name="winter_effect_snow">Opady śniegu</string>
     <string name="winter_effect_stars">Gwiazdy i spadające gwiazdy</string>
+    <string name="christmas_effects">Efekty świąteczne</string>
+    <string name="christmas_effect_lights">Migające lampki</string>
+    <string name="christmas_effect_stars">Gwiazdy i sanie</string>
+    <string name="vice_effects">Efekty Vice</string>
+    <string name="vice_effect_lights">Neony i migotanie</string>
+    <string name="vice_effect_palms">Kołyszące się palmy</string>
+    <string name="vice_effect_stars">Gwiazdy i samolot z banerem</string>
+    <string name="doom_effects">Efekty Doom</string>
+    <string name="doom_effect_storm">Burza i błyskawice</string>
+    <string name="doom_effect_ash">Opadający popiół</string>
+    <string name="doom_effect_embers">Unoszące się iskry</string>
     <string name="winter_effect_glass">Rozmycie płynnego szkła</string>
     <string name="winter_effect_frost">Oszronione krawędzie</string>
     <string name="winter_effects_low_tier">Na tym telefonie domyślnie wyłączone, by działał płynnie</string>
@@ -1761,6 +1772,8 @@
     <string name="theme_space_line">Pustka</string>
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Czerń i biel</string>
+    <string name="theme_christmas">Święta</string>
+    <string name="theme_christmas_line">Wigilia, światełka włączone</string>
     <string name="space_effects">Efekty kosmiczne</string>
     <string name="space_effect_black_hole">Animacja czarnej dziury</string>
     <string name="space_effect_infall">Spadające gwiazdy i rozbłyski pływowe</string>

@@ -208,7 +208,14 @@ fun HomeScreen(
             state = listState,
             // A little of the mark's colour at the head of the page, when it has a heading.
             modifier = Modifier.fillMaxSize().then(
-                if (title != null) Modifier.topGlow(com.music.bitchord.ui.theme.LocalThemeTokens.current.accent, depth = 280.dp, strength = 0.20f) else Modifier,
+                if (title == null) {
+                    Modifier
+                } else if (com.music.bitchord.ui.theme.LocalThemeTokens.current.id == com.music.bitchord.ui.theme.ThemeId.CHRISTMAS) {
+                    // Christmas: not its berry over the night sky but a breath of the fairy lights' gold.
+                    Modifier.topGlow(com.music.bitchord.ui.theme.LocalThemeTokens.current.accent2, depth = 220.dp, strength = 0.08f)
+                } else {
+                    Modifier.topGlow(com.music.bitchord.ui.theme.LocalThemeTokens.current.accent, depth = 280.dp, strength = 0.20f)
+                },
             ),
             // The heading sits higher than the other tabs' first row: pull the
             // whole feed up by [HOME_TITLE_LIFT] with it.
@@ -623,8 +630,11 @@ private fun HomeTitle(
         val hour = remember { java.time.LocalTime.now().hour }
         // As cheeky as the listener asked for in Settings › Miscellaneous › Humour.
         val chosenHumour by GreetingHumour.level.collectAsState()
-        val humour = GreetingHumour.effective(chosenHumour, androidx.compose.ui.text.intl.Locale.current.language)
-        val greetings = GreetingHumour.trim(stringArrayResource(GreetingHumour.greetings(hour, humour)), humour, quotes = false)
+        val language = androidx.compose.ui.text.intl.Locale.current.language
+        val humour = GreetingHumour.effective(chosenHumour, language)
+        // The Christmas look talks like it: its own greetings and lines at every level.
+        val christmas = GreetingHumour.christmas(themeTokens.id == com.music.bitchord.ui.theme.ThemeId.CHRISTMAS, language)
+        val greetings = GreetingHumour.trim(stringArrayResource(GreetingHumour.greetings(hour, humour, christmas)), humour, quotes = false)
         val greeting = greetings.pick(seed)
         val firstName = listenerName?.trim()?.substringBefore(' ')?.takeIf { it.isNotBlank() }
         val greetingLine = if (firstName != null) stringResource(Res.string.greeting_named, greeting, firstName) else greeting
@@ -649,7 +659,7 @@ private fun HomeTitle(
         // A line under it — funny, a little sarcastic, now and then sincere — that changes with
         // every visit. Stepped by a prime so it doesn't move in lockstep with the greeting.
         // Now and then the line is about the listener's own week instead — true, and a little pointed.
-        val quotes = GreetingHumour.trim(stringArrayResource(GreetingHumour.quotes(humour)), humour, quotes = true)
+        val quotes = GreetingHumour.trim(stringArrayResource(GreetingHumour.quotes(humour, christmas)), humour, quotes = true)
         // Polite leaves out the pointed lines about the listener's own week.
         val quote = if (humour != GreetingHumour.POLITE && personalLines.isNotEmpty() && Math.floorMod(seed, 3) == 0) {
             personalLines.pick(seed / 3)

@@ -1616,7 +1616,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">L\'originale</string>
     <string name="theme_vice_line">Crepuscolo neon</string>
-    <string name="theme_doom_line">Acciaio freddo</string>
+    <string name="theme_doom_line">Tempesta apocalittica</string>
     <string name="theme_preview_greeting">Buonasera</string>
     <string name="theme_switch">Cambia tema</string>
     <string name="app_theme_title">Tema</string>
@@ -1631,6 +1631,17 @@
     <string name="winter_effect_aurora">Animazione aurora</string>
     <string name="winter_effect_snow">Nevicata</string>
     <string name="winter_effect_stars">Stelle e stelle cadenti</string>
+    <string name="christmas_effects">Effetti di Natale</string>
+    <string name="christmas_effect_lights">Lucine che brillano</string>
+    <string name="christmas_effect_stars">Stelle e la slitta</string>
+    <string name="vice_effects">Effetti di Vice</string>
+    <string name="vice_effect_lights">Neon e riflessi</string>
+    <string name="vice_effect_palms">Palme che ondeggiano</string>
+    <string name="vice_effect_stars">Stelle e l’aereo con lo striscione</string>
+    <string name="doom_effects">Effetti di Doom</string>
+    <string name="doom_effect_storm">Tempesta e fulmini</string>
+    <string name="doom_effect_ash">Cenere che cade</string>
+    <string name="doom_effect_embers">Braci che salgono</string>
     <string name="winter_effect_glass">Sfocatura vetro liquido</string>
     <string name="winter_effect_frost">Bordi brinati</string>
     <string name="winter_effects_low_tier">All’inizio è spento su questo telefono, per restare fluido</string>
@@ -1660,6 +1671,8 @@
     <string name="theme_space_line">Il vuoto</string>
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Bianco e nero</string>
+    <string name="theme_christmas">Natale</string>
+    <string name="theme_christmas_line">La Vigilia, luci accese</string>
     <string name="space_effects">Effetti spaziali</string>
     <string name="space_effect_black_hole">Animazione del buco nero</string>
     <string name="space_effect_infall">Stelle che cadono e lampi mareali</string>

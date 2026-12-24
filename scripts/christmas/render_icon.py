@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Writes the Christmas theme's app icon as vector drawables: the Sonara mark as a tree.
+
+    python3 scripts/christmas/render_icon.py
+
+The mark's three arcs share one centre, (54, 22), and widen downward: stacked like that they are
+already a tree's tiers. Evergreen arcs, small lights hanging from them, a gold star on top, on a
+midnight-pine ground with a warm glow behind the star. Original artwork; the arcs' geometry is the
+mark's own. Writes the adaptive icon's background and foreground and a flattened preview.
+"""
+import math
+import os
+
+RES = os.path.join(os.path.dirname(__file__), "../../app/src/main/res/drawable")
+CX, CY = 54.0, 22.0
+ARCS = [  # radius, start colour, end colour (left to right)
+    (22.0, "#FFB8F5CF", "#FF8BE6B2"),
+    (36.0, "#FF63D394", "#FF3BB473"),
+    (50.0, "#FF2E9D61", "#FF1C7A4A"),
+]
+SWEEP = math.radians(38.0)
+STROKE = 8.5
+# Where the lights hang on each arc (degrees from straight down) and their colours.
+LIGHTS = [
+    [(-20, "#FFFFD27A"), (20, "#FFFF4D5E")],
+    [(-28, "#FFFF4D5E"), (0, "#FFFFF3DA"), (28, "#FFFFD27A")],
+    [(-31, "#FFFFD27A"), (-10, "#FFFF4D5E"), (10, "#FFFFF3DA"), (31, "#FFFF4D5E")],
+]
+STAR = (54.0, 27.5, 6.6, 2.7)  # centre x, y, outer and inner radius
+
+
+def point(r, deg):
+    a = math.radians(deg)
+    return CX + r * math.sin(a), CY + r * math.cos(a)
+
+
+def arc_path(r):
+    x0, y0 = CX - r * math.sin(SWEEP), CY + r * math.cos(SWEEP)
+    x1 = CX + r * math.sin(SWEEP)
+    return f"M{x0:.2f},{y0:.2f}A{r:.0f},{r:.0f} 0 0 0 {x1:.2f},{y0:.2f}"
+
+
+def star_path():
+    x, y, ro, ri = STAR
+    pts = []
+    for i in range(10):
+        r = ro if i % 2 == 0 else ri
+        a = -math.pi / 2 + i * math.pi / 5
+        pts.append(f"{x + r * math.cos(a):.2f},{y + r * math.sin(a):.2f}")
+    return "M" + "L".join(pts) + "Z"
+
+
+def gradient(sx, sy, ex, ey, stops, kind="linear"):
+    items = "".join(f'<item android:offset="{o}" android:color="{c}" />' for o, c in stops)
+    return (f'<aapt:attr name="android:{{attr}}"><gradient android:type="{kind}" android:startX="{sx}" '
+            f'android:startY="{sy}" android:endX="{ex}" android:endY="{ey}">{items}</gradient></aapt:attr>')
+
+
+def radial(cx, cy, r, stops):
+    items = "".join(f'<item android:offset="{o}" android:color="{c}" />' for o, c in stops)
+    return (f'<aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="{cx}" '
+            f'android:centerY="{cy}" android:gradientRadius="{r}">{items}</gradient></aapt:attr>')
+
+
+def background():
+    out = ['<path android:pathData="M0,0h108v108h-108z">',
+           gradient(54, 0, 54, 108, [(0, "#FF0D3326"), (0.55, "#FF061A13"), (1, "#FF020A07")]).replace("{attr}", "fillColor"),
+           '</path>',
+           '<path android:pathData="M0,0h108v108h-108z">',
+           radial(54, 30, 46, [(0, "#55FFC46B"), (0.45, "#18FF9D52"), (1, "#00FF9D52")]),
+           '</path>']
+    # A few flakes of snow, fixed.
+    flakes = [(14, 18, 0.9), (88, 14, 0.7), (96, 40, 1.0), (10, 52, 0.8), (22, 84, 0.7), (82, 90, 0.9), (70, 8, 0.6), (40, 96, 0.6)]
+    for x, y, r in flakes:
+        out.append(f'<path android:fillColor="#66FFFFFF" android:pathData="M{x - r},{y}a{r},{r} 0 1,0 {2 * r},0a{r},{r} 0 1,0 {-2 * r},0" />')
+    return out
+
+
+def foreground():
+    out = []
+    for r, c0, c1 in ARCS:
+        x0 = CX - r * math.sin(SWEEP)
+        x1 = CX + r * math.sin(SWEEP)
+        out.append(f'<path android:pathData="{arc_path(r)}" android:strokeWidth="{STROKE}" android:strokeLineCap="round" android:fillColor="#00000000">')
+        out.append(gradient(f"{x0:.2f}", 50, f"{x1:.2f}", 50, [(0, c0), (1, c1)]).replace("{attr}", "strokeColor"))
+        out.append('</path>')
+    for (r, _, _), lights in zip(ARCS, LIGHTS):
+        for deg, colour in lights:
+            # Hanging just under the arc's stroke.
+            x, y = point(r + STROKE / 2 + 0.9, deg)
+            out.append(f'<path android:pathData="M{x - 3.6:.2f},{y:.2f}a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0">')
+            out.append(radial(f"{x:.2f}", f"{y:.2f}", 3.6, [(0, colour[:3] + "40" + colour[3:] if False else "#30" + colour[3:]), (1, "#00" + colour[3:])]))
+            out.append('</path>')
+            out.append(f'<path android:fillColor="{colour}" android:pathData="M{x - 1.9:.2f},{y:.2f}a1.9,1.9 0 1,0 3.8,0a1.9,1.9 0 1,0 -3.8,0" />')
+    x, y, ro, _ = STAR
+    out.append(f'<path android:pathData="M{x - ro * 1.9:.2f},{y:.2f}a{ro * 1.9:.2f},{ro * 1.9:.2f} 0 1,0 {ro * 3.8:.2f},0a{ro * 1.9:.2f},{ro * 1.9:.2f} 0 1,0 {-ro * 3.8:.2f},0">')
+    out.append(radial(x, y, f"{ro * 1.9:.2f}", [(0, "#66FFD27A"), (1, "#00FFD27A")]))
+    out.append('</path>')
+    out.append(f'<path android:pathData="{star_path()}">')
+    out.append(gradient(x, y - ro, x, y + ro, [(0, "#FFFFF1C4"), (1, "#FFF2B44A")]).replace("{attr}", "fillColor"))
+    out.append('</path>')
+    return out
+
+
+def vector(comment, body):
+    return ('<?xml version="1.0" encoding="utf-8"?>\n'
+            f'<!-- {comment} Generated by scripts/christmas/render_icon.py. -->\n'
+            '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
+            '    xmlns:aapt="http://schemas.android.com/aapt"\n'
+            '    android:width="108dp"\n    android:height="108dp"\n'
+            '    android:viewportWidth="108"\n    android:viewportHeight="108">\n    '
+            + "\n    ".join(body) + "\n</vector>\n")
+
+
+def main():
+    what = "Christmas icon: the Sonara mark as a tree, lit, with a star, on midnight pine. Original artwork; the arcs' geometry is the mark's own."
+    files = {
+        "ic_theme_christmas_background.xml": vector(what + " Background layer.", background()),
+        "ic_theme_christmas_foreground.xml": vector(what + " Foreground layer.", foreground()),
+        "ic_theme_christmas_preview.xml": vector(what + " Flattened for in-app previews (Compose cannot draw adaptive icons).", background() + foreground()),
+    }
+    for name, text in files.items():
+        with open(os.path.join(RES, name), "w") as f:
+            f.write(text)
+        print(name, len(text))
+
+
+if __name__ == "__main__":
+    main()

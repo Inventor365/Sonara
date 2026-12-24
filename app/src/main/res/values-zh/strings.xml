@@ -1657,7 +1657,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">原版</string>
     <string name="theme_vice_line">霓虹黄昏</string>
-    <string name="theme_doom_line">冷钢</string>
+    <string name="theme_doom_line">末日风暴</string>
     <string name="theme_preview_greeting">晚上好</string>
     <string name="theme_switch">更换主题</string>
     <string name="app_theme_title">主题</string>
@@ -1672,6 +1672,17 @@
     <string name="winter_effect_aurora">极光动画</string>
     <string name="winter_effect_snow">降雪</string>
     <string name="winter_effect_stars">星星与流星</string>
+    <string name="christmas_effects">圣诞效果</string>
+    <string name="christmas_effect_lights">闪烁的灯串</string>
+    <string name="christmas_effect_stars">星星与雪橇</string>
+    <string name="vice_effects">Vice 效果</string>
+    <string name="vice_effect_lights">霓虹与波光</string>
+    <string name="vice_effect_palms">摇曳的棕榈</string>
+    <string name="vice_effect_stars">星星与拖着横幅的飞机</string>
+    <string name="doom_effects">Doom 效果</string>
+    <string name="doom_effect_storm">风暴与闪电</string>
+    <string name="doom_effect_ash">飘落的灰烬</string>
+    <string name="doom_effect_embers">升起的余烬</string>
     <string name="winter_effect_glass">液态玻璃模糊</string>
     <string name="winter_effect_frost">霜冻边缘</string>
     <string name="winter_effects_low_tier">在此手机上默认关闭，以保持流畅</string>
@@ -1701,6 +1712,8 @@
     <string name="theme_space_line">虚空</string>
     <string name="theme_mono">黑白</string>
     <string name="theme_mono_line">黑与白</string>
+    <string name="theme_christmas">圣诞</string>
+    <string name="theme_christmas_line">平安夜，灯火亮起</string>
     <string name="space_effects">太空效果</string>
     <string name="space_effect_black_hole">黑洞动画</string>
     <string name="space_effect_infall">坠落的星星与潮汐闪焰</string>

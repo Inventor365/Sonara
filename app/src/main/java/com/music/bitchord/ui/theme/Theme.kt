@@ -203,7 +203,7 @@ private val ViceScheme = darkColorScheme(
 )
 
 /**
- * Doom: Latverian steel. Gunmetal and black, toxic emerald primary, cold brass and steel.
+ * Doom: Doomsday. Gunmetal and black under a storm, emerald primary, cold brass and steel.
  */
 private val DoomScheme = darkColorScheme(
     primary = DoomColors.Emerald,
@@ -369,6 +369,49 @@ private val SpaceScheme = darkColorScheme(
     surfaceContainerHighest = com.music.bitchord.ui.theme.SpaceColors.SurfaceHigh,
 )
 
+/**
+ * Christmas Eve: pine surfaces, warm snow-white words, the holly berry where you tap (with wine
+ * on it, as Vice does its pink), candle gold second. Tints stay green so nothing turns pink.
+ */
+private val ChristmasScheme = darkColorScheme(
+    primary = com.music.bitchord.ui.theme.ChristmasColors.Berry,
+    onPrimary = com.music.bitchord.ui.theme.ChristmasColors.BerryInk,
+    primaryContainer = Color(0xFF4A0F18),
+    onPrimaryContainer = Color(0xFFFFD9DC),
+    inversePrimary = Color(0xFFB3202F),
+    secondary = com.music.bitchord.ui.theme.ChristmasColors.Gold,
+    onSecondary = Color(0xFF241800),
+    secondaryContainer = Color(0xFF2E2410),
+    onSecondaryContainer = Color(0xFFFCE7B8),
+    tertiary = com.music.bitchord.ui.theme.ChristmasColors.Holly,
+    onTertiary = Color(0xFF00210F),
+    tertiaryContainer = Color(0xFF0F3322),
+    onTertiaryContainer = Color(0xFFBFF2D3),
+    background = com.music.bitchord.ui.theme.ChristmasColors.Pine,
+    onBackground = com.music.bitchord.ui.theme.ChristmasColors.Snow,
+    surface = com.music.bitchord.ui.theme.ChristmasColors.Spruce,
+    onSurface = com.music.bitchord.ui.theme.ChristmasColors.Snow,
+    surfaceVariant = com.music.bitchord.ui.theme.ChristmasColors.SpruceHigh,
+    onSurfaceVariant = com.music.bitchord.ui.theme.ChristmasColors.Frost,
+    surfaceTint = Color(0xFF6E8C7E),
+    inverseSurface = Color(0xFFEDE7DC),
+    inverseOnSurface = Color(0xFF14201B),
+    error = Color(0xFFFF8A80),
+    onError = Color(0xFF2D0000),
+    errorContainer = Color(0xFF5A1A18),
+    onErrorContainer = Color(0xFFFFDAD6),
+    outline = Color(0xFF3A5046),
+    outlineVariant = Color(0xFF1B2E26),
+    scrim = Color.Black,
+    surfaceBright = Color(0xFF1B3229),
+    surfaceDim = com.music.bitchord.ui.theme.ChristmasColors.Pine,
+    surfaceContainerLowest = com.music.bitchord.ui.theme.ChristmasColors.PineDeep,
+    surfaceContainerLow = Color(0xFF091812),
+    surfaceContainer = com.music.bitchord.ui.theme.ChristmasColors.Spruce,
+    surfaceContainerHigh = Color(0xFF11271F),
+    surfaceContainerHighest = com.music.bitchord.ui.theme.ChristmasColors.SpruceHigh,
+)
+
 /** Winter day: snow and frosted-glass surfaces, glacier blues, deep navy text. */
 private val WinterDayScheme = lightColorScheme(
     primary = WinterColors.IceBlue,
@@ -416,7 +459,47 @@ val QuicksandFamily = FontFamily(
     Font(R.font.quicksand_variable, FontWeight.W700, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
 )
 
-/** Righteous: rounded, retro, a little glam — Vice's headings. OFL; see assets/licenses. */
+/**
+ * Fraunces: a soft old-style serif, the face of a Christmas card — Christmas's headings. Pinned to
+ * its softest, steadiest cut (SOFT 100, WONK 0, opsz 48) and subset to Latin by
+ * scripts/christmas (other scripts fall back to the system face); OFL, see assets/licenses.
+ */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+val FrauncesFamily = FontFamily(
+    Font(R.font.fraunces_variable, FontWeight.W500, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
+    Font(R.font.fraunces_variable, FontWeight.W600, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+    Font(R.font.fraunces_variable, FontWeight.W700, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
+)
+
+/**
+ * Sora: a geometric sans, light and open, for Space's headings. A variable font (100-800); OFL, see
+ * assets/licenses.
+ */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+val SoraFamily = FontFamily(
+    Font(R.font.sora_variable, FontWeight.W300, variationSettings = FontVariation.Settings(FontVariation.weight(300))),
+    Font(R.font.sora_variable, FontWeight.W400, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
+    Font(R.font.sora_variable, FontWeight.W600, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+)
+
+/**
+ * Yellowtail: a 1950s sign-painter's script, the lettering on a neon motel sign — Vice's headings.
+ * Apache 2.0, see assets/licenses; subset to Latin (other scripts fall back to the system face).
+ */
+val YellowtailFamily = FontFamily(Font(R.font.yellowtail_regular, FontWeight.W400))
+
+/**
+ * Cinzel: Roman inscriptional capitals, the letters cut into a monument — Doom's headings. A
+ * variable font (500-900), subset to Latin; OFL, see assets/licenses.
+ */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+val CinzelFamily = FontFamily(
+    Font(R.font.cinzel_variable, FontWeight.W600, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+    Font(R.font.cinzel_variable, FontWeight.W700, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
+    Font(R.font.cinzel_variable, FontWeight.W800, variationSettings = FontVariation.Settings(FontVariation.weight(800))),
+)
+
+/** Righteous: rounded, retro, a little glam — formerly Vice's headings. OFL; see assets/licenses. */
 val RighteousFamily = FontFamily(Font(R.font.righteous_regular, FontWeight.W400))
 
 /**
@@ -459,16 +542,18 @@ fun themeColorScheme(id: ThemeId, dark: Boolean): ColorScheme = when (id) {
     ThemeId.WINTER -> if (dark) WinterNightScheme else WinterDayScheme
     ThemeId.SPACE -> SpaceScheme
     ThemeId.MONO -> MonoScheme
+    ThemeId.CHRISTMAS -> ChristmasScheme
 }
 
 /** The tokens for [id] in a dark or light app, with the heading face only this module can load. */
 fun themeTokensFor(id: ThemeId, dark: Boolean = true): ThemeTokens = when (id) {
     ThemeId.SONARA -> ThemeTokens.Sonara
-    ThemeId.VICE -> ThemeTokens.Vice.copy(headingFamily = RighteousFamily)
-    ThemeId.DOOM -> ThemeTokens.Doom.copy(headingFamily = OswaldFamily)
+    ThemeId.VICE -> ThemeTokens.Vice.copy(headingFamily = YellowtailFamily)
+    ThemeId.DOOM -> ThemeTokens.Doom.copy(headingFamily = CinzelFamily)
     ThemeId.WINTER -> id.tokens(dark).copy(headingFamily = QuicksandFamily)
-    ThemeId.SPACE -> id.tokens(dark).copy(headingFamily = SFProDisplay)
+    ThemeId.SPACE -> id.tokens(dark).copy(headingFamily = SoraFamily)
     ThemeId.MONO -> ThemeTokens.Mono.copy(headingFamily = DotoFamily)
+    ThemeId.CHRISTMAS -> ThemeTokens.Christmas.copy(headingFamily = FrauncesFamily)
 }
 
 
@@ -480,15 +565,22 @@ fun themeTokensFor(id: ThemeId, dark: Boolean = true): ThemeTokens = when (id) {
 private fun Typography.withHeadings(tokens: ThemeTokens): Typography {
     val family = tokens.headingFamily ?: return this
     val (weight, spacing) = when (tokens.id) {
-        ThemeId.DOOM -> FontWeight.W600 to 0.4.sp
+        // Carved capitals, as on a monument: bold, the tracking a little open.
+        ThemeId.DOOM -> FontWeight.W700 to 0.5.sp
+        // A neon sign's script, joined up: no extra tracking.
+        ThemeId.VICE -> FontWeight.W400 to 0.sp
         ThemeId.WINTER -> FontWeight.W700 to 0.sp
-        // A film title card: the regular cut, big and light-feeling, the tracking a touch open.
-        ThemeId.SPACE -> FontWeight.W400 to 0.35.sp
+        // Light and open, like a mission's title card: Sora's thin geometry, a little tracking.
+        ThemeId.SPACE -> FontWeight.W300 to 0.25.sp
         // Dots need air between them to read as letters.
         ThemeId.MONO -> FontWeight.W800 to 0.6.sp
+        // A soft serif, set semibold and a hair tight, like the title on a card.
+        ThemeId.CHRISTMAS -> FontWeight.W600 to (-0.2).sp
         else -> FontWeight.W400 to 0.2.sp
     }
-    fun TextStyle.heading() = copy(fontFamily = family, fontWeight = weight, letterSpacing = spacing)
+    // Yellowtail's small letters read a size down from the others: set it a little larger.
+    val grow = if (tokens.id == ThemeId.VICE) 1.14f else 1f
+    fun TextStyle.heading() = copy(fontFamily = family, fontWeight = weight, letterSpacing = spacing, fontSize = fontSize * grow)
     return copy(
         displayLarge = displayLarge.heading(),
         displayMedium = displayMedium.heading(),
@@ -508,7 +600,7 @@ private fun shapesFor(tokens: ThemeTokens): Shapes = when {
         large = CutCornerShape(14.dp),
         extraLarge = CutCornerShape(20.dp),
     )
-    tokens.id == ThemeId.VICE || tokens.id == ThemeId.WINTER || tokens.id == ThemeId.SPACE -> Shapes(
+    tokens.id == ThemeId.VICE || tokens.id == ThemeId.WINTER || tokens.id == ThemeId.SPACE || tokens.id == ThemeId.CHRISTMAS -> Shapes(
         extraSmall = RoundedCornerShape(8.dp),
         small = RoundedCornerShape(12.dp),
         medium = RoundedCornerShape(18.dp),

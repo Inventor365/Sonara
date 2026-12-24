@@ -47,8 +47,13 @@ class ThemeBackdropPainter {
             spaceStill?.let { drawSpaceStill(it) }
             return@with
         }
-        if (tokens.motif == ThemeMotif.AURORA || tokens.motif == ThemeMotif.GLACIER) {
-            // Winter's sky is a painted plate and live layers (WinterScene), not vectors: the
+        if (tokens.motif == ThemeMotif.SUNSET || tokens.motif == ThemeMotif.CREST) {
+            // Vice and Doom are painted plates and live layers too (ViceScene, DoomScene).
+            art?.let { if (tokens.motif == ThemeMotif.SUNSET) drawViceStill(it) else drawWinterArt(it) }
+            return@with
+        }
+        if (tokens.motif == ThemeMotif.AURORA || tokens.motif == ThemeMotif.GLACIER || tokens.motif == ThemeMotif.EVE) {
+            // Winter's (and Christmas's) sky is a painted plate and live layers (WinterScene), not vectors: the
             // plate's foot fades out, so the page colour carries on beneath with no seam.
             art?.let { drawWinterArt(it) }
             if (tokens.edge == ThemeEdge.FROST && effects.frost) frostCorners(tokens, top = STATUS_BAR_CLEARANCE.toPx())
@@ -78,7 +83,7 @@ class ThemeBackdropPainter {
         when (tokens.motif) {
             ThemeMotif.SUNSET -> drawSunset(tokens, hero)
             ThemeMotif.CREST -> drawCrest(tokens, hero)
-            ThemeMotif.AURORA, ThemeMotif.GLACIER, ThemeMotif.VOID, ThemeMotif.NONE -> Unit
+            ThemeMotif.AURORA, ThemeMotif.GLACIER, ThemeMotif.VOID, ThemeMotif.EVE, ThemeMotif.NONE -> Unit
         }
         // Into the page: the motif is gone before the first row of content.
         drawRect(
@@ -125,7 +130,7 @@ class ThemeBackdropPainter {
                 }
             }
             // Winter and Space are painted plates, drawn above.
-            ThemeMotif.AURORA, ThemeMotif.GLACIER, ThemeMotif.VOID -> Unit
+            ThemeMotif.AURORA, ThemeMotif.GLACIER, ThemeMotif.VOID, ThemeMotif.EVE -> Unit
             ThemeMotif.NONE -> Unit
         }
     }

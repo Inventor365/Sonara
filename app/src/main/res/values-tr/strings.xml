@@ -1660,7 +1660,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">Orijinal</string>
     <string name="theme_vice_line">Neon gün batımı</string>
-    <string name="theme_doom_line">Soğuk çelik</string>
+    <string name="theme_doom_line">Kıyamet fırtınası</string>
     <string name="theme_preview_greeting">İyi akşamlar</string>
     <string name="theme_switch">Temayı değiştir</string>
     <string name="app_theme_title">Tema</string>
@@ -1675,6 +1675,17 @@
     <string name="winter_effect_aurora">Aurora animasyonu</string>
     <string name="winter_effect_snow">Kar yağışı</string>
     <string name="winter_effect_stars">Yıldızlar ve kayan yıldızlar</string>
+    <string name="christmas_effects">Noel efektleri</string>
+    <string name="christmas_effect_lights">Göz kırpan ışıklar</string>
+    <string name="christmas_effect_stars">Yıldızlar ve kızak</string>
+    <string name="vice_effects">Vice efektleri</string>
+    <string name="vice_effect_lights">Neon ve parıltı</string>
+    <string name="vice_effect_palms">Salınan palmiyeler</string>
+    <string name="vice_effect_stars">Yıldızlar ve pankartlı uçak</string>
+    <string name="doom_effects">Doom efektleri</string>
+    <string name="doom_effect_storm">Fırtına ve şimşek</string>
+    <string name="doom_effect_ash">Düşen kül</string>
+    <string name="doom_effect_embers">Yükselen kıvılcımlar</string>
     <string name="winter_effect_glass">Sıvı cam bulanıklığı</string>
     <string name="winter_effect_frost">Kırağı kenarlar</string>
     <string name="winter_effects_low_tier">Akıcı kalması için bu telefonda başta kapalı</string>
@@ -1704,6 +1715,8 @@
     <string name="theme_space_line">Boşluk</string>
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Siyah beyaz</string>
+    <string name="theme_christmas">Noel</string>
+    <string name="theme_christmas_line">Noel arifesi, ışıklar yanık</string>
     <string name="space_effects">Uzay efektleri</string>
     <string name="space_effect_black_hole">Kara delik animasyonu</string>
     <string name="space_effect_infall">Düşen yıldızlar ve gelgit parlamaları</string>

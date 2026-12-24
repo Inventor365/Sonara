@@ -1638,7 +1638,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">نسخهٔ اصلی</string>
     <string name="theme_vice_line">غروب نئونی</string>
-    <string name="theme_doom_line">فولاد سرد</string>
+    <string name="theme_doom_line">طوفان آخرالزمان</string>
     <string name="theme_preview_greeting">عصر بخیر</string>
     <string name="theme_switch">تغییر پوسته</string>
     <string name="app_theme_title">پوسته</string>
@@ -1653,6 +1653,17 @@
     <string name="winter_effect_aurora">پویانمایی شفق قطبی</string>
     <string name="winter_effect_snow">بارش برف</string>
     <string name="winter_effect_stars">ستاره‌ها و شهاب‌ها</string>
+    <string name="christmas_effects">جلوه‌های کریسمس</string>
+    <string name="christmas_effect_lights">ریسه‌های چشمک‌زن</string>
+    <string name="christmas_effect_stars">ستاره‌ها و سورتمه</string>
+    <string name="vice_effects">جلوه‌های Vice</string>
+    <string name="vice_effect_lights">نئون و درخشش</string>
+    <string name="vice_effect_palms">نخل‌های رقصان</string>
+    <string name="vice_effect_stars">ستاره‌ها و هواپیمای پلاکارد</string>
+    <string name="doom_effects">جلوه‌های Doom</string>
+    <string name="doom_effect_storm">طوفان و آذرخش</string>
+    <string name="doom_effect_ash">خاکستر ریزان</string>
+    <string name="doom_effect_embers">اخگرهای بالارونده</string>
     <string name="winter_effect_glass">محوشدگی شیشهٔ مایع</string>
     <string name="winter_effect_frost">لبه‌های یخ‌زده</string>
     <string name="winter_effects_low_tier">روی این گوشی خاموش شروع می‌شود تا روان بماند</string>
@@ -1682,6 +1693,8 @@
     <string name="theme_space_line">تهیگی</string>
     <string name="theme_mono">تک‌رنگ</string>
     <string name="theme_mono_line">سیاه و سفید</string>
+    <string name="theme_christmas">کریسمس</string>
+    <string name="theme_christmas_line">شب کریسمس، چراغ‌ها روشن</string>
     <string name="space_effects">جلوه‌های فضا</string>
     <string name="space_effect_black_hole">پویانمایی سیاه‌چاله</string>
     <string name="space_effect_infall">ستاره‌های در حال سقوط و شراره‌های کشندی</string>

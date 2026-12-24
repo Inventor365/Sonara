@@ -1649,7 +1649,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">El original</string>
     <string name="theme_vice_line">Atardecer neón</string>
-    <string name="theme_doom_line">Acero frío</string>
+    <string name="theme_doom_line">Tormenta del fin del mundo</string>
     <string name="theme_preview_greeting">Buenas noches</string>
     <string name="theme_switch">Cambiar tema</string>
     <string name="app_theme_title">Tema</string>
@@ -1664,6 +1664,17 @@
     <string name="winter_effect_aurora">Animación de aurora</string>
     <string name="winter_effect_snow">Nevada</string>
     <string name="winter_effect_stars">Estrellas y estrellas fugaces</string>
+    <string name="christmas_effects">Efectos de Navidad</string>
+    <string name="christmas_effect_lights">Luces que titilan</string>
+    <string name="christmas_effect_stars">Estrellas y el trineo</string>
+    <string name="vice_effects">Efectos de Vice</string>
+    <string name="vice_effect_lights">Neón y destellos</string>
+    <string name="vice_effect_palms">Palmeras al viento</string>
+    <string name="vice_effect_stars">Estrellas y la avioneta con pancarta</string>
+    <string name="doom_effects">Efectos de Doom</string>
+    <string name="doom_effect_storm">Tormenta y rayos</string>
+    <string name="doom_effect_ash">Ceniza que cae</string>
+    <string name="doom_effect_embers">Brasas que suben</string>
     <string name="winter_effect_glass">Desenfoque de cristal líquido</string>
     <string name="winter_effect_frost">Bordes escarchados</string>
     <string name="winter_effects_low_tier">Empieza desactivado en este teléfono para que vaya fluido</string>
@@ -1693,6 +1704,8 @@
     <string name="theme_space_line">El vacío</string>
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Blanco y negro</string>
+    <string name="theme_christmas">Navidad</string>
+    <string name="theme_christmas_line">Nochebuena, luces encendidas</string>
     <string name="space_effects">Efectos del espacio</string>
     <string name="space_effect_black_hole">Animación del agujero negro</string>
     <string name="space_effect_infall">Estrellas que caen y destellos de marea</string>

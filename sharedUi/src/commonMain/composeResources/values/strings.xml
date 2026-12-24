@@ -595,6 +595,129 @@
         <item>Hydrate, then cause a scene.</item>
         <item>Legally this counts as a rave.</item>
     </string-array>
+    <!-- The Christmas look's greetings and lines (GreetingHumour), English only: Polite takes the
+         first two greetings and the gentle head of the lines, as the everyday sets do. -->
+    <string-array name="christmas_greetings">
+        <item>Merry Christmas</item>
+        <item>Happy holidays</item>
+        <item>Season’s greetings</item>
+        <item>Ho ho hello</item>
+        <item>Fa-la-la-la-la</item>
+        <item>Jingle, jangle</item>
+        <item>Cosy mode: on</item>
+        <item>Merry everything</item>
+        <item>Peak jumper season</item>
+        <item>Sleigh all day</item>
+        <item>Snow way, hi</item>
+        <item>Tinsel-tastic</item>
+    </string-array>
+    <string-array name="christmas_greetings_cheeky">
+        <item>Santa saw that skip</item>
+        <item>Naughty list adjacent</item>
+        <item>Elf on the shelf, you on the aux</item>
+        <item>Cookie thief</item>
+        <item>Professional present shaker</item>
+        <item>Chief carol skipper</item>
+        <item>Re-gifter, we see you</item>
+        <item>Already in pyjamas</item>
+        <item>Leftovers strategist</item>
+        <item>Nice list? Bold claim</item>
+        <item>Wrapping-paper hoarder</item>
+    </string-array>
+    <string-array name="christmas_greetings_unhinged">
+        <item>The reindeer unionised</item>
+        <item>Feral on eggnog</item>
+        <item>Tinsel goblin</item>
+        <item>Gremlin in a jumper</item>
+        <item>Santa’s least stable elf</item>
+        <item>Christmas cryptid</item>
+        <item>Chaos in a Santa hat</item>
+        <item>Sugar-plum feral</item>
+        <item>Fruitcake whisperer</item>
+        <item>Unwrapped and unhinged</item>
+    </string-array>
+    <string-array name="christmas_greetings_dark">
+        <item>Another year survived</item>
+        <item>’Tis the season to cope</item>
+        <item>Silent night, loud thoughts</item>
+        <item>Festive and finite</item>
+        <item>Merry, technically</item>
+        <item>Ghost of playlists past</item>
+        <item>Cheer: mandatory</item>
+        <item>Joy, scheduled annually</item>
+        <item>Hark, the existential dread</item>
+    </string-array>
+    <string-array name="christmas_quotes">
+        <item>The lights are up. The volume should be too.</item>
+        <item>A playlist is just a stocking you can hear.</item>
+        <item>Snow outside, warm songs inside.</item>
+        <item>Put the kettle on. Then the next song.</item>
+        <item>Wrap yourself in something soft and turn this up.</item>
+        <item>Every song tonight comes with a free cosy jumper.</item>
+        <item>Christmas is a feeling. So is a good chorus.</item>
+        <item>Pour something warm. Press play. Repeat till January.</item>
+        <item>No chimney needed: the music comes in through your ears.</item>
+        <item>Fairy lights and a good bassline: the whole recipe.</item>
+        <item>Somewhere, a reindeer is tapping a hoof to this.</item>
+        <item>Tonight’s forecast: heavy snow and heavier choruses.</item>
+        <item>Turn the big light off. Turn the fairy lights on.</item>
+        <item>Hot chocolate tastes better with a soundtrack.</item>
+        <item>Snowed in? Perfect excuse for one more album.</item>
+        <item>The best present is the one you can play on repeat.</item>
+        <item>Santa’s sleigh has an aux cable. True story.</item>
+        <item>Yes, it’s still Christmas music season. It’s always Christmas music season.</item>
+        <item>You’ve heard that one song 400 times this month. Press play anyway.</item>
+        <item>Your relatives can’t ask about your plans if you’re wearing headphones.</item>
+        <item>Rate the mince pies out of ten. Then rate this song.</item>
+        <item>Hum along. Nobody’s judging. The cat is, a bit.</item>
+    </string-array>
+    <string-array name="christmas_quotes_cheeky">
+        <item>Santa’s list called. You’re on the ‘skips the second verse’ page.</item>
+        <item>You said you’d wrap presents an hour ago. This is the fourth album.</item>
+        <item>Your aunt is about to ask about your career. Keep the volume handy.</item>
+        <item>Pretending to sleep so Santa comes? He can see your screen time.</item>
+        <item>The elves have reviewed your listening history. They have notes.</item>
+        <item>Your shopping is ‘nearly done’. So was the last song. Both lies.</item>
+        <item>The family group chat can wait. This bridge can’t.</item>
+        <item>Christmas jumper: itchy. This playlist: not.</item>
+        <item>You re-gifted that candle. We won’t tell. Play on.</item>
+        <item>Headphones at dinner are a ‘festive tradition’ if you say it confidently.</item>
+        <item>Someone ate the last chocolate in the advent calendar. It was you. Dance it off.</item>
+        <item>Cookies for Santa, music for you. Fair split.</item>
+        <item>You’ve watched that Christmas film eleven times. Let the songs have a turn.</item>
+        <item>Wrapping paper on the floor, glitter in your soul.</item>
+        <item>The tree is fake, the snow is fake, the vibes are real.</item>
+    </string-array>
+    <string-array name="christmas_quotes_unhinged">
+        <item>The reindeer are on strike until someone plays something with bass.</item>
+        <item>Rudolph’s nose is just a very committed RGB setup.</item>
+        <item>An elf just stole your headphones. They have good taste.</item>
+        <item>Do not feed the fruitcake after midnight.</item>
+        <item>The tree has been staring at you. Play it something nice.</item>
+        <item>Santa’s stuck in the chimney. Turn it up so he can’t hear you laughing.</item>
+        <item>Your gingerbread house has a mortgage now.</item>
+        <item>The snowman out front is watching. Do not skip this song.</item>
+        <item>Tinsel in your hair, tinsel in your soul, tinsel somehow in the fridge.</item>
+        <item>Eggnog is custard that went to a party. Be the party.</item>
+        <item>Three French hens have formed a band. They need a bassist.</item>
+        <item>Every time you skip a carol, a reindeer files a complaint.</item>
+        <item>The partridge has left the pear tree. It’s heading for the dance floor.</item>
+        <item>Bells jingling at 3 a.m. is either Santa or a haunting. Same energy.</item>
+    </string-array>
+    <string-array name="christmas_quotes_dark">
+        <item>Christmas comes once a year. So does the credit card bill.</item>
+        <item>Another year closer to the heat death of the universe. Festive.</item>
+        <item>The Ghost of Christmas Future has seen your listening stats. It looked away.</item>
+        <item>The turkey had plans too.</item>
+        <item>Snowmen don’t make it to January. Neither will your resolutions.</item>
+        <item>A tree died for this. Make the playlist worth it.</item>
+        <item>Joy to the world. Terms and conditions apply.</item>
+        <item>Silent night? Not tonight. Silence can wait.</item>
+        <item>The mince pies are temporary. So are we. Have two.</item>
+        <item>Every bauble shows you a slightly warped you. Merry Christmas.</item>
+        <item>Fairy lights: tiny stars that need replacing. Like everything.</item>
+        <item>Tidings of comfort and joy, delivered late as usual.</item>
+    </string-array>
     <string-array name="home_quotes_dark">
         <item>Life is short. Songs are about three minutes. Plan accordingly.</item>
         <item>Everything ends, including this song. Enjoy it anyway.</item>

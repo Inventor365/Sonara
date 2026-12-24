@@ -1,6 +1,14 @@
 package com.music.bitchord.ui.screens
 
 import com.music.bitchord.sharedui.resources.Res
+import com.music.bitchord.sharedui.resources.christmas_greetings
+import com.music.bitchord.sharedui.resources.christmas_greetings_cheeky
+import com.music.bitchord.sharedui.resources.christmas_greetings_dark
+import com.music.bitchord.sharedui.resources.christmas_greetings_unhinged
+import com.music.bitchord.sharedui.resources.christmas_quotes
+import com.music.bitchord.sharedui.resources.christmas_quotes_cheeky
+import com.music.bitchord.sharedui.resources.christmas_quotes_dark
+import com.music.bitchord.sharedui.resources.christmas_quotes_unhinged
 import com.music.bitchord.sharedui.resources.greetings_afternoon
 import com.music.bitchord.sharedui.resources.greetings_afternoon_cheeky
 import com.music.bitchord.sharedui.resources.greetings_afternoon_dark
@@ -51,7 +59,22 @@ object GreetingHumour {
         return if (clamped >= CHEEKY && language != "en") PLAYFUL else clamped
     }
 
-    fun greetings(hour: Int, level: Int): StringArrayResource {
+    /**
+     * Whether Home speaks in its Christmas voice: in the Christmas look, in English (the lines
+     * are written in English only; other languages keep their everyday greetings).
+     */
+    fun christmas(lookIsChristmas: Boolean, language: String): Boolean = lookIsChristmas && language == "en"
+
+    /** [christmas]: the Christmas set for [level], the same at any hour (no "good morning" at 2 a.m.). */
+    fun greetings(hour: Int, level: Int, christmas: Boolean = false): StringArrayResource {
+        if (christmas) {
+            return when (level) {
+                CHEEKY -> Res.array.christmas_greetings_cheeky
+                UNHINGED -> Res.array.christmas_greetings_unhinged
+                DARK -> Res.array.christmas_greetings_dark
+                else -> Res.array.christmas_greetings
+            }
+        }
         val part = when (hour) {
             in 5..11 -> 0
             in 12..16 -> 1
@@ -67,7 +90,14 @@ object GreetingHumour {
         return sets[part]
     }
 
-    fun quotes(level: Int): StringArrayResource = when (level) {
+    fun quotes(level: Int, christmas: Boolean = false): StringArrayResource = if (christmas) {
+        when (level) {
+            CHEEKY -> Res.array.christmas_quotes_cheeky
+            UNHINGED -> Res.array.christmas_quotes_unhinged
+            DARK -> Res.array.christmas_quotes_dark
+            else -> Res.array.christmas_quotes
+        }
+    } else when (level) {
         CHEEKY -> Res.array.home_quotes_cheeky
         UNHINGED -> Res.array.home_quotes_unhinged
         DARK -> Res.array.home_quotes_dark

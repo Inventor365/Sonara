@@ -1655,7 +1655,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">オリジナル</string>
     <string name="theme_vice_line">ネオンの夕暮れ</string>
-    <string name="theme_doom_line">冷たい鋼</string>
+    <string name="theme_doom_line">終末の嵐</string>
     <string name="theme_preview_greeting">こんばんは</string>
     <string name="theme_switch">テーマを変更</string>
     <string name="app_theme_title">テーマ</string>
@@ -1670,6 +1670,17 @@
     <string name="winter_effect_aurora">オーロラのアニメーション</string>
     <string name="winter_effect_snow">降雪</string>
     <string name="winter_effect_stars">星と流れ星</string>
+    <string name="christmas_effects">クリスマスの演出</string>
+    <string name="christmas_effect_lights">きらめくイルミネーション</string>
+    <string name="christmas_effect_stars">星とそり</string>
+    <string name="vice_effects">Vice の演出</string>
+    <string name="vice_effect_lights">ネオンときらめき</string>
+    <string name="vice_effect_palms">揺れるヤシ</string>
+    <string name="vice_effect_stars">星とバナー飛行機</string>
+    <string name="doom_effects">Doom の演出</string>
+    <string name="doom_effect_storm">嵐と稲妻</string>
+    <string name="doom_effect_ash">舞い落ちる灰</string>
+    <string name="doom_effect_embers">舞い上がる火の粉</string>
     <string name="winter_effect_glass">リキッドグラスのぼかし</string>
     <string name="winter_effect_frost">霜の縁取り</string>
     <string name="winter_effects_low_tier">この端末ではなめらかさのため最初はオフ</string>
@@ -1699,6 +1710,8 @@
     <string name="theme_space_line">虚空</string>
     <string name="theme_mono">モノ</string>
     <string name="theme_mono_line">白と黒</string>
+    <string name="theme_christmas">クリスマス</string>
+    <string name="theme_christmas_line">聖夜、灯りをともして</string>
     <string name="space_effects">スペースのエフェクト</string>
     <string name="space_effect_black_hole">ブラックホールのアニメーション</string>
     <string name="space_effect_infall">落ちる星と潮汐フレア</string>

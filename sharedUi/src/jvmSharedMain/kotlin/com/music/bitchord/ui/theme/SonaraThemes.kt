@@ -23,6 +23,7 @@ enum class ThemeId(val key: String) {
     WINTER("winter"),
     SPACE("space"),
     MONO("mono"),
+    CHRISTMAS("christmas"),
     ;
 
     /** The theme's main look: its only one, or for Winter the polar night. */
@@ -38,6 +39,8 @@ enum class ThemeId(val key: String) {
         // Space is the void: dark whatever the system says (a lit sky would lose the black shadow).
         SPACE -> ThemeTokens.Space
         MONO -> ThemeTokens.Mono
+        // Christmas Eve is a night: dark whatever the system says.
+        CHRISTMAS -> ThemeTokens.Christmas
     }
 
     companion object {
@@ -64,6 +67,9 @@ enum class ThemeMotif {
 
     /** Deep space: the void, a lensing black hole, galaxies and nebulae (SpaceScene). */
     VOID,
+
+    /** Christmas Eve: a snowy pine valley under the moon, a lit cabin, fairy lights (ChristmasScene). */
+    EVE,
 }
 
 /** How a theme edges its cards, tiles and bars. */
@@ -165,6 +171,7 @@ data class ThemeTokens(
         val WinterNight: ThemeTokens get() = WinterNightTokens
         val Space: ThemeTokens get() = SpaceTokens
         val WinterDay: ThemeTokens get() = WinterDayTokens
+        val Christmas: ThemeTokens get() = ChristmasTokens
 
         /**
          * Mono: black, white and four greys, after Mochy's monochrome look (GPL-3.0, credited in
@@ -220,7 +227,7 @@ data class ThemeTokens(
             chipShape = CircleShape,
         )
 
-        /** Miami at dusk: violet-black night, hot pink and sunset orange, a cyan edge. */
+        /** Ocean Drive at dusk: violet-black night, hot pink and sunset orange, a cyan edge. */
         val Vice = ThemeTokens(
             id = ThemeId.VICE,
             darkOnly = true,
@@ -243,12 +250,14 @@ data class ThemeTokens(
             heroTitle = Color(0xFFFFF4F9),
             heroSubtitle = Color(0xFFFFC2E2),
             heroShadow = ViceColors.HotPink.copy(alpha = 0.55f),
+            // Ocean Drive at dusk, live: palms, neon, the sun's road (ViceScene).
+            animated = true,
             cardShape = RoundedCornerShape(28.dp),
             controlShape = CircleShape,
             chipShape = CircleShape,
         )
 
-        /** Latverian steel: gunmetal and black, a toxic emerald glow, cold brass. */
+        /** Doomsday: a storm under an eclipsed sun, gunmetal and black, emerald light, cold brass. */
         val Doom = ThemeTokens(
             id = ThemeId.DOOM,
             darkOnly = true,
@@ -263,7 +272,7 @@ data class ThemeTokens(
             heroGlow = DoomColors.Emerald,
             motif = ThemeMotif.CREST,
             texture = ThemeTexture.RIVETS,
-            // Cape-green velvet: deep green falling to near black, with a sheen across it.
+            // Storm-green: deep green falling to near black, with a sheen across it.
             playerTint = listOf(
                 Color(0xFF0D3B25).copy(alpha = 0.55f),
                 Color(0xFF07200F).copy(alpha = 0.30f),
@@ -274,10 +283,12 @@ data class ThemeTokens(
             progressColors = listOf(DoomColors.Emerald, Color(0xFF8CFFC0)),
             lyricGlow = DoomColors.Emerald,
             glow = DoomColors.Emerald,
-            // Pale emerald-white with a green glow over the crest; the subtitle in sage.
+            // Pale emerald-white with a green glow under the eclipse; the subtitle in sage.
             heroTitle = Color(0xFFEAFFF3),
             heroSubtitle = Color(0xFFA6DCBE),
             heroShadow = DoomColors.Emerald.copy(alpha = 0.45f),
+            // The storm, live: lightning, the corona, embers and ash (DoomScene).
+            animated = true,
             cardShape = RoundedCornerShape(24.dp),
             controlShape = CircleShape,
             chipShape = CircleShape,
@@ -469,3 +480,59 @@ fun themedShape(corner: androidx.compose.ui.unit.Dp): Shape {
         else -> RoundedCornerShape(corner)
     }
 }
+
+/**
+ * Christmas's colours: a midnight-pine night, not a candy cane. Red only where you tap, gold only
+ * where there is light, warm snow white for the words; everything else is pine.
+ */
+object ChristmasColors {
+    /** The page: a green-black, the colour of pines at night. */
+    val Pine = Color(0xFF06120E)
+    val PineDeep = Color(0xFF030A07)
+    val Spruce = Color(0xFF0C1F18)
+    val SpruceHigh = Color(0xFF15302A)
+    /** The accent: a holly berry, bright enough to read as text on the pine. */
+    val Berry = Color(0xFFFF4D5E)
+    val BerryInk = Color(0xFF24030A)
+    val Wine = Color(0xFF3D0910)
+    /** Candlelight: glows, the end of the progress bar, the star. */
+    val Gold = Color(0xFFF6C766)
+    val Holly = Color(0xFF6FD8A0)
+    /** Words: a warm snow white, and the line under them. */
+    val Snow = Color(0xFFF7F1E6)
+    val Frost = Color(0xFFB9C7BE)
+}
+
+/** Christmas Eve: a moonlit pine valley, a cabin's windows, fairy lights strung over every page. */
+private val ChristmasTokens = ThemeTokens(
+    id = ThemeId.CHRISTMAS,
+    darkOnly = true,
+    accent = ChristmasColors.Berry,
+    accent2 = ChristmasColors.Gold,
+    accent3 = ChristmasColors.Holly,
+    accentDeep = ChristmasColors.Wine,
+    onAccent = ChristmasColors.BerryInk,
+    ink = ChristmasColors.PineDeep,
+    // The Pass in velvet: wine at the corner, into pine.
+    passGradient = listOf(Color(0xFF3A0C14), Color(0xFF0F241C), ChristmasColors.PineDeep),
+    backdropGradient = listOf(Color(0xFF0A1A22), Color(0xFF07130F), ChristmasColors.Pine),
+    heroGlow = ChristmasColors.Gold,
+    motif = ThemeMotif.EVE,
+    texture = ThemeTexture.FROST,
+    // Pine above the sleeve, a breath of berry below it.
+    playerTint = listOf(Color(0xFF0E3B28).copy(alpha = 0.30f), Color.Transparent, Color(0xFF5A0E1A).copy(alpha = 0.28f)),
+    progressColors = listOf(ChristmasColors.Berry, ChristmasColors.Gold),
+    lyricGlow = Color(0xFFFFD27A),
+    glow = ChristmasColors.Gold,
+    cardShape = RoundedCornerShape(24.dp),
+    controlShape = CircleShape,
+    chipShape = CircleShape,
+    playerSheen = Color(0xFFFFD9A0),
+    // Snow at the corners of cards and the header.
+    edge = ThemeEdge.FROST,
+    animated = true,
+    // Warm white under the moon, a candle-gold glow behind it.
+    heroTitle = Color(0xFFFFF6E8),
+    heroSubtitle = Color(0xFFEBDDC6),
+    heroShadow = Color(0xFFFFB547).copy(alpha = 0.36f),
+)

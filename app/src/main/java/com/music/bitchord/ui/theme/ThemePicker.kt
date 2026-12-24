@@ -82,6 +82,7 @@ fun themeName(id: ThemeId): String = stringResource(
         ThemeId.WINTER -> R.string.theme_winter
         ThemeId.SPACE -> R.string.theme_space
         ThemeId.MONO -> R.string.theme_mono
+        ThemeId.CHRISTMAS -> R.string.theme_christmas
     },
 )
 
@@ -94,6 +95,7 @@ private fun themeLine(id: ThemeId): String = stringResource(
         ThemeId.WINTER -> R.string.theme_winter_line
         ThemeId.SPACE -> R.string.theme_space_line
         ThemeId.MONO -> R.string.theme_mono_line
+        ThemeId.CHRISTMAS -> R.string.theme_christmas_line
     },
 )
 
@@ -223,6 +225,12 @@ private fun MiniHome(tokens: ThemeTokens, background: Color, surface: Color, onB
     // Winter's card shows its real plates: the night one, as the theme's own look.
     val winterArt = if (tokens.motif == ThemeMotif.AURORA || tokens.motif == ThemeMotif.GLACIER) {
         com.music.bitchord.ui.theme.rememberWinterArt(night = tokens.motif == ThemeMotif.AURORA)
+    } else if (tokens.motif == ThemeMotif.EVE) {
+        com.music.bitchord.ui.theme.rememberChristmasArt()
+    } else if (tokens.motif == ThemeMotif.SUNSET) {
+        com.music.bitchord.ui.theme.rememberViceArt()
+    } else if (tokens.motif == ThemeMotif.CREST) {
+        com.music.bitchord.ui.theme.rememberDoomArt()
     } else {
         null
     }
@@ -277,7 +285,7 @@ private fun MiniHome(tokens: ThemeTokens, background: Color, surface: Color, onB
         Text(
             text = stringResource(R.string.theme_preview_greeting),
             style = MaterialTheme.typography.headlineMedium.copy(
-                fontFamily = tokens.headingFamily ?: MaterialTheme.typography.headlineMedium.fontFamily,
+                fontFamily = tokens.headingFamily ?: SFProDisplay, // Sonara has no heading face of its own: its card shows SF, not the current look's face
                 fontSize = 11.sp,
                 lineHeight = 13.sp,
             ),

@@ -1654,7 +1654,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">Yang asli</string>
     <string name="theme_vice_line">Senja neon</string>
-    <string name="theme_doom_line">Baja dingin</string>
+    <string name="theme_doom_line">Badai kiamat</string>
     <string name="theme_preview_greeting">Selamat malam</string>
     <string name="theme_switch">Ganti tema</string>
     <string name="app_theme_title">Tema</string>
@@ -1669,6 +1669,17 @@
     <string name="winter_effect_aurora">Animasi aurora</string>
     <string name="winter_effect_snow">Hujan salju</string>
     <string name="winter_effect_stars">Bintang dan bintang jatuh</string>
+    <string name="christmas_effects">Efek Natal</string>
+    <string name="christmas_effect_lights">Lampu kelap-kelip</string>
+    <string name="christmas_effect_stars">Bintang dan kereta salju</string>
+    <string name="vice_effects">Efek Vice</string>
+    <string name="vice_effect_lights">Neon dan kilau</string>
+    <string name="vice_effect_palms">Pohon palem melambai</string>
+    <string name="vice_effect_stars">Bintang dan pesawat spanduk</string>
+    <string name="doom_effects">Efek Doom</string>
+    <string name="doom_effect_storm">Badai dan petir</string>
+    <string name="doom_effect_ash">Abu berjatuhan</string>
+    <string name="doom_effect_embers">Bara beterbangan</string>
     <string name="winter_effect_glass">Blur kaca cair</string>
     <string name="winter_effect_frost">Tepi beku</string>
     <string name="winter_effects_low_tier">Mati di awal pada ponsel ini agar tetap mulus</string>
@@ -1698,6 +1709,8 @@
     <string name="theme_space_line">Kehampaan</string>
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Hitam-putih</string>
+    <string name="theme_christmas">Natal</string>
+    <string name="theme_christmas_line">Malam Natal, lampu menyala</string>
     <string name="space_effects">Efek angkasa</string>
     <string name="space_effect_black_hole">Animasi lubang hitam</string>
     <string name="space_effect_infall">Bintang yang jatuh dan suar pasang</string>

@@ -458,7 +458,10 @@ private fun TimelineStyle(deck: StyleDeck, modifier: Modifier, lyricsStage: Bool
                 drawRect(Color.White.copy(alpha = 0.07f), size = Size(size.width, y))
                 drawLine(Color.White, Offset(0f, y), Offset(size.width, y), 2.dp.toPx())
             }
-            val timeStyle = TextStyle(fontSize = timeSize.sp, lineHeight = timeSize.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            // In the theme's face, tabular so the digits don't jitter as they change.
+            val timeStyle = androidx.compose.material3.MaterialTheme.typography.displayLarge.merge(
+                TextStyle(fontSize = timeSize.sp, lineHeight = timeSize.sp, fontWeight = FontWeight.Bold, color = Color.White, fontFeatureSettings = "tnum", letterSpacing = 0.sp),
+            )
             ElapsedTime(
                 deck, timeStyle,
                 Modifier.offset { IntOffset(24.dp.roundToPx(), (line() - timeHeight.toPx()).roundToInt()) },
@@ -717,7 +720,7 @@ private fun WheelStyle(deck: StyleDeck, modifier: Modifier) {
                 }
                 Spacer(Modifier.height(6.dp))
                 Row(Modifier.fillMaxWidth()) {
-                    ElapsedTime(deck, TextStyle(color = Color(0xFFB0B0B0), fontSize = 12.sp), Modifier.weight(1f))
+                    ElapsedTime(deck, androidx.compose.material3.MaterialTheme.typography.labelMedium.merge(TextStyle(color = Color(0xFFB0B0B0), fontSize = 12.sp, fontFeatureSettings = "tnum")), Modifier.weight(1f))
                     Text(clockTime(deck.durationMs), color = Color(0xFFB0B0B0), fontSize = 12.sp)
                 }
             }

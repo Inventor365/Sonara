@@ -113,8 +113,10 @@ fun MonoLabel(
     maxLines: Int = 1,
 ) {
     Text(
-        text = text.uppercase(Locale.getDefault()),
-        style = MonoStyle.copy(fontSize = size, letterSpacing = (size.value * 0.14f).sp),
+        // As written, in the theme's face: the uppercase system-monospace "ticket print" it used to
+        // be never matched the type around it.
+        text = text,
+        style = MonoStyle.copy(fontSize = size * 1.15f, letterSpacing = 0.2.sp),
         color = color,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
@@ -122,7 +124,9 @@ fun MonoLabel(
     )
 }
 
-val MonoStyle = TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Medium)
+/** Small labels and counts: the theme's label face, semibold, with tabular figures. */
+val MonoStyle: TextStyle
+    @Composable get() = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
 
 /** A faint grid of dots behind a page's head, the way graph paper sits under a sketch. */
 fun Modifier.dottedGrid(color: Color, spacing: Dp = 18.dp, dot: Dp = 1.1.dp): Modifier = drawBehind {

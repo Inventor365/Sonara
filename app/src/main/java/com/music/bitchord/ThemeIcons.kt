@@ -35,9 +35,11 @@ object ThemeIcons {
         ThemeId.SPACE -> AppIcon.ThemeSpace
         // Mono wears the monochrome Sonara mark, the same black-and-white as the app.
         ThemeId.MONO -> AppIcon.Monochrome
+        // The Sonara mark as a lit tree, a star on top.
+        ThemeId.CHRISTMAS -> AppIcon.ThemeChristmas
     }
 
-    private val themeIcons = setOf(AppIcon.ThemeVice, AppIcon.ThemeDoom, AppIcon.ThemeWinter, AppIcon.ThemeWinterLight, AppIcon.ThemeSpace)
+    private val themeIcons = setOf(AppIcon.ThemeVice, AppIcon.ThemeDoom, AppIcon.ThemeWinter, AppIcon.ThemeWinterLight, AppIcon.ThemeSpace, AppIcon.ThemeChristmas)
 
     /** Whether the app is drawn dark right now: its own setting, or the system's under System. */
     fun appIsDark(context: Context): Boolean = when (AppSettings.themeMode.value) {

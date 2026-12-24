@@ -1,0 +1,15 @@
+Vice theme artwork
+
+Files (sharedUi/src/commonMain/composeResources/drawable/):
+  vice_dusk_sky.webp, vice_dusk_land.webp
+
+Source: original work, rendered procedurally for Sonara by scripts/vice/render_backplates.py
+(seeded noise, a drawn sunset, sea and a row of art-deco hotels). No photographs, third-party images, logos or characters were used.
+The palms, neon, water shimmer, stars and banner plane are drawn live by the app
+(sharedUi/src/jvmSharedMain/.../theme/ViceScene.kt).
+
+License: CC0 1.0 Universal (public domain dedication).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+To the extent possible under law, the Sonara authors have waived all copyright and related or
+neighboring rights to this artwork.

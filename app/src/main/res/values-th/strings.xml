@@ -1663,7 +1663,7 @@
     <string name="theme_doom">Doom</string>
     <string name="theme_sonara_line">ต้นฉบับ</string>
     <string name="theme_vice_line">แสงนีออนยามเย็น</string>
-    <string name="theme_doom_line">เหล็กเย็น</string>
+    <string name="theme_doom_line">พายุวันสิ้นโลก</string>
     <string name="theme_preview_greeting">สวัสดีตอนเย็น</string>
     <string name="theme_switch">เปลี่ยนธีม</string>
     <string name="app_theme_title">ธีม</string>
@@ -1678,6 +1678,17 @@
     <string name="winter_effect_aurora">แอนิเมชันแสงเหนือ</string>
     <string name="winter_effect_snow">หิมะตก</string>
     <string name="winter_effect_stars">ดวงดาวและดาวตก</string>
+    <string name="christmas_effects">เอฟเฟกต์คริสต์มาส</string>
+    <string name="christmas_effect_lights">ไฟประดับระยิบระยับ</string>
+    <string name="christmas_effect_stars">ดวงดาวและเลื่อน</string>
+    <string name="vice_effects">เอฟเฟกต์ Vice</string>
+    <string name="vice_effect_lights">นีออนและแสงระยิบ</string>
+    <string name="vice_effect_palms">ต้นปาล์มไหว</string>
+    <string name="vice_effect_stars">ดวงดาวและเครื่องบินลากป้าย</string>
+    <string name="doom_effects">เอฟเฟกต์ Doom</string>
+    <string name="doom_effect_storm">พายุและฟ้าผ่า</string>
+    <string name="doom_effect_ash">เถ้าที่ร่วงลง</string>
+    <string name="doom_effect_embers">ประกายไฟที่ลอยขึ้น</string>
     <string name="winter_effect_glass">เบลอแบบกระจกเหลว</string>
     <string name="winter_effect_frost">ขอบน้ำค้างแข็ง</string>
     <string name="winter_effects_low_tier">เริ่มต้นเป็นปิดบนโทรศัพท์นี้เพื่อความลื่นไหล</string>
@@ -1707,6 +1718,8 @@
     <string name="theme_space_line">ความว่างเปล่า</string>
     <string name="theme_mono">โมโน</string>
     <string name="theme_mono_line">ขาวดำ</string>
+    <string name="theme_christmas">คริสต์มาส</string>
+    <string name="theme_christmas_line">คืนคริสต์มาสอีฟ ไฟสว่างไสว</string>
     <string name="space_effects">เอฟเฟกต์อวกาศ</string>
     <string name="space_effect_black_hole">แอนิเมชันหลุมดำ</string>
     <string name="space_effect_infall">ดาวที่ตกลงไปและแสงวาบน้ำขึ้นลง</string>
