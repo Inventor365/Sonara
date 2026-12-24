@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import com.music.bitchord.ui.components.ShelfRow
@@ -46,6 +47,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
@@ -149,8 +151,11 @@ fun HomeScreen(
     leadHero: Boolean = true,
     currentSong: Song? = null,
     isPlaying: Boolean = false,
+    /** The listener's name for the greeting, when the look shows one; null greets without it. */
+    listenerName: String? = null,
 ) {
     val recentsViewType by AppUi.host.homeRecentsViewType.collectAsStateWithLifecycle()
+    val lookGreets = com.music.bitchord.ui.theme.LocalThemeTokens.current.id != com.music.bitchord.ui.theme.ThemeId.SONARA
 
     PullToRefresh(
         refreshing = refreshing,
@@ -174,6 +179,9 @@ fun HomeScreen(
         ) {
             if (title != null) {
                 item { HomeTitle(title) }
+            } else if (lookGreets) {
+                // A look's scene is drawn behind the page: Home greets over it, as the phone does.
+                item(key = "look-greeting") { LookGreeting(listenerName) }
             }
             if (!signedIn && onSignIn != null) {
                 item {
@@ -529,6 +537,63 @@ private fun HomeTitle(title: String, modifier: Modifier = Modifier) {
             style = style,
             color = MaterialTheme.colorScheme.onBackground,
         )
+    }
+}
+
+/**
+ * Home's greeting under a look: the mark in the look's accent, a greeting for the hour in the
+ * look's heading face and a line under it, both lit to sit on the scene behind (the look's hero
+ * colours and glow). A different pair each time Home is opened; the Christmas look talks like it.
+ */
+@Composable
+private fun LookGreeting(listenerName: String?) {
+    val tokens = com.music.bitchord.ui.theme.LocalThemeTokens.current
+    val seed = remember { Math.floorMod(System.nanoTime() / 1_000_000L, 1_000_003L).toInt() }
+    val hour = remember { java.time.LocalTime.now().hour }
+    val chosenHumour by GreetingHumour.level.collectAsState()
+    val language = androidx.compose.ui.text.intl.Locale.current.language
+    val humour = GreetingHumour.effective(chosenHumour, language)
+    val christmas = GreetingHumour.christmas(tokens.id == com.music.bitchord.ui.theme.ThemeId.CHRISTMAS, language)
+    val greetings = GreetingHumour.trim(
+        org.jetbrains.compose.resources.stringArrayResource(GreetingHumour.greetings(hour, humour, christmas)), humour, quotes = false,
+    )
+    val quotes = GreetingHumour.trim(
+        org.jetbrains.compose.resources.stringArrayResource(GreetingHumour.quotes(humour, christmas)), humour, quotes = true,
+    )
+    val greeting = greetings.getOrNull(Math.floorMod(seed, greetings.size.coerceAtLeast(1))).orEmpty()
+    val firstName = listenerName?.trim()?.substringBefore(' ')?.takeIf { it.isNotBlank() }
+    val line = if (firstName != null) {
+        org.jetbrains.compose.resources.stringResource(Res.string.greeting_named, greeting, firstName)
+    } else {
+        greeting
+    }
+    val quote = quotes.getOrNull(Math.floorMod(seed * 7 + 3, quotes.size.coerceAtLeast(1))).orEmpty()
+    val style = MaterialTheme.typography.displayLarge
+    val logoHeight = with(LocalDensity.current) { (style.fontSize * LOGO_TO_FONT * 0.8f).toDp() }
+    Column(Modifier.padding(start = PAGE_GUTTER + 8.dp, end = PAGE_GUTTER, top = 28.dp, bottom = 20.dp).widthIn(max = 760.dp)) {
+        Icon(
+            painter = painterResource(Res.drawable.ic_logo),
+            contentDescription = null,
+            tint = tokens.accent,
+            modifier = Modifier.padding(bottom = 16.dp).height(logoHeight).aspectRatio(LOGO_ASPECT),
+        )
+        Text(
+            text = line,
+            style = style.copy(shadow = com.music.bitchord.ui.theme.heroTextShadow()),
+            color = com.music.bitchord.ui.theme.heroTitleColor(MaterialTheme.colorScheme.onBackground),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        if (quote.isNotEmpty()) {
+            Text(
+                text = quote,
+                style = MaterialTheme.typography.bodyLarge.copy(shadow = com.music.bitchord.ui.theme.heroTextShadow(soft = true)),
+                color = com.music.bitchord.ui.theme.heroSubtitleColor(MaterialTheme.colorScheme.onSurfaceVariant),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+        }
     }
 }
 

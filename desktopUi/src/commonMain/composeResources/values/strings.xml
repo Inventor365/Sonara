@@ -252,4 +252,379 @@
     <string name="library_count_playlists">playlists</string>
     <string name="library_recent_activity">Recent activity</string>
     <string name="library_import_action">Import</string>
+    <string-array name="greetings_morning">
+        <item>Good morning</item>
+        <item>Rise and shine</item>
+        <item>Coffee first</item>
+        <item>Up and at ’em</item>
+        <item>Fresh start</item>
+        <item>Alarm survivor</item>
+        <item>Barely conscious</item>
+        <item>Brain still loading</item>
+        <item>Snooze button lost</item>
+    </string-array>
+    <string-array name="greetings_afternoon">
+        <item>Good afternoon</item>
+        <item>Post-lunch vibes</item>
+        <item>Halfway there</item>
+        <item>Still going strong</item>
+        <item>Hey there</item>
+        <item>Peak procrastination</item>
+        <item>Pretending to work</item>
+        <item>Lunch coma survivor</item>
+        <item>Professionally distracted</item>
+    </string-array>
+    <string-array name="greetings_evening">
+        <item>Good evening</item>
+        <item>Golden hour</item>
+        <item>Kick back</item>
+        <item>Wind-down time</item>
+        <item>Lights low</item>
+        <item>Main character hours</item>
+        <item>Done adulting</item>
+        <item>Feelings o’clock</item>
+        <item>Officially off duty</item>
+    </string-array>
+    <string-array name="greetings_night">
+        <item>Up late</item>
+        <item>Night owl hours</item>
+        <item>Still awake</item>
+        <item>Burning the midnight oil</item>
+        <item>Sleep can wait</item>
+        <item>Overthinking hours</item>
+        <item>Sleep is a myth</item>
+        <item>3 a.m. philosopher</item>
+        <item>Bad decisions o’clock</item>
+    </string-array>
+    <string-array name="home_quotes">
+        <item>Skip responsibly.</item>
+        <item>Today’s forecast: 100% chance of bangers.</item>
+        <item>Headphones on. World off.</item>
+        <item>No skips were harmed in the making of this playlist.</item>
+        <item>Some days you need one song. Some days, forty.</item>
+        <item>Your taste is excellent. We checked.</item>
+        <item>Volume up, worries down.</item>
+        <item>It’s not a phase. It’s a playlist.</item>
+        <item>Dance like the shuffle button is watching.</item>
+        <item>Hydrate. Then press play.</item>
+        <item>Life’s too short for bad playlists.</item>
+        <item>One more song. Okay, one more.</item>
+        <item>Music: cheaper than therapy, and it has a beat.</item>
+        <item>Somewhere, a song is waiting to become your favourite.</item>
+        <item>Breathe in. Press play. Breathe out.</item>
+        <item>The aux cord believes in you.</item>
+        <item>Plants grow better with music. So do people.</item>
+        <item>Your neighbours called. They want the name of this song.</item>
+        <item>Every great day has a soundtrack.</item>
+        <item>Sing like nobody’s listening. Somebody probably is.</item>
+        <item>Your sleep schedule called. It’s crying.</item>
+        <item>Breaking: local listener sings the wrong lyrics with full confidence.</item>
+        <item>Rent is due. Bangers are free.</item>
+        <item>Your “chill” playlist has a suspicious amount of crying in it.</item>
+        <item>Low battery. High standards.</item>
+        <item>Not crying. Just listening with my eyes.</item>
+        <item>Your 14-year-old self would lose it over this queue.</item>
+        <item>Your shower concert is sold out again.</item>
+        <item>Pretending you’re in a music video counts as cardio.</item>
+        <item>Your taste called. It wants a raise.</item>
+        <item>Songs don’t change. You do. That’s why they hit different.</item>
+        <item>You don’t miss them. You miss who you were in that song.</item>
+        <item>Healing is just finding new songs for old feelings.</item>
+        <item>Some songs are time machines with a beat.</item>
+        <item>The song you skipped years ago is waiting for the you that’s ready.</item>
+        <item>The right song always finds you. Usually at the worst possible time.</item>
+        <item>We noticed the replays. We won’t tell anyone.</item>
+        <item>That song again? We get it. We really do.</item>
+        <item>Whatever you’re going through, there’s a song that already knows.</item>
+        <item>We don’t judge the 2 a.m. queue. We just remember it.</item>
+    </string-array>
+    <string-array name="greetings_morning_cheeky">
+        <item>Look who’s vertical</item>
+        <item>Bold of you to wake up</item>
+        <item>Technically awake</item>
+        <item>Running on snooze</item>
+        <item>Caffeine-dependent</item>
+        <item>Hair: undecided</item>
+        <item>Up before your excuses</item>
+        <item>Morning, sunshine-adjacent</item>
+    </string-array>
+    <string-array name="greetings_afternoon_cheeky">
+        <item>Afternoon slump champion</item>
+        <item>Out of office in spirit</item>
+        <item>Snack o’clock</item>
+        <item>Productivity: pending</item>
+        <item>Lunch digested, ambition not</item>
+        <item>Stealth-listening at work</item>
+        <item>Mute button expert</item>
+        <item>That meeting was an email</item>
+    </string-array>
+    <string-array name="greetings_evening_cheeky">
+        <item>Evening, menace</item>
+        <item>Couch commander</item>
+        <item>Off the clock, on the aux</item>
+        <item>Responsibilities: postponed</item>
+        <item>Sweatpants certified</item>
+        <item>Social battery at 3%</item>
+        <item>Plans cancelled, thankfully</item>
+        <item>Dinner can wait</item>
+    </string-array>
+    <string-array name="greetings_night_cheeky">
+        <item>Go to sleep</item>
+        <item>Tomorrow’s problem</item>
+        <item>Bedtime is a suggestion</item>
+        <item>Insomnia DJ</item>
+        <item>Midnight snack thief</item>
+        <item>Awake for no reason</item>
+        <item>Doomscroll survivor</item>
+        <item>Making questionable choices</item>
+    </string-array>
+    <string-array name="greetings_morning_unhinged">
+        <item>Goblin mode: booting</item>
+        <item>Feral and caffeinated</item>
+        <item>Morning, cryptid</item>
+        <item>Raccoon energy rising</item>
+        <item>Screaming internally, politely</item>
+        <item>Unhinged and on time</item>
+        <item>Chaos breakfast served</item>
+        <item>Gremlin awakening</item>
+    </string-array>
+    <string-array name="greetings_afternoon_unhinged">
+        <item>Feral by 3 p.m.</item>
+        <item>Chaos in business casual</item>
+        <item>Spiritually a raccoon</item>
+        <item>Running on spite and snacks</item>
+        <item>Vibing against my will</item>
+        <item>Gremlin hours</item>
+        <item>Possessed by a bassline</item>
+        <item>Side quest in progress</item>
+    </string-array>
+    <string-array name="greetings_evening_unhinged">
+        <item>Goblin mode engaged</item>
+        <item>Sweatpants and sorcery</item>
+        <item>Emotionally a disco ball</item>
+        <item>Rat in a nice jacket</item>
+        <item>Feral elegance</item>
+        <item>Chaos, but make it cosy</item>
+        <item>Dramatic exit hours</item>
+        <item>Gremlin gala</item>
+    </string-array>
+    <string-array name="greetings_night_unhinged">
+        <item>Cryptid hours</item>
+        <item>3 a.m. raccoon summit</item>
+        <item>Feral and unsupervised</item>
+        <item>Sleep is for NPCs</item>
+        <item>Haunting your own kitchen</item>
+        <item>The moon is listening</item>
+        <item>Gremlins only past this point</item>
+        <item>Night goblin certified</item>
+    </string-array>
+    <string-array name="greetings_morning_dark">
+        <item>Rise and dread</item>
+        <item>Morning, mortal</item>
+        <item>The void says hi</item>
+        <item>Back to the simulation</item>
+        <item>Rent’s still due</item>
+        <item>Existential dread: brewed</item>
+        <item>Another lap around the sun</item>
+        <item>Coffee, the legal coping mechanism</item>
+    </string-array>
+    <string-array name="greetings_afternoon_dark">
+        <item>Halfway to the inevitable</item>
+        <item>Inbox full, soul empty</item>
+        <item>Capitalism hours</item>
+        <item>The void is on lunch too</item>
+        <item>Productivity is a myth</item>
+        <item>Dread, served warm</item>
+        <item>Clock-watching the abyss</item>
+        <item>Slowly turning into a meeting</item>
+    </string-array>
+    <string-array name="greetings_evening_dark">
+        <item>The abyss is open late</item>
+        <item>Evening, fellow doomed</item>
+        <item>Survived another one</item>
+        <item>The void and chill</item>
+        <item>Dread, but cosy</item>
+        <item>Bills, then bangers</item>
+        <item>Sunset, like all things</item>
+        <item>Lights low, standards lower</item>
+    </string-array>
+    <string-array name="greetings_night_dark">
+        <item>The void is awake too</item>
+        <item>Staring into the abyss</item>
+        <item>Entropy hours</item>
+        <item>Haunted by past cringe</item>
+        <item>Still thinking about 2014</item>
+        <item>The moon judges you</item>
+        <item>3 a.m. thoughts loading</item>
+        <item>Sleep is for the hopeful</item>
+    </string-array>
+    <string-array name="home_quotes_cheeky">
+        <item>Your playlist has trust issues.</item>
+        <item>We saw that guilty pleasure. Respect.</item>
+        <item>Your earbuds have heard things.</item>
+        <item>Bold of you to call that a “chill mix”.</item>
+        <item>Productivity called. You let it go to voicemail.</item>
+        <item>Your algorithm thinks you’re going through something.</item>
+        <item>Another “one last song”. Sure.</item>
+        <item>That breakup song isn’t going to listen to itself.</item>
+        <item>Singing along counts as networking.</item>
+        <item>Shuffle knows what you did.</item>
+        <item>If the bass doesn’t rattle the windows, did it even play?</item>
+        <item>Volume at 100? Your ears filed a complaint.</item>
+        <item>Your car speakers deserve a raise.</item>
+        <item>Skipping songs won’t fix your life. Try anyway.</item>
+    </string-array>
+    <string-array name="home_quotes_unhinged">
+        <item>The raccoons have chosen your playlist. Do not resist.</item>
+        <item>Dance like your landlord is watching.</item>
+        <item>This song was approved by three crows and a haunted toaster.</item>
+        <item>Your headphones are now load-bearing.</item>
+        <item>Scream into the void. Rhythmically.</item>
+        <item>Somewhere a goose is vibing to this. Be the goose.</item>
+        <item>Bass so heavy it has its own postcode.</item>
+        <item>Your neighbours started a fan club. Or a petition. Unclear.</item>
+        <item>Feral listening is still listening.</item>
+        <item>Every skip feeds a gremlin. Choose wisely.</item>
+        <item>The moon told me to tell you: turn it up.</item>
+        <item>Emotional support playlist, deployed.</item>
+        <item>Hydrate, then cause a scene.</item>
+        <item>Legally this counts as a rave.</item>
+    </string-array>
+    <string-array name="christmas_greetings">
+        <item>Merry Christmas</item>
+        <item>Happy holidays</item>
+        <item>Season’s greetings</item>
+        <item>Ho ho hello</item>
+        <item>Fa-la-la-la-la</item>
+        <item>Jingle, jangle</item>
+        <item>Cosy mode: on</item>
+        <item>Merry everything</item>
+        <item>Peak jumper season</item>
+        <item>Sleigh all day</item>
+        <item>Snow way, hi</item>
+        <item>Tinsel-tastic</item>
+    </string-array>
+    <string-array name="christmas_greetings_cheeky">
+        <item>Santa saw that skip</item>
+        <item>Naughty list adjacent</item>
+        <item>Elf on the shelf, you on the aux</item>
+        <item>Cookie thief</item>
+        <item>Professional present shaker</item>
+        <item>Chief carol skipper</item>
+        <item>Re-gifter, we see you</item>
+        <item>Already in pyjamas</item>
+        <item>Leftovers strategist</item>
+        <item>Nice list? Bold claim</item>
+        <item>Wrapping-paper hoarder</item>
+    </string-array>
+    <string-array name="christmas_greetings_unhinged">
+        <item>The reindeer unionised</item>
+        <item>Feral on eggnog</item>
+        <item>Tinsel goblin</item>
+        <item>Gremlin in a jumper</item>
+        <item>Santa’s least stable elf</item>
+        <item>Christmas cryptid</item>
+        <item>Chaos in a Santa hat</item>
+        <item>Sugar-plum feral</item>
+        <item>Fruitcake whisperer</item>
+        <item>Unwrapped and unhinged</item>
+    </string-array>
+    <string-array name="christmas_greetings_dark">
+        <item>Another year survived</item>
+        <item>’Tis the season to cope</item>
+        <item>Silent night, loud thoughts</item>
+        <item>Festive and finite</item>
+        <item>Merry, technically</item>
+        <item>Ghost of playlists past</item>
+        <item>Cheer: mandatory</item>
+        <item>Joy, scheduled annually</item>
+        <item>Hark, the existential dread</item>
+    </string-array>
+    <string-array name="christmas_quotes">
+        <item>The lights are up. The volume should be too.</item>
+        <item>A playlist is just a stocking you can hear.</item>
+        <item>Snow outside, warm songs inside.</item>
+        <item>Put the kettle on. Then the next song.</item>
+        <item>Wrap yourself in something soft and turn this up.</item>
+        <item>Every song tonight comes with a free cosy jumper.</item>
+        <item>Christmas is a feeling. So is a good chorus.</item>
+        <item>Pour something warm. Press play. Repeat till January.</item>
+        <item>No chimney needed: the music comes in through your ears.</item>
+        <item>Fairy lights and a good bassline: the whole recipe.</item>
+        <item>Somewhere, a reindeer is tapping a hoof to this.</item>
+        <item>Tonight’s forecast: heavy snow and heavier choruses.</item>
+        <item>Turn the big light off. Turn the fairy lights on.</item>
+        <item>Hot chocolate tastes better with a soundtrack.</item>
+        <item>Snowed in? Perfect excuse for one more album.</item>
+        <item>The best present is the one you can play on repeat.</item>
+        <item>Santa’s sleigh has an aux cable. True story.</item>
+        <item>Yes, it’s still Christmas music season. It’s always Christmas music season.</item>
+        <item>You’ve heard that one song 400 times this month. Press play anyway.</item>
+        <item>Your relatives can’t ask about your plans if you’re wearing headphones.</item>
+        <item>Rate the mince pies out of ten. Then rate this song.</item>
+        <item>Hum along. Nobody’s judging. The cat is, a bit.</item>
+    </string-array>
+    <string-array name="christmas_quotes_cheeky">
+        <item>Santa’s list called. You’re on the ‘skips the second verse’ page.</item>
+        <item>You said you’d wrap presents an hour ago. This is the fourth album.</item>
+        <item>Your aunt is about to ask about your career. Keep the volume handy.</item>
+        <item>Pretending to sleep so Santa comes? He can see your screen time.</item>
+        <item>The elves have reviewed your listening history. They have notes.</item>
+        <item>Your shopping is ‘nearly done’. So was the last song. Both lies.</item>
+        <item>The family group chat can wait. This bridge can’t.</item>
+        <item>Christmas jumper: itchy. This playlist: not.</item>
+        <item>You re-gifted that candle. We won’t tell. Play on.</item>
+        <item>Headphones at dinner are a ‘festive tradition’ if you say it confidently.</item>
+        <item>Someone ate the last chocolate in the advent calendar. It was you. Dance it off.</item>
+        <item>Cookies for Santa, music for you. Fair split.</item>
+        <item>You’ve watched that Christmas film eleven times. Let the songs have a turn.</item>
+        <item>Wrapping paper on the floor, glitter in your soul.</item>
+        <item>The tree is fake, the snow is fake, the vibes are real.</item>
+    </string-array>
+    <string-array name="christmas_quotes_unhinged">
+        <item>The reindeer are on strike until someone plays something with bass.</item>
+        <item>Rudolph’s nose is just a very committed RGB setup.</item>
+        <item>An elf just stole your headphones. They have good taste.</item>
+        <item>Do not feed the fruitcake after midnight.</item>
+        <item>The tree has been staring at you. Play it something nice.</item>
+        <item>Santa’s stuck in the chimney. Turn it up so he can’t hear you laughing.</item>
+        <item>Your gingerbread house has a mortgage now.</item>
+        <item>The snowman out front is watching. Do not skip this song.</item>
+        <item>Tinsel in your hair, tinsel in your soul, tinsel somehow in the fridge.</item>
+        <item>Eggnog is custard that went to a party. Be the party.</item>
+        <item>Three French hens have formed a band. They need a bassist.</item>
+        <item>Every time you skip a carol, a reindeer files a complaint.</item>
+        <item>The partridge has left the pear tree. It’s heading for the dance floor.</item>
+        <item>Bells jingling at 3 a.m. is either Santa or a haunting. Same energy.</item>
+    </string-array>
+    <string-array name="christmas_quotes_dark">
+        <item>Christmas comes once a year. So does the credit card bill.</item>
+        <item>Another year closer to the heat death of the universe. Festive.</item>
+        <item>The Ghost of Christmas Future has seen your listening stats. It looked away.</item>
+        <item>The turkey had plans too.</item>
+        <item>Snowmen don’t make it to January. Neither will your resolutions.</item>
+        <item>A tree died for this. Make the playlist worth it.</item>
+        <item>Joy to the world. Terms and conditions apply.</item>
+        <item>Silent night? Not tonight. Silence can wait.</item>
+        <item>The mince pies are temporary. So are we. Have two.</item>
+        <item>Every bauble shows you a slightly warped you. Merry Christmas.</item>
+        <item>Fairy lights: tiny stars that need replacing. Like everything.</item>
+        <item>Tidings of comfort and joy, delivered late as usual.</item>
+    </string-array>
+    <string-array name="home_quotes_dark">
+        <item>Life is short. Songs are about three minutes. Plan accordingly.</item>
+        <item>Everything ends, including this song. Enjoy it anyway.</item>
+        <item>Your lifespan, measured in albums: limited.</item>
+        <item>Nothing matters, so you might as well dance.</item>
+        <item>One day you’ll be a memory. Make it a loud one.</item>
+        <item>The heat death of the universe is coming. Shuffle on.</item>
+        <item>Rent’s due, the planet’s warming, and this song slaps.</item>
+        <item>Your future is uncertain. Your playlist isn’t.</item>
+        <item>Dread pairs well with a good bassline.</item>
+        <item>We’re all just stardust with a Wi-Fi password.</item>
+        <item>Someday the servers go dark. Today is not that day.</item>
+        <item>Mortality is undefeated. So is this chorus.</item>
+        <item>Inbox: full. Soul: empty. Queue: excellent.</item>
+        <item>Existential crisis? There’s a playlist for that.</item>
+    </string-array>
 </resources>

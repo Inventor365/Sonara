@@ -242,4 +242,91 @@
     <string name="library_count_playlists">listas</string>
     <string name="library_recent_activity">Actividad reciente</string>
     <string name="library_import_action">Importar</string>
+    <string-array name="greetings_morning">
+        <item>Buenos días</item>
+        <item>Arriba, que sale el sol</item>
+        <item>Primero, café</item>
+        <item>A darle</item>
+        <item>Día nuevo</item>
+        <item>Sobreviviente del despertador</item>
+        <item>Apenas consciente</item>
+        <item>Cerebro cargando</item>
+        <item>El botón de posponer perdió</item>
+    </string-array>
+    <string-array name="greetings_afternoon">
+        <item>Buenas tardes</item>
+        <item>Modo sobremesa</item>
+        <item>Ya vamos por la mitad</item>
+        <item>Aún con energía</item>
+        <item>Hola</item>
+        <item>Procrastinación máxima</item>
+        <item>Fingiendo que trabajas</item>
+        <item>Sobreviviente del bajón de la comida</item>
+        <item>Distraído profesional</item>
+    </string-array>
+    <string-array name="greetings_evening">
+        <item>Buenas noches</item>
+        <item>Hora dorada</item>
+        <item>A relajarse</item>
+        <item>Hora de desconectar</item>
+        <item>Luces bajas</item>
+        <item>Horas de protagonista</item>
+        <item>Adultez terminada</item>
+        <item>La hora de los sentimientos</item>
+        <item>Oficialmente fuera de servicio</item>
+    </string-array>
+    <string-array name="greetings_night">
+        <item>Despierto a deshoras</item>
+        <item>Hora de búhos</item>
+        <item>Todavía despierto</item>
+        <item>Quemando las pestañas</item>
+        <item>El sueño puede esperar</item>
+        <item>Horas de sobrepensar</item>
+        <item>Dormir es un mito</item>
+        <item>Filósofo de las 3 a. m.</item>
+        <item>La hora de las malas decisiones</item>
+    </string-array>
+    <string-array name="home_quotes">
+        <item>Salta canciones con responsabilidad.</item>
+        <item>Pronóstico de hoy: 100 % de probabilidad de temazos.</item>
+        <item>Auriculares puestos. Mundo apagado.</item>
+        <item>Ningún skip salió herido en esta playlist.</item>
+        <item>Hay días de una canción. Y días de cuarenta.</item>
+        <item>Tienes un gusto excelente. Lo comprobamos.</item>
+        <item>Sube el volumen, baja las preocupaciones.</item>
+        <item>No es una fase. Es una playlist.</item>
+        <item>Baila como si el modo aleatorio te estuviera mirando.</item>
+        <item>Hidrátate. Luego dale al play.</item>
+        <item>La vida es demasiado corta para malas playlists.</item>
+        <item>Una canción más. Vale, otra.</item>
+        <item>La música: más barata que la terapia y con ritmo.</item>
+        <item>En algún lugar, una canción espera ser tu favorita.</item>
+        <item>Inhala. Dale al play. Exhala.</item>
+        <item>El cable auxiliar cree en ti.</item>
+        <item>Las plantas crecen mejor con música. Las personas también.</item>
+        <item>Llamaron tus vecinos. Quieren saber cómo se llama esta canción.</item>
+        <item>Todo gran día tiene su banda sonora.</item>
+        <item>Canta como si nadie escuchara. Seguro que alguien lo hace.</item>
+        <item>Llamó tu horario de sueño. Está llorando.</item>
+        <item>Última hora: oyente local canta la letra equivocada con total seguridad.</item>
+        <item>El alquiler vence. Los temazos son gratis.</item>
+        <item>Tu playlist “chill” tiene una cantidad sospechosa de llanto.</item>
+        <item>Batería baja. Estándares altos.</item>
+        <item>No estoy llorando. Solo escucho con los ojos.</item>
+        <item>Tu yo de 14 años perdería la cabeza con esta cola.</item>
+        <item>Tu concierto en la ducha volvió a agotar entradas.</item>
+        <item>Fingir que estás en un videoclip cuenta como cardio.</item>
+        <item>Llamó tu buen gusto. Quiere un aumento.</item>
+        <item>Las canciones no cambian. Tú sí. Por eso pegan distinto.</item>
+        <item>No extrañas a esa persona. Extrañas quién eras en esa canción.</item>
+        <item>Sanar es encontrar canciones nuevas para sentimientos viejos.</item>
+        <item>Algunas canciones son máquinas del tiempo con ritmo.</item>
+        <item>La canción que saltaste hace años espera a la versión de ti que esté lista.</item>
+        <item>La canción correcta siempre te encuentra. Casi siempre en el peor momento.</item>
+        <item>Notamos las repeticiones. No se lo diremos a nadie.</item>
+        <item>¿Otra vez esa canción? Lo entendemos. De verdad.</item>
+        <item>Pases por lo que pases, hay una canción que ya lo sabe.</item>
+        <item>No juzgamos la cola de las 2 a. m. Solo la recordamos.</item>
+    </string-array>
+    <string name="greeting_named">%1$s, %2$s</string>
 </resources>

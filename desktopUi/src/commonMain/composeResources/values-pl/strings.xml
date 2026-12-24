@@ -242,4 +242,91 @@
     <string name="library_count_playlists">playlist</string>
     <string name="library_recent_activity">Ostatnia aktywność</string>
     <string name="library_import_action">Importuj</string>
+    <string-array name="greetings_morning">
+        <item>Dzień dobry</item>
+        <item>Pobudka, słoneczko</item>
+        <item>Najpierw kawa</item>
+        <item>Do dzieła</item>
+        <item>Nowy start</item>
+        <item>Ocalały z budzika</item>
+        <item>Ledwo przytomny</item>
+        <item>Mózg się ładuje</item>
+        <item>Drzemka przegrała</item>
+    </string-array>
+    <string-array name="greetings_afternoon">
+        <item>Dzień dobry</item>
+        <item>Popołudniowy luz</item>
+        <item>Połowa za nami</item>
+        <item>Wciąż w formie</item>
+        <item>Hej</item>
+        <item>Szczyt prokrastynacji</item>
+        <item>Udajesz, że pracujesz</item>
+        <item>Ocalały z poobiedniej śpiączki</item>
+        <item>Zawodowo rozkojarzony</item>
+    </string-array>
+    <string-array name="greetings_evening">
+        <item>Dobry wieczór</item>
+        <item>Złota godzina</item>
+        <item>Pora odpocząć</item>
+        <item>Czas się wyciszyć</item>
+        <item>Przygaszone światła</item>
+        <item>Godziny głównego bohatera</item>
+        <item>Koniec bycia dorosłym</item>
+        <item>Godzina uczuć</item>
+        <item>Oficjalnie po służbie</item>
+    </string-array>
+    <string-array name="greetings_night">
+        <item>Nocny marek</item>
+        <item>Pora sów</item>
+        <item>Wciąż na nogach</item>
+        <item>Zarywanie nocki</item>
+        <item>Sen poczeka</item>
+        <item>Godziny rozmyślań</item>
+        <item>Sen to mit</item>
+        <item>Filozof o 3 w nocy</item>
+        <item>Godzina złych decyzji</item>
+    </string-array>
+    <string-array name="home_quotes">
+        <item>Pomijaj odpowiedzialnie.</item>
+        <item>Prognoza na dziś: 100% szans na hity.</item>
+        <item>Słuchawki na uszy. Świat wyłączony.</item>
+        <item>Podczas tworzenia tej playlisty nie ucierpiał żaden utwór.</item>
+        <item>Są dni na jeden utwór. I dni na czterdzieści.</item>
+        <item>Masz świetny gust. Sprawdziliśmy.</item>
+        <item>Głośniej muzyka, ciszej zmartwienia.</item>
+        <item>To nie faza. To playlista.</item>
+        <item>Tańcz, jakby losowe odtwarzanie patrzyło.</item>
+        <item>Napij się wody. Potem wciśnij play.</item>
+        <item>Życie jest za krótkie na słabe playlisty.</item>
+        <item>Jeszcze jeden utwór. No dobra, jeszcze jeden.</item>
+        <item>Muzyka: tańsza niż terapia i ma rytm.</item>
+        <item>Gdzieś czeka utwór, który zostanie twoim ulubionym.</item>
+        <item>Wdech. Play. Wydech.</item>
+        <item>Kabel AUX w ciebie wierzy.</item>
+        <item>Rośliny lepiej rosną przy muzyce. Ludzie też.</item>
+        <item>Dzwonili sąsiedzi. Chcą wiedzieć, co to za piosenka.</item>
+        <item>Każdy wspaniały dzień ma swoją ścieżkę dźwiękową.</item>
+        <item>Śpiewaj, jakby nikt nie słuchał. Pewnie ktoś słucha.</item>
+        <item>Dzwonił twój rytm snu. Płacze.</item>
+        <item>Z ostatniej chwili: lokalny słuchacz śpiewa zły tekst z pełnym przekonaniem.</item>
+        <item>Czynsz do zapłaty. Hity za darmo.</item>
+        <item>Twoja playlista „na luzie” ma podejrzanie dużo płaczu.</item>
+        <item>Słaba bateria. Wysokie standardy.</item>
+        <item>Nie płaczę. Słucham oczami.</item>
+        <item>Ty z czternastu lat oszalałbyś na widok tej kolejki.</item>
+        <item>Twój koncert pod prysznicem znów wyprzedany.</item>
+        <item>Udawanie, że grasz w teledysku, to też cardio.</item>
+        <item>Dzwonił twój gust. Chce podwyżki.</item>
+        <item>Piosenki się nie zmieniają. Ty tak. Dlatego trafiają inaczej.</item>
+        <item>Nie tęsknisz za nimi. Tęsknisz za tym, kim byłeś w tej piosence.</item>
+        <item>Leczenie to szukanie nowych piosenek na stare uczucia.</item>
+        <item>Niektóre piosenki to wehikuły czasu z bitem.</item>
+        <item>Piosenka pominięta lata temu czeka na ciebie, który jest gotowy.</item>
+        <item>Właściwa piosenka zawsze cię znajdzie. Zwykle w najgorszym momencie.</item>
+        <item>Zauważyliśmy powtórki. Nikomu nie powiemy.</item>
+        <item>Znowu ta piosenka? Rozumiemy. Naprawdę.</item>
+        <item>Przez cokolwiek przechodzisz, jest piosenka, która już wie.</item>
+        <item>Nie oceniamy kolejki o 2 w nocy. Po prostu ją pamiętamy.</item>
+    </string-array>
+    <string name="greeting_named">%1$s, %2$s</string>
 </resources>

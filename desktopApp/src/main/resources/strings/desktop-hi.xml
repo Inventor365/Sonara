@@ -123,4 +123,6 @@
     <string name="d_update_continue">चलिए शुरू करें</string>
     <string name="d_show_changelog">बदलाव देखें</string>
     <string name="d_show_changelog_subtitle">Sonara %1$s में नया क्या है, और %2$s का एक नोट</string>
+    <string name="d_look_motion">लुक को एनिमेट करें</string>
+    <string name="d_look_motion_subtitle">पेजों के पीछे तारे, बर्फ़, मौसम और रोशनियाँ चलती हैं</string>
 </resources>

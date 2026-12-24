@@ -881,4 +881,18 @@
     <string name="amazon_music_import_default_name">Amazon Music 播放列表</string>
     <string name="amazon_music_import_link_only">这是 Amazon Music 链接，但 Amazon 不与其他应用分享播放列表内容。请改为从播放列表页面复制歌曲列表，或粘贴 CSV 导出文件。</string>
     <string name="amazon_music_import_nothing">粘贴的内容中没有找到歌曲。请尝试每行一首（歌名 - 歌手）、从播放列表页面复制的列表，或含有歌名和歌手列的 CSV。</string>
+    <string name="theme_sonara">Sonara</string>
+    <string name="theme_vice">Vice</string>
+    <string name="theme_doom">Doom</string>
+    <string name="theme_winter">Winter</string>
+    <string name="theme_space">太空</string>
+    <string name="theme_mono">黑白</string>
+    <string name="theme_christmas">圣诞</string>
+    <string name="theme_sonara_line">原版</string>
+    <string name="theme_vice_line">霓虹黄昏</string>
+    <string name="theme_doom_line">末日风暴</string>
+    <string name="theme_winter_line">雪与极光</string>
+    <string name="theme_space_line">虚空</string>
+    <string name="theme_mono_line">黑与白</string>
+    <string name="theme_christmas_line">平安夜，灯火亮起</string>
 </resources>

@@ -123,4 +123,6 @@
     <string name="d_update_continue">Поехали</string>
     <string name="d_show_changelog">Показать изменения</string>
     <string name="d_show_changelog_subtitle">Что нового в Sonara %1$s и записка от %2$s</string>
+    <string name="d_look_motion">Анимировать тему</string>
+    <string name="d_look_motion_subtitle">Звёзды, снег, погода и огни движутся за страницами</string>
 </resources>

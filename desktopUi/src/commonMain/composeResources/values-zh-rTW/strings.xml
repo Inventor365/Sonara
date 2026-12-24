@@ -242,4 +242,91 @@
     <string name="library_count_playlists">個播放清單</string>
     <string name="library_recent_activity">最近動態</string>
     <string name="library_import_action">匯入</string>
+    <string-array name="greetings_morning">
+        <item>早安</item>
+        <item>起床囉</item>
+        <item>先來杯咖啡</item>
+        <item>出發吧</item>
+        <item>新的開始</item>
+        <item>鬧鐘倖存者</item>
+        <item>勉強清醒</item>
+        <item>大腦載入中</item>
+        <item>貪睡按鈕輸了</item>
+    </string-array>
+    <string-array name="greetings_afternoon">
+        <item>午安</item>
+        <item>飯後時光</item>
+        <item>一天過半</item>
+        <item>依然精神</item>
+        <item>嗨</item>
+        <item>拖延巔峰</item>
+        <item>假裝在工作</item>
+        <item>午餐後想睡倖存者</item>
+        <item>專業分心</item>
+    </string-array>
+    <string-array name="greetings_evening">
+        <item>晚上好</item>
+        <item>黃金時刻</item>
+        <item>放鬆一下</item>
+        <item>該歇歇了</item>
+        <item>燈光調暗</item>
+        <item>主角時間</item>
+        <item>今日大人模式已下線</item>
+        <item>情緒時間到</item>
+        <item>正式下班</item>
+    </string-array>
+    <string-array name="greetings_night">
+        <item>熬夜中</item>
+        <item>夜貓子時間</item>
+        <item>還沒睡</item>
+        <item>挑燈夜戰</item>
+        <item>睡覺可以等等</item>
+        <item>想太多時間</item>
+        <item>睡覺是個傳說</item>
+        <item>凌晨三點哲學家</item>
+        <item>壞決定時間</item>
+    </string-array>
+    <string-array name="home_quotes">
+        <item>切歌請適度。</item>
+        <item>今日預報：百分百好歌機率。</item>
+        <item>戴上耳機，世界靜音。</item>
+        <item>製作這張歌單時，沒有一首歌被跳過。</item>
+        <item>有些日子一首歌就夠，有些日子要四十首。</item>
+        <item>你的品味很棒，我們確認過了。</item>
+        <item>音量調大，煩惱調小。</item>
+        <item>這不是一陣子，這是歌單。</item>
+        <item>跳舞吧，就當隨機播放在看著你。</item>
+        <item>先喝口水，再按播放。</item>
+        <item>人生苦短，別聽爛歌單。</item>
+        <item>再聽一首。好吧，再一首。</item>
+        <item>音樂：比心理諮商便宜，還有節拍。</item>
+        <item>某個地方，有首歌正等著成為你的最愛。</item>
+        <item>吸氣，按播放，呼氣。</item>
+        <item>AUX 線相信你。</item>
+        <item>植物聽音樂長得更好，人也一樣。</item>
+        <item>鄰居打來電話，想知道這首歌叫什麼。</item>
+        <item>每個美好的日子都有它的配樂。</item>
+        <item>像沒人在聽一樣唱吧，雖然可能有人在聽。</item>
+        <item>你的作息打電話來了。它在哭。</item>
+        <item>快訊：本地聽眾自信滿滿地唱錯了歌詞。</item>
+        <item>房租要繳，好歌免費。</item>
+        <item>你的「放鬆」歌單裡哭的成分多得可疑。</item>
+        <item>電量低，標準高。</item>
+        <item>我沒哭，只是在用眼睛聽歌。</item>
+        <item>14 歲的你看到這個佇列會瘋掉。</item>
+        <item>你的浴室演唱會又售罄了。</item>
+        <item>假裝自己在拍 MV 也算有氧運動。</item>
+        <item>你的品味打電話來了，它要加薪。</item>
+        <item>歌沒變，是你變了。所以才聽出不一樣的味道。</item>
+        <item>你想念的不是那個人，是那首歌裡的自己。</item>
+        <item>療癒，就是替舊情緒找到新歌。</item>
+        <item>有些歌是帶節拍的時光機。</item>
+        <item>你幾年前跳過的那首歌，在等準備好的你。</item>
+        <item>對的歌總會找到你，通常在最不適合的時候。</item>
+        <item>我們注意到你一直在單曲循環。不會告訴任何人。</item>
+        <item>又是那首？我們懂，真的懂。</item>
+        <item>不管你正在經歷什麼，總有一首歌早就知道。</item>
+        <item>我們不評判凌晨兩點的佇列，只是記住了它。</item>
+    </string-array>
+    <string name="greeting_named">%1$s, %2$s</string>
 </resources>

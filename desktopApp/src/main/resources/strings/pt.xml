@@ -907,4 +907,18 @@
     <string name="amazon_music_import_default_name">Playlist do Amazon Music</string>
     <string name="amazon_music_import_link_only">É um link do Amazon Music, mas a Amazon não compartilha o conteúdo de uma playlist com outros apps. Copie a lista de músicas da página da playlist ou cole uma exportação CSV.</string>
     <string name="amazon_music_import_nothing">Nenhuma música encontrada no que você colou. Tente uma música por linha (Título - Artista), a lista copiada da página da playlist ou um CSV com colunas de título e artista.</string>
+    <string name="theme_sonara">Sonara</string>
+    <string name="theme_vice">Vice</string>
+    <string name="theme_doom">Doom</string>
+    <string name="theme_winter">Winter</string>
+    <string name="theme_space">Espaço</string>
+    <string name="theme_mono">Mono</string>
+    <string name="theme_christmas">Natal</string>
+    <string name="theme_sonara_line">O original</string>
+    <string name="theme_vice_line">Crepúsculo neon</string>
+    <string name="theme_doom_line">Tempestade do fim do mundo</string>
+    <string name="theme_winter_line">Neve e aurora</string>
+    <string name="theme_space_line">O vazio</string>
+    <string name="theme_mono_line">Preto e branco</string>
+    <string name="theme_christmas_line">Véspera de Natal, luzes acesas</string>
 </resources>

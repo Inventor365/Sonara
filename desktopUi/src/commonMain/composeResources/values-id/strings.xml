@@ -242,4 +242,91 @@
     <string name="library_count_playlists">playlist</string>
     <string name="library_recent_activity">Aktivitas terbaru</string>
     <string name="library_import_action">Impor</string>
+    <string-array name="greetings_morning">
+        <item>Selamat pagi</item>
+        <item>Bangun, bersinar</item>
+        <item>Kopi dulu</item>
+        <item>Ayo mulai</item>
+        <item>Awal yang baru</item>
+        <item>Selamat dari alarm</item>
+        <item>Nyaris sadar</item>
+        <item>Otak masih loading</item>
+        <item>Tombol tunda kalah</item>
+    </string-array>
+    <string-array name="greetings_afternoon">
+        <item>Selamat siang</item>
+        <item>Habis makan siang</item>
+        <item>Sudah setengah jalan</item>
+        <item>Masih semangat</item>
+        <item>Hai</item>
+        <item>Puncak menunda-nunda</item>
+        <item>Pura-pura kerja</item>
+        <item>Selamat dari kantuk habis makan</item>
+        <item>Terdistraksi secara profesional</item>
+    </string-array>
+    <string-array name="greetings_evening">
+        <item>Selamat malam</item>
+        <item>Jam emas</item>
+        <item>Santai dulu</item>
+        <item>Waktunya rehat</item>
+        <item>Lampu temaram</item>
+        <item>Jam tokoh utama</item>
+        <item>Selesai jadi orang dewasa</item>
+        <item>Jamnya perasaan</item>
+        <item>Resmi libur tugas</item>
+    </string-array>
+    <string-array name="greetings_night">
+        <item>Begadang</item>
+        <item>Jam burung hantu</item>
+        <item>Masih melek</item>
+        <item>Lembur malam</item>
+        <item>Tidur bisa menunggu</item>
+        <item>Jam overthinking</item>
+        <item>Tidur itu mitos</item>
+        <item>Filsuf jam 3 pagi</item>
+        <item>Jamnya keputusan buruk</item>
+    </string-array>
+    <string-array name="home_quotes">
+        <item>Skip dengan bijak.</item>
+        <item>Prakiraan hari ini: 100% peluang lagu keren.</item>
+        <item>Headphone terpasang. Dunia dimatikan.</item>
+        <item>Tidak ada skip yang terluka dalam pembuatan playlist ini.</item>
+        <item>Ada hari cukup satu lagu. Ada hari butuh empat puluh.</item>
+        <item>Seleramu luar biasa. Kami sudah cek.</item>
+        <item>Volume naik, beban turun.</item>
+        <item>Ini bukan fase. Ini playlist.</item>
+        <item>Menarilah seolah tombol acak sedang menonton.</item>
+        <item>Minum dulu. Lalu tekan putar.</item>
+        <item>Hidup terlalu singkat untuk playlist yang jelek.</item>
+        <item>Satu lagu lagi. Oke, satu lagi.</item>
+        <item>Musik: lebih murah dari terapi, dan ada iramanya.</item>
+        <item>Di suatu tempat, sebuah lagu menunggu jadi favoritmu.</item>
+        <item>Tarik napas. Tekan putar. Embuskan.</item>
+        <item>Kabel AUX percaya padamu.</item>
+        <item>Tanaman tumbuh lebih baik dengan musik. Manusia juga.</item>
+        <item>Tetanggamu menelepon. Mereka ingin tahu judul lagu ini.</item>
+        <item>Setiap hari hebat punya soundtrack-nya.</item>
+        <item>Bernyanyilah seolah tak ada yang mendengar. Mungkin ada.</item>
+        <item>Jadwal tidurmu menelepon. Dia menangis.</item>
+        <item>Breaking: pendengar lokal menyanyikan lirik yang salah dengan penuh percaya diri.</item>
+        <item>Sewa jatuh tempo. Lagu bagus gratis.</item>
+        <item>Playlist “santai”-mu berisi tangisan dalam jumlah mencurigakan.</item>
+        <item>Baterai lemah. Standar tinggi.</item>
+        <item>Bukan nangis. Cuma mendengar pakai mata.</item>
+        <item>Dirimu yang 14 tahun pasti histeris lihat antrean ini.</item>
+        <item>Konser kamar mandimu terjual habis lagi.</item>
+        <item>Pura-pura ada di video klip itu termasuk kardio.</item>
+        <item>Seleramu menelepon. Dia minta naik gaji.</item>
+        <item>Lagunya tidak berubah. Kamu yang berubah. Makanya rasanya beda.</item>
+        <item>Kamu tidak rindu dia. Kamu rindu dirimu di lagu itu.</item>
+        <item>Pulih itu cuma menemukan lagu baru untuk perasaan lama.</item>
+        <item>Beberapa lagu adalah mesin waktu yang ada beat-nya.</item>
+        <item>Lagu yang kamu lewati bertahun-tahun lalu sedang menunggu dirimu yang sudah siap.</item>
+        <item>Lagu yang tepat selalu menemukanmu. Biasanya di saat paling tidak tepat.</item>
+        <item>Kami lihat kamu memutarnya berulang. Kami tidak akan bilang siapa-siapa.</item>
+        <item>Lagu itu lagi? Kami paham. Sungguh.</item>
+        <item>Apa pun yang kamu alami, ada lagu yang sudah tahu.</item>
+        <item>Kami tidak menghakimi antrean jam 2 pagi. Kami cuma mengingatnya.</item>
+    </string-array>
+    <string name="greeting_named">%1$s, %2$s</string>
 </resources>

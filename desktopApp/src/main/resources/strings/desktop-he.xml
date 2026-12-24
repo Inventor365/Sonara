@@ -123,4 +123,6 @@
     <string name="d_update_continue">יאללה</string>
     <string name="d_show_changelog">הצגת השינויים</string>
     <string name="d_show_changelog_subtitle">מה חדש ב-Sonara %1$s, והודעה מ-%2$s</string>
+    <string name="d_look_motion">הנפשת המראה</string>
+    <string name="d_look_motion_subtitle">כוכבים, שלג, מזג אוויר ואורות נעים מאחורי הדפים</string>
 </resources>

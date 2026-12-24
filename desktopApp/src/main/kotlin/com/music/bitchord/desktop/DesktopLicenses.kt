@@ -73,6 +73,17 @@ internal object DesktopLicenses {
             ),
         ),
         DesktopLicenseGroup(
+            "Typefaces",
+            listOf(
+                DesktopLicense("Cinzel", "OFL-1.1", "https://github.com/google/fonts/tree/main/ofl/cinzel", "Doom's headings."),
+                DesktopLicense("Yellowtail", "Apache-2.0", "https://github.com/google/fonts/tree/main/apache/yellowtail", "Vice's headings."),
+                DesktopLicense("Quicksand", "OFL-1.1", "https://github.com/google/fonts/tree/main/ofl/quicksand", "Winter's headings."),
+                DesktopLicense("Sora", "OFL-1.1", "https://github.com/google/fonts/tree/main/ofl/sora", "Space's headings."),
+                DesktopLicense("Doto", "OFL-1.1", "https://github.com/google/fonts/tree/main/ofl/doto", "Mono's headings."),
+                DesktopLicense("Fraunces", "OFL-1.1", "https://github.com/google/fonts/tree/main/ofl/fraunces", "Christmas's headings."),
+            ),
+        ),
+        DesktopLicenseGroup(
             "Sources and integration",
             listOf(
                 DesktopLicense(

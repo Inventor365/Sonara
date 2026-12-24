@@ -908,4 +908,18 @@
     <string name="amazon_music_import_default_name">Amazon Music 플레이리스트</string>
     <string name="amazon_music_import_link_only">Amazon Music 링크이지만 Amazon은 플레이리스트 내용을 다른 앱과 공유하지 않습니다. 대신 플레이리스트 페이지에서 곡 목록을 복사하거나 CSV 내보내기를 붙여 넣으세요.</string>
     <string name="amazon_music_import_nothing">붙여 넣은 내용에서 곡을 찾지 못했습니다. 한 줄에 한 곡(제목 - 아티스트), 플레이리스트 페이지에서 복사한 목록, 또는 제목·아티스트 열이 있는 CSV를 사용해 보세요.</string>
+    <string name="theme_sonara">Sonara</string>
+    <string name="theme_vice">Vice</string>
+    <string name="theme_doom">Doom</string>
+    <string name="theme_winter">Winter</string>
+    <string name="theme_space">우주</string>
+    <string name="theme_mono">모노</string>
+    <string name="theme_christmas">크리스마스</string>
+    <string name="theme_sonara_line">오리지널</string>
+    <string name="theme_vice_line">네온 노을</string>
+    <string name="theme_doom_line">종말의 폭풍</string>
+    <string name="theme_winter_line">눈과 오로라</string>
+    <string name="theme_space_line">공허</string>
+    <string name="theme_mono_line">흑백</string>
+    <string name="theme_christmas_line">크리스마스 이브, 불을 밝히고</string>
 </resources>

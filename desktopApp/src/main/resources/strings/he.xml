@@ -903,4 +903,18 @@
     <string name="amazon_music_import_default_name">פלייליסט Amazon Music</string>
     <string name="amazon_music_import_link_only">זה קישור של Amazon Music, אבל Amazon לא משתפת את תוכן הפלייליסט עם אפליקציות אחרות. העתיקו במקום זאת את רשימת השירים מעמוד הפלייליסט, או הדביקו ייצוא CSV.</string>
     <string name="amazon_music_import_nothing">לא נמצאו שירים במה שהודבק. נסו שיר אחד בכל שורה (שם - אמן), את הרשימה שהועתקה מעמוד הפלייליסט או קובץ CSV עם עמודות שם ואמן.</string>
+    <string name="theme_sonara">Sonara</string>
+    <string name="theme_vice">Vice</string>
+    <string name="theme_doom">Doom</string>
+    <string name="theme_winter">Winter</string>
+    <string name="theme_space">חלל</string>
+    <string name="theme_mono">מונו</string>
+    <string name="theme_christmas">חג המולד</string>
+    <string name="theme_sonara_line">המקורי</string>
+    <string name="theme_vice_line">דמדומי ניאון</string>
+    <string name="theme_doom_line">סערת יום הדין</string>
+    <string name="theme_winter_line">שלג וזוהר</string>
+    <string name="theme_space_line">הריק</string>
+    <string name="theme_mono_line">שחור-לבן</string>
+    <string name="theme_christmas_line">ערב חג המולד, האורות דולקים</string>
 </resources>

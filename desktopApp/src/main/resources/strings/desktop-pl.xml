@@ -123,4 +123,6 @@
     <string name="d_update_continue">Zaczynamy</string>
     <string name="d_show_changelog">Pokaż zmiany</string>
     <string name="d_show_changelog_subtitle">Co nowego w Sonarze %1$s i słowo od %2$sa</string>
+    <string name="d_look_motion">Animuj motyw</string>
+    <string name="d_look_motion_subtitle">Gwiazdy, śnieg, pogoda i światła poruszają się za stronami</string>
 </resources>

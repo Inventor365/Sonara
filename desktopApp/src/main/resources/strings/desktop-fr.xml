@@ -123,4 +123,6 @@
     <string name="d_update_continue">C\'est parti</string>
     <string name="d_show_changelog">Voir les nouveautés</string>
     <string name="d_show_changelog_subtitle">Les nouveautés de Sonara %1$s, et un mot de %2$s</string>
+    <string name="d_look_motion">Animer le style</string>
+    <string name="d_look_motion_subtitle">Étoiles, neige, météo et lumières bougent derrière les pages</string>
 </resources>

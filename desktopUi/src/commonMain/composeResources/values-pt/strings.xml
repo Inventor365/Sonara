@@ -314,4 +314,91 @@
     <string name="library_count_playlists">playlists</string>
     <string name="library_recent_activity">Atividade recente</string>
     <string name="library_import_action">Importar</string>
+    <string-array name="greetings_morning">
+        <item>Bom dia</item>
+        <item>Acorda pra vida</item>
+        <item>Primeiro, café</item>
+        <item>Bora lá</item>
+        <item>Recomeço</item>
+        <item>Sobrevivente do despertador</item>
+        <item>Mal acordado</item>
+        <item>Cérebro carregando</item>
+        <item>O soneca perdeu</item>
+    </string-array>
+    <string-array name="greetings_afternoon">
+        <item>Boa tarde</item>
+        <item>Clima pós-almoço</item>
+        <item>Metade do caminho</item>
+        <item>Firme e forte</item>
+        <item>Oi</item>
+        <item>Procrastinação no auge</item>
+        <item>Fingindo que trabalha</item>
+        <item>Sobrevivente da moleza pós-almoço</item>
+        <item>Distraído profissional</item>
+    </string-array>
+    <string-array name="greetings_evening">
+        <item>Boa noite</item>
+        <item>Hora dourada</item>
+        <item>Relaxa</item>
+        <item>Hora de desacelerar</item>
+        <item>Luz baixa</item>
+        <item>Horário de protagonista</item>
+        <item>Chega de ser adulto</item>
+        <item>Hora dos sentimentos</item>
+        <item>Oficialmente de folga</item>
+    </string-array>
+    <string-array name="greetings_night">
+        <item>Acordado até tarde</item>
+        <item>Hora das corujas</item>
+        <item>Ainda acordado</item>
+        <item>Varando a madrugada</item>
+        <item>O sono pode esperar</item>
+        <item>Horário de pensar demais</item>
+        <item>Dormir é um mito</item>
+        <item>Filósofo das 3 da manhã</item>
+        <item>Hora das más decisões</item>
+    </string-array>
+    <string-array name="home_quotes">
+        <item>Pule músicas com responsabilidade.</item>
+        <item>Previsão de hoje: 100% de chance de hits.</item>
+        <item>Fones no ouvido. Mundo desligado.</item>
+        <item>Nenhuma música foi pulada na criação desta playlist.</item>
+        <item>Tem dia de uma música. Tem dia de quarenta.</item>
+        <item>Seu gosto é excelente. A gente conferiu.</item>
+        <item>Volume lá em cima, preocupação lá embaixo.</item>
+        <item>Não é uma fase. É uma playlist.</item>
+        <item>Dance como se o aleatório estivesse olhando.</item>
+        <item>Beba água. Depois aperte o play.</item>
+        <item>A vida é curta demais para playlists ruins.</item>
+        <item>Só mais uma música. Tá, mais uma.</item>
+        <item>Música: mais barata que terapia, e com batida.</item>
+        <item>Em algum lugar, uma música espera virar sua favorita.</item>
+        <item>Inspire. Aperte o play. Expire.</item>
+        <item>O cabo auxiliar acredita em você.</item>
+        <item>Plantas crescem melhor com música. Gente também.</item>
+        <item>Os vizinhos ligaram. Querem saber o nome desta música.</item>
+        <item>Todo grande dia tem uma trilha sonora.</item>
+        <item>Cante como se ninguém estivesse ouvindo. Alguém provavelmente está.</item>
+        <item>Seu horário de sono ligou. Está chorando.</item>
+        <item>Urgente: ouvinte local canta a letra errada com total confiança.</item>
+        <item>O aluguel vence. Os hinos são de graça.</item>
+        <item>Sua playlist “de boa” tem uma quantidade suspeita de choro.</item>
+        <item>Bateria fraca. Padrões altos.</item>
+        <item>Não estou chorando. Só ouvindo com os olhos.</item>
+        <item>Seu eu de 14 anos surtaria com essa fila.</item>
+        <item>Seu show no chuveiro esgotou de novo.</item>
+        <item>Fingir que está num clipe conta como cardio.</item>
+        <item>Seu bom gosto ligou. Quer um aumento.</item>
+        <item>As músicas não mudam. Você muda. Por isso batem diferente.</item>
+        <item>Você não sente falta da pessoa. Sente falta de quem era naquela música.</item>
+        <item>Curar-se é achar músicas novas para sentimentos antigos.</item>
+        <item>Algumas músicas são máquinas do tempo com batida.</item>
+        <item>A música que você pulou anos atrás espera pela versão de você que está pronta.</item>
+        <item>A música certa sempre te encontra. Geralmente na pior hora.</item>
+        <item>Percebemos as repetições. Não vamos contar a ninguém.</item>
+        <item>Essa música de novo? A gente entende. De verdade.</item>
+        <item>O que quer que você esteja passando, tem uma música que já sabe.</item>
+        <item>A gente não julga a fila das 2 da manhã. Só lembra dela.</item>
+    </string-array>
+    <string name="greeting_named">%1$s, %2$s</string>
 </resources>

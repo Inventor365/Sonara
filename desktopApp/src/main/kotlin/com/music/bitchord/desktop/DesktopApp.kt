@@ -358,14 +358,16 @@ import org.jetbrains.compose.resources.painterResource
  */
 internal val DesktopPageGutter = PAGE_GUTTER
 
-internal val DesktopBackground = Color(0xFF202020)
-internal val DesktopSurface = Color(0xFF0D0D0F)
-private val DesktopSurfaceRaised = Color(0xFF1C1C1E)
-internal val DesktopGlass = Color(0x661C1C1E)
-internal val DesktopGlassStrong = Color(0xCC0D0D0F)
+// The surfaces follow the look in force (DesktopLook.palette); under Sonara they are the values
+// the desktop has always had.
+internal val DesktopBackground: Color get() = DesktopLook.palette.background
+internal val DesktopSurface: Color get() = DesktopLook.palette.surface
+private val DesktopSurfaceRaised: Color get() = DesktopLook.palette.surfaceRaised
+internal val DesktopGlass: Color get() = DesktopLook.palette.glass
+internal val DesktopGlassStrong: Color get() = DesktopLook.palette.glassStrong
 
 /** The floating bars in the narrow layout. */
-private val DesktopBarGlass = Color(0xB324242A)
+private val DesktopBarGlass: Color get() = DesktopLook.palette.barGlass
 
 /** The backdrop the floating bars blur. */
 private val LocalDesktopHaze = staticCompositionLocalOf<HazeState?> { null }
@@ -380,27 +382,30 @@ internal val DesktopAccent = Color.White
 /** Deleting, signing out, and anything that failed — the one place a colour survives, as on Android. */
 internal val DesktopDestructive = Color(0xFFFF453A)
 
-/** A chip the way Android draws a chosen segment: solid white with black on it, or nothing at all. */
+/**
+ * A chip the way Android draws a chosen segment: solid white with black on it (the look's accent
+ * under a look), or nothing at all.
+ */
 @Composable
 internal fun desktopChipColors() = FilterChipDefaults.filterChipColors(
     containerColor = Color.Transparent,
     labelColor = DesktopSecondary,
-    selectedContainerColor = Color.White,
-    selectedLabelColor = Color.Black,
+    selectedContainerColor = DesktopLook.palette.selected,
+    selectedLabelColor = DesktopLook.palette.onSelected,
 )
 
-/** Android's switch: a white track with a black knob on, a faint wash off. */
+/** Android's switch: a white track with a black knob on (the look's accent under a look), a faint wash off. */
 @Composable
 internal fun desktopSwitchColors() = SwitchDefaults.colors(
-    checkedTrackColor = Color.White,
-    checkedThumbColor = Color.Black,
+    checkedTrackColor = DesktopLook.palette.selected,
+    checkedThumbColor = DesktopLook.palette.onSelected,
     checkedBorderColor = Color.Transparent,
     uncheckedTrackColor = Color.White.copy(alpha = 0.10f),
     uncheckedThumbColor = Color.White.copy(alpha = 0.35f),
     uncheckedBorderColor = Color.Transparent,
 )
-internal val DesktopSecondary = Color(0xFF8E8E93)
-internal val DesktopDivider = Color(0xFF2C2C2E)
+internal val DesktopSecondary: Color get() = DesktopLook.palette.secondary
+internal val DesktopDivider: Color get() = DesktopLook.palette.divider
 private const val STATS_SAMPLE_MS = 5_000L
 
 /** How often the playhead is offered to the history tracker. */
@@ -3241,15 +3246,21 @@ fun BitChordDesktopApp() {
         partySyncHolder[0]?.onLocalIntent()
     }
 
+    val look by DesktopLook.theme.collectAsState()
+    val lookMotion by DesktopLook.motion.collectAsState()
+    val lookTokens = desktopLookTokens(look)
+    val lookEffects = desktopLookEffects(look, moving = lookMotion)
     MaterialTheme(
-        colorScheme = desktopColorScheme(),
-        typography = desktopTypography(),
+        colorScheme = desktopLookColorScheme(look),
+        typography = desktopTypography().withLookHeadings(lookTokens),
     ) {
         val ambientBackdrop by DesktopAppearanceSettings.ambientBackdrop.collectAsState()
         val windowActions = LocalDesktopWindowActions.current
         CompositionLocalProvider(
             LocalContentColor provides Color.White,
             LocalNowPlaying provides selectedSong,
+            com.music.bitchord.ui.theme.LocalThemeTokens provides lookTokens,
+            com.music.bitchord.ui.theme.LocalThemeEffects provides lookEffects,
         ) {
             DesktopFrame(
                 // The phone's page is black, not the near-black of its cards.
@@ -3259,10 +3270,29 @@ fun BitChordDesktopApp() {
                     val ambientArtworkUrl = replaySummary.songs.firstOrNull()?.song?.thumbnailUrl
                         .takeIf { overlays.replay }
                         ?: selectedSong?.thumbnailUrl.takeIf { ambientBackdrop }
-                    DesktopPageBackdrop(
-                        artworkUrl = ambientArtworkUrl,
-                        transparentBase = transparentBase,
-                    )
+                    if (look != com.music.bitchord.ui.theme.ThemeId.SONARA && ambientArtworkUrl == null) {
+                        // A look paints its own scene behind every page; Replay and the ambient
+                        // artwork backdrop, when on, still take its place.
+                        DesktopLookScene(
+                            tokens = lookTokens,
+                            effects = lookEffects,
+                            background = DesktopBackground,
+                            spaceScreen = when {
+                                openedArtist != null || openedCollection != null || openedCollabPlaylistId != null ->
+                                    com.music.bitchord.ui.theme.SpaceScreen.VOID
+                                destination == DesktopDestination.LISTEN_NOW -> com.music.bitchord.ui.theme.SpaceScreen.HOME
+                                destination == DesktopDestination.EXPLORE -> com.music.bitchord.ui.theme.SpaceScreen.EXPLORE
+                                destination == DesktopDestination.LIBRARY -> com.music.bitchord.ui.theme.SpaceScreen.LIBRARY
+                                destination == DesktopDestination.SEARCH -> com.music.bitchord.ui.theme.SpaceScreen.SEARCH
+                                else -> com.music.bitchord.ui.theme.SpaceScreen.VOID
+                            },
+                        )
+                    } else {
+                        DesktopPageBackdrop(
+                            artworkUrl = ambientArtworkUrl,
+                            transparentBase = transparentBase,
+                        )
+                    }
                 },
                 modifier = Modifier.onPreviewKeyEvent { event ->
                     if (event.type != KeyEventType.KeyUp) return@onPreviewKeyEvent false
@@ -4370,6 +4400,8 @@ fun BitChordDesktopApp() {
                             loadingMore = homeLoadingMore,
                             recentlyPlayedLoading = homeRecentsLoading,
                             leadHero = false,
+                            listenerName = activeAccount?.profiles?.firstOrNull { it.profileId == activeProfileId }?.name
+                                ?.takeIf(String::isNotBlank) ?: activeAccount?.name,
                         )
                         destination == DesktopDestination.EXPLORE && selectedMoodGenre != null -> Column(Modifier.fillMaxSize()) {
                             MoodGenrePlaylistsScreen(
@@ -6780,6 +6812,20 @@ private fun DesktopSettingsScreen(
             }
             if (section == DesktopSettingsSection.APPEARANCE) item {
                 SettingsGroup(DesktopStrings["appearance", "Appearance"]) {
+                    val lookTitle = DesktopStrings["theme", "Theme"]
+                    if (settingsRowVisible(lookTitle)) {
+                        val chosenLook by DesktopLook.theme.collectAsState()
+                        DesktopLookPicker(lookTitle, chosenLook, DesktopLook::set)
+                    }
+                    val lookMotion by DesktopLook.motion.collectAsState()
+                    val lookChosen by DesktopLook.theme.collectAsState()
+                    if (lookChosen.tokens.animated) {
+                        val motionTitle = DesktopStrings["d_look_motion", "Animate the look"]
+                        val motionSubtitle = DesktopStrings["d_look_motion_subtitle", "Stars, snow, weather and lights move behind the pages"]
+                        if (settingsRowVisible(motionTitle, motionSubtitle)) {
+                            SettingsToggle(motionTitle, motionSubtitle, lookMotion, DesktopLook::setMotion)
+                        }
+                    }
                     val reduceDynamicBlur by DesktopAppearanceSettings.reduceDynamicBlur.collectAsState()
                     SettingsToggle(
                         DesktopStrings["reduce_dynamic_blur", "Reduce dynamic blur"],

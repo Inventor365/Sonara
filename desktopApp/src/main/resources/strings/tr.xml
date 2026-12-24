@@ -903,4 +903,18 @@
     <string name="amazon_music_import_default_name">Amazon Music çalma listesi</string>
     <string name="amazon_music_import_link_only">Bu bir Amazon Music bağlantısı, ancak Amazon çalma listesi içeriğini başka uygulamalarla paylaşmaz. Bunun yerine şarkı listesini çalma listesi sayfasından kopyalayın veya bir CSV dışa aktarımı yapıştırın.</string>
     <string name="amazon_music_import_nothing">Yapıştırdığınız metinde şarkı bulunamadı. Satır başına bir şarkı (Başlık - Sanatçı), çalma listesi sayfasından kopyalanan liste veya başlık ve sanatçı sütunları olan bir CSV deneyin.</string>
+    <string name="theme_sonara">Sonara</string>
+    <string name="theme_vice">Vice</string>
+    <string name="theme_doom">Doom</string>
+    <string name="theme_winter">Winter</string>
+    <string name="theme_space">Uzay</string>
+    <string name="theme_mono">Mono</string>
+    <string name="theme_christmas">Noel</string>
+    <string name="theme_sonara_line">Orijinal</string>
+    <string name="theme_vice_line">Neon gün batımı</string>
+    <string name="theme_doom_line">Kıyamet fırtınası</string>
+    <string name="theme_winter_line">Kar ve aurora</string>
+    <string name="theme_space_line">Boşluk</string>
+    <string name="theme_mono_line">Siyah beyaz</string>
+    <string name="theme_christmas_line">Noel arifesi, ışıklar yanık</string>
 </resources>
