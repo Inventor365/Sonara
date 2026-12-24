@@ -401,6 +401,26 @@ fun youTubeThumbnailFallback(url: String): String? {
 }
 
 /**
+ * The same cover as [url] at the other sizes this app asks for, largest first: what may already be
+ * on disk when [url] itself can't be fetched. Empty for a cover that comes in one size.
+ */
+fun artworkSizeVariants(url: String): List<String> = when {
+    isGoogleImageHost(url) -> ART_SIZES.map { px ->
+        url.replace(SIZE_HINT, "w$px-h$px").replace(PARAM_SIZE_HINT, "=s$px")
+    }
+    isYouTubeThumbnailHost(url) -> YT_THUMB_NAME_REGEX.find(url)
+        ?.let { match -> YT_RENDITIONS_BY_SIZE.map { withRendition(url, match, it) } + url.substringBefore('?') }
+        .orEmpty()
+    else -> emptyList()
+}.distinct() - url
+
+private val ART_SIZES = listOf(
+    PLAYER_ART_PX, HEADER_ART_PX, 600, NOTIFICATION_ART_PX, 512, CARD_ART_PX, 420, 320, 300, 256, 240, ROW_ART_PX, 140, 120,
+)
+
+private val YT_RENDITIONS_BY_SIZE = listOf("maxresdefault", "hq720", "sddefault", "hqdefault", "mqdefault", "default")
+
+/**
  * [url] naming [rendition] instead. The query (`sqp=…&rs=…`) is dropped: it
  * signs the rendition it came with, and the bare path serves any of them.
  */

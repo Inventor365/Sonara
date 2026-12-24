@@ -2,6 +2,7 @@ package com.music.bitchord.data.model
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class ModelsTest {
     @Test
@@ -116,5 +117,17 @@ class ModelsTest {
         val listenAgain = HomeShelf("Listen again", (1..10).map { song("s$it") } + album("a1") + album("a2"))
         val albums = HomeShelf("Albums & singles", (1..10).map { album("a$it") })
         assertEquals(listOf(listenAgain), listOf(listenAgain).withoutRepeatsOf(listOf(recents, albums)))
+    }
+
+    @Test
+    fun `size variants name the same cover and never the one asked for`() {
+        val google = "https://lh3.googleusercontent.com/abc=w1200-h1200-l90-rj"
+        val sizes = artworkSizeVariants(google)
+        assertTrue("https://lh3.googleusercontent.com/abc=w160-h160-l90-rj" in sizes)
+        assertTrue(google !in sizes)
+        val video = artworkSizeVariants("https://i.ytimg.com/vi/x/hqdefault.jpg?sqp=1")
+        assertEquals("https://i.ytimg.com/vi/x/maxresdefault.jpg", video.first())
+        assertTrue("https://i.ytimg.com/vi/x/hqdefault.jpg" in video)
+        assertEquals(emptyList(), artworkSizeVariants("file:///cover.jpg"))
     }
 }
