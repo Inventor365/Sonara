@@ -214,6 +214,8 @@
     <string name="crossfade">クロスフェード</string>
     <string name="crossfade_subtitle">1曲を次の曲へなめらかにつなげます</string>
     <string name="automix">オートミックス [BETA]</string>
+    <string name="crossfade_shorter">%1$s短くする</string>
+    <string name="crossfade_longer">%1$s長くする</string>
     <string name="automix_overview">オートミックスの概要</string>
     <string name="skip_silence">無音をスキップ</string>
     <string name="skip_silence_subtitle">1秒より長い無音部分をカットします</string>

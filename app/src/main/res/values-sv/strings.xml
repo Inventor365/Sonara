@@ -258,6 +258,8 @@
     <string name="automix_art_transition_subtitle">Tonar mjukt över omslagsbilden mellan spår under AutoMix.</string>
     <string name="automix_mini_art_transition">Omslagsövergång i minispelaren</string>
     <string name="automix_mini_art_transition_subtitle">Visar övergångar mellan omslag i minispelaren under AutoMix.</string>
+    <string name="crossfade_shorter">%1$s kortare</string>
+    <string name="crossfade_longer">%1$s längre</string>
     <string name="automix_performance">Automix-prestanda</string>
     <string name="automix_performance_subtitle">Ställer in hur mycket CPU bakgrundsanalys får använda</string>
     <string name="automix_performance_warning">Högre prestanda analyserar spår snabbare, men kan använda mer batteri och göra telefonen varmare.</string>
