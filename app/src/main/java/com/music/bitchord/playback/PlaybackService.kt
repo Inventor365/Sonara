@@ -106,8 +106,7 @@ import com.music.bitchord.playback.audio.bitperfect.BitPerfectOutput
 import com.music.bitchord.playback.audio.bitperfect.BitPerfectRoutingSink
 import com.music.bitchord.playback.audio.bitperfect.DacVolume
 import com.music.bitchord.playback.audio.bitperfect.usb.UsbDirectDevices
-import com.music.bitchord.playback.audio.bluetooth.BluetoothAudioTracker
-import com.music.bitchord.playback.audio.bluetooth.BluetoothTelemetry
+import com.music.bitchord.playback.audio.LosslessOutput
 import com.music.bitchord.MainActivity
 import com.music.bitchord.data.listentogether.ListenTogether
 import com.music.bitchord.data.listentogether.partyQueueIndexOf
@@ -748,7 +747,6 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private val audioManager by lazy { getSystemService(AudioManager::class.java) }
-    private val bluetoothTracker by lazy { BluetoothAudioTracker(this) }
     private var pausedForPhoneCall = false
 
     private val audioModeListener by lazy {
@@ -1833,7 +1831,7 @@ class PlaybackService : MediaLibraryService() {
                 }
         }
 
-        bluetoothTracker.start()
+        LosslessOutput.refresh()
         scope.launch {
             // A codec change (LDAC 24-bit ↔ SBC) can flip float output on or off,
             // which needs a sink rebuild, not just a route refresh. Any other real
@@ -1841,7 +1839,7 @@ class PlaybackService : MediaLibraryService() {
             // readout follows it; only the update timestamp is ignored, and the
             // list of codecs the headphones offer, which changes nothing that
             // plays (the pipeline reads that from [LosslessOutput] instead).
-            bluetoothTracker.telemetry
+            LosslessOutput.bluetoothTelemetry
                 .map { it.copy(lastUpdatedMs = 0L, selectableCodecs = emptyList()) }
                 .distinctUntilChanged()
                 .collect { requestOutputReconfiguration() }
@@ -8627,7 +8625,7 @@ class PlaybackService : MediaLibraryService() {
         } else {
             DirectAudioProbe.DirectSupport.NONE
         }
-        val btTelemetry = if (routeKind == AudioRouting.Kind.BLUETOOTH) bluetoothTracker.telemetry.value else null
+        val btTelemetry = if (routeKind == AudioRouting.Kind.BLUETOOTH) LosslessOutput.bluetoothTelemetry.value else null
 
         AudioOutputStatus.publish(
             manager = manager,
@@ -8709,7 +8707,7 @@ class PlaybackService : MediaLibraryService() {
             channelCount = channels,
             activeDevice = activeDevice,
         )
-        val btTelemetry = if (routeKind == AudioRouting.Kind.BLUETOOTH) bluetoothTracker.telemetry.value else null
+        val btTelemetry = if (routeKind == AudioRouting.Kind.BLUETOOTH) LosslessOutput.bluetoothTelemetry.value else null
 
         val advertisedEncodings = activeDevice?.encodings?.toList() ?: emptyList()
         val advertisedSampleRates = activeDevice?.sampleRates?.toList() ?: emptyList()
@@ -8893,7 +8891,7 @@ class PlaybackService : MediaLibraryService() {
     /** The negotiated A2DP bit depth, only when Android actually reported it. */
     private fun bluetoothCodecBitDepth(routeKind: AudioRouting.Kind): Int? {
         if (routeKind != AudioRouting.Kind.BLUETOOTH) return null
-        val telemetry = bluetoothTracker.telemetry.value
+        val telemetry = LosslessOutput.bluetoothTelemetry.value
         return telemetry.bitDepth.takeIf { telemetry.isConnected && telemetry.isAuthoritative }
     }
 
@@ -9775,7 +9773,6 @@ class PlaybackService : MediaLibraryService() {
         CastController.detach(castPlayback)
         castPlayback.release()
         closeAudioEffectSession()
-        bluetoothTracker.stop()
         audioManager?.unregisterAudioDeviceCallback(outputDeviceCallback)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             (audioModeListener as? AudioManager.OnModeChangedListener)?.let { listener ->

@@ -687,6 +687,8 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         // The system can drop a window's frame-rate wishes while it is in the background.
         refreshController.reapply()
+        // Nearby devices or the active headset may have changed in Settings.
+        com.music.bitchord.playback.audio.LosslessOutput.refresh()
     }
 
     /**
