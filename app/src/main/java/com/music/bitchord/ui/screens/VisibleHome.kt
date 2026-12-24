@@ -10,14 +10,16 @@ import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.UiState
 import com.music.bitchord.data.model.withoutBlocked
 import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.ui.components.shelvesWithDeviceCovers
 import kotlinx.coroutines.flow.StateFlow
 
 /** The Home feed with what Settings hides taken out and the preferred languages' rows put in. */
 @Composable
 internal fun rememberVisibleHome(
-    home: UiState<List<HomeShelf>>,
+    feed: UiState<List<HomeShelf>>,
     languageShelves: StateFlow<List<HomeShelf>>,
 ): UiState<List<HomeShelf>> {
+    val home = shelvesWithDeviceCovers(feed)
     val zen by AppSettings.zenMode.collectAsStateWithLifecycle()
     val hideRecents by AppSettings.hideRecents.collectAsStateWithLifecycle()
     val hideVideos by AppSettings.hideHomeVideos.collectAsStateWithLifecycle()

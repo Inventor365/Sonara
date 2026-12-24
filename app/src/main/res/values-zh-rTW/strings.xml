@@ -1554,6 +1554,11 @@
     <string name="diwali_subtitle">願這個光明節日讓你的家充滿歡樂，讓你的每一天充滿音樂。</string>
     <string name="diwali_cta">一起慶祝</string>
     <string name="playlist_cover_change">Change cover art</string>
+    <string name="device_cover_title">此裝置上的封面</string>
+    <string name="device_cover_reset">使用原封面</string>
+    <string name="device_cover_from_songs">來自此播放清單</string>
+    <string name="jump_to_top">回到頂端</string>
+    <string name="jump_to_bottom">跳到底部</string>
     <string name="playlist_cover_choose">Choose image</string>
     <string name="playlist_cover_preview">Selected playlist cover artwork</string>
     <string name="playlist_cover_help">Choose a JPEG or PNG, then save to confirm. Sonara limits images to 10 MiB for safe processing. The preview shows the full image; YouTube Music may crop it.</string>

@@ -1568,6 +1568,11 @@
     <string name="diwali_subtitle">Que este festival das luzes encha sua casa de alegria e seus dias de música.</string>
     <string name="diwali_cta">Vamos celebrar</string>
     <string name="playlist_cover_change">Change cover art</string>
+    <string name="device_cover_title">Capa neste aparelho</string>
+    <string name="device_cover_reset">Usar a capa original</string>
+    <string name="device_cover_from_songs">Desta playlist</string>
+    <string name="jump_to_top">Ir para o topo</string>
+    <string name="jump_to_bottom">Ir para o fim</string>
     <string name="playlist_cover_choose">Choose image</string>
     <string name="playlist_cover_preview">Selected playlist cover artwork</string>
     <string name="playlist_cover_help">Choose a JPEG or PNG, then save to confirm. Sonara limits images to 10 MiB for safe processing. The preview shows the full image; YouTube Music may crop it.</string>

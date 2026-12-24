@@ -1479,6 +1479,11 @@
     <string name="diwali_subtitle">Chúc lễ hội ánh sáng này mang niềm vui đến ngôi nhà bạn và âm nhạc đến mỗi ngày của bạn.</string>
     <string name="diwali_cta">Cùng ăn mừng nào</string>
     <string name="playlist_cover_change">Change cover art</string>
+    <string name="device_cover_title">Ảnh bìa trên thiết bị này</string>
+    <string name="device_cover_reset">Dùng ảnh bìa gốc</string>
+    <string name="device_cover_from_songs">Từ danh sách phát này</string>
+    <string name="jump_to_top">Lên đầu</string>
+    <string name="jump_to_bottom">Xuống cuối</string>
     <string name="playlist_cover_choose">Choose image</string>
     <string name="playlist_cover_preview">Selected playlist cover artwork</string>
     <string name="playlist_cover_help">Choose a JPEG or PNG, then save to confirm. Sonara limits images to 10 MiB for safe processing. The preview shows the full image; YouTube Music may crop it.</string>

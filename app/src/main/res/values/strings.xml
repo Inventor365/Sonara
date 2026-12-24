@@ -17,6 +17,11 @@
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
     <string name="playlist_cover_change">Change cover art</string>
+    <string name="device_cover_title">Cover on this device</string>
+    <string name="device_cover_reset">Use the original cover</string>
+    <string name="device_cover_from_songs">From this playlist</string>
+    <string name="jump_to_top">Go to top</string>
+    <string name="jump_to_bottom">Go to bottom</string>
     <string name="playlist_cover_choose">Choose image</string>
     <string name="playlist_cover_preview">Selected playlist cover artwork</string>
     <string name="playlist_cover_help">Choose a JPEG or PNG, then save to confirm. Sonara limits images to 10 MiB for safe processing. The preview shows the full image; YouTube Music may crop it.</string>

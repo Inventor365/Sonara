@@ -135,6 +135,8 @@ fun BrowseActionsMenu(
     onMakeCollaborative: (() -> Unit)? = null,
     onRename: ((String) -> Unit)? = null,
     onChangeCover: (() -> Unit)? = null,
+    /** For a playlist whose real cover isn't the user's to change: one kept on this device. */
+    onChangeDeviceCover: (() -> Unit)? = null,
     /**
      * Opens the reorder page for one of the account's own playlists — set
      * under the same rule as [onRename], since YouTube refuses to rearrange a
@@ -300,6 +302,9 @@ fun BrowseActionsMenu(
                 }
             }
             onChangeCover?.let {
+                ActionRow(SfIcons.Image, stringResource(R.string.playlist_cover_change), onClick = it)
+            }
+            onChangeDeviceCover?.let {
                 ActionRow(SfIcons.Image, stringResource(R.string.playlist_cover_change), onClick = it)
             }
             onReorder?.let {

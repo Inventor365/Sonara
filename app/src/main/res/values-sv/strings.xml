@@ -1424,6 +1424,11 @@
     <string name="persian">Persiska</string>
     <string name="app_name">Sonara</string>
     <string name="playlist_cover_change">Byt omslagsbild</string>
+    <string name="device_cover_title">Omslag på den här enheten</string>
+    <string name="device_cover_reset">Använd originalomslaget</string>
+    <string name="device_cover_from_songs">Från den här spellistan</string>
+    <string name="jump_to_top">Till toppen</string>
+    <string name="jump_to_bottom">Till botten</string>
     <string name="playlist_cover_choose">Välj bild</string>
     <string name="playlist_cover_preview">Valt spellisteomslag</string>
     <string name="playlist_cover_help">Välj en JPEG eller PNG och spara för att bekräfta. Sonara begränsar bilder till 10 MiB för säker hantering. Förhandsvisningen visar hela bilden; YouTube Music kan beskära den.</string>

@@ -3806,7 +3806,7 @@ private fun BitChordApp(
                         } else if (pageRoute is AppRoute.LibraryShowAll) {
                             pageRoute.shelf.let { shelf ->
                                 LibraryGridPage(
-                                    shelf = shelf,
+                                    shelf = com.music.bitchord.ui.components.withDeviceCovers(shelf),
                                     gridState = libraryShowAllGridState,
                                     onItemClick = onLibraryItemClick,
                                     onItemLongPress = onBrowseLongPress,
@@ -4723,7 +4723,7 @@ private fun BitChordApp(
                             )
                             else -> LibraryScreen(
                                 signedIn = signedIn,
-                                state = libraryState,
+                                state = com.music.bitchord.ui.components.libraryWithDeviceCovers(libraryState),
                                 listState = libraryListState,
                                 onShelfItemClick = onLibraryItemClick,
                                 // Every shelf here has a menu behind it now — the account's
@@ -4789,7 +4789,7 @@ private fun BitChordApp(
                                 },
                                 importStatus = libraryImportStatus(),
                                 onOpenImportStatus = { showSpotifyImportDialog = true },
-                                deviceItems = libraryDeviceItems(downloadedReleases) + localPlaylistItems,
+                                deviceItems = com.music.bitchord.ui.components.withDeviceCovers(libraryDeviceItems(downloadedReleases) + localPlaylistItems),
                                 collabSection = { queryText ->
                                     var ytmLinksDefault by remember {
                                         mutableStateOf(AndroidCollab.isYouTubeMusicDefaultLinkHandler(context))
@@ -6856,6 +6856,14 @@ private fun BitChordApp(
                         coverArtPlaylistId = p.playlistId
                     }
                 },
+                onChangeDeviceCover = target.browseId?.takeIf {
+                    target.type == BrowseType.PLAYLIST && !(playlist != null && remote) && !it.startsWith(LocalGroups.PREFIX)
+                }?.let { bid ->
+                    {
+                        browseActions = null
+                        com.music.bitchord.ui.components.DeviceCoverPicker.open(bid, target.songs)
+                    }
+                },
                 onMakeCollaborative = target.browseId?.takeIf { target.type == BrowseType.PLAYLIST }?.let { bid ->
                     {
                         browseActions = null
@@ -6957,6 +6965,7 @@ private fun BitChordApp(
                 )
                 viewModel.clearCoverArtOutcome()
             }
+            com.music.bitchord.ui.components.DeviceCoverHost()
             coverArtPlaylistId?.let { id ->
                 PlaylistCoverArtDialog(
                     playlistId = id,

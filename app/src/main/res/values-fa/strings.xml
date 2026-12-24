@@ -1424,6 +1424,11 @@
     <string name="swedish">سوئدی</string>
     <string name="app_name">Sonara</string>
     <string name="playlist_cover_change">تغییر تصویر جلد</string>
+    <string name="device_cover_title">جلد روی این دستگاه</string>
+    <string name="device_cover_reset">استفاده از جلد اصلی</string>
+    <string name="device_cover_from_songs">از این لیست پخش</string>
+    <string name="jump_to_top">رفتن به بالا</string>
+    <string name="jump_to_bottom">رفتن به پایین</string>
     <string name="playlist_cover_choose">انتخاب تصویر</string>
     <string name="playlist_cover_preview">تصویر جلد انتخاب‌شده برای لیست پخش</string>
     <string name="playlist_cover_help">یک تصویر JPEG یا PNG انتخاب کنید و برای تأیید ذخیره کنید. Sonara برای پردازش امن، حجم تصاویر را به ۱۰ مگابایت محدود می‌کند. پیش‌نمایش کل تصویر را نشان می‌دهد؛ ممکن است YouTube Music آن را برش دهد.</string>

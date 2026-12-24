@@ -155,6 +155,8 @@ import com.music.bitchord.data.matchesSearch
 import com.music.bitchord.data.sortedForLibrary
 import com.music.bitchord.data.useTrackTags
 import com.music.bitchord.ui.components.AlphabetFastScroller
+import com.music.bitchord.ui.components.JUMP_MIN_SONGS
+import com.music.bitchord.ui.components.ListEndsJump
 import com.music.bitchord.ui.components.CoverPlaceholder
 import com.music.bitchord.data.canvas.AppleArtistArt
 import com.music.bitchord.data.DebugLog as Log
@@ -409,6 +411,9 @@ fun DetailScreen(
     selection: SongSelection? = null,
     selectionActions: SongSelectionActions? = null,
 ) {
+    // Under the cover picked for it on this device, if there is one.
+    @Suppress("NAME_SHADOWING")
+    val page = com.music.bitchord.ui.components.withDeviceCover(page)
     val rawSongs = (page.songs as? UiState.Success)?.data.orEmpty()
     // A folder keeps its own sort — the one its top bar menu sets — rather
     // than the per-page one a release takes.
@@ -1100,6 +1105,17 @@ fun DetailScreen(
                         modifier = Modifier
                             .align(Alignment.CenterEnd)
                             .padding(end = 4.dp),
+                    )
+                }
+                // The alphabet rail already reaches both ends; any other order gets these.
+                if (reorder == null && !isArtist && !isAlphabeticalSort && queue.size >= JUMP_MIN_SONGS && folderState?.selecting != true) {
+                    ListEndsJump(
+                        listState = listState,
+                        background = palette.elevated,
+                        content = palette.onBackground,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(end = 12.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
                     )
                 }
 
