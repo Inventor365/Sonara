@@ -234,7 +234,7 @@ footer{padding:clamp(80px,10vw,130px) 0 calc(40px + env(safe-area-inset-bottom))
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <h1 class="sing" id="h1" aria-label="Get Sonara running."><span class="w">Get</span> <span class="w">Sonara</span> <span class="w">running.</span></h1>
-    <p class="lede">Install a ready-made build in a minute, or clone the repo and build it yourself. This guide is for Sonara 2.2.2.1.</p>
+    <p class="lede">Install a ready-made build in a minute, or clone the repo and build it yourself. This guide is for Sonara 2.3.0.</p>
     <div class="paths">
       <a class="path" href="#install"><i>Most people</i><b>Install a release</b><span>Android, Windows, macOS or Linux. Nothing else to install first.</span></a>
       <a class="path" href="#source"><i>Developers</i><b>Build from source</b><span>Clone it, then run the desktop app or an Android build.</span></a>
@@ -271,7 +271,7 @@ footer{padding:clamp(80px,10vw,130px) 0 calc(40px + env(safe-area-inset-bottom))
       <div class="pane" role="tabpanel" data-panel="android">
         <ol class="steps">
           <li class="step"><b class="t">Pick the APK</b>
-            <p><code class="i">Sonara-v2.2.2.1.apk</code> works on every phone. The <code class="i">arm64-v8a</code> build is smaller and fits most phones from the last few years. TV and watch have their own files, <code class="i">SonaraTV-…</code> and <code class="i">SonaraWear-…</code>.</p></li>
+            <p><code class="i">Sonara-v2.3.0.apk</code> works on every phone. The <code class="i">arm64-v8a</code> build is smaller and fits most phones from the last few years. TV and watch have their own files, <code class="i">SonaraTV-…</code> and <code class="i">SonaraWear-…</code>.</p></li>
           <li class="step"><b class="t">Open it and tap Install</b>
             <p>Open the file from your notifications or Files. If Android asks, allow installs from your browser, then tap <b>Install</b>. Later updates arrive inside the app.</p></li>
           <li class="step"><b class="t">TV or watch, if you have one</b>
@@ -342,13 +342,13 @@ footer{padding:clamp(80px,10vw,130px) 0 calc(40px + env(safe-area-inset-bottom))
         </div>
       </div>
       <a class="card news" href="./#new">
-        <p class="tag">New in 2.2.2.1, a hotfix</p>
-        <h3>Songs that wouldn't start play again.</h3>
+        <p class="tag">New in 2.3.0</p>
+        <h3>Christmas is here, and Encore takes a bow.</h3>
         <ul>
-          <li>Songs that sat loading forever start in under a second</li>
-          <li>A refused stream gets a fresh try, then a message, never an endless spinner</li>
-          <li>The same fix on Windows, macOS and Linux</li>
-          <li>A note from Yuki this time. You've been warned.</li>
+          <li>Christmas, a seventh look with fairy lights, snow and a sleigh</li>
+          <li>Encore, the show after every update</li>
+          <li>Vice, Doom, Winter and Space redone, and every look on the desktop</li>
+          <li>A note from Pranav, who got the text box back</li>
         </ul>
         <span class="go">See what's new</span>
       </a>
@@ -378,7 +378,7 @@ footer{padding:clamp(80px,10vw,130px) 0 calc(40px + env(safe-area-inset-bottom))
     <div class="qs">
       <details class="q"><summary><span class="os">Android</span>"App not installed as package conflicts with an existing package"<svg class="i chev"><use href="#i-down"/></svg></summary><div class="a"><p>A build signed with another key is installed: the original BitChord app, or a local debug build. Export your playlists, uninstall that build once, then install Sonara. Updates install in place from then on.</p></div></details>
       <details class="q"><summary><span class="os">Any</span>"YouTube Music rejected the request"<svg class="i chev"><use href="#i-down"/></svg></summary><div class="a"><p>Update to 2.2.2: Sonara now keeps playing signed out and asks you once to sign in again. If it keeps happening, sign out and back in from Settings.</p></div></details>
-      <details class="q"><summary><span class="os">Any</span>Songs sit loading forever, or stop a minute in<svg class="i chev"><use href="#i-down"/></svg></summary><div class="a"><p>Update to 2.2.2.1: it fixes the way Sonara gets songs from YouTube, so most songs start in under a second. If one still spins for more than ten seconds, open the player, tap <b>⋯ › Copy log</b> and paste it into a <a href="https://github.com/Inventor365/Sonara/issues" rel="noopener">problem report</a>.</p></div></details>
+      <details class="q"><summary><span class="os">Any</span>Songs sit loading forever, or stop a minute in<svg class="i chev"><use href="#i-down"/></svg></summary><div class="a"><p>Update to the latest version: 2.2.2.1 fixed the way Sonara gets songs from YouTube, so most songs start in under a second. If one still spins for more than ten seconds, open the player, tap <b>⋯ › Copy log</b> and paste it into a <a href="https://github.com/Inventor365/Sonara/issues" rel="noopener">problem report</a>.</p></div></details>
       <details class="q"><summary><span class="os">macOS</span>"Sonara is damaged and can't be opened"<svg class="i chev"><use href="#i-down"/></svg></summary><div class="a"><p>Download it again; the file changed on the way. If it still happens, move the app to Applications and run <code class="i">xattr -cr /Applications/Sonara.app</code>.</p></div></details>
       <details class="q"><summary><span class="os">Linux</span>The AppImage won't start on Ubuntu 24.04 or later<svg class="i chev"><use href="#i-down"/></svg></summary><div class="a"><p>Install FUSE 2 with <code class="i">sudo apt install libfuse2t64</code>, run it with <code class="i">--appimage-extract-and-run</code>, or use the <code class="i">.deb</code>.</p></div></details>
       <details class="q"><summary><span class="os">Windows</span>Sonara plays, but Automix never analyses anything<svg class="i chev"><use href="#i-down"/></svg></summary><div class="a"><p>Install the Visual C++ Redistributable (x64) from Microsoft and restart Sonara.</p></div></details>
