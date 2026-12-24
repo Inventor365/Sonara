@@ -1356,6 +1356,12 @@
     <string name="spotify_sign_in">Spotify ile oturum aç</string>
     <string name="spotify_use_spdc_token">sp_dc token\'ı kullan</string>
     <string name="spotify_track_unavailable">O şarkı YouTube Music’de bulunamadı</string>
+    <string name="song_info_stream">Akış</string>
+    <string name="song_info_format">Biçim</string>
+    <plurals name="song_info_channel_count">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="other">%1$d kanal</item>
+    </plurals>
     <string name="artist_signatures">Sanatçı imzaları</string>
     <string name="artist_signatures_subtitle">Apple Music\'te başlık logosu olmadığında el yazısı imza gösterir</string>
     <string name="artist_signatures_url">İmza API URL\'si</string>
