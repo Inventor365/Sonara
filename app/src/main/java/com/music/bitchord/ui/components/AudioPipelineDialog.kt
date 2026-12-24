@@ -64,6 +64,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.NerdStats
 import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.data.settings.SpatialMode
 import com.music.bitchord.playback.AudioOutputStatus
 import com.music.bitchord.playback.KaraokeProcessingAvailability
 import com.music.bitchord.playback.AudioRouting
@@ -132,6 +133,7 @@ internal fun bitExactVerdict(
     eqActive: Boolean,
     spatialActive: Boolean,
     karaokeActive: Boolean = false,
+    eightDActive: Boolean = false,
     bluetooth: Boolean = false,
     bluetoothCodec: String? = null,
 ): String = when {
@@ -155,6 +157,7 @@ internal fun bitExactVerdict(
     karaokeActive -> "No — karaoke vocal reduction"
     loudnessActive -> "No — loudness normalization"
     eqActive -> "No — equalizer"
+    eightDActive -> "No, 8D audio"
     spatialActive -> "No — spatial audio"
     // aptX Lossless is the one bit-exact A2DP codec; calling it a
     // lossy re-encode here would be wrong. LDAC/LHDC pass the addon gate but are lossy.
@@ -193,7 +196,7 @@ fun AudioPipelineDialog(
 
     val eqEnabled by AppSettings.equalizerEnabled.collectAsStateWithLifecycle()
     val eqPreset by AppSettings.equalizerPreset.collectAsStateWithLifecycle()
-    val spatialAudio by AppSettings.spatialAudio.collectAsStateWithLifecycle()
+    val spatialMode by AppSettings.spatialMode.collectAsStateWithLifecycle()
     val loudnessNormalization by AppSettings.loudnessNormalization.collectAsStateWithLifecycle()
     val karaokeEnabled by AppSettings.karaokeEnabled.collectAsStateWithLifecycle()
     val karaokeAvailability by AppSettings.karaokeProcessingAvailability.collectAsStateWithLifecycle()
@@ -423,7 +426,11 @@ fun AudioPipelineDialog(
             } else {
                 "Flat"
             }
-            val stereoExpandText = if (spatialAudio) "250%" else "100%"
+            val stereoExpandText = when (spatialMode) {
+                SpatialMode.WIDE -> "250%"
+                SpatialMode.EIGHT_D -> "8D"
+                SpatialMode.OFF -> "100%"
+            }
             val buffersText = outputStatus.bufferSize?.let { size ->
                 val rate = outputStatus.actualSampleRateHz
                 val bytesPerSample = when (outputStatus.actualEncoding) {
@@ -501,8 +508,9 @@ fun AudioPipelineDialog(
                         outputExactDetail = outputStatus.outputExactDetail,
                         loudnessActive = loudnessNormalization && outputStatus.loudnessGainDb != null,
                         eqActive = eqEnabled,
-                        spatialActive = spatialAudio,
                         karaokeActive = karaokeActive,
+                        spatialActive = spatialMode == SpatialMode.WIDE,
+                        eightDActive = spatialMode == SpatialMode.EIGHT_D,
                         bluetooth = outputStatus.routeKind == AudioRouting.Kind.BLUETOOTH,
                         bluetoothCodec = outputStatus.bluetoothTelemetry?.codecName,
                     ),

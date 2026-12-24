@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.data.settings.SpatialMode
 import com.music.bitchord.device.DeviceFamily
 import com.music.bitchord.device.DeviceRegistry
 import com.music.bitchord.device.GalaxyBudsManager
@@ -82,7 +83,7 @@ fun BudsOutputPanel() {
     var busyMessage by remember(profile.family) { mutableStateOf("Conectando con los audífonos…") }
     var connected by remember(profile.family) { mutableStateOf(false) }
     var statusTimedOut by remember(profile.family) { mutableStateOf(false) }
-    val spatialAudio by AppSettings.spatialAudio.collectAsStateWithLifecycle()
+    val spatialMode by AppSettings.spatialMode.collectAsStateWithLifecycle()
     var pendingNoise by remember(profile.family) { mutableStateOf<Byte?>(null) }
     val receivedStatus by GalaxyBudsManager.noiseStatus.collectAsStateWithLifecycle()
     val confirmedNoise = receivedStatus?.takeIf { it.family == profile.family }?.mode
@@ -345,8 +346,8 @@ fun BudsOutputPanel() {
                     )
                 }
                 Switch(
-                    checked = spatialAudio,
-                    onCheckedChange = AppSettings::setSpatialAudio,
+                    checked = spatialMode != SpatialMode.OFF,
+                    onCheckedChange = { AppSettings.setSpatialMode(if (it) SpatialMode.WIDE else SpatialMode.OFF) },
                 )
             }
         }

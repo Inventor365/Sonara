@@ -165,6 +165,7 @@ import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.BitPerfectMode
 import com.music.bitchord.data.settings.permits
 import com.music.bitchord.data.settings.EqualizerMode
+import com.music.bitchord.data.settings.SpatialMode
 import com.music.bitchord.data.settings.OutputPcmMode
 import com.music.bitchord.data.sources.SourceKind
 import com.music.bitchord.data.sources.SourceResolver
@@ -8578,7 +8579,7 @@ class PlaybackService : MediaLibraryService() {
             offloadEnabled = AppSettings.audioOffload.value,
             bitPerfectActive = AppSettings.bitPerfectMode.value != BitPerfectMode.OFF,
             equalizerEnabled = AppSettings.equalizerEnabled.value,
-            spatialAudio = AppSettings.spatialAudio.value,
+            spatialAudio = AppSettings.spatialMode.value != SpatialMode.OFF,
             crossfadeActive = AppSettings.crossfadeSeconds.value > 0 || AppSettings.smartFadeEnabled.value,
             playbackSpeed = AppSettings.playbackSpeed.value,
             skipSilence = AppSettings.skipSilence.value,
@@ -9027,6 +9028,10 @@ class PlaybackService : MediaLibraryService() {
             AppSettings.audioOffload.drop(1).collect { eachPlayer(::applyAudioOffloadPreference) }
         }
         scope.launch {
+            // Offloaded audio never passes through the app, so an effect on it would be silent.
+            AppSettings.spatialMode.drop(1).collect { eachPlayer(::applyAudioOffloadPreference) }
+        }
+        scope.launch {
             AppSettings.bitPerfectMode.drop(1).collect { requestOutputReconfiguration(rebuild = true) }
         }
         scope.launch {
@@ -9074,7 +9079,11 @@ class PlaybackService : MediaLibraryService() {
             }
         }
         scope.launch {
-            AppSettings.spatialAudio.collect { applySpatialAudioEnabled() }
+            combine(
+                AppSettings.spatialMode,
+                AppSettings.eightDRotationSeconds,
+                AppSettings.eightDIntensity,
+            ) { _, _, _ -> }.collect { applySpatialAudioEnabled() }
         }
         scope.launch {
             AppSettings.loudnessNormalization.collect {
@@ -9171,9 +9180,15 @@ class PlaybackService : MediaLibraryService() {
      * processors are kept in lockstep rather than tracking a role swap.
      */
     private fun applySpatialAudioEnabled() {
-        val enabled = AppSettings.spatialAudio.value && !activeTrackIsDolbyAtmos
-        spatialAudioProcessorA.enabled = enabled
-        spatialAudioProcessorB.enabled = enabled
+        val mode = if (activeTrackIsDolbyAtmos) SpatialMode.OFF else AppSettings.spatialMode.value
+        val rotationSeconds = AppSettings.eightDRotationSeconds.value.toDouble()
+        val intensity = AppSettings.eightDIntensity.value / 100f
+        spatialAudioProcessorA.mode = mode
+        spatialAudioProcessorB.mode = mode
+        spatialAudioProcessorA.eightDRotationSeconds = rotationSeconds
+        spatialAudioProcessorB.eightDRotationSeconds = rotationSeconds
+        spatialAudioProcessorA.eightDIntensity = intensity
+        spatialAudioProcessorB.eightDIntensity = intensity
     }
 
     /**

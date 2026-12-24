@@ -267,6 +267,10 @@
     <string name="spatial_audio_atmos_subtitle">Paused for this track — Dolby Atmos is already spatial</string>
     <string name="auto_play_recognized_song">Auto Play Recognized Song</string>
     <string name="auto_play_recognized_song_subtitle">Automatically play a song after recognition finds it</string>
+    <string name="spatial_audio_8d" translatable="false">8D</string>
+    <string name="spatial_audio_8d_subtitle">Rotates the sound around your head. Best with headphones</string>
+    <string name="eight_d_rotation_speed">8D rotation speed</string>
+    <string name="eight_d_intensity">8D intensity</string>
     <string name="animated_cover_cellular">Play animated cover over cellular</string>
     <string name="replay">Replay</string>
     <string name="replay_subtitle">Your top songs, artists, albums and genres</string>

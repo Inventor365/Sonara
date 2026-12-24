@@ -196,6 +196,13 @@ enum class EqualizerMode {
     MANUAL,
 }
 
+/** What is done to the stereo image; see [AppSettings.spatialMode]. */
+enum class SpatialMode {
+    OFF,
+    WIDE,
+    EIGHT_D,
+}
+
 /** Stable persisted ordering for each on-device music library. */
 enum class LocalMusicSort {
     TITLE_ASC,
@@ -544,12 +551,20 @@ object AppSettings {
     val youtubePremiumAudio = MutableStateFlow(false)
 
     /**
-     * Widens stereo output via [com.music.bitchord.playback.SpatialAudioProcessor],
-     * a stereo widening + cross-feed effect running inside ExoPlayer's own
-     * pipeline. Not true object-based spatial audio — YouTube only ever hands
-     * us a stereo stream, so there's no Atmos-style source to render.
+     * Stereo effect via [com.music.bitchord.playback.SpatialAudioProcessor],
+     * running inside ExoPlayer's own pipeline: [SpatialMode.WIDE] widens the
+     * image with cross-feed, [SpatialMode.EIGHT_D] rotates it around the
+     * listener's head. Not true object-based spatial audio. YouTube only
+     * ever hands us a stereo stream, so there's no Atmos-style source to
+     * render.
      */
-    val spatialAudio = MutableStateFlow(false)
+    val spatialMode = MutableStateFlow(SpatialMode.OFF)
+
+    /** Seconds for one full 8D rotation around the listener. */
+    val eightDRotationSeconds = MutableStateFlow(DEFAULT_EIGHT_D_ROTATION_SECONDS)
+
+    /** 8D depth, 0 (dry) to 100 (deepest rotation and reverb). */
+    val eightDIntensity = MutableStateFlow(DEFAULT_EIGHT_D_INTENSITY)
 
     /** Whether a future recognition match should start playing automatically. */
     val autoPlayRecognizedSong = MutableStateFlow(false)
@@ -1550,10 +1565,20 @@ object AppSettings {
         dolbyAtmos.value = prefs.getBoolean(KEY_DOLBY_ATMOS, true)
         directSourceStream.value = prefs.getBoolean(KEY_DIRECT_SOURCE_STREAM, false)
         youtubePremiumAudio.value = prefs.getBoolean(KEY_YOUTUBE_PREMIUM_AUDIO, false)
-        spatialAudio.value = prefs.getBoolean(KEY_SPATIAL_AUDIO, false)
         autoPlayRecognizedSong.value = prefs.getBoolean(KEY_AUTO_PLAY_RECOGNIZED_SONG, false)
         karaokeEnabled.value = prefs.getBoolean(KEY_KARAOKE_ENABLED, false)
         karaokeVocalLevel.value = prefs.getFloat(KEY_KARAOKE_VOCAL_LEVEL, 0f).coerceIn(0f, 1f)
+        spatialMode.value = runCatching {
+            SpatialMode.valueOf(prefs.getString(KEY_SPATIAL_MODE, null) ?: "")
+        }.getOrElse {
+            if (prefs.getBoolean(KEY_SPATIAL_AUDIO, false)) SpatialMode.WIDE else SpatialMode.OFF
+        }
+        eightDRotationSeconds.value = prefs
+            .getFloat(KEY_EIGHT_D_ROTATION_SECONDS, DEFAULT_EIGHT_D_ROTATION_SECONDS)
+            .coerceIn(MIN_EIGHT_D_ROTATION_SECONDS, MAX_EIGHT_D_ROTATION_SECONDS)
+        eightDIntensity.value = prefs
+            .getInt(KEY_EIGHT_D_INTENSITY, DEFAULT_EIGHT_D_INTENSITY)
+            .coerceIn(0, 100)
         equalizerEnabled.value = prefs.getBoolean(KEY_EQ_ENABLED, false)
         equalizerMode.value = runCatching {
             EqualizerMode.valueOf(prefs.getString(KEY_EQ_MODE, null) ?: EqualizerMode.DYNAMIC.name)
@@ -2116,9 +2141,24 @@ object AppSettings {
         StreamResolver.forgetResolved()
     }
 
-    fun setSpatialAudio(value: Boolean) {
-        spatialAudio.value = value
-        prefs.edit().putBoolean(KEY_SPATIAL_AUDIO, value).apply()
+    fun setSpatialMode(value: SpatialMode) {
+        spatialMode.value = value
+        prefs.edit()
+            .putString(KEY_SPATIAL_MODE, value.name)
+            .putBoolean(KEY_SPATIAL_AUDIO, value == SpatialMode.WIDE)
+            .apply()
+    }
+
+    fun setEightDRotationSeconds(value: Float) {
+        val clamped = value.coerceIn(MIN_EIGHT_D_ROTATION_SECONDS, MAX_EIGHT_D_ROTATION_SECONDS)
+        eightDRotationSeconds.value = clamped
+        prefs.edit().putFloat(KEY_EIGHT_D_ROTATION_SECONDS, clamped).apply()
+    }
+
+    fun setEightDIntensity(value: Int) {
+        val clamped = value.coerceIn(0, 100)
+        eightDIntensity.value = clamped
+        prefs.edit().putInt(KEY_EIGHT_D_INTENSITY, clamped).apply()
     }
 
     fun setAutoPlayRecognizedSong(value: Boolean) {
@@ -3549,6 +3589,9 @@ object AppSettings {
         KEY_DIRECT_SOURCE_STREAM,
         KEY_YOUTUBE_PREMIUM_AUDIO,
         KEY_SPATIAL_AUDIO,
+        KEY_SPATIAL_MODE,
+        KEY_EIGHT_D_ROTATION_SECONDS,
+        KEY_EIGHT_D_INTENSITY,
         KEY_AUTO_PLAY_RECOGNIZED_SONG,
         KEY_KARAOKE_ENABLED,
         KEY_KARAOKE_VOCAL_LEVEL,
@@ -3782,6 +3825,13 @@ object AppSettings {
     private const val KEY_AUTO_PLAY_RECOGNIZED_SONG = "auto_play_recognized_song"
     private const val KEY_KARAOKE_ENABLED = "karaoke_enabled"
     private const val KEY_KARAOKE_VOCAL_LEVEL = "karaoke_vocal_level"
+    private const val KEY_SPATIAL_MODE = "spatial_mode"
+    private const val KEY_EIGHT_D_ROTATION_SECONDS = "eight_d_rotation_seconds"
+    private const val KEY_EIGHT_D_INTENSITY = "eight_d_intensity"
+    const val MIN_EIGHT_D_ROTATION_SECONDS = 4f
+    const val MAX_EIGHT_D_ROTATION_SECONDS = 20f
+    const val DEFAULT_EIGHT_D_ROTATION_SECONDS = 10f
+    const val DEFAULT_EIGHT_D_INTENSITY = 70
     private const val KEY_EQ_ENABLED = "equalizer_enabled"
     private const val KEY_EQ_MODE = "equalizer_mode"
     private const val KEY_EQ_TONE_X = "equalizer_tone_x"
