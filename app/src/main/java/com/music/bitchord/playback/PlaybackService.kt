@@ -2789,7 +2789,7 @@ class PlaybackService : MediaLibraryService() {
         val song = item.toSong()
         return kotlinx.coroutines.withTimeoutOrNull(LOOP_MIX_LYRICS_TIMEOUT_MS) {
             // Only timed lines say when a loop is sung; the file's plain words can't.
-            song.localUri?.let { EmbeddedLyrics.forUri(this@PlaybackService, it) }
+            song.localUri?.let { EmbeddedLyrics.forUri(this@PlaybackService, it, song.localPath) }
                 ?.takeIf(EmbeddedLyrics::isSynced)
                 ?: LyricsRepository.lyrics(
                     videoId = song.videoId,
@@ -9972,7 +9972,7 @@ class PlaybackService : MediaLibraryService() {
             val custom = CustomLyricsStore.getParsed(currentSong.videoId)
             val localUri = currentSong.localUri
             val embedded = if (custom == null) {
-                localUri?.let { EmbeddedLyrics.forUri(this@PlaybackService, it) }
+                localUri?.let { EmbeddedLyrics.forUri(this@PlaybackService, it, currentSong.localPath) }
             } else {
                 null
             }

@@ -424,7 +424,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * fetched once already and written into its own file (see `LyricsTag`), so
      * asking the same servers again is a round trip to arrive at a string that
      * is on disk — and one that fails outright with the connection off, which
-     * is what made a downloaded song show nothing offline.
+     * is what made a downloaded song show nothing offline. [localPath] is that
+     * file's disk path where the caller has one, which is what lets a `.lrc`
+     * filed beside a local track be found.
      */
     fun loadLyrics(
         videoId: String,
@@ -433,6 +435,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         durationMs: Long,
         album: String? = null,
         localUri: String? = null,
+        localPath: String? = null,
     ) {
         val sources = if (AppSettings.syncedLyrics.value) {
             AppSettings.lyricsSources.value
@@ -526,7 +529,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             // before the file's own words were read at all.
             var embeddedPlain: List<LyricLine>? = null
             if (localUri != null) {
-                EmbeddedLyrics.forUri(getApplication(), localUri)?.let { embedded ->
+                EmbeddedLyrics.forUri(getApplication(), localUri, localPath)?.let { embedded ->
                     _lyrics.value = embedded
                     wearPublishLyrics(embedded)
                     // No source to name: what the file records is the lyrics,
