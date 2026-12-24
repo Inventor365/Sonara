@@ -71,6 +71,11 @@ object Http {
     private const val USAGE_TAG = "BCDataUsage"
     private val usageTotals = ConcurrentHashMap<String, AtomicLong>()
 
+    /** Closing an idle TLS socket can perform network I/O, so never do it on the caller's thread. */
+    private val connectionEvictor = Executors.newSingleThreadExecutor { task ->
+        Thread(task, "BitChord-connection-evictor").apply { isDaemon = true }
+    }
+
     private class CountingSource(source: Source, private val onClose: (Long) -> Unit) :
         ForwardingSource(source) {
         private var bytes = 0L
@@ -207,6 +212,6 @@ object Http {
      * quietly send the next request around the proxy the user just selected.
      */
     fun evictConnections() {
-        client.connectionPool.evictAll()
+        connectionEvictor.execute { client.connectionPool.evictAll() }
     }
 }
