@@ -1239,6 +1239,14 @@ private fun TypeaheadSongRow(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            song.durationText?.let {
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }
