@@ -2078,6 +2078,15 @@ object AppSettings {
         prefs.edit().putLong(KEY_LAST_AUTO_CACHE_CLEANUP_MS, timestampMs).apply()
     }
 
+    /** What was hidden from Home, for what picks songs by itself. */
+    fun hiddenMusic(): com.music.bitchord.playback.HiddenMusic {
+        val hidden = blockedFeedItems.value
+        return com.music.bitchord.playback.HiddenMusic(
+            keys = hidden.mapTo(HashSet()) { it.key },
+            artistNames = hidden.filter { it.kind == "ARTIST" }.map { it.title },
+        )
+    }
+
     fun blockFeedItem(entry: BlockedFeedEntry) {
         val current = blockedFeedItems.value
         if (current.any { it.key == entry.key }) return

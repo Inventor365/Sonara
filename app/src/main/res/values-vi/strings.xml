@@ -1903,7 +1903,7 @@
     <string name="hide_from_feed">Ẩn khỏi Trang chủ</string>
     <string name="hidden_from_feed_toast">Đã ẩn khỏi Trang chủ</string>
     <string name="hidden_feed_items">Đã ẩn khỏi Trang chủ</string>
-    <string name="hidden_feed_items_subtitle">Nghệ sĩ, album, danh sách phát và bài hát bạn đã ẩn khỏi Trang chủ</string>
+    <string name="hidden_feed_items_subtitle">Nghệ sĩ, album, danh sách phát và bài hát bạn đã ẩn khỏi Trang chủ. Tự động phát cũng bỏ qua chúng</string>
     <string name="hidden_feed_items_empty">Không có mục nào bị ẩn</string>
     <string name="unhide">Hiện lại</string>
     <string name="clear_all">Xóa tất cả</string>

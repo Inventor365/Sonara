@@ -1929,7 +1929,7 @@
     <string name="hide_from_feed">Nascondi dalla Home</string>
     <string name="hidden_from_feed_toast">Nascosto dalla Home</string>
     <string name="hidden_feed_items">Nascosti dalla Home</string>
-    <string name="hidden_feed_items_subtitle">Artisti, album, playlist e brani che hai nascosto dalla Home</string>
+    <string name="hidden_feed_items_subtitle">Artisti, album, playlist e brani che hai nascosto dalla Home. Anche AutoPlay li esclude</string>
     <string name="hidden_feed_items_empty">Niente di nascosto</string>
     <string name="unhide">Mostra di nuovo</string>
     <string name="clear_all">Cancella tutto</string>

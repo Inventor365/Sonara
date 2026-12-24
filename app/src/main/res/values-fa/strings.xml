@@ -1804,7 +1804,7 @@
     <string name="hide_from_feed">پنهان کردن از خانه</string>
     <string name="hidden_from_feed_toast">از خانه پنهان شد</string>
     <string name="hidden_feed_items">پنهان‌شده از خانه</string>
-    <string name="hidden_feed_items_subtitle">هنرمندان، آلبوم‌ها، لیست‌های پخش و آهنگ‌هایی که از خانه پنهان کرده‌اید</string>
+    <string name="hidden_feed_items_subtitle">هنرمندان، آلبوم‌ها، لیست‌های پخش و آهنگ‌هایی که از خانه پنهان کرده‌اید. پخش خودکار هم آن‌ها را کنار می‌گذارد</string>
     <string name="hidden_feed_items_empty">چیزی پنهان نشده</string>
     <string name="unhide">نمایش دوباره</string>
     <string name="clear_all">پاک کردن همه</string>

@@ -3871,7 +3871,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val songs = (page.songs as? UiState.Success)?.data ?: return
         viewModelScope.launch {
             val picks = com.music.bitchord.data.PlaylistSuggestions.pick(songs) { videoId ->
-                YtMusicRepository.radio(videoId).getOrNull()
+                YtMusicRepository.radio(videoId).getOrNull()?.let { AppSettings.hiddenMusic().filter(it) }
             }
             if (picks.isEmpty()) return@launch
             _detailStack.value = _detailStack.value.map {

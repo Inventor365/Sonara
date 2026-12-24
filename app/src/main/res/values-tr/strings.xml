@@ -1973,7 +1973,7 @@
     <string name="hide_from_feed">Ana sayfadan gizle</string>
     <string name="hidden_from_feed_toast">Ana sayfadan gizlendi</string>
     <string name="hidden_feed_items">Ana sayfadan gizlenenler</string>
-    <string name="hidden_feed_items_subtitle">Ana sayfadan gizlediğin sanatçılar, albümler, çalma listeleri ve şarkılar</string>
+    <string name="hidden_feed_items_subtitle">Ana sayfadan gizlediğin sanatçılar, albümler, çalma listeleri ve şarkılar. AutoPlay de bunları atlar</string>
     <string name="hidden_feed_items_empty">Gizlenen bir şey yok</string>
     <string name="unhide">Yeniden göster</string>
     <string name="clear_all">Tümünü temizle</string>

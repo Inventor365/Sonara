@@ -1970,7 +1970,7 @@
     <string name="hide_from_feed">ซ่อนจากหน้าแรก</string>
     <string name="hidden_from_feed_toast">ซ่อนจากหน้าแรกแล้ว</string>
     <string name="hidden_feed_items">ซ่อนจากหน้าแรก</string>
-    <string name="hidden_feed_items_subtitle">ศิลปิน อัลบั้ม เพลย์ลิสต์ และเพลงที่คุณซ่อนจากหน้าแรก</string>
+    <string name="hidden_feed_items_subtitle">ศิลปิน อัลบั้ม เพลย์ลิสต์ และเพลงที่คุณซ่อนจากหน้าแรก AutoPlay จะข้ามรายการเหล่านี้ด้วย</string>
     <string name="hidden_feed_items_empty">ไม่มีรายการที่ซ่อน</string>
     <string name="unhide">แสดงอีกครั้ง</string>
     <string name="clear_all">ล้างทั้งหมด</string>

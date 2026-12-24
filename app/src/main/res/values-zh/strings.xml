@@ -1998,7 +1998,7 @@
     <string name="hide_from_feed">在首页隐藏</string>
     <string name="hidden_from_feed_toast">已在首页隐藏</string>
     <string name="hidden_feed_items">在首页隐藏的内容</string>
-    <string name="hidden_feed_items_subtitle">你在首页隐藏的艺人、专辑、歌单和歌曲</string>
+    <string name="hidden_feed_items_subtitle">你在首页隐藏的艺人、专辑、歌单和歌曲。自动播放也会跳过</string>
     <string name="hidden_feed_items_empty">没有隐藏的内容</string>
     <string name="unhide">重新显示</string>
     <string name="clear_all">全部清除</string>

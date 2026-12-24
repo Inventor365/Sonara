@@ -1991,7 +1991,7 @@
     <string name="hide_from_feed">Masquer de l’accueil</string>
     <string name="hidden_from_feed_toast">Masqué de l’accueil</string>
     <string name="hidden_feed_items">Masqués de l’accueil</string>
-    <string name="hidden_feed_items_subtitle">Artistes, albums, playlists et titres que tu as masqués de l’accueil</string>
+    <string name="hidden_feed_items_subtitle">Artistes, albums, playlists et titres que tu as masqués de l’accueil. La lecture automatique les ignore aussi</string>
     <string name="hidden_feed_items_empty">Rien de masqué</string>
     <string name="unhide">Afficher à nouveau</string>
     <string name="clear_all">Tout effacer</string>

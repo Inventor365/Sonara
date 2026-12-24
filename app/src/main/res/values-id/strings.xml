@@ -1961,7 +1961,7 @@
     <string name="hide_from_feed">Sembunyikan dari Beranda</string>
     <string name="hidden_from_feed_toast">Disembunyikan dari Beranda</string>
     <string name="hidden_feed_items">Disembunyikan dari Beranda</string>
-    <string name="hidden_feed_items_subtitle">Artis, album, playlist, dan lagu yang kamu sembunyikan dari Beranda</string>
+    <string name="hidden_feed_items_subtitle">Artis, album, playlist, dan lagu yang kamu sembunyikan dari Beranda. Putar Otomatis juga melewatinya</string>
     <string name="hidden_feed_items_empty">Tidak ada yang disembunyikan</string>
     <string name="unhide">Tampilkan lagi</string>
     <string name="clear_all">Hapus semua</string>

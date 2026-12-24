@@ -1838,7 +1838,7 @@
     <string name="hide_from_feed">홈에서 숨기기</string>
     <string name="hidden_from_feed_toast">홈에서 숨겼어요</string>
     <string name="hidden_feed_items">홈에서 숨긴 항목</string>
-    <string name="hidden_feed_items_subtitle">홈에서 숨긴 아티스트, 앨범, 플레이리스트, 곡</string>
+    <string name="hidden_feed_items_subtitle">홈에서 숨긴 아티스트, 앨범, 플레이리스트, 곡. 자동 재생에서도 제외됩니다</string>
     <string name="hidden_feed_items_empty">숨긴 항목 없음</string>
     <string name="unhide">다시 표시</string>
     <string name="clear_all">모두 지우기</string>

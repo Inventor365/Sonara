@@ -1997,7 +1997,7 @@
     <string name="hide_from_feed">הסתרה מדף הבית</string>
     <string name="hidden_from_feed_toast">הוסתר מדף הבית</string>
     <string name="hidden_feed_items">מוסתרים מדף הבית</string>
-    <string name="hidden_feed_items_subtitle">אמנים, אלבומים, פלייליסטים ושירים שהסתרתם מדף הבית</string>
+    <string name="hidden_feed_items_subtitle">אמנים, אלבומים, פלייליסטים ושירים שהסתרתם מדף הבית. גם ההשמעה האוטומטית מדלגת עליהם</string>
     <string name="hidden_feed_items_empty">אין פריטים מוסתרים</string>
     <string name="unhide">הצגה מחדש</string>
     <string name="clear_all">ניקוי הכול</string>

@@ -1959,7 +1959,7 @@
     <string name="hide_from_feed">在首頁隱藏</string>
     <string name="hidden_from_feed_toast">已在首頁隱藏</string>
     <string name="hidden_feed_items">在首頁隱藏的內容</string>
-    <string name="hidden_feed_items_subtitle">你在首頁隱藏的藝人、專輯、播放清單和歌曲</string>
+    <string name="hidden_feed_items_subtitle">你在首頁隱藏的藝人、專輯、播放清單和歌曲。自動播放也會略過</string>
     <string name="hidden_feed_items_empty">沒有隱藏的內容</string>
     <string name="unhide">重新顯示</string>
     <string name="clear_all">全部清除</string>

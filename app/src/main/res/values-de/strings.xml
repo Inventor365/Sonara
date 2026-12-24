@@ -1990,7 +1990,7 @@
     <string name="hide_from_feed">Auf Start ausblenden</string>
     <string name="hidden_from_feed_toast">Auf Start ausgeblendet</string>
     <string name="hidden_feed_items">Auf Start ausgeblendet</string>
-    <string name="hidden_feed_items_subtitle">Künstler, Alben, Playlists und Songs, die du auf Start ausgeblendet hast</string>
+    <string name="hidden_feed_items_subtitle">Künstler, Alben, Playlists und Songs, die du auf Start ausgeblendet hast. Auch die automatische Wiedergabe lässt sie aus</string>
     <string name="hidden_feed_items_empty">Nichts ausgeblendet</string>
     <string name="unhide">Wieder anzeigen</string>
     <string name="clear_all">Alle entfernen</string>

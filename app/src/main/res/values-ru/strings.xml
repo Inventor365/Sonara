@@ -2036,7 +2036,7 @@
     <string name="hide_from_feed">Скрыть на главной</string>
     <string name="hidden_from_feed_toast">Скрыто на главной</string>
     <string name="hidden_feed_items">Скрыто на главной</string>
-    <string name="hidden_feed_items_subtitle">Исполнители, альбомы, плейлисты и треки, скрытые на главной</string>
+    <string name="hidden_feed_items_subtitle">Исполнители, альбомы, плейлисты и треки, скрытые на главной. Автовоспроизведение их тоже пропускает</string>
     <string name="hidden_feed_items_empty">Ничего не скрыто</string>
     <string name="unhide">Показать снова</string>
     <string name="clear_all">Очистить всё</string>

@@ -109,7 +109,8 @@ suspend fun loadAutoplayTracks(
     val related = YtMusicRepository.radio(seed, preferVideo = videos).getOrElse { return Result.failure(it) }
     // Filtered before the batch is cut to [limit], so a station heavy with
     // explicit songs still fills up with clean ones.
-    val permitted = ExplicitFilter.filter(related, AppSettings.blockExplicit.value, AppSettings.explicitAllowed.value)
+    val wanted = AppSettings.hiddenMusic().filter(related, seedSong)
+    val permitted = ExplicitFilter.filter(wanted, AppSettings.blockExplicit.value, AppSettings.explicitAllowed.value)
     val extra = QueueBuilder.extend(existing, permitted, limit, preferVideos = videos)
     if (extra.isEmpty()) return Result.success(emptyList())
 

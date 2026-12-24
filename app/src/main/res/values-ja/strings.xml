@@ -1962,7 +1962,7 @@
     <string name="hide_from_feed">ホームで非表示</string>
     <string name="hidden_from_feed_toast">ホームで非表示にしました</string>
     <string name="hidden_feed_items">ホームで非表示</string>
-    <string name="hidden_feed_items_subtitle">ホームで非表示にしたアーティスト、アルバム、プレイリスト、曲</string>
+    <string name="hidden_feed_items_subtitle">ホームで非表示にしたアーティスト、アルバム、プレイリスト、曲。オートプレイでも除外されます</string>
     <string name="hidden_feed_items_empty">非表示の項目はありません</string>
     <string name="unhide">再表示</string>
     <string name="clear_all">すべて消去</string>
