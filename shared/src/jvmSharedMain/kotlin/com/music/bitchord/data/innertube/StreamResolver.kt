@@ -2,6 +2,7 @@ package com.music.bitchord.data.innertube
 
 import com.music.bitchord.data.MonotonicClock
 import com.music.bitchord.data.TrackLog
+import com.music.bitchord.data.YouTubeAddressFamily
 import com.music.bitchord.data.Http
 import com.music.bitchord.data.NerdStats
 import kotlinx.coroutines.CancellationException
@@ -604,38 +605,59 @@ object StreamResolver {
         attempts: Int = INNERTUBEX_ATTEMPTS,
     ): Stream? {
         val skip = mutableSetOf<String>()
-        repeat(attempts) { attempt ->
-            val found = try {
-                InnerTubeXResolver.extract(
-                    videoId, maxKbps, skip, requireM4a, uploaded,
-                    // Our own verified probe at High/Lossless, or the listener's own word that the
-                    // account has Premium (Account → YouTube Premium audio).
-                    premium = premiumHighQuality || premiumAudio(),
-                )
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                TrackLog.w(TAG, "InnerTubeX failed for $videoId: ${e.javaClass.simpleName}: ${e.message}")
-                return null
-            } ?: return null
-            val verdict = timed("$videoId InnerTubeX ${found.profileId} probe") { probe(found.url) }
-            if (verdict == Probe.OK) {
-                TrackLog.d(TAG, "resolved $videoId via InnerTubeX ${found.profileId} @ ${found.kbps}kbps")
-                return Stream(found.url, found.kbps, found.mimeType, found.loudnessDb)
-            }
-            TrackLog.w(TAG, "InnerTubeX ${found.profileId} minted an unusable URL for $videoId: $verdict")
+        // The network a trial of IPv4 is running on, while the link it asked for is out.
+        var ipv4Trial: String? = null
+        try {
+            var attempt = 0
+            while (attempt < attempts) {
+                val found = try {
+                    InnerTubeXResolver.extract(
+                        videoId, maxKbps, skip, requireM4a, uploaded,
+                        // Our own verified probe at High/Lossless, or the listener's own word that the
+                        // account has Premium (Account → YouTube Premium audio).
+                        premium = premiumHighQuality || premiumAudio(),
+                    )
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    TrackLog.w(TAG, "InnerTubeX failed for $videoId: ${e.javaClass.simpleName}: ${e.message}")
+                    return null
+                } ?: return null
+                val verdict = timed("$videoId InnerTubeX ${found.profileId} probe") { probe(found.url) }
+                val trialEnded = ipv4Trial != null
+                ipv4Trial?.let { YouTubeAddressFamily.endTrial(it, played = verdict == Probe.OK) }
+                ipv4Trial = null
+                if (verdict == Probe.OK) {
+                    TrackLog.d(TAG, "resolved $videoId via InnerTubeX ${found.profileId} @ ${found.kbps}kbps")
+                    return Stream(found.url, found.kbps, found.mimeType, found.loudnessDb)
+                }
+                TrackLog.w(TAG, "InnerTubeX ${found.profileId} minted an unusable URL for $videoId: $verdict")
 
-            if (playRefusedUpload && uploaded && verdict == Probe.REFUSED) {
-                TrackLog.w(TAG, "playing $videoId's upload stream despite the probe: it is the only copy")
-                return Stream(found.url, found.kbps, found.mimeType, found.loudnessDb)
-            }
-            skip += found.profileId
+                // The player request and the probe may have left by different
+                // address families, which googlevideo refuses whatever the
+                // client. One more ask of the same client with YouTube on IPv4
+                // tells the two apart, and costs none of the clients' attempts.
+                if (verdict == Probe.REFUSED && !trialEnded) {
+                    ipv4Trial = YouTubeAddressFamily.beginTrial()
+                    if (ipv4Trial != null) continue
+                }
 
-            if (escalateToUpload && attempt == 0 && !uploaded &&
-                verdict == Probe.REFUSED && !Innertube.cookie.isNullOrBlank()
-            ) {
-                askAsUpload(videoId, maxKbps, requireM4a)?.let { return it }
+                if (playRefusedUpload && uploaded && verdict == Probe.REFUSED) {
+                    TrackLog.w(TAG, "playing $videoId's upload stream despite the probe: it is the only copy")
+                    return Stream(found.url, found.kbps, found.mimeType, found.loudnessDb)
+                }
+                skip += found.profileId
+
+                if (escalateToUpload && attempt == 0 && !uploaded &&
+                    verdict == Probe.REFUSED && !Innertube.cookie.isNullOrBlank()
+                ) {
+                    askAsUpload(videoId, maxKbps, requireM4a)?.let { return it }
+                }
+                attempt++
             }
+        } finally {
+            // A trial whose link never got as far as the probe proved nothing.
+            ipv4Trial?.let { YouTubeAddressFamily.endTrial(it, played = false) }
         }
         return null
     }
