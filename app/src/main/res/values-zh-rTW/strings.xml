@@ -1715,6 +1715,10 @@
     <string name="winter_effects_footer">在低耗電模式、數據節省模式或省電模式下、動畫關閉時，以及看不到 Sonara 時，每個效果都會自動暫停。關閉後會顯示靜態版本。</string>
     <string name="lyrics_in_now_playing">鎖定畫面顯示歌詞</string>
     <string name="lyrics_in_now_playing_subtitle">在通知中以正在唱的歌詞取代歌名。絕不會傳送到車上或藍牙裝置。</string>
+    <string name="car_lyrics_romanized">車上歌詞羅馬拼音</string>
+    <string name="car_lyrics_romanized_subtitle">在車機螢幕上以拉丁字母顯示其他文字系統的歌詞</string>
+    <string name="car_romanize_on">歌詞羅馬拼音</string>
+    <string name="car_romanize_off">顯示原文</string>
     <string name="lyrics_tab">歌詞</string>
     <string name="auto_unreachable_title">無法載入</string>
     <string name="auto_unreachable_subtitle">你可能處於離線狀態，已下載的歌曲仍可播放。</string>

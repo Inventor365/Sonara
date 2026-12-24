@@ -1707,6 +1707,10 @@
     <string name="winter_effects_footer">แต่ละเอฟเฟกต์จะหยุดเองในโหมดประหยัดพลังงาน ประหยัดอินเทอร์เน็ต หรือประหยัดแบตเตอรี่ เมื่อปิดแอนิเมชัน และเมื่อไม่ได้เปิด Sonara อยู่ หากปิดจะแสดงแบบภาพนิ่งแทน</string>
     <string name="lyrics_in_now_playing">เนื้อเพลงบนหน้าจอล็อก</string>
     <string name="lyrics_in_now_playing_subtitle">แสดงท่อนที่กำลังร้องแทนชื่อเพลงในการแจ้งเตือน ไม่ส่งไปยังรถหรืออุปกรณ์ Bluetooth</string>
+    <string name="car_lyrics_romanized">ถอดเนื้อเพลงในรถเป็นอักษรโรมัน</string>
+    <string name="car_lyrics_romanized_subtitle">เนื้อเพลงในอักษรอื่นจะแสดงเป็นอักษรโรมันบนหน้าจอรถ</string>
+    <string name="car_romanize_on">ถอดเนื้อเพลงเป็นอักษรโรมัน</string>
+    <string name="car_romanize_off">แสดงอักษรเดิม</string>
     <string name="lyrics_tab">เนื้อเพลง</string>
     <string name="auto_unreachable_title">โหลดไม่ได้</string>
     <string name="auto_unreachable_subtitle">คุณอาจออฟไลน์อยู่ เพลงที่ดาวน์โหลดยังเล่นได้</string>

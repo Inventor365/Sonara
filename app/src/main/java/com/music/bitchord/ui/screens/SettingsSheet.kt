@@ -2061,6 +2061,22 @@ fun SettingsScreen(
                         onClick = { AppSettings.setLyricsInNowPlaying(!lyricsInNowPlaying) },
                     )
                 }
+                val carLyricsRomanized by AppSettings.carLyricsRomanized.collectAsStateWithLifecycle()
+                val carLyricsRomanizedTitle = stringResource(R.string.car_lyrics_romanized)
+                row(carLyricsRomanizedTitle, "lyrics", "car", "android auto", "romanize", "karaoke", "sing") {
+                    SettingsRow(
+                        icon = SfIcons.Font,
+                        title = carLyricsRomanizedTitle,
+                        subtitle = stringResource(R.string.car_lyrics_romanized_subtitle),
+                        trailing = {
+                            IosSwitch(
+                                checked = carLyricsRomanized,
+                                onCheckedChange = AppSettings::setCarLyricsRomanized,
+                            )
+                        },
+                        onClick = { AppSettings.setCarLyricsRomanized(!carLyricsRomanized) },
+                    )
+                }
                 val lyricsBlurTitle = stringResource(R.string.blur_unfocused_lyrics)
                 row(lyricsBlurTitle, "lyrics", "blur") {
                     SettingsRow(

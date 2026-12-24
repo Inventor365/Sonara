@@ -1682,6 +1682,10 @@
     <string name="winter_effects_footer">هر کدام در حالت کم‌مصرف، صرفه‌جویی داده یا صرفه‌جویی باتری، وقتی پویانمایی‌ها خاموش‌اند و هر وقت Sonara دیده نمی‌شود، خودبه‌خود متوقف می‌شود. در حالت خاموش، نسخهٔ ثابت آن را می‌بینید.</string>
     <string name="lyrics_in_now_playing">متن آهنگ روی صفحهٔ قفل</string>
     <string name="lyrics_in_now_playing_subtitle">خطی که خوانده می‌شود به‌جای عنوان در اعلان نمایش داده می‌شود. هرگز به خودرو یا دستگاه‌های بلوتوث فرستاده نمی‌شود.</string>
+    <string name="car_lyrics_romanized">لاتین‌نویسی متن آهنگ در خودرو</string>
+    <string name="car_lyrics_romanized_subtitle">متن آهنگ در خط‌های دیگر با حروف لاتین روی نمایشگر خودرو نشان داده می‌شود</string>
+    <string name="car_romanize_on">لاتین‌نویسی متن آهنگ</string>
+    <string name="car_romanize_off">نمایش خط اصلی</string>
     <string name="lyrics_tab">متن آهنگ</string>
     <string name="auto_unreachable_title">این بارگیری نشد</string>
     <string name="auto_unreachable_subtitle">ممکن است آفلاین باشید. دانلودها همچنان پخش می‌شوند.</string>

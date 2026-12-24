@@ -1722,6 +1722,10 @@
     <string name="winter_effects_footer">Chacun se met en pause tout seul en mode économie d’énergie, économiseur de données ou de batterie, quand les animations sont désactivées et quand Sonara n’est pas affiché. Désactivé, une version fixe s’affiche.</string>
     <string name="lyrics_in_now_playing">Paroles sur l’écran de verrouillage</string>
     <string name="lyrics_in_now_playing_subtitle">La ligne chantée à la place du titre dans la notification. Jamais envoyée à ta voiture ni aux appareils Bluetooth.</string>
+    <string name="car_lyrics_romanized">Romaniser les paroles en voiture</string>
+    <string name="car_lyrics_romanized_subtitle">Les paroles dans d’autres écritures s’affichent en caractères latins sur l’écran de la voiture</string>
+    <string name="car_romanize_on">Romaniser les paroles</string>
+    <string name="car_romanize_off">Afficher l’écriture d’origine</string>
     <string name="lyrics_tab">Paroles</string>
     <string name="auto_unreachable_title">Chargement impossible</string>
     <string name="auto_unreachable_subtitle">Tu es peut-être hors ligne. Les téléchargements restent lisibles.</string>

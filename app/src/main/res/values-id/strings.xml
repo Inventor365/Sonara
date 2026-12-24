@@ -1698,6 +1698,10 @@
     <string name="winter_effects_footer">Masing-masing berhenti sendiri di Mode Daya Rendah, Penghemat Data, atau penghemat baterai, saat animasi mati, dan saat Sonara tidak terlihat. Saat mati, versi diam yang tampil.</string>
     <string name="lyrics_in_now_playing">Lirik di layar kunci</string>
     <string name="lyrics_in_now_playing_subtitle">Baris yang sedang dinyanyikan menggantikan judul di notifikasi. Tidak pernah dikirim ke mobil atau perangkat Bluetooth.</string>
+    <string name="car_lyrics_romanized">Romanisasi lirik di mobil</string>
+    <string name="car_lyrics_romanized_subtitle">Lirik dalam aksara lain ditampilkan dengan huruf Latin di layar mobil</string>
+    <string name="car_romanize_on">Romanisasi lirik</string>
+    <string name="car_romanize_off">Tampilkan aksara asli</string>
     <string name="lyrics_tab">Lirik</string>
     <string name="auto_unreachable_title">Tidak dapat dimuat</string>
     <string name="auto_unreachable_subtitle">Mungkin kamu sedang offline. Unduhan tetap bisa diputar.</string>

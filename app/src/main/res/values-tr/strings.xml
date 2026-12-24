@@ -1704,6 +1704,10 @@
     <string name="winter_effects_footer">Her biri Düşük Güç Modu, Veri Tasarrufu ya da pil tasarrufunda, animasyonlar kapalıyken ve Sonara görünmezken kendiliğinden durur. Kapalıyken sabit bir sürüm görünür.</string>
     <string name="lyrics_in_now_playing">Kilit ekranında şarkı sözleri</string>
     <string name="lyrics_in_now_playing_subtitle">Bildirimde başlık yerine söylenen satır. Arabana veya Bluetooth cihazlarına asla gönderilmez.</string>
+    <string name="car_lyrics_romanized">Arabada şarkı sözlerini latinleştir</string>
+    <string name="car_lyrics_romanized_subtitle">Başka yazı sistemlerindeki sözler araba ekranında Latin harfleriyle gösterilir</string>
+    <string name="car_romanize_on">Sözleri latinleştir</string>
+    <string name="car_romanize_off">Özgün yazıyı göster</string>
     <string name="lyrics_tab">Sözler</string>
     <string name="auto_unreachable_title">Yüklenemedi</string>
     <string name="auto_unreachable_subtitle">Çevrimdışı olabilirsin. İndirilenler yine çalar.</string>

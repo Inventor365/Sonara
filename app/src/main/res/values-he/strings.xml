@@ -1732,6 +1732,10 @@
     <string name="winter_effects_footer">כל אחד נעצר מעצמו במצב חיסכון בסוללה, בחוסך הנתונים או בחוסך הסוללה של המערכת, כשהאנימציות כבויות וכש-Sonara לא מוצג. כשהוא כבוי מוצגת גרסה סטטית.</string>
     <string name="lyrics_in_now_playing">מילים במסך הנעילה</string>
     <string name="lyrics_in_now_playing_subtitle">השורה שמושרת במקום שם השיר בהתראה. אף פעם לא נשלחת לרכב או למכשירי Bluetooth.</string>
+    <string name="car_lyrics_romanized">תעתיק לטיני למילים ברכב</string>
+    <string name="car_lyrics_romanized_subtitle">מילים בכתב אחר יוצגו באותיות לטיניות על מסך הרכב</string>
+    <string name="car_romanize_on">תעתיק לטיני למילים</string>
+    <string name="car_romanize_off">הצגת הכתב המקורי</string>
     <string name="lyrics_tab">מילים</string>
     <string name="auto_unreachable_title">לא ניתן לטעון</string>
     <string name="auto_unreachable_subtitle">ייתכן שאין חיבור. הורדות עדיין מתנגנות.</string>

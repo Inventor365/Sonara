@@ -1682,6 +1682,10 @@
     <string name="winter_effects_footer">Var och en pausar av sig själv i Strömsparläge, Datasparläge eller batterisparläge, när animationer är avstängda och när Sonara inte syns. Avstängd får du en stillastående version i stället.</string>
     <string name="lyrics_in_now_playing">Låttext på låsskärmen</string>
     <string name="lyrics_in_now_playing_subtitle">Raden som sjungs visas i stället för titeln i aviseringen. Skickas aldrig till bilen eller Bluetooth-enheter.</string>
+    <string name="car_lyrics_romanized">Romanisera låttext i bilen</string>
+    <string name="car_lyrics_romanized_subtitle">Låttexter med andra skriftsystem visas med latinska bokstäver på bilskärmen</string>
+    <string name="car_romanize_on">Romanisera låttext</string>
+    <string name="car_romanize_off">Visa originalskrift</string>
     <string name="lyrics_tab">Låttext</string>
     <string name="auto_unreachable_title">Det gick inte att ladda det här</string>
     <string name="auto_unreachable_subtitle">Du kanske är offline. Nedladdningar spelas fortfarande.</string>

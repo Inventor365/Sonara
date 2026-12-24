@@ -122,6 +122,7 @@ import com.music.bitchord.data.lyrics.EmbeddedLyrics
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsRepository
 import com.music.bitchord.data.lyrics.LyricsSource
+import com.music.bitchord.data.lyrics.LyricsTranslation
 import com.music.bitchord.data.model.NOTIFICATION_ART_PX
 import com.music.bitchord.data.model.PlaybackSourceType
 import com.music.bitchord.data.model.QueueEntryIdentity
@@ -267,6 +268,9 @@ const val ACTION_START_STATION = "com.music.bitchord.action.START_STATION"
 /** The car's Listen Together controls: start a party here, or leave the one this phone is in. */
 const val ACTION_PARTY_START = "com.music.bitchord.action.PARTY_START"
 const val ACTION_PARTY_LEAVE = "com.music.bitchord.action.PARTY_LEAVE"
+
+/** The car's Romanize button: its lyrics in Latin letters, or as written. */
+const val ACTION_TOGGLE_CAR_ROMANIZE = "com.music.bitchord.action.TOGGLE_CAR_ROMANIZE"
 const val ACTION_REVERT_TO_ORIGINAL = "com.music.bitchord.action.REVERT_TO_ORIGINAL"
 const val ACTION_SWAP_TO_VERSION = "com.music.bitchord.action.SWAP_TO_VERSION"
 
@@ -1088,6 +1092,7 @@ class PlaybackService : MediaLibraryService() {
     private val startStationCommand = SessionCommand(ACTION_START_STATION, Bundle.EMPTY)
     private val partyStartCommand = SessionCommand(ACTION_PARTY_START, Bundle.EMPTY)
     private val partyLeaveCommand = SessionCommand(ACTION_PARTY_LEAVE, Bundle.EMPTY)
+    private val carRomanizeCommand = SessionCommand(ACTION_TOGGLE_CAR_ROMANIZE, Bundle.EMPTY)
     private val revertToOriginalCommand = SessionCommand(ACTION_REVERT_TO_ORIGINAL, Bundle.EMPTY)
     private val swapToVersionCommand = SessionCommand(ACTION_SWAP_TO_VERSION, Bundle.EMPTY)
     private val beginRadioQueueCommand = SessionCommand(ACTION_BEGIN_RADIO_QUEUE, Bundle.EMPTY)
@@ -1220,6 +1225,13 @@ class PlaybackService : MediaLibraryService() {
     private var lastWidgetLyric: String? = null
     /** The song [serviceLyrics] belong to: the previous track's lines never time against the next one. */
     private var serviceLyricsFor: String? = null
+    /**
+     * [serviceLyrics] in Latin letters for the car, and the song they were asked for. A song named
+     * here with no lines had none to give: its own words stay up and it isn't asked for again.
+     */
+    private var romanizedLyrics: List<LyricLine>? = null
+    private var romanizedLyricsFor: String? = null
+    private var romanizeJob: Job? = null
     private var lyricsTickerJob: Job? = null
     private var sponsorBlockJob: Job? = null
     private var sponsorTickerJob: Job? = null
@@ -2869,16 +2881,29 @@ class PlaybackService : MediaLibraryService() {
      * repeat to a driver.
      */
     private fun carButtons(): List<CommandButton> {
+        // Only on a song whose words are in another script: anywhere else it would do nothing.
+        val romanize = if (!carLyricsNeedRomanizing()) null else {
+            val latin = AppSettings.carLyricsRomanized.value
+            CommandButton.Builder(CommandButton.ICON_UNDEFINED)
+                .setCustomIconResId(if (latin) R.drawable.ic_auto_romanize_on else R.drawable.ic_auto_romanize_off)
+                .setSessionCommand(carRomanizeCommand)
+                .setSlots(CommandButton.SLOT_OVERFLOW)
+                .setDisplayName(getString(if (latin) R.string.car_romanize_off else R.string.car_romanize_on))
+                .build()
+        }
         // In a party the queue is shared: Radio acts on this player alone,
         // behind PartySync's back, so it's left out there.
         if (ListenTogether.state.value.inParty) {
             val armed = SystemClock.elapsedRealtime() < partyLeaveArmedUntil
-            return notificationButtons(forCar = true) + CommandButton.Builder(CommandButton.ICON_UNDEFINED)
-                .setCustomIconResId(if (armed) R.drawable.ic_auto_party_leave_confirm else R.drawable.ic_auto_party_leave)
-                .setSessionCommand(partyLeaveCommand)
-                .setSlots(CommandButton.SLOT_OVERFLOW)
-                .setDisplayName(getString(if (armed) R.string.auto_party_leave_confirm else R.string.listen_together_leave))
-                .build()
+            return notificationButtons(forCar = true) + listOfNotNull(
+                CommandButton.Builder(CommandButton.ICON_UNDEFINED)
+                    .setCustomIconResId(if (armed) R.drawable.ic_auto_party_leave_confirm else R.drawable.ic_auto_party_leave)
+                    .setSessionCommand(partyLeaveCommand)
+                    .setSlots(CommandButton.SLOT_OVERFLOW)
+                    .setDisplayName(getString(if (armed) R.string.auto_party_leave_confirm else R.string.listen_together_leave))
+                    .build(),
+                romanize,
+            )
         }
         val current = player?.currentMediaItem?.toSong()
         val station = current
@@ -2902,7 +2927,7 @@ class PlaybackService : MediaLibraryService() {
                 .setDisplayName(getString(if (creating) R.string.listen_together_creating else R.string.listen_together_create))
                 .build()
         }
-        return notificationButtons(forCar = true) + listOfNotNull(station, party)
+        return notificationButtons(forCar = true) + listOfNotNull(station, party, romanize)
     }
 
     /**
@@ -2931,6 +2956,7 @@ class PlaybackService : MediaLibraryService() {
                 // The car's buttons, and the plain artist line in place of lyrics; see updateLyricSubtitle.
                 refreshCustomLayouts()
                 updateLyricSubtitle()
+                romanizeCarLyrics()
             }
         }
     }
@@ -9039,6 +9065,15 @@ class PlaybackService : MediaLibraryService() {
             }
         }
         scope.launch {
+            AppSettings.carLyricsRomanized.collect {
+                if (!inCar) return@collect
+                refreshCustomLayouts()
+                romanizeCarLyrics()
+                publishCarFeedLyrics()
+                updateLyricSubtitle()
+            }
+        }
+        scope.launch {
             AppSettings.spatialAudio.collect { applySpatialAudioEnabled() }
         }
         scope.launch {
@@ -9939,6 +9974,53 @@ class PlaybackService : MediaLibraryService() {
         refreshVivoCard()
     }
 
+    /** The words the car shows: in Latin letters where that was asked for and has arrived. */
+    private fun carLyricLines(): List<LyricLine>? =
+        romanizedLyrics?.takeIf { inCar && AppSettings.carLyricsRomanized.value && romanizedLyricsFor == serviceLyricsFor }
+            ?: serviceLyrics
+
+    private fun carLyricsNeedRomanizing(): Boolean =
+        AppSettings.syncedLyrics.value &&
+            serviceLyricsFor == player?.currentMediaItem?.mediaId &&
+            serviceLyrics?.let(LyricsTranslation::needsRomanizing) == true
+
+    private fun publishCarFeedLyrics() {
+        val videoId = serviceLyricsFor ?: return
+        SonaraCarFeed.lyrics.value = carLyricLines()?.let {
+            SonaraCarFeed.Lyrics(videoId, it, EmbeddedLyrics.isSynced(it))
+        }
+    }
+
+    /**
+     * Asks once per song for the car's Latin reading of its words. Only with a car connected and
+     * the switch on, so a phone on its own never reaches the network for this; the answer is
+     * cached with the full lyrics view's.
+     */
+    private fun romanizeCarLyrics() {
+        if (!inCar || !AppSettings.carLyricsRomanized.value) return
+        val videoId = serviceLyricsFor ?: return
+        if (romanizedLyricsFor == videoId || romanizeJob?.isActive == true) return
+        val lines = serviceLyrics?.takeIf { it.isNotEmpty() } ?: return
+        romanizeJob = scope.launch(Dispatchers.IO) {
+            val answer = try {
+                LyricsTranslation.romanize(videoId, lines, AppSettings.translationLanguage.value)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                TrackLog.w("Sonara", "could not romanize the car's lyrics: ${e.message}")
+                null
+            }
+            withContext(Dispatchers.Main) {
+                // The song moved on while the answer was on its way.
+                if (serviceLyricsFor != videoId || serviceLyrics !== lines) return@withContext
+                romanizedLyrics = (answer as? LyricsTranslation.RomanizationResult.Romanized)?.lines
+                romanizedLyricsFor = videoId
+                publishCarFeedLyrics()
+                updateLyricSubtitle()
+            }
+        }
+    }
+
     /** The playing song's synced lines, as the card's lyrics; nothing for plain lyrics. Main thread. */
     private fun publishVivoCardLyrics(videoId: String, lines: List<LyricLine>?) {
         if (vivoCardConnections == 0) return
@@ -9950,6 +10032,9 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private fun loadLyricsForCurrentTrack() {
+        romanizeJob?.cancel()
+        romanizedLyrics = null
+        romanizedLyricsFor = null
         // The car's lyrics screen never shows the last song's lines over this one.
         SonaraCarFeed.lyrics.value = null
         val currentSong = player?.currentMediaItem?.toSong() ?: run {
@@ -9995,13 +10080,13 @@ class PlaybackService : MediaLibraryService() {
             withContext(Dispatchers.Main) {
                 serviceLyrics = lines
                 publishVivoCardLyrics(currentSong.videoId, lines)
-                SonaraCarFeed.lyrics.value = lines?.let {
-                    SonaraCarFeed.Lyrics(currentSong.videoId, it, EmbeddedLyrics.isSynced(it))
-                }
                 WearLyricsSync.publish(applicationContext, currentSong.videoId, currentSong.title, currentSong.artist, trackDurationMs, lines, album = currentSong.albumName)
                 serviceLyricsFor = currentSong.videoId
                 // Paused too: a track chosen while paused shows its own first line now, not on Play.
                 updateLyricSubtitle()
+                publishCarFeedLyrics()
+                if (inCar) refreshCustomLayouts()
+                romanizeCarLyrics()
             }
         }
     }
@@ -10016,7 +10101,7 @@ class PlaybackService : MediaLibraryService() {
      * long for one row carries on in the row's second line rather than being cut off.
      */
     private fun lyricsTabItems(): List<MediaItem> {
-        val lines = sungLines(serviceLyrics)
+        val lines = sungLines(carLyricLines())
         if (lines.isEmpty()) return listOf(createInfoItem("msg:no_lyrics", getString(R.string.car_no_lyrics)))
         val synced = EmbeddedLyrics.isSynced(lines)
         val start = if (synced) lyricsTabStart else 0
@@ -10153,7 +10238,7 @@ class PlaybackService : MediaLibraryService() {
     private fun updateLyricSubtitle() {
         val exoPlayer = player ?: return
         val currentSong = exoPlayer.currentMediaItem?.toSong() ?: return
-        val lines = serviceLyrics?.takeIf { serviceLyricsFor == currentSong.videoId }
+        val lines = carLyricLines()?.takeIf { serviceLyricsFor == currentSong.videoId }
         // The lyrics offset setting in the phone app applies here too. A negative offset shows lines earlier.
         val pos = (crossfade?.loopPositionMs() ?: exoPlayer.currentPosition) - AppSettings.lyricsOffsetMs.value
         val sung = sungLines(lines)
@@ -10963,6 +11048,7 @@ class PlaybackService : MediaLibraryService() {
                 .add(startStationCommand)
                 .add(partyStartCommand)
                 .add(partyLeaveCommand)
+                .add(carRomanizeCommand)
                 .add(revertToOriginalCommand)
                 .add(swapToVersionCommand)
                 .add(beginRadioQueueCommand)
@@ -11082,6 +11168,7 @@ class PlaybackService : MediaLibraryService() {
                 ACTION_START_STATION -> startStationFromSession()
                 ACTION_PARTY_START -> startPartyFromCar()
                 ACTION_PARTY_LEAVE -> leavePartyFromCar()
+                ACTION_TOGGLE_CAR_ROMANIZE -> AppSettings.setCarLyricsRomanized(!AppSettings.carLyricsRomanized.value)
                 ACTION_REVERT_TO_ORIGINAL -> revertCurrentToOriginal()
                 ACTION_SWAP_TO_VERSION -> swapCurrentToVersion(args)
                 ACTION_BEGIN_RADIO_QUEUE -> beginRadioQueue()

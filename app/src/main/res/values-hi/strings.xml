@@ -1721,6 +1721,10 @@
     <string name="winter_effects_footer">लो पावर मोड, डेटा सेवर या बैटरी सेवर में, एनिमेशन बंद होने पर और Sonara न दिखने पर हर इफ़ेक्ट अपने आप रुक जाता है। बंद होने पर स्थिर रूप दिखता है।</string>
     <string name="lyrics_in_now_playing">लॉक स्क्रीन पर लिरिक्स</string>
     <string name="lyrics_in_now_playing_subtitle">नोटिफ़िकेशन में टाइटल की जगह गाई जा रही लाइन। कार या Bluetooth डिवाइस पर कभी नहीं भेजी जाती।</string>
+    <string name="car_lyrics_romanized">कार में लिरिक्स रोमन में</string>
+    <string name="car_lyrics_romanized_subtitle">दूसरी लिपियों के लिरिक्स कार की स्क्रीन पर रोमन अक्षरों में दिखेंगे</string>
+    <string name="car_romanize_on">लिरिक्स रोमन में</string>
+    <string name="car_romanize_off">मूल लिपि दिखाएँ</string>
     <string name="lyrics_tab">लिरिक्स</string>
     <string name="auto_unreachable_title">लोड नहीं हो सका</string>
     <string name="auto_unreachable_subtitle">शायद आप ऑफ़लाइन हैं। डाउनलोड अब भी चलेंगे।</string>

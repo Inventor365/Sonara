@@ -502,6 +502,9 @@ object LyricsTranslation {
         return latin > 0 && latin >= other * 4
     }
 
+    /** Whether [lines] hold words in another script, which [romanize] would change. */
+    fun needsRomanizing(lines: List<LyricLine>): Boolean = hasNonLatinLetters(flatten(lines))
+
     private fun hasNonLatinLetters(slots: List<TextSlot>): Boolean = slots.any { slot ->
         slot.text.codePoints().anyMatch { codePoint ->
             Character.isLetter(codePoint) &&

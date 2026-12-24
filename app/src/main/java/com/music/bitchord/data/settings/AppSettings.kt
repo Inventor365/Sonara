@@ -984,6 +984,12 @@ object AppSettings {
      */
     val lyricsInNowPlaying = MutableStateFlow(false)
 
+    /**
+     * Shows the car's lyrics in Latin letters where they are written in another script, through
+     * the romanization the full lyrics view offers. Set here or by the car's Romanize button.
+     */
+    val carLyricsRomanized = MutableStateFlow(false)
+
     /** The databases [syncedLyrics] may ask. Empty is the same as off. */
     val lyricsSources = MutableStateFlow(LyricsSource.offered.toSet())
 
@@ -1690,6 +1696,7 @@ object AppSettings {
         }.getOrDefault(LastPlayerScreen.MAIN)
         syncedLyrics.value = prefs.getBoolean(KEY_SYNCED_LYRICS, true)
         lyricsInNowPlaying.value = prefs.getBoolean(KEY_LYRICS_IN_NOW_PLAYING, false)
+        carLyricsRomanized.value = prefs.getBoolean(KEY_CAR_LYRICS_ROMANIZED, false)
         lyricsSources.value = readLyricsSources()
         lyricsSourceOrder.value = readLyricsSourceOrder()
         prioritizeSyllableSync.value = prefs.getBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, false)
@@ -2595,6 +2602,11 @@ object AppSettings {
     fun setLyricsInNowPlaying(value: Boolean) {
         lyricsInNowPlaying.value = value
         prefs.edit().putBoolean(KEY_LYRICS_IN_NOW_PLAYING, value).apply()
+    }
+
+    fun setCarLyricsRomanized(value: Boolean) {
+        carLyricsRomanized.value = value
+        prefs.edit().putBoolean(KEY_CAR_LYRICS_ROMANIZED, value).apply()
     }
 
     fun setSyncedLyrics(value: Boolean) {
@@ -3628,6 +3640,7 @@ object AppSettings {
     private const val KEY_LAST_PLAYER_SCREEN = "last_player_screen"
     private const val KEY_SYNCED_LYRICS = "synced_lyrics"
     private const val KEY_LYRICS_IN_NOW_PLAYING = "lyrics_in_now_playing"
+    private const val KEY_CAR_LYRICS_ROMANIZED = "car_lyrics_romanized"
     private const val KEY_LYRICS_SOURCES = "lyrics_sources"
     private const val KEY_LYRICS_SOURCES_SEEN = "lyrics_sources_seen"
     private const val KEY_LYRICS_SOURCE_ORDER = "lyrics_source_order"

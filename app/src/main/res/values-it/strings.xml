@@ -1660,6 +1660,10 @@
     <string name="winter_effects_footer">Ognuno si mette in pausa da solo con il risparmio energetico, il risparmio dati o il risparmio batteria, con le animazioni disattivate e quando Sonara non è visibile. Da spento vedi una versione statica.</string>
     <string name="lyrics_in_now_playing">Testi nella schermata di blocco</string>
     <string name="lyrics_in_now_playing_subtitle">La riga cantata al posto del titolo nella notifica. Mai inviata all’auto o ai dispositivi Bluetooth.</string>
+    <string name="car_lyrics_romanized">Romanizza il testo in auto</string>
+    <string name="car_lyrics_romanized_subtitle">I testi in altre scritture vengono mostrati in caratteri latini sullo schermo dell’auto</string>
+    <string name="car_romanize_on">Romanizza il testo</string>
+    <string name="car_romanize_off">Mostra scrittura originale</string>
     <string name="lyrics_tab">Testo</string>
     <string name="auto_unreachable_title">Impossibile caricare</string>
     <string name="auto_unreachable_subtitle">Forse sei offline. I download si possono ancora ascoltare.</string>

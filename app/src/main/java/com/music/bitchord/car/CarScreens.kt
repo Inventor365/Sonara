@@ -381,7 +381,9 @@ internal class CarLyricsScreen(private val app: SonaraCar) : Screen(app.carConte
             invalidate()
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 while (isActive) {
-                    if (browser.currentMediaItem?.mediaId != song) {
+                    // Romanized, or back to its own script, since this list was made.
+                    val reworded = SonaraCarFeed.lyrics.value?.let { it.videoId == song && it.lines !== found?.lines } == true
+                    if (browser.currentMediaItem?.mediaId != song || reworded) {
                         app.replace(this@CarLyricsScreen, CarLyricsScreen(app))
                         return@repeatOnLifecycle
                     }

@@ -1693,6 +1693,10 @@
     <string name="winter_effects_footer">Cada uno se pausa solo en el modo de bajo consumo, el ahorro de datos o el ahorro de batería, con las animaciones desactivadas y cuando Sonara no está a la vista. Desactivado, verás una versión estática.</string>
     <string name="lyrics_in_now_playing">Letra en la pantalla de bloqueo</string>
     <string name="lyrics_in_now_playing_subtitle">La línea que se canta en lugar del título en la notificación. Nunca se envía a tu coche ni a dispositivos Bluetooth.</string>
+    <string name="car_lyrics_romanized">Romanizar la letra en el coche</string>
+    <string name="car_lyrics_romanized_subtitle">La letra en otras escrituras se muestra con letras latinas en la pantalla del coche</string>
+    <string name="car_romanize_on">Romanizar la letra</string>
+    <string name="car_romanize_off">Mostrar escritura original</string>
     <string name="lyrics_tab">Letra</string>
     <string name="auto_unreachable_title">No se pudo cargar</string>
     <string name="auto_unreachable_subtitle">Puede que no tengas conexión. Las descargas siguen sonando.</string>
