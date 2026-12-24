@@ -211,6 +211,7 @@
     <string name="search_addons_no_results">No addon has “%1$s”.</string>
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">חיפוש בספרייה</string>
+    <string name="no_results">אין תוצאות</string>
     <string name="library_no_matches">שום דבר בספרייה שלך לא תואם ל־“%1$s”</string>
     <string name="search_suggestions">הצעות</string>
     <string name="search_top_results">התוצאות המובילות</string>

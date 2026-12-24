@@ -352,6 +352,9 @@
     <string name="save_queue_as_playlist">ذخیرهٔ صف به‌عنوان لیست پخش</string>
     <string name="save_radio_as_playlist">ذخیرهٔ رادیو به‌عنوان لیست پخش</string>
     <string name="library_search_hint">جست‌وجو در کتابخانه</string>
+    <string name="switch_to_grid_view">تغییر به نمای شبکه‌ای</string>
+    <string name="switch_to_list_view">تغییر به نمای فهرستی</string>
+    <string name="no_results">بدون نتیجه</string>
     <string name="library_no_matches">چیزی در کتابخانهٔ شما با «%1$s» مطابقت ندارد</string>
     <string name="greeting_named">%1$s، %2$s</string>
     <string name="search_empty_title">می‌خواهید چه بشنوید؟</string>

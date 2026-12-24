@@ -352,6 +352,9 @@
     <string name="save_queue_as_playlist">Spara kön som spellista</string>
     <string name="save_radio_as_playlist">Spara radion som spellista</string>
     <string name="library_search_hint">Sök i ditt bibliotek</string>
+    <string name="switch_to_grid_view">Byt till rutnätsvy</string>
+    <string name="switch_to_list_view">Byt till listvy</string>
+    <string name="no_results">Inga resultat</string>
     <string name="library_no_matches">Inget i ditt bibliotek matchar ”%1$s”</string>
     <string name="greeting_named">%1$s, %2$s</string>
     <string name="search_empty_title">Vad vill du lyssna på?</string>

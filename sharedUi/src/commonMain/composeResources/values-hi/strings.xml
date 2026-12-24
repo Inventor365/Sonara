@@ -288,6 +288,9 @@
     <string name="search_voice">Search with your voice</string>
     <string name="automix_overview_unavailable">No Automix transition coming up</string>
     <string name="library_search_hint">अपनी लाइब्रेरी खोजें</string>
+    <string name="switch_to_grid_view">ग्रिड व्यू पर स्विच करें</string>
+    <string name="switch_to_list_view">लिस्ट व्यू पर स्विच करें</string>
+    <string name="no_results">कोई नतीजे नहीं मिले</string>
     <string name="library_no_matches">आपकी लाइब्रेरी में “%1$s” से कुछ मेल नहीं खाता</string>
     <string name="search_empty_title">आप क्या सुनना चाहते हैं?</string>
     <string name="browse_categories">श्रेणियाँ ब्राउज़ करें</string>

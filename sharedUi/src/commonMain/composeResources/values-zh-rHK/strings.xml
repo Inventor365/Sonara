@@ -288,6 +288,9 @@
     <string name="search_voice">Search with your voice</string>
     <string name="automix_overview_unavailable">No Automix transition coming up</string>
     <string name="library_search_hint">搜尋你的音樂庫</string>
+    <string name="switch_to_grid_view">切換到網格檢視</string>
+    <string name="switch_to_list_view">切換到列表檢視</string>
+    <string name="no_results">沒有結果</string>
     <string name="library_no_matches">音樂庫中沒有符合「%1$s」的內容</string>
     <string name="search_empty_title">想聽點什麼？</string>
     <string name="browse_categories">瀏覽分類</string>

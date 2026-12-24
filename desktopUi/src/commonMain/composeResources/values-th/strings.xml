@@ -211,6 +211,7 @@
     <string name="search_addons_no_results">No addon has “%1$s”.</string>
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">ค้นหาในคลังเพลง</string>
+    <string name="no_results">ไม่มีผลลัพธ์</string>
     <string name="library_no_matches">ไม่มีรายการในคลังเพลงที่ตรงกับ “%1$s”</string>
     <string name="search_suggestions">คำแนะนำ</string>
     <string name="search_top_results">ผลลัพธ์ยอดนิยม</string>

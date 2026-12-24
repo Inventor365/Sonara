@@ -288,6 +288,9 @@
     <string name="search_voice">Search with your voice</string>
     <string name="automix_overview_unavailable">No Automix transition coming up</string>
     <string name="library_search_hint">ライブラリを検索</string>
+    <string name="switch_to_grid_view">グリッド表示に切り替え</string>
+    <string name="switch_to_list_view">リスト表示に切り替え</string>
+    <string name="no_results">結果がありません</string>
     <string name="library_no_matches">ライブラリに「%1$s」と一致するものはありません</string>
     <string name="search_empty_title">何を聴きますか？</string>
     <string name="browse_categories">カテゴリを見る</string>

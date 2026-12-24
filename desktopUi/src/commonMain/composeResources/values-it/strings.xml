@@ -211,6 +211,7 @@
     <string name="search_addons_no_results">No addon has “%1$s”.</string>
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">Cerca nella tua libreria</string>
+    <string name="no_results">Nessun risultato</string>
     <string name="library_no_matches">Niente nella tua libreria corrisponde a “%1$s”</string>
     <string name="search_suggestions">Suggerimenti</string>
     <string name="search_top_results">Risultati principali</string>

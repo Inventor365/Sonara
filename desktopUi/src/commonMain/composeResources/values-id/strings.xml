@@ -211,6 +211,7 @@
     <string name="search_addons_no_results">No addon has “%1$s”.</string>
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">Cari di koleksimu</string>
+    <string name="no_results">Tidak ada hasil</string>
     <string name="library_no_matches">Tidak ada di koleksimu yang cocok dengan “%1$s”</string>
     <string name="search_suggestions">Saran</string>
     <string name="search_top_results">Hasil teratas</string>

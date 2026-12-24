@@ -288,6 +288,9 @@
     <string name="search_voice">Search with your voice</string>
     <string name="automix_overview_unavailable">No Automix transition coming up</string>
     <string name="library_search_hint">Cerca nella tua libreria</string>
+    <string name="switch_to_grid_view">Passa alla vista a griglia</string>
+    <string name="switch_to_list_view">Passa alla vista a elenco</string>
+    <string name="no_results">Nessun risultato</string>
     <string name="library_no_matches">Niente nella tua libreria corrisponde a “%1$s”</string>
     <string name="search_empty_title">Cosa vuoi ascoltare?</string>
     <string name="browse_categories">Sfoglia le categorie</string>

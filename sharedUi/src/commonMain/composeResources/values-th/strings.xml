@@ -288,6 +288,9 @@
     <string name="search_voice">Search with your voice</string>
     <string name="automix_overview_unavailable">No Automix transition coming up</string>
     <string name="library_search_hint">ค้นหาในคลังเพลง</string>
+    <string name="switch_to_grid_view">สลับเป็นมุมมองกริด</string>
+    <string name="switch_to_list_view">สลับเป็นมุมมองรายการ</string>
+    <string name="no_results">ไม่มีผลลัพธ์</string>
     <string name="library_no_matches">ไม่มีรายการในคลังเพลงที่ตรงกับ “%1$s”</string>
     <string name="search_empty_title">อยากฟังอะไร</string>
     <string name="browse_categories">เรียกดูหมวดหมู่</string>

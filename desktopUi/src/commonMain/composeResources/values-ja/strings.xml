@@ -211,6 +211,7 @@
     <string name="search_addons_no_results">No addon has “%1$s”.</string>
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">ライブラリを検索</string>
+    <string name="no_results">結果がありません</string>
     <string name="library_no_matches">ライブラリに「%1$s」と一致するものはありません</string>
     <string name="search_suggestions">候補</string>
     <string name="search_top_results">トップの結果</string>

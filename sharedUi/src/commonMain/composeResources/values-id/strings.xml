@@ -288,6 +288,9 @@
     <string name="search_voice">Search with your voice</string>
     <string name="automix_overview_unavailable">No Automix transition coming up</string>
     <string name="library_search_hint">Cari di koleksimu</string>
+    <string name="switch_to_grid_view">Beralih ke tampilan grid</string>
+    <string name="switch_to_list_view">Beralih ke tampilan daftar</string>
+    <string name="no_results">Tidak ada hasil</string>
     <string name="library_no_matches">Tidak ada di koleksimu yang cocok dengan “%1$s”</string>
     <string name="search_empty_title">Mau dengar apa?</string>
     <string name="browse_categories">Jelajahi kategori</string>

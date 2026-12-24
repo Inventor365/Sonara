@@ -211,6 +211,7 @@
     <string name="search_addons_no_results">No addon has “%1$s”.</string>
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">Поиск в медиатеке</string>
+    <string name="no_results">Нет результатов</string>
     <string name="library_no_matches">В медиатеке нет ничего по запросу «%1$s»</string>
     <string name="search_suggestions">Подсказки</string>
     <string name="search_top_results">Лучшие результаты</string>

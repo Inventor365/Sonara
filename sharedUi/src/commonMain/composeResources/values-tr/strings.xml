@@ -290,6 +290,7 @@
     <string name="search_voice">Search with your voice</string>
     <string name="automix_overview_unavailable">No Automix transition coming up</string>
     <string name="library_search_hint">Kitaplığında ara</string>
+    <string name="no_results">Sonuç yok</string>
     <string name="library_no_matches">Kitaplığında “%1$s” ile eşleşen bir şey yok</string>
     <string name="search_empty_title">Ne dinlemek istersin?</string>
     <string name="browse_categories">Kategorilere göz at</string>

@@ -288,6 +288,9 @@
     <string name="search_voice">Search with your voice</string>
     <string name="automix_overview_unavailable">No Automix transition coming up</string>
     <string name="library_search_hint">Поиск в медиатеке</string>
+    <string name="switch_to_grid_view">Переключить на сетку</string>
+    <string name="switch_to_list_view">Переключить на список</string>
+    <string name="no_results">Нет результатов</string>
     <string name="library_no_matches">В медиатеке нет ничего по запросу «%1$s»</string>
     <string name="search_empty_title">Что хотите послушать?</string>
     <string name="browse_categories">Категории</string>

@@ -288,6 +288,9 @@
     <string name="search_voice">Search with your voice</string>
     <string name="automix_overview_unavailable">No Automix transition coming up</string>
     <string name="library_search_hint">חיפוש בספרייה</string>
+    <string name="switch_to_grid_view">מעבר לתצוגת רשת</string>
+    <string name="switch_to_list_view">מעבר לתצוגת רשימה</string>
+    <string name="no_results">אין תוצאות</string>
     <string name="library_no_matches">שום דבר בספרייה שלך לא תואם ל־“%1$s”</string>
     <string name="search_empty_title">מה בא לך לשמוע?</string>
     <string name="browse_categories">עיון בקטגוריות</string>

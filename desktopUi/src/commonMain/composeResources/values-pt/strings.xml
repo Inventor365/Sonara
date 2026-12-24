@@ -283,6 +283,7 @@
     <string name="switch_to_grid_view">Switch to grid view</string>
     <string name="switch_to_list_view">Switch to list view</string>
     <string name="library_search_hint">Pesquisar na sua biblioteca</string>
+    <string name="no_results">Sem resultados</string>
     <string name="library_no_matches">Nada na sua biblioteca corresponde a “%1$s”</string>
     <string name="search_suggestions">Sugestões</string>
     <string name="search_top_results">Principais resultados</string>

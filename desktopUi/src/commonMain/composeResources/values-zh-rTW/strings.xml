@@ -211,6 +211,7 @@
     <string name="search_addons_no_results">No addon has “%1$s”.</string>
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="library_search_hint">搜尋你的音樂庫</string>
+    <string name="no_results">沒有結果</string>
     <string name="library_no_matches">音樂庫中沒有符合「%1$s」的內容</string>
     <string name="search_suggestions">建議</string>
     <string name="search_top_results">最佳結果</string>

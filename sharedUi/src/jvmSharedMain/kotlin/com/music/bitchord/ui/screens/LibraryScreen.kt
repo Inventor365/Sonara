@@ -1,5 +1,16 @@
 package com.music.bitchord.ui.screens
 
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PushPin
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
+import com.music.bitchord.data.model.artworkAt
+import com.music.bitchord.ui.components.contextClick
+import com.music.bitchord.ui.components.longPressMenuClickable
+import com.music.bitchord.ui.components.thumbnailBorder
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.QueueMusic
 import com.music.bitchord.sharedui.resources.*
@@ -693,6 +704,8 @@ fun LibraryGridPage(
     modifier: Modifier = Modifier,
     onNewPlaylist: (() -> Unit)? = null,
 ) {
+    var query by rememberSaveable(shelf.title) { mutableStateOf("") }
+    var listView by rememberSaveable { mutableStateOf(false) }
     // Re-read live rather than trusting [shelf] to already be sorted: this page
     // is opened from a snapshot (see `AppRoute.LibraryShowAll`), and a
     // pin toggled from this page's own long-press menu must move the card
@@ -703,36 +716,164 @@ fun LibraryGridPage(
     // more deliberate signal than a pin and is left to reorder the whole grid,
     // pinned cards included.
     val sortedShelf = shelf.pinnedFirst(pinnedPlaylists).sortedForLibrary(librarySort)
+    val shown = filterPlaylists(sortedShelf.items, query) { "${it.title} ${it.subtitle}" }
     BoxWithConstraints(modifier.fillMaxSize()) {
-        val grid = libraryGrid(maxWidth - PAGE_GUTTER * 2)
+        val columns = if (listView) 1 else libraryGrid(maxWidth - PAGE_GUTTER * 2).columns
         LazyVerticalGrid(
-            columns = GridCells.Fixed(grid.columns),
+            columns = GridCells.Fixed(columns),
             state = gridState,
             contentPadding = contentPadding,
             horizontalArrangement = Arrangement.spacedBy(LIBRARY_GRID_SPACING),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            verticalArrangement = Arrangement.spacedBy(if (listView) 4.dp else 20.dp),
             modifier = Modifier.padding(horizontal = PAGE_GUTTER),
         ) {
-            if (onNewPlaylist != null) {
+            item(key = "search", span = { GridItemSpan(maxLineSpan) }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SearchField(
+                        query = query,
+                        onQueryChange = { query = it },
+                        onSubmit = {},
+                        placeholder = stringResource(Res.string.library_search_hint),
+                        modifier = Modifier.weight(1f),
+                    )
+                    IconButton(onClick = { listView = !listView }) {
+                        Icon(
+                            imageVector = if (listView) BitChordIcons.GridView else BitChordIcons.ListView,
+                            contentDescription = stringResource(
+                                if (listView) Res.string.switch_to_grid_view else Res.string.switch_to_list_view,
+                            ),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+            }
+            // Searching is for what is already there.
+            if (onNewPlaylist != null && query.isBlank()) {
                 item(key = "leading") {
-                    NewShelfCard(
-                        icon = BitChordIcons.Plus,
-                        label = stringResource(Res.string.new_playlist),
-                        subtitle = stringResource(Res.string.saved_to_youtube_music),
-                        onClick = onNewPlaylist,
-                        modifier = Modifier.fillMaxWidth(),
+                    if (listView) {
+                        LibraryListRow(
+                            title = stringResource(Res.string.new_playlist),
+                            subtitle = stringResource(Res.string.saved_to_youtube_music),
+                            onClick = onNewPlaylist,
+                        ) {
+                            Icon(BitChordIcons.Plus, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        }
+                    } else {
+                        NewShelfCard(
+                            icon = BitChordIcons.Plus,
+                            label = stringResource(Res.string.new_playlist),
+                            subtitle = stringResource(Res.string.saved_to_youtube_music),
+                            onClick = onNewPlaylist,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+            }
+            if (shown.isEmpty() && query.isNotBlank()) {
+                item(key = "none", span = { GridItemSpan(maxLineSpan) }) {
+                    Text(
+                        text = stringResource(Res.string.no_results),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp),
                     )
                 }
             }
-            items(sortedShelf.items, key = { it.browseId ?: it.title }) { item ->
-                ShelfCard(
-                    item = item,
-                    onClick = { onItemClick(item) },
-                    onLongPress = { onItemLongPress(item) },
-                    modifier = Modifier.fillMaxWidth(),
-                    isPinned = item.browseId != null && item.browseId in pinnedPlaylists,
+            items(shown, key = { it.browseId ?: it.title }) { item ->
+                val pinned = item.browseId != null && item.browseId in pinnedPlaylists
+                if (listView) {
+                    LibraryListRow(
+                        title = item.title,
+                        subtitle = localizeCardSubtitle(item.subtitle),
+                        onClick = { onItemClick(item) },
+                        onLongPress = { onItemLongPress(item) },
+                        round = item.browseId?.startsWith("UC") == true,
+                        pinned = pinned,
+                    ) {
+                        AsyncImage(
+                            model = item.thumbnailUrl.artworkAt(LIST_ART_PX),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                } else {
+                    ShelfCard(
+                        item = item,
+                        onClick = { onItemClick(item) },
+                        onLongPress = { onItemLongPress(item) },
+                        modifier = Modifier.fillMaxWidth(),
+                        isPinned = pinned,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private const val LIST_ART_PX = 226
+
+/** One row of [LibraryGridPage] as a list: the cover, its name, and what is under it. */
+@Composable
+private fun LibraryListRow(
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+    onLongPress: (() -> Unit)? = null,
+    round: Boolean = false,
+    pinned: Boolean = false,
+    cover: @Composable () -> Unit,
+) {
+    val shape = if (round) CircleShape else RoundedCornerShape(8.dp)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .then(
+                if (onLongPress == null) {
+                    Modifier.clickable(onClick = onClick)
+                } else {
+                    Modifier.longPressMenuClickable(onClick = onClick, onLongClick = onLongPress).contextClick(onLongPress)
+                },
+            )
+            .padding(vertical = 6.dp),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(56.dp)
+                .clip(shape)
+                .thumbnailBorder(shape)
+                .background(MaterialTheme.colorScheme.surfaceVariant),
+        ) { cover() }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (subtitle.isNotBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
+        }
+        if (pinned) {
+            Icon(
+                Icons.Rounded.PushPin,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 10.dp).size(16.dp),
+            )
         }
     }
 }
