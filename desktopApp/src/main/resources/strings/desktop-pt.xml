@@ -121,8 +121,7 @@
     <string name="d_update_note_from">Um recado do %1$s</string>
     <string name="d_update_whats_new">Novidades</string>
     <string name="d_update_continue">Bora</string>
-    <string name="d_show_changelog">Ver novidades</string>
-    <string name="d_show_changelog_subtitle">Novidades do Sonara %1$s e um recado do %2$s</string>
+    <string name="d_encore_subtitle">Novidades do Sonara %1$s e um recado do %2$s</string>
     <string name="d_look_motion">Animar o visual</string>
     <string name="d_look_motion_subtitle">Estrelas, neve, clima e luzes se movem atrás das páginas</string>
 </resources>

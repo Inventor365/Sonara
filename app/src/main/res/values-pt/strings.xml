@@ -1765,7 +1765,7 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Preto e branco</string>
     <string name="theme_christmas">Natal</string>
-    <string name="theme_christmas_line">Véspera de Natal, luzes acesas</string>
+    <string name="theme_christmas_line">Véspera de Natal</string>
     <string name="space_effects">Efeitos espaciais</string>
     <string name="space_effect_black_hole">Animação do buraco negro</string>
     <string name="space_effect_infall">Estrelas caindo e clarões de maré</string>
@@ -2149,7 +2149,6 @@
     <string name="humour_unhinged">Sem noção</string>
     <string name="humour_dark">Ácido</string>
     <string name="humour_english_only">Atrevido, Sem noção e Ácido estão só em inglês. Neste idioma o Início continua Brincalhão.</string>
-    <string name="show_changelog">Ver novidades</string>
-    <string name="show_changelog_subtitle">Novidades do Sonara %1$s e um recado do %2$s</string>
+    <string name="encore_subtitle">Novidades do Sonara %1$s e um recado do %2$s</string>
     <string name="youtube_session_refused">O YouTube Music não aceitou o seu login, por isso o Sonara está tocando sem conta. Entre de novo para recuperar sua biblioteca.</string>
 </resources>

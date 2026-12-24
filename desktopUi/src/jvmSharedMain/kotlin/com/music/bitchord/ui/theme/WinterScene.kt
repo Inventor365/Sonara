@@ -103,6 +103,20 @@ fun rememberWinterTime(running: Boolean): State<Float> {
 
 private const val FRAME_GAP_NS = 33_000_000L
 
+/**
+ * How far down the sky of a look is let, on its own, behind the land. A wide window crops the top
+ * off a portrait scene, and with it Christmas's moon, sleigh and fairy lights and Doom's eclipse;
+ * lowering the sky by what was cropped keeps them in view. Nothing on a phone.
+ */
+val LocalSkyDrop = androidx.compose.runtime.compositionLocalOf { androidx.compose.ui.unit.Dp(0f) }
+
+/** Lowers a layer of the sky by [LocalSkyDrop], without laying it out again. */
+@Composable
+internal fun Modifier.skyDropped(): Modifier {
+    val drop = LocalSkyDrop.current
+    return graphicsLayer { translationY = drop.toPx() }
+}
+
 /** The scene's painted plates for one mode; see scripts/winter/render_backplates.py. */
 @Immutable
 class WinterArt(val sky: ImageBitmap, val land: ImageBitmap)

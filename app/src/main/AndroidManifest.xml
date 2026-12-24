@@ -919,6 +919,15 @@
             tools:node="merge" />
 
         <!-- The tap on a "new songs in this playlist" notification. See PlaylistSync. -->
+        <!-- Encore: says an update has installed, and who left a note about it. -->
+        <receiver
+            android:name=".widget.EncoreReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name=".download.PlaylistSyncApproval"
             android:exported="false" />

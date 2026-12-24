@@ -60,10 +60,13 @@ fun DoomScene(
 ) {
     val art = rememberDoomArt()
     Box(modifier.fillMaxWidth().aspectRatio(DOOM_ASPECT)) {
-        Image(art.sky, null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+        Image(art.sky, null, Modifier.fillMaxSize().skyDropped(), contentScale = ContentScale.FillBounds)
         if (effects.aurora) {
             val storm = remember { Storm() }
-            Canvas(Modifier.fillMaxSize().graphicsLayer()) { storm.draw(this, time.value, effects.moving) }
+            // The lightning strikes the plain, so it isn't lowered with the sky; and it goes under the
+            // eclipse, or a flash would wash the black sun grey.
+            if (effects.moving) Canvas(Modifier.fillMaxSize().graphicsLayer()) { storm.drawLightning(this, time.value) }
+            Canvas(Modifier.fillMaxSize().skyDropped()) { storm.drawEclipse(this, time.value, effects.moving) }
         }
         if (effects.aurora && effects.moving) {
             val ravens = remember { Ravens() }
@@ -256,7 +259,7 @@ private class Storm {
         period = at
     }
 
-    fun draw(scope: DrawScope, t: Float, moving: Boolean) = with(scope) {
+    fun drawEclipse(scope: DrawScope, t: Float, moving: Boolean) = with(scope) {
         val w = size.width
         val h = size.height
         val c = Offset(ECLIPSE_X * w, ECLIPSE_Y * h)
@@ -282,7 +285,11 @@ private class Storm {
         }
         // Re-ink the disc over the streamers' roots.
         drawCircle(Color(0xFF010202), r * 0.985f, c)
-        if (!moving) return@with
+    }
+
+    fun drawLightning(scope: DrawScope, t: Float) = with(scope) {
+        val w = size.width
+        val h = size.height
         // Sheet lightning: the cloud lit from inside, somewhere over the plain, every couple of
         // seconds; no bolt, just a soft glow that swells and goes.
         run {

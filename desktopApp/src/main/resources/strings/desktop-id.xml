@@ -121,8 +121,7 @@
     <string name="d_update_note_from">Catatan dari %1$s</string>
     <string name="d_update_whats_new">Yang baru</string>
     <string name="d_update_continue">Ayo</string>
-    <string name="d_show_changelog">Lihat catatan perubahan</string>
-    <string name="d_show_changelog_subtitle">Yang baru di Sonara %1$s, dan catatan dari %2$s</string>
+    <string name="d_encore_subtitle">Yang baru di Sonara %1$s, dan catatan dari %2$s</string>
     <string name="d_look_motion">Animasikan tampilan</string>
     <string name="d_look_motion_subtitle">Bintang, salju, cuaca, dan lampu bergerak di balik halaman</string>
 </resources>

@@ -1718,7 +1718,7 @@
     <string name="theme_mono">تک‌رنگ</string>
     <string name="theme_mono_line">سیاه و سفید</string>
     <string name="theme_christmas">کریسمس</string>
-    <string name="theme_christmas_line">شب کریسمس، چراغ‌ها روشن</string>
+    <string name="theme_christmas_line">شب کریسمس</string>
     <string name="space_effects">جلوه‌های فضا</string>
     <string name="space_effect_black_hole">پویانمایی سیاه‌چاله</string>
     <string name="space_effect_infall">ستاره‌های در حال سقوط و شراره‌های کشندی</string>
@@ -1910,7 +1910,6 @@
     <string name="humour_unhinged">دیوانه‌وار</string>
     <string name="humour_dark">تلخ</string>
     <string name="humour_english_only">شیطون، دیوانه‌وار و تلخ فقط به انگلیسی نوشته شده‌اند. در این زبان خانه بازیگوش می‌ماند.</string>
-    <string name="show_changelog">نمایش تغییرات</string>
-    <string name="show_changelog_subtitle">تازه‌های Sonara %1$s و یادداشتی از %2$s</string>
+    <string name="encore_subtitle">تازه‌های Sonara %1$s و یادداشتی از %2$s</string>
     <string name="youtube_session_refused">YouTube Music ورود شما را نپذیرفت، بنابراین Sonara بدون ورود پخش می‌کند. برای بازگرداندن کتابخانه‌تان دوباره وارد شوید.</string>
 </resources>

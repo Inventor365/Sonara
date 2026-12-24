@@ -1740,7 +1740,7 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Siyah beyaz</string>
     <string name="theme_christmas">Noel</string>
-    <string name="theme_christmas_line">Noel arifesi, ışıklar yanık</string>
+    <string name="theme_christmas_line">Noel arifesi</string>
     <string name="space_effects">Uzay efektleri</string>
     <string name="space_effect_black_hole">Kara delik animasyonu</string>
     <string name="space_effect_infall">Düşen yıldızlar ve gelgit parlamaları</string>
@@ -2124,7 +2124,6 @@
     <string name="humour_unhinged">Çılgın</string>
     <string name="humour_dark">Kara</string>
     <string name="humour_english_only">Şımarık, Çılgın ve Kara yalnızca İngilizce. Bu dilde ana sayfa Oyuncu kalır.</string>
-    <string name="show_changelog">Değişiklikleri göster</string>
-    <string name="show_changelog_subtitle">Sonara %1$s\'deki yenilikler ve %2$s\'dan bir not</string>
+    <string name="encore_subtitle">Sonara %1$s\'deki yenilikler ve %2$s\'dan bir not</string>
     <string name="youtube_session_refused">YouTube Music oturumunu kabul etmedi, bu yüzden Sonara oturum açmadan çalıyor. Kitaplığını geri almak için yeniden oturum aç.</string>
 </resources>

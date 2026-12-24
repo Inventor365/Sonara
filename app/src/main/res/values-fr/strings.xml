@@ -1758,7 +1758,7 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Noir et blanc</string>
     <string name="theme_christmas">Noël</string>
-    <string name="theme_christmas_line">Réveillon, guirlandes allumées</string>
+    <string name="theme_christmas_line">Réveillon</string>
     <string name="space_effects">Effets spatiaux</string>
     <string name="space_effect_black_hole">Animation du trou noir</string>
     <string name="space_effect_infall">Étoiles englouties et éruptions de marée</string>
@@ -2142,7 +2142,6 @@
     <string name="humour_unhinged">Déjanté</string>
     <string name="humour_dark">Noir</string>
     <string name="humour_english_only">Effronté, Déjanté et Noir n\'existent qu\'en anglais. Dans cette langue, l\'accueil reste Joueur.</string>
-    <string name="show_changelog">Voir les nouveautés</string>
-    <string name="show_changelog_subtitle">Les nouveautés de Sonara %1$s, et un mot de %2$s</string>
+    <string name="encore_subtitle">Les nouveautés de Sonara %1$s, et un mot de %2$s</string>
     <string name="youtube_session_refused">YouTube Music n’a pas accepté ta connexion : Sonara joue donc sans compte. Reconnecte-toi pour retrouver ta bibliothèque.</string>
 </resources>

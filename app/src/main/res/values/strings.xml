@@ -1662,7 +1662,7 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Black &amp; white</string>
     <string name="theme_christmas">Christmas</string>
-    <string name="theme_christmas_line">Christmas Eve, lights on</string>
+    <string name="theme_christmas_line">Christmas Eve</string>
     <string name="space_effects">Space effects</string>
     <string name="space_effect_black_hole">Black hole animation</string>
     <string name="space_effect_infall">Infalling stars and tidal flares</string>
@@ -2047,7 +2047,6 @@
     <string name="humour_unhinged">Unhinged</string>
     <string name="humour_dark">Dark</string>
     <string name="humour_english_only">Cheeky, Unhinged and Dark are written in English. In this language Home stays Playful.</string>
-    <string name="show_changelog">Show changelog</string>
-    <string name="show_changelog_subtitle">What’s new in Sonara %1$s, and a note from %2$s</string>
+    <string name="encore_subtitle">What’s new in Sonara %1$s, and a note from %2$s</string>
     <string name="youtube_session_refused">YouTube Music didn’t accept your sign-in, so Sonara is playing signed out. Sign in again to get your library back.</string>
 </resources>

@@ -33,6 +33,7 @@ import com.music.bitchord.sharedui.resources.winter_night_sky
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +58,7 @@ import bitchord.desktopapp.generated.resources.sora_variable
 import bitchord.desktopapp.generated.resources.yellowtail_regular
 import com.music.bitchord.ui.theme.AuroraShader
 import com.music.bitchord.ui.theme.BlackHoleShader
+import com.music.bitchord.ui.theme.LocalSkyDrop
 import com.music.bitchord.ui.theme.SpaceScene
 import com.music.bitchord.ui.theme.SpaceScreen
 import com.music.bitchord.ui.theme.ThemeBackdropPainter
@@ -265,6 +267,8 @@ internal fun DesktopLookScene(
     background: Color,
     spaceScreen: SpaceScreen,
     modifier: Modifier = Modifier,
+    /** Shade the scene below the greeting, where shelves and their small captions sit on it. */
+    shaded: Boolean = true,
 ) {
     val floor = remember { ThemeBackdropPainter() }
     Box(modifier.fillMaxSize().drawBehind { floor.draw(this, tokens, background, effects) }) {
@@ -299,20 +303,44 @@ internal fun DesktopLookScene(
                         .requiredHeight(sceneHeight)
                         .offset(y = lift),
                 ) {
-                    WinterScene(
-                        night = true,
-                        effects = effects,
-                        time = time,
-                        auroraLayer = layer,
-                        shader = shader,
-                        snowScale = 1f,
-                        sun = null,
-                        background = background,
-                    )
+                    // Christmas's moon, sleigh and lights and Doom's eclipse sit at the top of their
+                    // plates, which that crop cuts off: let the sky down until they show.
+                    val drop = if (tokens.id == ThemeId.CHRISTMAS || tokens.id == ThemeId.DOOM) -lift else 0.dp
+                    CompositionLocalProvider(LocalSkyDrop provides drop) {
+                        WinterScene(
+                            night = true,
+                            effects = effects,
+                            time = time,
+                            auroraLayer = layer,
+                            shader = shader,
+                            snowScale = 1f,
+                            sun = null,
+                            background = background,
+                        )
+                    }
                 }
             }
         }
+        if (shaded) {
+            val shade = background.copy(alpha = shelfShadeOf(tokens.id))
+            Box(
+                Modifier.fillMaxSize().drawBehind {
+                    drawRect(Brush.verticalGradient(0.20f to shade.copy(alpha = 0f), 0.46f to shade, 1f to shade))
+                },
+            )
+        }
     }
+}
+
+/**
+ * How dark each look's page shade is: a sunset and a black hole's disk are as bright as the
+ * captions set over them, a snowfield at night less so.
+ */
+private fun shelfShadeOf(id: ThemeId): Float = when (id) {
+    ThemeId.VICE -> 0.72f
+    ThemeId.SPACE -> 0.60f
+    ThemeId.CHRISTMAS -> 0.55f
+    else -> 0.45f
 }
 
 /** Every look's plates are painted at 1080 x 1380 (see scripts/<look>/render_backplates.py). */

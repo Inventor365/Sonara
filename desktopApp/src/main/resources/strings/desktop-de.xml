@@ -121,8 +121,7 @@
     <string name="d_update_note_from">Eine Notiz von %1$s</string>
     <string name="d_update_whats_new">Neuigkeiten</string>
     <string name="d_update_continue">Los geht\'s</string>
-    <string name="d_show_changelog">Änderungen anzeigen</string>
-    <string name="d_show_changelog_subtitle">Neu in Sonara %1$s, und eine Notiz von %2$s</string>
+    <string name="d_encore_subtitle">Neu in Sonara %1$s, und eine Notiz von %2$s</string>
     <string name="d_look_motion">Look animieren</string>
     <string name="d_look_motion_subtitle">Sterne, Schnee, Wetter und Lichter bewegen sich hinter den Seiten</string>
 </resources>

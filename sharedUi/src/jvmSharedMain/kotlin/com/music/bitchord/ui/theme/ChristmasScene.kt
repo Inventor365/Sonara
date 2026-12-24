@@ -62,12 +62,12 @@ fun ChristmasScene(
 ) {
     val art = rememberChristmasArt()
     Box(modifier.fillMaxWidth().aspectRatio(EVE_ASPECT)) {
-        Image(art.sky, null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+        Image(art.sky, null, Modifier.fillMaxSize().skyDropped(), contentScale = ContentScale.FillBounds)
 
         if (effects.stars) {
             val stars = remember { EveStars() }
             val sleigh = remember { Sleigh() }
-            Canvas(Modifier.fillMaxSize().graphicsLayer()) {
+            Canvas(Modifier.fillMaxSize().skyDropped()) {
                 stars.ensure(size)
                 val t = time.value
                 stars.draw(this, t, twinkle = effects.moving)
@@ -91,7 +91,7 @@ fun ChristmasScene(
         }
 
         val lights = remember { FairyLights() }
-        Canvas(Modifier.fillMaxSize().graphicsLayer()) {
+        Canvas(Modifier.fillMaxSize().skyDropped()) {
             lights.draw(this, time.value, sway = effects.moving, twinkle = effects.moving && effects.aurora)
         }
     }

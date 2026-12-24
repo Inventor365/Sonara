@@ -88,6 +88,15 @@ fun ViceScene(
         }
         Canvas(Modifier.fillMaxSize()) {
             drawRect(Brush.verticalGradient(0.80f to Color.Transparent, 1f to background))
+            // Dusk gathers on the side the greeting is on: a second line of it reaches down into the
+            // brightest band of the sky, which white type can't be read on. The sun keeps its side.
+            val corner = Offset(size.width * 0.12f, size.height * 0.36f)
+            val reach = size.width * 0.78f
+            drawCircle(
+                Brush.radialGradient(0f to DUSK.copy(alpha = 0.66f), 0.5f to DUSK.copy(alpha = 0.44f), 1f to DUSK.copy(alpha = 0f), center = corner, radius = reach),
+                radius = reach,
+                center = corner,
+            )
         }
         val palms = remember { Palms() }
         Canvas(Modifier.fillMaxSize().graphicsLayer()) { palms.draw(this, time.value, sway = effects.moving && effects.snow) }
@@ -102,6 +111,7 @@ internal fun DrawScope.drawViceStill(art: WinterArt) {
 
 private val StillPalms = Palms()
 
+private val DUSK = Color(0xFF22062F)
 private const val VICE_ASPECT = 1080f / 1380f
 private const val SUN_X = 0.64f
 private const val HORIZON = 0.512f

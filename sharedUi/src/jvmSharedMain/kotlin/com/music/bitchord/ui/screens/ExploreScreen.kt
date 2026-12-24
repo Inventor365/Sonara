@@ -128,7 +128,10 @@ fun ExploreScreen(
                                     Column(Modifier.padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = if (sectionIndex == 0) 4.dp else 22.dp, bottom = 10.dp)) {
                                         Text(
                                             text = title,
-                                            style = MaterialTheme.typography.titleLarge,
+                                            // The first heading stands on the look's scene, as Home's does.
+                                            style = MaterialTheme.typography.titleLarge.let {
+                                                if (sectionIndex == 0) it.copy(shadow = com.music.bitchord.ui.theme.heroTextShadow(soft = true)) else it
+                                            },
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onBackground,
                                         )

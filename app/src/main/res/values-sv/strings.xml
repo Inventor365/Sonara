@@ -1718,7 +1718,7 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Svart &amp; vitt</string>
     <string name="theme_christmas">Jul</string>
-    <string name="theme_christmas_line">Julafton, ljusen tända</string>
+    <string name="theme_christmas_line">Julafton</string>
     <string name="space_effects">Rymdeffekter</string>
     <string name="space_effect_black_hole">Animation av svart hål</string>
     <string name="space_effect_infall">Infallande stjärnor och tidvattenbloss</string>
@@ -1910,7 +1910,6 @@
     <string name="humour_unhinged">Galen</string>
     <string name="humour_dark">Svart</string>
     <string name="humour_english_only">Fräck, Galen och Svart finns bara på engelska. På det här språket förblir Hem Lekfull.</string>
-    <string name="show_changelog">Visa ändringar</string>
-    <string name="show_changelog_subtitle">Nyheter i Sonara %1$s och en hälsning från %2$s</string>
+    <string name="encore_subtitle">Nyheter i Sonara %1$s och en hälsning från %2$s</string>
     <string name="youtube_session_refused">YouTube Music godtog inte din inloggning, så Sonara spelar utloggat. Logga in igen för att få tillbaka ditt bibliotek.</string>
 </resources>

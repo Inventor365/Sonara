@@ -1676,7 +1676,7 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Đen trắng</string>
     <string name="theme_christmas">Giáng sinh</string>
-    <string name="theme_christmas_line">Đêm Giáng sinh, đèn đã sáng</string>
+    <string name="theme_christmas_line">Đêm Giáng sinh</string>
     <string name="space_effects">Hiệu ứng vũ trụ</string>
     <string name="space_effect_black_hole">Hoạt ảnh hố đen</string>
     <string name="space_effect_infall">Sao rơi vào và chớp thủy triều</string>
@@ -2054,7 +2054,6 @@
     <string name="humour_unhinged">Điên rồ</string>
     <string name="humour_dark">Hài đen</string>
     <string name="humour_english_only">Lầy, Điên rồ và Hài đen chỉ có bằng tiếng Anh. Ở ngôn ngữ này Trang chủ vẫn Tinh nghịch.</string>
-    <string name="show_changelog">Xem nhật ký thay đổi</string>
-    <string name="show_changelog_subtitle">Có gì mới trong Sonara %1$s và lời nhắn từ %2$s</string>
+    <string name="encore_subtitle">Có gì mới trong Sonara %1$s và lời nhắn từ %2$s</string>
     <string name="youtube_session_refused">YouTube Music không chấp nhận lần đăng nhập của bạn nên Sonara đang phát khi chưa đăng nhập. Hãy đăng nhập lại để lấy lại thư viện.</string>
 </resources>

@@ -121,8 +121,7 @@
     <string name="d_update_note_from">%1$s 的留言</string>
     <string name="d_update_whats_new">新功能</string>
     <string name="d_update_continue">開始吧</string>
-    <string name="d_show_changelog">查看更新日誌</string>
-    <string name="d_show_changelog_subtitle">Sonara %1$s 的新功能，以及 %2$s 的留言</string>
+    <string name="d_encore_subtitle">Sonara %1$s 的新功能，以及 %2$s 的留言</string>
     <string name="d_look_motion">動態主題</string>
     <string name="d_look_motion_subtitle">星星、雪花、天氣和燈光在頁面後方流動</string>
 </resources>

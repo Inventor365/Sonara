@@ -12,14 +12,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="legal/page.css">
 <script>
-(function () { var l = (/[?&]look=([a-z]+)/.exec(location.search) || [])[1]; try { l = l || localStorage.getItem("sonara-site-look"); } catch (e) {} if (l) document.documentElement.setAttribute("data-look", l); })();
+(function () {
+  var l = (/[?&]look=([a-z]+)/.exec(location.search) || [])[1], d = new Date(), m = d.getMonth();
+  try { l = l || localStorage.getItem("sonara-site-look"); } catch (e) {}
+  if (!l && (m === 11 || (m === 0 && d.getDate() < 7))) l = "christmas";
+  if (l) document.documentElement.setAttribute("data-look", l);
+})();
 </script>
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="Sonara">
   <div class="wrap">
     <a class="brand" href="./"><img src="assets/sonara-logo-120.png" alt="" width="28" height="28">Sonara</a>
-    <div class="links"><a href="./#tour">Tour</a><a href="./#new">What's new</a><a href="start.html">Install guide</a><a href="privacy.html">Privacy</a><a href="terms.html" aria-current="page">Terms</a></div>
+    <div class="links"><a href="./#tour">Tour</a><a href="./#new">Encore</a><a href="start.html">Install guide</a><a href="privacy.html">Privacy</a><a href="terms.html" aria-current="page">Terms</a></div>
     <a class="btn" href="./#get">Get Sonara</a>
   </div>
 </nav>
@@ -27,7 +32,6 @@
 <header class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="tag">Legal</p>
     <h1>Terms of Service</h1>
     <p class="date">Effective 1 December 2026</p>
   </div>

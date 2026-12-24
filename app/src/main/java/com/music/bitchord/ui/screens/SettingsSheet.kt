@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.screens
 
+import com.music.bitchord.ui.encore.ENCORE
 import com.music.bitchord.ui.icons.BitChordIcons
 import com.music.bitchord.ui.icons.SfIcons
 import com.music.bitchord.wear.WatchInstaller
@@ -2913,17 +2914,16 @@ fun SettingsScreen(
             row(humourTitle, "humor", "greeting", "jokes", "funny", "dark") {
                 HumourSettingRow(humourTitle)
             }
-            val changelogTitle = stringResource(R.string.show_changelog)
-            row(changelogTitle, "whats new", "release notes", "update", "version") {
+            row(ENCORE, "changelog", "whats new", "release notes", "update", "version", "note") {
                 SettingsRow(
                     icon = SfIcons.Upgrade,
-                    title = changelogTitle,
+                    title = ENCORE,
                     subtitle = stringResource(
-                        R.string.show_changelog_subtitle,
+                        R.string.encore_subtitle,
                         com.music.bitchord.BuildConfig.VERSION_NAME,
                         com.music.bitchord.data.whatsnew.WhatsNew.forVersion(com.music.bitchord.BuildConfig.VERSION_NAME).author,
                     ),
-                    onClick = AppSettings::showChangelog,
+                    onClick = AppSettings::showEncore,
                 )
             }
             val playNextOnSwipeTitle = stringResource(R.string.play_next_on_swipe)

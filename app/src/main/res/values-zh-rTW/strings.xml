@@ -1751,7 +1751,7 @@
     <string name="theme_mono">黑白</string>
     <string name="theme_mono_line">黑與白</string>
     <string name="theme_christmas">聖誕</string>
-    <string name="theme_christmas_line">平安夜，燈火亮起</string>
+    <string name="theme_christmas_line">平安夜</string>
     <string name="space_effects">太空效果</string>
     <string name="space_effect_black_hole">黑洞動畫</string>
     <string name="space_effect_infall">墜落的星星與潮汐閃焰</string>
@@ -2129,7 +2129,6 @@
     <string name="humour_unhinged">放飛</string>
     <string name="humour_dark">黑色幽默</string>
     <string name="humour_english_only">嘴貧、放飛和黑色幽默只有英文。在此語言下首頁維持「俏皮」。</string>
-    <string name="show_changelog">查看更新日誌</string>
-    <string name="show_changelog_subtitle">Sonara %1$s 的新功能，以及 %2$s 的留言</string>
+    <string name="encore_subtitle">Sonara %1$s 的新功能，以及 %2$s 的留言</string>
     <string name="youtube_session_refused">YouTube Music 未接受你的登入，Sonara 正以未登入狀態播放。重新登入即可找回你的音樂庫。</string>
 </resources>

@@ -1743,7 +1743,7 @@
     <string name="theme_mono">โมโน</string>
     <string name="theme_mono_line">ขาวดำ</string>
     <string name="theme_christmas">คริสต์มาส</string>
-    <string name="theme_christmas_line">คืนคริสต์มาสอีฟ ไฟสว่างไสว</string>
+    <string name="theme_christmas_line">คืนคริสต์มาสอีฟ</string>
     <string name="space_effects">เอฟเฟกต์อวกาศ</string>
     <string name="space_effect_black_hole">แอนิเมชันหลุมดำ</string>
     <string name="space_effect_infall">ดาวที่ตกลงไปและแสงวาบน้ำขึ้นลง</string>
@@ -2121,7 +2121,6 @@
     <string name="humour_unhinged">หลุดโลก</string>
     <string name="humour_dark">ตลกร้าย</string>
     <string name="humour_english_only">กวน หลุดโลก และตลกร้ายมีเฉพาะภาษาอังกฤษ ในภาษานี้หน้าแรกจะยังเป็นแบบขี้เล่น</string>
-    <string name="show_changelog">ดูบันทึกการเปลี่ยนแปลง</string>
-    <string name="show_changelog_subtitle">มีอะไรใหม่ใน Sonara %1$s และข้อความจาก %2$s</string>
+    <string name="encore_subtitle">มีอะไรใหม่ใน Sonara %1$s และข้อความจาก %2$s</string>
     <string name="youtube_session_refused">YouTube Music ไม่ยอมรับการลงชื่อเข้าใช้ของคุณ Sonara จึงเล่นแบบไม่ลงชื่อเข้าใช้ ลงชื่อเข้าใช้อีกครั้งเพื่อดึงคลังเพลงกลับมา</string>
 </resources>

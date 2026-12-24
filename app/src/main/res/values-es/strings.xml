@@ -1729,7 +1729,7 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Blanco y negro</string>
     <string name="theme_christmas">Navidad</string>
-    <string name="theme_christmas_line">Nochebuena, luces encendidas</string>
+    <string name="theme_christmas_line">Nochebuena</string>
     <string name="space_effects">Efectos del espacio</string>
     <string name="space_effect_black_hole">Animación del agujero negro</string>
     <string name="space_effect_infall">Estrellas que caen y destellos de marea</string>
@@ -2113,7 +2113,6 @@
     <string name="humour_unhinged">Desatado</string>
     <string name="humour_dark">Negro</string>
     <string name="humour_english_only">Atrevido, Desatado y Negro solo están en inglés. En este idioma, Inicio sigue en Juguetón.</string>
-    <string name="show_changelog">Ver novedades</string>
-    <string name="show_changelog_subtitle">Lo nuevo de Sonara %1$s y una nota de %2$s</string>
+    <string name="encore_subtitle">Lo nuevo de Sonara %1$s y una nota de %2$s</string>
     <string name="youtube_session_refused">YouTube Music no aceptó tu sesión, así que Sonara reproduce sin sesión. Vuelve a iniciar sesión para recuperar tu biblioteca.</string>
 </resources>

@@ -246,10 +246,11 @@ data class ThemeTokens(
             progressColors = listOf(ViceColors.HotPink, ViceColors.Sunset),
             lyricGlow = ViceColors.HotPink,
             glow = ViceColors.HotPink,
-            // Warm white with a neon-pink glow over the sunset; the subtitle in soft pink.
+            // Warm white over the sunset. The halo is the night's violet, not neon: a pink glow on a
+            // pink sky left the lines under the greeting hard to read.
             heroTitle = Color(0xFFFFF4F9),
-            heroSubtitle = Color(0xFFFFC2E2),
-            heroShadow = ViceColors.HotPink.copy(alpha = 0.55f),
+            heroSubtitle = Color(0xFFFFEAF4),
+            heroShadow = Color(0xFF22062F).copy(alpha = 0.92f),
             // Ocean Drive at dusk, live: palms, neon, the sun's road (ViceScene).
             animated = true,
             cardShape = RoundedCornerShape(28.dp),

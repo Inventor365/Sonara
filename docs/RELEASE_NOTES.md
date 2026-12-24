@@ -1,3 +1,56 @@
+# Sonara `v2.3.0` (`versionCode = 63`)
+
+**Christmas is here, every look got dressed up, and Pranav got the text box back.**
+
+![Sonara 2.3.0: Home in Christmas, Vice, Doom, Winter and Space, and Encore](https://raw.githubusercontent.com/Inventor365/Sonara/main/docs/screenshots/2.3.0/strip.jpg)
+
+## Christmas
+
+A cabin under fairy lights, snow falling in three depths, and a sleigh that crosses your Home screen every twenty seconds or so. It has its own app icon and its own greetings at every Humour level. Pick it in **Settings › Appearance › Theme**.
+
+## Encore
+
+The Update successful screen has a name and a show. When an update has installed, Sonara takes a bow: lights, confetti in your look's colours, the version you're on, what's new, and a note from whoever got to the text box first. On Android a quiet notification tells you it's ready. It's in **Settings › Miscellaneous › Encore** whenever you want one more.
+
+## Every look, redone
+
+- **Vice**: an Ocean Drive evening with traffic, a speedboat and pelicans, and a softer app icon.
+- **Doom**: a burning city under ravens, mist and much more lightning.
+- **Winter**: snow with depth, and the aurora higher in the sky.
+- **Space**: a Milky Way, a comet and a passing satellite, and no empty gap on Home.
+- **Top Picks** takes the look's colours too, and **Windows, macOS and Linux have every look**, live scenes included.
+
+## Also new
+
+- **Zen Mode** keeps Home to your own rows. Hide new releases, or choose the languages your music is in.
+- **Speed dial**, the songs you play most at the top of Home, and **8D audio**, best with headphones.
+- **Library**: search, a list view, and your own covers for playlists.
+- **Lyrics** from a `.lrc` file next to a local track, and romanized lyrics in the car.
+- **On TV**: crossfade up to 12 seconds, covers for M4A files, and channel keys that skip.
+- **Reset only the settings**, and keep your sign-ins, downloads and playlists.
+
+## Fixed
+
+- **Songs that stopped at random.** Turning off the Discord status could cut Sonara's connection until you restarted it. That's one cause found and fixed. If it still happens, open the player, tap **⋯ › Copy log** and paste it into an [issue](https://github.com/Inventor365/Sonara/issues).
+- When YouTube refuses a song, Sonara tries more ways to get it, including over IPv4.
+- Playback progress is saved again after your queue is restored, downloaded songs show their covers offline, and what you hid from Home stays out of AutoPlay.
+
+## A note from Pranav
+
+> Hi, it's Pranav. My ban on writing these has been lifted. I appealed, the judge was also me, and I was very moved by my own testimony.
+>
+> There is a Christmas look. Santa flies over your Home screen every twenty seconds like he's stuck in a holding pattern. To draw the reindeer I had to learn which way a reindeer's knees bend. I know now. I can't un-know it. My search history is 40% knees and the ads have started asking if I'm okay.
+>
+> No reindeer were harmed in the making of this update. One was refactored.
+>
+> Now play something loud. It's an encore. Somebody has to scream, and the neighbours have already started.
+
+The rest of it is in Encore, after you update.
+
+Installs over 2.2.2.1 and every earlier Sonara or BitChord PlusPC build in place: same app, same signature, same data.
+
+---
+
 # Sonara `v2.2.2.1` (`versionCode = 62`)
 
 **A hotfix: songs that sat loading forever play again.**

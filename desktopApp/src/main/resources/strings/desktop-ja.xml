@@ -121,8 +121,7 @@
     <string name="d_update_note_from">%1$s からのひとこと</string>
     <string name="d_update_whats_new">新機能</string>
     <string name="d_update_continue">はじめる</string>
-    <string name="d_show_changelog">変更履歴を見る</string>
-    <string name="d_show_changelog_subtitle">Sonara %1$s の新機能と %2$s からのひとこと</string>
+    <string name="d_encore_subtitle">Sonara %1$s の新機能と %2$s からのひとこと</string>
     <string name="d_look_motion">テーマをアニメーション</string>
     <string name="d_look_motion_subtitle">ページの背後で星、雪、天気、光が動きます</string>
 </resources>

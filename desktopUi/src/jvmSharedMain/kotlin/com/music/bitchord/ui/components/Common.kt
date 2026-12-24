@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import com.music.bitchord.ui.player.MESH_CYCLE_MILLIS
 import com.music.bitchord.ui.player.MeshGradientBackground
+import com.music.bitchord.ui.theme.drawThemeTexture
 import com.music.bitchord.ui.player.WelcomeMeshPalettes
 import com.music.bitchord.ui.player.cyclingMeshPalette
 import androidx.compose.foundation.clickable
@@ -844,14 +845,35 @@ fun SignInBanner(onSignIn: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         // A card is a few hundred dp the reader is looking straight at, which
         // is the case the mesh lets keep moving — see its `continuous` note.
-        MeshGradientBackground(
-            palette = cyclingMeshPalette(WelcomeMeshPalettes),
-            modifier = Modifier.matchParentSize(),
-            continuous = true,
-            driftMillis = 6_000,
-            blurRadius = 36.dp,
-            colorFadeMillis = MESH_CYCLE_MILLIS,
-        )
+        // A look has its own card instead, as on the phone: Vice's violet with a pink ember,
+        // Christmas's pine with a berry one.
+        val look = com.music.bitchord.ui.theme.LocalThemeTokens.current
+        val lookEffects = com.music.bitchord.ui.theme.LocalThemeEffects.current
+        if (look.id == com.music.bitchord.ui.theme.ThemeId.SONARA) {
+            MeshGradientBackground(
+                palette = cyclingMeshPalette(WelcomeMeshPalettes),
+                modifier = Modifier.matchParentSize(),
+                continuous = true,
+                driftMillis = 6_000,
+                blurRadius = 36.dp,
+                colorFadeMillis = MESH_CYCLE_MILLIS,
+            )
+        } else {
+            androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+                val ember = androidx.compose.ui.geometry.Offset(size.width * 0.95f, 0f)
+                drawRect(androidx.compose.ui.graphics.Brush.linearGradient(look.passGradient))
+                drawCircle(
+                    androidx.compose.ui.graphics.Brush.radialGradient(
+                        listOf(look.accent.copy(alpha = 0.55f), look.accent.copy(alpha = 0.10f), Color.Transparent),
+                        center = ember,
+                        radius = size.width * 0.6f,
+                    ),
+                    radius = size.width * 0.6f,
+                    center = ember,
+                )
+                drawThemeTexture(look, lookEffects)
+            }
+        }
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 18.dp)) {
             Text(
                 text = stringResource(Res.string.sign_in_youtube_music),

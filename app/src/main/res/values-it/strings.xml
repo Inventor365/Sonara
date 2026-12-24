@@ -1696,7 +1696,7 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Bianco e nero</string>
     <string name="theme_christmas">Natale</string>
-    <string name="theme_christmas_line">La Vigilia, luci accese</string>
+    <string name="theme_christmas_line">La Vigilia</string>
     <string name="space_effects">Effetti spaziali</string>
     <string name="space_effect_black_hole">Animazione del buco nero</string>
     <string name="space_effect_infall">Stelle che cadono e lampi mareali</string>
@@ -2080,7 +2080,6 @@
     <string name="humour_unhinged">Scatenato</string>
     <string name="humour_dark">Nero</string>
     <string name="humour_english_only">Sfacciato, Scatenato e Nero sono solo in inglese. In questa lingua la Home resta Giocosa.</string>
-    <string name="show_changelog">Mostra le novità</string>
-    <string name="show_changelog_subtitle">Le novità di Sonara %1$s e una nota di %2$s</string>
+    <string name="encore_subtitle">Le novità di Sonara %1$s e una nota di %2$s</string>
     <string name="youtube_session_refused">YouTube Music non ha accettato il tuo accesso, quindi Sonara riproduce senza account. Accedi di nuovo per riavere la tua libreria.</string>
 </resources>

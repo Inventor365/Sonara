@@ -123,8 +123,7 @@
     <string name="d_update_note_from">A note from %1$s</string>
     <string name="d_update_whats_new">What\'s new</string>
     <string name="d_update_continue">Let\'s go</string>
-    <string name="d_show_changelog">Show changelog</string>
-    <string name="d_show_changelog_subtitle">What’s new in Sonara %1$s, and a note from %2$s</string>
+    <string name="d_encore_subtitle">What’s new in Sonara %1$s, and a note from %2$s</string>
     <string name="d_look_motion">Animate the look</string>
     <string name="d_look_motion_subtitle">Stars, snow, weather and lights move behind the pages</string>
 </resources>

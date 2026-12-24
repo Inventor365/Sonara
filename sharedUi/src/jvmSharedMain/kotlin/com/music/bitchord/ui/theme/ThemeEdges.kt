@@ -83,7 +83,9 @@ fun heroSubtitleColor(default: Color): Color = LocalThemeTokens.current.heroSubt
 @Composable
 fun heroTextShadow(soft: Boolean = false, fallback: androidx.compose.ui.graphics.Shadow? = null): androidx.compose.ui.graphics.Shadow? =
     LocalThemeTokens.current.heroShadow?.let {
-        androidx.compose.ui.graphics.Shadow(it, Offset(0f, if (soft) 1f else 2f), if (soft) 12f else 22f)
+        // In dp, so a dense phone screen gets the same halo as a desktop window.
+        val blur = with(androidx.compose.ui.platform.LocalDensity.current) { (if (soft) 7.dp else 10.dp).toPx() }
+        androidx.compose.ui.graphics.Shadow(it, Offset(0f, if (soft) 1f else 2f), blur)
     } ?: fallback
 
 /** The effects in force; outside the app's theme, none. */

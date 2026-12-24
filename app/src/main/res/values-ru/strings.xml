@@ -1791,7 +1791,7 @@
     <string name="theme_mono">Моно</string>
     <string name="theme_mono_line">Чёрно-белый</string>
     <string name="theme_christmas">Рождество</string>
-    <string name="theme_christmas_line">Сочельник, огни зажжены</string>
+    <string name="theme_christmas_line">Сочельник</string>
     <string name="space_effects">Космические эффекты</string>
     <string name="space_effect_black_hole">Анимация чёрной дыры</string>
     <string name="space_effect_infall">Падающие звёзды и приливные вспышки</string>
@@ -2187,7 +2187,6 @@
     <string name="humour_unhinged">Безбашенно</string>
     <string name="humour_dark">Чёрный</string>
     <string name="humour_english_only">Дерзко, Безбашенно и Чёрный есть только на английском. На этом языке главная остаётся игривой.</string>
-    <string name="show_changelog">Показать изменения</string>
-    <string name="show_changelog_subtitle">Что нового в Sonara %1$s и записка от %2$s</string>
+    <string name="encore_subtitle">Что нового в Sonara %1$s и записка от %2$s</string>
     <string name="youtube_session_refused">YouTube Music не принял ваш вход, поэтому Sonara играет без аккаунта. Войдите снова, чтобы вернуть свою медиатеку.</string>
 </resources>

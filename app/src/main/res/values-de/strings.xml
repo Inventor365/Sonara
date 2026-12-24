@@ -1757,7 +1757,7 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Schwarz-Weiß</string>
     <string name="theme_christmas">Weihnachten</string>
-    <string name="theme_christmas_line">Heiligabend, Lichter an</string>
+    <string name="theme_christmas_line">Heiligabend</string>
     <string name="space_effects">Weltraum-Effekte</string>
     <string name="space_effect_black_hole">Schwarzes-Loch-Animation</string>
     <string name="space_effect_infall">Einfallende Sterne und Gezeitenblitze</string>
@@ -2141,7 +2141,6 @@
     <string name="humour_unhinged">Durchgeknallt</string>
     <string name="humour_dark">Schwarz</string>
     <string name="humour_english_only">Frech, Durchgeknallt und Schwarz gibt es nur auf Englisch. In dieser Sprache bleibt die Startseite verspielt.</string>
-    <string name="show_changelog">Änderungen anzeigen</string>
-    <string name="show_changelog_subtitle">Neu in Sonara %1$s, und eine Notiz von %2$s</string>
+    <string name="encore_subtitle">Neu in Sonara %1$s, und eine Notiz von %2$s</string>
     <string name="youtube_session_refused">YouTube Music hat deine Anmeldung nicht akzeptiert, Sonara spielt deshalb abgemeldet. Melde dich erneut an, um deine Mediathek zurückzubekommen.</string>
 </resources>

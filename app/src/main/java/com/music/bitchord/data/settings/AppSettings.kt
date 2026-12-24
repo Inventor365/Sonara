@@ -1655,7 +1655,7 @@ object AppSettings {
         humourLevel.value = prefs.getInt(KEY_HUMOUR_LEVEL, com.music.bitchord.ui.screens.GreetingHumour.PLAYFUL)
             .coerceIn(com.music.bitchord.ui.screens.GreetingHumour.LEVELS)
         com.music.bitchord.ui.screens.GreetingHumour.level.value = humourLevel.value
-        // The first launch of a new build shows "Update successful". A fresh install never sees it:
+        // The first launch of a new build shows Encore. A fresh install never sees it:
         // with no build on record and the welcome still to do, this build is recorded as seen.
         // A build on record that is older, or none on record behind a finished welcome (an
         // update from before this existed), means Sonara was just updated.
@@ -2434,16 +2434,16 @@ object AppSettings {
         prefs.edit().putInt(KEY_HUMOUR_LEVEL, clamped).apply()
     }
 
-    /** Whether this launch is the first since Sonara was updated; see [dismissUpdateSuccess]. */
+    /** Whether this launch is the first since Sonara was updated; see [dismissEncore]. */
     val justUpdated = MutableStateFlow(false)
 
-    /** Settings › Miscellaneous › Show changelog: the same screen, whenever it is asked for. */
-    fun showChangelog() {
+    /** Settings › Miscellaneous › Encore: the same screen, whenever it is asked for. */
+    fun showEncore() {
         justUpdated.value = true
     }
 
-    /** The "Update successful" screen was read: it does not come back until the next update. */
-    fun dismissUpdateSuccess() {
+    /** Encore was read: it does not come back until the next update. */
+    fun dismissEncore() {
         justUpdated.value = false
         prefs.edit().putInt(KEY_LAST_RUN_BUILD, com.music.bitchord.BuildConfig.VERSION_CODE).apply()
     }

@@ -125,6 +125,8 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 import com.music.bitchord.ui.components.pressScale
+import com.music.bitchord.ui.theme.LocalThemeTokens
+import com.music.bitchord.ui.theme.ThemeId
 import com.music.bitchord.ui.theme.themedShape
 
 /*
@@ -172,7 +174,7 @@ internal fun TopPicksShelf(
             .collect { (scrolling, next) -> if (!scrolling) owner = next }
     }
     Column(Modifier.padding(bottom = 26.dp)) {
-        SectionHeader(stringResource(Res.string.top_picks_for_you))
+        SectionHeader(stringResource(Res.string.top_picks_for_you), halo = com.music.bitchord.ui.theme.heroTextShadow(soft = true))
         BoxWithConstraints {
             val cardWidth = topPickWidth(maxWidth)
             PausedWhileScrolling(rowState) {
@@ -307,11 +309,11 @@ private fun TopPickCard(
             }
             TopPickKind.DISCOVERY_STATION -> {
                 DiscoveryStationArt(Modifier.fillMaxSize())
-                eyebrowColor = Color(0xFFCDBDFF)
+                eyebrowColor = lookCards(LocalThemeTokens.current.id)?.eyebrow ?: Color(0xFFCDBDFF)
                 branded = true
             }
             TopPickKind.MOOD -> {
-                val style = (pick.mood ?: TopPickMood.FEEL_GOOD).style()
+                val style = (pick.mood ?: TopPickMood.FEEL_GOOD).lookStyle()
                 MoodArt(pick.mood ?: TopPickMood.FEEL_GOOD, style, Modifier.fillMaxSize())
                 eyebrowColor = style.eyebrow
                 branded = true
@@ -749,10 +751,10 @@ private fun PersonalStationArt(modifier: Modifier) {
     val phase by loopPhase(STATION_PERIOD_MS)
     val path = remember { Path() }
     // Sonara's red-pink folds, or the same folds in Vice's pink-to-sunset or Doom's emerald.
-    val theme = com.music.bitchord.ui.theme.LocalThemeTokens.current
+    val theme = LocalThemeTokens.current
     val brushes = remember(theme) {
-        val sonara = theme.id == com.music.bitchord.ui.theme.ThemeId.SONARA
-        val space = theme.id == com.music.bitchord.ui.theme.ThemeId.SPACE
+        val sonara = theme.id == ThemeId.SONARA
+        val space = theme.id == ThemeId.SPACE
         val layerTones = if (sonara) {
             PersonalLayers
         } else if (space) {
@@ -834,7 +836,13 @@ private class DiscoveryBrushes(val background: Brush, val top: List<Brush>, val 
 private fun DiscoveryStationArt(modifier: Modifier) {
     val phase by loopPhase(STATION_PERIOD_MS)
     val path = remember { Path() }
-    val brushes = remember {
+    val id = LocalThemeTokens.current.id
+    val look = remember(id) { lookCards(id) }
+    // The fan runs through the look's grounds, lit and deep by turns, under an arrow in its first.
+    val topColors = look?.let { l -> List(6) { i -> l.ground(i + 1).let { (lit, foot) -> lerp(lit, foot, if (i % 2 == 0) 0.15f else 0.55f) } } } ?: DiscoveryTopColors
+    val bottomColors = look?.let { l -> List(6) { i -> l.ground(i + 2).let { (lit, foot) -> lerp(lit, foot, if (i % 2 == 0) 0.55f else 0.15f) } } } ?: DiscoveryBottomColors
+    val innerArrow = look?.ground(0)?.second?.copy(alpha = 0.40f) ?: DiscoveryInnerArrow
+    val brushes = remember(id) {
         SizeCache { size ->
             val apex = Offset(size.width, size.height / 2f)
             fun shards(edgeY: Float, colors: List<Color>) = (0 until DiscoveryEdges.lastIndex).map { i ->
@@ -844,13 +852,13 @@ private fun DiscoveryStationArt(modifier: Modifier) {
             }
             DiscoveryBrushes(
                 background = Brush.linearGradient(
-                    listOf(Color(0xFF2A869F), Color(0xFF3477BA)),
+                    look?.ground(2)?.toList() ?: listOf(Color(0xFF2A869F), Color(0xFF3477BA)),
                     Offset.Zero,
                     Offset(size.width, size.height),
                 ),
-                top = shards(0f, DiscoveryTopColors),
-                bottom = shards(size.height, DiscoveryBottomColors),
-                arrow = Brush.horizontalGradient(
+                top = shards(0f, topColors),
+                bottom = shards(size.height, bottomColors),
+                arrow = look?.ground(0)?.let { (lit, foot) -> Brush.horizontalGradient(listOf(lerp(lit, foot, 0.25f), lit)) } ?: Brush.horizontalGradient(
                     0f to Color(0xFF502798),
                     0.55f to Color(0xFF421C88),
                     1f to Color(0xFF4A2292),
@@ -893,7 +901,7 @@ private fun DiscoveryStationArt(modifier: Modifier) {
         path.lineTo(w * (0.9f - inner), h / 2f)
         path.lineTo(0f, h * (1f - inner))
         path.close()
-        drawPath(path, DiscoveryInnerArrow)
+        drawPath(path, innerArrow)
     }
 }
 
@@ -915,7 +923,76 @@ private class MoodStyle(
     val stroke: Color,
     val periodMs: Int,
     val eyebrow: Color = lerp(stroke, Color.White, 0.35f),
+    /** The card's foot, under the caption: a deeper [background], so a card is lit rather than flat. */
+    val foot: Color = lerp(background, Color.Black, 0.30f),
 )
+
+/**
+ * What a look dresses the drawn cards in. [grounds] are pairs, lit top and deep foot, that sit
+ * together on the look's scene; [line] is what the emblems are drawn with.
+ */
+private class LookCards(val line: Color, val eyebrow: Color, val grounds: List<Pair<Color, Color>>) {
+    fun ground(index: Int) = grounds[Math.floorMod(index, grounds.size)]
+}
+
+private fun lookCards(id: ThemeId): LookCards? = when (id) {
+    // Sonara keeps the full set of colours these cards were drawn in.
+    ThemeId.SONARA -> null
+    ThemeId.CHRISTMAS -> LookCards(
+        line = Color(0xFFFFE3AE), eyebrow = Color(0xFFFFE9C4),
+        grounds = listOf(
+            Color(0xFFB3202F) to Color(0xFF3F0912), Color(0xFF1B6B47) to Color(0xFF06261A),
+            Color(0xFF24477A) to Color(0xFF0A1730), Color(0xFFB07A2A) to Color(0xFF46240A),
+        ),
+    )
+    ThemeId.VICE -> LookCards(
+        line = Color(0xFFFFE4EC), eyebrow = Color(0xFFFFD5E4),
+        grounds = listOf(
+            Color(0xFFFF5C9A) to Color(0xFF6A1B6E), Color(0xFFFF8B52) to Color(0xFF9E1F62),
+            Color(0xFF1FA3AC) to Color(0xFF2A2A78), Color(0xFF9A4FD6) to Color(0xFF341660),
+        ),
+    )
+    ThemeId.DOOM -> LookCards(
+        line = Color(0xFFBDF7D6), eyebrow = Color(0xFFCFF9E1),
+        grounds = listOf(
+            Color(0xFF137A50) to Color(0xFF042016), Color(0xFF455653) to Color(0xFF101817),
+            Color(0xFF1B6163) to Color(0xFF061B1E), Color(0xFF5E7A2C) to Color(0xFF161F09),
+        ),
+    )
+    ThemeId.WINTER -> LookCards(
+        line = Color(0xFFDDF6FF), eyebrow = Color(0xFFE3F8FF),
+        grounds = listOf(
+            Color(0xFF2E87BC) to Color(0xFF0A2747), Color(0xFF17998A) to Color(0xFF06323D),
+            Color(0xFF5E5ABD) to Color(0xFF1B1A4B), Color(0xFF3B6C96) to Color(0xFF0D2036),
+        ),
+    )
+    ThemeId.SPACE -> LookCards(
+        line = Color(0xFFFFE2B4), eyebrow = Color(0xFFFFEBCB),
+        grounds = listOf(
+            Color(0xFF8C4B1C) to Color(0xFF1D0E07), Color(0xFF343C4B) to Color(0xFF0C0E13),
+            Color(0xFF5C2F4E) to Color(0xFF170A15), Color(0xFF274B5C) to Color(0xFF08151C),
+        ),
+    )
+    ThemeId.MONO -> LookCards(
+        line = Color(0xFFF2F2F2), eyebrow = Color(0xFFCFCFCF),
+        grounds = listOf(
+            Color(0xFF4A4A4A) to Color(0xFF101010), Color(0xFF2C2C2C) to Color(0xFF080808),
+            Color(0xFF6A6A6A) to Color(0xFF1C1C1C),
+        ),
+    )
+}
+
+/** This mood's own colours, or the current look's. A mood keeps its colour within a look. */
+@Composable
+private fun TopPickMood.lookStyle(): MoodStyle {
+    val id = LocalThemeTokens.current.id
+    return remember(this, id) {
+        val own = style()
+        val look = lookCards(id) ?: return@remember own
+        val (lit, foot) = look.ground(ordinal)
+        MoodStyle(lit, look.line, own.periodMs, look.eyebrow, foot)
+    }
+}
 
 private fun TopPickMood.style(): MoodStyle = when (this) {
     TopPickMood.ENERGY -> MoodStyle(Color(0xFF1EBD38), Color(0xFFE2F6A2), 3_000, Color(0xFFE8FF9C))
@@ -1036,8 +1113,9 @@ private fun MoodArt(
     // and recomposes nothing.
     val loop = if (still) null else loopPhase(style.periodMs)
     val cache = remember(mood) { EmblemCache() }
+    val ground = remember(style) { Brush.verticalGradient(0.25f to style.background, 1f to style.foot) }
     Canvas(if (still) modifier else modifier.then(RetainedArt)) {
-        drawRect(style.background)
+        drawRect(ground)
         val w = size.width
         val h = size.height
         val f = if (square) {
@@ -1654,7 +1732,7 @@ private fun MoodTile(mood: TopPickMood, onClick: (TopPickMood, String) -> Unit, 
             // page under the glass bars redrawing — and the bars' blur with
             // it — for as long as the shelf was in view; the motion is Top
             // Picks' own, one card at a time.
-            MoodArt(mood, mood.style(), Modifier.fillMaxSize(), square = true, still = true)
+            MoodArt(mood, mood.lookStyle(), Modifier.fillMaxSize(), square = true, still = true)
             Icon(
                 painter = painterResource(Res.drawable.ic_logo),
                 contentDescription = null,
@@ -1691,7 +1769,15 @@ private val CollagePalettes = listOf(
     CollagePalette(Color(0xFF8E1426), Color(0xFFF0364F), Color(0xFFFFC4CC)),
 )
 
-private fun collagePalette(name: String): CollagePalette = CollagePalettes[abs(name.hashCode()) % CollagePalettes.size]
+@Composable
+private fun collagePalette(name: String): CollagePalette {
+    val id = LocalThemeTokens.current.id
+    return remember(name, id) {
+        val look = lookCards(id) ?: return@remember CollagePalettes[abs(name.hashCode()) % CollagePalettes.size]
+        val (lit, foot) = look.ground(name.hashCode())
+        CollagePalette(foot, lit, look.eyebrow)
+    }
+}
 
 /**
  * The artist in a large circle, with up to two related artists in smaller

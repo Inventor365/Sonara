@@ -537,7 +537,7 @@ fun BitChordDesktopApp() {
     val persistence = remember { DesktopPersistence() }
     // Checks now and every few hours; on Windows it also downloads and installs — see DesktopUpdater.
     LaunchedEffect(Unit) {
-        DesktopUpdateSuccess.start()
+        DesktopEncore.start()
         DesktopUpdater.start()
     }
     var destination by remember { mutableStateOf(DesktopDestination.LISTEN_NOW) }
@@ -2682,8 +2682,6 @@ fun BitChordDesktopApp() {
         playbackEngine.shutdown()
         DesktopWindowsMedia.stop()
     }
-    DesktopUpdateDialog()
-    DesktopUpdateSuccessDialog()
     LaunchedEffect(selectedSong, playback.isPlaying) {
         val title = selectedSong?.let { "${it.title} — ${it.artist}" }
         tray.update(title = title, isPlaying = playback.isPlaying)
@@ -3262,6 +3260,9 @@ fun BitChordDesktopApp() {
             com.music.bitchord.ui.theme.LocalThemeTokens provides lookTokens,
             com.music.bitchord.ui.theme.LocalThemeEffects provides lookEffects,
         ) {
+            // Inside the theme, or both would be set in the system's font.
+            DesktopUpdateDialog()
+            DesktopEncoreDialog()
             DesktopFrame(
                 // The phone's page is black, not the near-black of its cards.
                 containerColor = DesktopBackground,
@@ -6957,14 +6958,14 @@ private fun DesktopSettingsScreen(
                     DesktopUpdateStatus()
                     SettingsRow(
                         BitChordIcons.Star,
-                        DesktopStrings["d_show_changelog", "Show changelog"],
+                        com.music.bitchord.ui.encore.ENCORE,
                         DesktopStrings.format(
-                            "d_show_changelog_subtitle",
+                            "d_encore_subtitle",
                             DesktopUpdateChecker.currentVersion,
                             com.music.bitchord.data.whatsnew.WhatsNew.forVersion(DesktopUpdateChecker.currentVersion).author,
                             fallback = "What's new in Sonara %1\$s, and a note from %2\$s",
                         ),
-                        DesktopUpdateSuccess::open,
+                        DesktopEncore::open,
                     )
                 }
                 SettingsGroup(DesktopStrings["miscellaneous", "Miscellaneous"]) {

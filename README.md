@@ -2,7 +2,7 @@
 
 <br/>
 
-<img src="docs/assets/banner.jpg" alt="Sonara on phones: Home in Vice, word-synced lyrics, Home, Now Playing and Home in Winter" width="100%" />
+<img src="docs/assets/banner.jpg" alt="Sonara on phones in its Vice, Christmas and Space looks" width="100%" />
 
 # Sonara
 
@@ -25,7 +25,7 @@
 > **Sonara is the new name of BitChord PlusPC.** It updates over an existing BitChord PlusPC install without losing anything. See [From BitChord to Sonara](#2-from-bitchord-to-sonara).
 
 > [!TIP]
-> **2.2.2.1 is out, a hotfix for songs that sat loading forever.** On some phones every song spun, or stopped a minute in. Sonara's YouTube connection is up to date and most songs now start in under a second, on every platform. Update from inside the app or from [Releases](https://github.com/Inventor365/Sonara/releases/tag/v2.2.2.1). The note on the Update successful screen is from Yuki this time.
+> **Next up, 2.3.0: Christmas.** A seventh look with fairy lights, snow and a sleigh on patrol, every other look redone, all of them on the desktop, and **Encore**, the show after an update. Read the [changelog](CHANGELOG.md). Until it's out, [2.2.2.1](https://github.com/Inventor365/Sonara/releases/tag/v2.2.2.1) is the one to install.
 
 > [!IMPORTANT]
 > Sonara is an independent, GPLv3-licensed open-source audio client. It is not affiliated with, endorsed by, or connected to YouTube, Google, Apple, or Spotify.
@@ -34,20 +34,21 @@
 
 <div align="center">
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/site/home-sonara.jpg" alt="Home in the Sonara theme" width="260" /><br/><img src="docs/screenshots/app/icons/icon-sonara.png" alt="Sonara app icon" width="48" /><br/><sub><b>Sonara</b>, the original</sub></td>
-    <td align="center"><img src="docs/screenshots/site/home-mono.jpg" alt="Home in the Mono theme" width="260" /><br/><img src="docs/screenshots/app/icons/icon-mono.png" alt="Mono app icon" width="48" /><br/><sub><b>Mono</b>, black and white</sub></td>
-  </tr>
-</table>
+<img src="docs/screenshots/2.3.0/looks.jpg" alt="Sonara's Home in all seven looks: Christmas, Sonara, Vice, Doom, Winter, Space and Mono" width="100%" />
 
-<sub>Real screenshots from a phone running Sonara 2.2.2.</sub>
+<sub>One app, seven looks, each with its own sky, type, colours and app icon. Screenshots from a phone, with albums picked to suit each look.</sub>
 
-<br/><br/>
+**Try them on:** [Christmas](https://sonara.yukiverse.in/?look=christmas) · [Sonara](https://sonara.yukiverse.in/?look=sonara) · [Vice](https://sonara.yukiverse.in/?look=vice) · [Doom](https://sonara.yukiverse.in/?look=doom) · [Winter](https://sonara.yukiverse.in/?look=winter) · [Space](https://sonara.yukiverse.in/?look=space) · [Mono](https://sonara.yukiverse.in/?look=mono)
 
-**More looks:** [Vice](https://sonara.yukiverse.in/?look=vice#looks) · [Doom](https://sonara.yukiverse.in/?look=doom#looks) · [Winter](https://sonara.yukiverse.in/?look=winter#looks) · [Space](https://sonara.yukiverse.in/?look=space#looks)
+<br/>
 
-**See it all on [sonara.yukiverse.in](https://sonara.yukiverse.in/):** [Tour of the app](https://sonara.yukiverse.in/#tour) · [Lyrics, player styles and audio](https://sonara.yukiverse.in/#engine) · [What's new in 2.2.2.1](https://sonara.yukiverse.in/#new) · [Desktop](https://sonara.yukiverse.in/#desktop) · [Releases](https://sonara.yukiverse.in/#releases) · [Install guide](https://sonara.yukiverse.in/start.html)
+<img src="docs/screenshots/2.3.0/encore.jpg" alt="Encore, the screen after an update, in Christmas, Vice and Doom" width="100%" />
+
+<sub><b>Encore</b> follows every update: what's new, and a note from Pranav or Yuki.</sub>
+
+<br/>
+
+**See it all on [sonara.yukiverse.in](https://sonara.yukiverse.in/):** [Tour of the app](https://sonara.yukiverse.in/#tour) · [Lyrics, player styles and audio](https://sonara.yukiverse.in/#engine) · [Encore and what's new](https://sonara.yukiverse.in/#new) · [Desktop](https://sonara.yukiverse.in/#desktop) · [Releases](https://sonara.yukiverse.in/#releases) · [Install guide](https://sonara.yukiverse.in/start.html)
 
 </div>
 
@@ -139,7 +140,7 @@ corepack pnpm --filter @bitchord/app dev           # Launch Web player at http:/
 - **A Queue You Can Work With**: Swipe a song away or to play next, *Select* for bulk actions, *Save as playlist*, and *Undo* after any removal. It opens at what's coming up.
 - **Word-Synced Lyrics**: 12 providers, syllable glow sweep, duet alignment, live translation, 18-script romanization, and local MP3 (`USLT`) / FLAC / M4A / WebM embedded tag support.
 - **Animated Album Canvas**: Apple Music editorial motion artwork and Spotify Canvas with smooth swipe crossfades.
-- **Themes**: Sonara, Vice (synthwave dusk), Doom (forged steel), Winter (a live aurora at night, glaciers by day) and Space, a black hole ray traced through curved spacetime, with its lensed disk turning, matter falling in, and real ESO, Hubble and Webb skies. Each theme brings its own type, colours, glass and app icon, and every effect has a switch, including the black hole behind the player (off by default, so the player stays clean).
+- **Themes**: Sonara, Christmas (a cabin under fairy lights, with a sleigh overhead), Vice (an Ocean Drive evening), Doom (a citadel in a storm), Winter (a live aurora at night, glaciers by day), Mono (black, white and dots) and Space, a black hole ray traced through curved spacetime, with its lensed disk turning, matter falling in, and real ESO, Hubble and Webb skies. Each theme brings its own type, colours, glass and app icon, and every effect has a switch, including the black hole behind the player (off by default, so the player stays clean).
 - **Radio**: Its own tab, next to Explore.
 - **Your Listening Survives a Reinstall**: Listening time, plays, top artists, Replay, settings and the last song come back from the phone's own Google backup after you uninstall and reinstall.
 - **Make It Yours**: Keep the screen on while the player is open, hide the status bar everywhere, plain album and playlist pages instead of artwork-tinted ones, total duration instead of time remaining, and a switch for USB DACs that turn their volume down on connect.
@@ -279,7 +280,7 @@ See [`docs/COLLABORATIVE_PLAYLISTS.md`](docs/COLLABORATIVE_PLAYLISTS.md) and [`b
 
 **Sonara is designed, built and maintained independently by Pranav ([`@Inventor365`](https://github.com/Inventor365))** as a solo project. That work includes:
 
-- **Sonara's identity and design**: the Apple-Music-style player and Library, the Sonara Pass, Replay, the welcome, the Sonara, Vice, Doom, Winter, Space and Mono themes with their own app icons, and this site.
+- **Sonara's identity and design**: the Apple-Music-style player and Library, the Sonara Pass, Replay, the welcome, the Sonara, Christmas, Vice, Doom, Winter, Space and Mono themes with their own app icons, and this site.
 - **The eight player styles** and the Player style picker in the player's menu; the Library tabs with the import tally; Settings in categories.
 - **Sonara's own Android Auto app**, the vendor island and lock-screen fixes, and Google account sign-in and switching.
 - **Imports** from Spotify, Apple Music and Amazon Music, **Collaborative Playlists** on YouTube Music, and Listen Together.

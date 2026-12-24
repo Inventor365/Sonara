@@ -1,8 +1,9 @@
 package com.music.bitchord.data.whatsnew
 
 /**
- * What the "Update successful" screen shows after Sonara has been updated, on the phone and the
- * desktop: a note from [Release.author], then the changelog. The newest release goes first.
+ * What Encore shows after Sonara has been updated, on the phone and the desktop: a note from
+ * [Release.author] (Yuki or Pranav, whoever is let near the text box), then the changelog. The
+ * newest release goes first.
  *
  * Kept in English, like CHANGELOG.md, which these lines summarise. The screen's own labels
  * ("Update successful", "What's new", …) are translated.
@@ -21,6 +22,72 @@ object WhatsNew {
     )
 
     val releases: List<Release> = listOf(
+        Release(
+            version = "2.3.0",
+            title = "Christmas is here, every look got dressed up, and Pranav got the text box back",
+            note = """
+                Hi, it's Pranav. My ban on writing these has been lifted. I appealed, the judge was also me, and I was very moved by my own testimony.
+
+                Welcome to Encore. That's this screen's name now. The update finished, nobody screamed, so the band comes back out for one more: what's new, what's fixed, and one of us left alone with a text box. Tap the stage up there. It does it again. I have done it two hundred times. I am a grown adult with rent.
+
+                So. There is a Christmas look. There are fairy lights, there is snow, and Santa flies over your Home screen every twenty seconds like he's stuck in a holding pattern. To draw the reindeer I had to learn which way a reindeer's knees bend. I know now. I can't un-know it. My search history is 40% knees and the ads have started asking if I'm okay.
+
+                Vice got an actual Miami evening, with traffic and pelicans. The pelicans pay no rent either. Doom has lightning, ravens and things on fire, so it's basically my inbox. Space got a black hole, and that is where November went.
+
+                Now, the bug. Some of you had songs stop at random, and we caught one culprit red-handed: turn off your Discord status and Sonara hung up on the entire internet. Not just Discord. Everyone. I have never related to software more. It has been told to use its words.
+
+                There's also Zen Mode if Home talks too much, and 8D audio, which walks the music around your head like it's looking for its keys.
+
+                No reindeer were harmed in the making of this update. One was refactored.
+
+                Now play something loud. It's an encore. Somebody has to scream, and the neighbours have already started.
+            """.trimIndent(),
+            sections = listOf(
+                Section(
+                    "Christmas",
+                    listOf(
+                        "A new look, Christmas: a cabin under fairy lights, snow falling in three depths, and a sleigh with reindeer crossing the sky. It has its own app icon and its own greetings at every Humour level.",
+                        "Pick it in Settings › Appearance › Theme.",
+                    ),
+                ),
+                Section(
+                    "Every look, redone",
+                    listOf(
+                        "Vice: an Ocean Drive evening with traffic, a speedboat and pelicans, and a softer app icon.",
+                        "Doom: a burning city under ravens, mist and much more lightning.",
+                        "Winter: snow with depth, and the aurora higher in the sky.",
+                        "Space: a Milky Way, a comet and a passing satellite, with no empty gap on Home.",
+                        "Top Picks wears the look too: mood, station and artist cards take its colours.",
+                        "The Windows, macOS and Linux apps have every look now, each with its live scene.",
+                    ),
+                ),
+                Section(
+                    "New",
+                    listOf(
+                        "Encore: this screen, and a quiet notification when an update has installed. It's in Settings › Miscellaneous whenever you want one more.",
+                        "Zen Mode keeps Home to your own rows. You can also hide new releases and choose the languages your music is in.",
+                        "Speed dial, the songs you play most as a grid at the top of Home. Turn it on in Settings.",
+                        "8D audio, which turns the sound slowly around you. Best with headphones.",
+                        "Search and a list view on the Library's Show all pages.",
+                        "Your own covers for saved, imported and downloaded playlists, kept on this device.",
+                        "Reset only the settings, and keep your sign-ins, downloads and playlists.",
+                        "Lyrics from a .lrc file next to a local track, and romanized lyrics in the car.",
+                        "On TV: crossfade up to 12 seconds, covers for M4A files, and channel keys that skip.",
+                    ),
+                ),
+                Section(
+                    "Fixed",
+                    listOf(
+                        "Turning off the Discord status could cut Sonara's connection until you restarted it, so songs stopped at random. It can't any more.",
+                        "When YouTube refuses a song, Sonara tries more ways to get it, including over IPv4.",
+                        "Playback progress is saved again after your queue is restored.",
+                        "Covers of downloaded songs show without a network.",
+                        "What you hid from Home stays out of AutoPlay too.",
+                        "Song lengths in search, download dates, Bluetooth codec names and leftover playlist pins are right again.",
+                    ),
+                ),
+            ),
+        ),
         Release(
             version = "2.2.2.1",
             author = "Yuki",

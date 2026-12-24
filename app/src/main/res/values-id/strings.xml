@@ -1734,7 +1734,7 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_mono_line">Hitam-putih</string>
     <string name="theme_christmas">Natal</string>
-    <string name="theme_christmas_line">Malam Natal, lampu menyala</string>
+    <string name="theme_christmas_line">Malam Natal</string>
     <string name="space_effects">Efek angkasa</string>
     <string name="space_effect_black_hole">Animasi lubang hitam</string>
     <string name="space_effect_infall">Bintang yang jatuh dan suar pasang</string>
@@ -2112,7 +2112,6 @@
     <string name="humour_unhinged">Liar</string>
     <string name="humour_dark">Gelap</string>
     <string name="humour_english_only">Usil, Liar, dan Gelap hanya ada dalam bahasa Inggris. Dalam bahasa ini Beranda tetap Jenaka.</string>
-    <string name="show_changelog">Lihat catatan perubahan</string>
-    <string name="show_changelog_subtitle">Yang baru di Sonara %1$s, dan catatan dari %2$s</string>
+    <string name="encore_subtitle">Yang baru di Sonara %1$s, dan catatan dari %2$s</string>
     <string name="youtube_session_refused">YouTube Music tidak menerima login Anda, jadi Sonara memutar tanpa login. Login lagi untuk mendapatkan kembali koleksi Anda.</string>
 </resources>

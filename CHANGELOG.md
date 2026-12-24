@@ -4,6 +4,49 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 
 ---
 
+## [2.3.0] - 2026-12-24
+
+Christmas, every other look redone, and **Encore**, the screen that follows an update. Build 63.
+
+### Added
+- **Christmas, the seventh look.** Christmas Eve in a pine valley: a cabin with its lights on, fairy lights strung over every page, snow in three depths, and a sleigh with four reindeer that crosses the sky every 14 to 24 seconds. Headings use Fraunces (OFL). It has its own launcher icon and its own greetings at every Humour level.
+- **Encore**, the new name and the new design of the Update successful screen, on the phone and the desktop. Two spotlights find the Sonara mark, the crowd (an equaliser) jumps, confetti goes up in the look's colours and the title is sung in like a lyric. It plays once and rests; tap the stage to see it again. Below it are the version and build, a note from Pranav or Yuki, the pictures and the changelog. With Reduce animation on, it's drawn at rest.
+- **The Encore notification** on Android. After an update has installed, one silent notification says so and opens Encore. It needs the notification permission Sonara already asks for, and goes away once Encore is seen.
+- **Every look on Windows, macOS and Linux**, each with its live scene, under Settings › Theme.
+- **Zen Mode** keeps Home to your own rows. You can also hide new releases, and choose the languages your music is in.
+- **Speed dial**: the songs you play most, as a grid at the top of Home. Off until you turn it on.
+- **8D audio** turns the sound slowly around you. Best with headphones.
+- **Library**: search and a list view on the Show all pages, your own covers for saved, imported and downloaded playlists (kept on the device), and buttons to either end of a long list.
+- **Lyrics** from a `.lrc` file next to a local track, `[bg:]` background vocals in LRC, and romanized lyrics in the car.
+- **Reset settings only**, which keeps sign-ins, downloads and playlists.
+- **Song info shows the stream** that is playing and its format.
+- **Android TV**: crossfade in one-second steps up to 12, covers for M4A files, and channel keys that skip.
+
+### Changed
+- **Vice** is an evening on Ocean Drive now, with traffic, a speedboat, pelicans and palms in front. Its app icon loses the harsh neon blue and pink.
+- **Doom** has a burning city under a citadel, with ravens, mist and embers, and much more lightning: forked bolts every 4 to 9 seconds and sheet lightning inside the cloud in between.
+- **Winter** has snow with depth and an aurora higher in the sky.
+- **Space** has a Milky Way, a comet and a passing satellite, one typeface throughout, and no empty gap on Home.
+- **Top Picks wears the look.** Mood, station, discovery and artist cards take the colours of the look you're in.
+- **Words stay readable over the scenes.** Vice's greeting no longer washes out against the sunset, and on the desktop each scene is shaded where shelves and captions sit on it.
+- **On the desktop**, Sign in to YouTube Music takes the look's colours.
+- **Show changelog is now Encore**, in Settings › Miscellaneous on the phone and Settings › More on the desktop. Searching Settings for "changelog" still finds it.
+- InnerTubeX is updated to 0.14.0, on Kotlin 2.4.21.
+
+### Fixed
+- **Songs that stopped at random.** Closing the Discord status client shut down the connection pool the whole app shares, so nothing loaded until a restart. The pool now outlives any one client. This is one cause that was found and fixed; if songs still stop for you, *Copy log* in the player's menu shows why.
+- **When YouTube refuses a song**, Sonara tries more kinds of stream, and tries the link again over IPv4.
+- **Playback progress is saved again** after the queue is restored.
+- **Covers of downloaded songs show without a network**, at whichever size was saved.
+- **What you hid from Home stays out of AutoPlay.**
+- Song lengths over an hour in search, the dates of downloads in the Music folder, the codec of headphones connected before Sonara opened, and playlist pins that no longer exist but still counted.
+- Add-ons wait as long as a server asks them to (`Retry-After`).
+- The long-press menu is solid when dynamic blur is reduced.
+- On the desktop, the *Update available* and Encore windows are set in Sonara's type instead of the system's.
+- On TV, holding OK on a song no longer picks the first thing in its menu.
+
+---
+
 ## [2.2.2.1] - 2026-12-16
 
 A hotfix for songs that never started.

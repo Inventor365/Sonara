@@ -1611,7 +1611,7 @@
     <string name="theme_mono">모노</string>
     <string name="theme_mono_line">흑백</string>
     <string name="theme_christmas">크리스마스</string>
-    <string name="theme_christmas_line">크리스마스 이브, 불을 밝히고</string>
+    <string name="theme_christmas_line">크리스마스 이브</string>
     <string name="space_effects">우주 효과</string>
     <string name="space_effect_black_hole">블랙홀 애니메이션</string>
     <string name="space_effect_infall">빨려드는 별과 조석 플레어</string>
@@ -1989,7 +1989,6 @@
     <string name="humour_unhinged">막 나가게</string>
     <string name="humour_dark">블랙</string>
     <string name="humour_english_only">짓궂게, 막 나가게, 블랙은 영어로만 쓰여 있습니다. 이 언어에서는 홈이 장난스럽게로 유지됩니다.</string>
-    <string name="show_changelog">변경 사항 보기</string>
-    <string name="show_changelog_subtitle">Sonara %1$s의 새로운 기능과 %2$s의 한마디</string>
+    <string name="encore_subtitle">Sonara %1$s의 새로운 기능과 %2$s의 한마디</string>
     <string name="youtube_session_refused">YouTube Music에서 로그인을 받아들이지 않아 Sonara가 로그아웃 상태로 재생 중입니다. 보관함을 되찾으려면 다시 로그인하세요.</string>
 </resources>

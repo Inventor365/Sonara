@@ -121,8 +121,7 @@
     <string name="d_update_note_from">%1$s\'dan bir not</string>
     <string name="d_update_whats_new">Yenilikler</string>
     <string name="d_update_continue">Hadi</string>
-    <string name="d_show_changelog">Değişiklikleri göster</string>
-    <string name="d_show_changelog_subtitle">Sonara %1$s\'deki yenilikler ve %2$s\'dan bir not</string>
+    <string name="d_encore_subtitle">Sonara %1$s\'deki yenilikler ve %2$s\'dan bir not</string>
     <string name="d_look_motion">Görünümü canlandır</string>
     <string name="d_look_motion_subtitle">Sayfaların arkasında yıldızlar, kar, hava ve ışıklar hareket eder</string>
 </resources>

@@ -1735,7 +1735,7 @@
     <string name="theme_mono">モノ</string>
     <string name="theme_mono_line">白と黒</string>
     <string name="theme_christmas">クリスマス</string>
-    <string name="theme_christmas_line">聖夜、灯りをともして</string>
+    <string name="theme_christmas_line">聖夜</string>
     <string name="space_effects">スペースのエフェクト</string>
     <string name="space_effect_black_hole">ブラックホールのアニメーション</string>
     <string name="space_effect_infall">落ちる星と潮汐フレア</string>
@@ -2113,7 +2113,6 @@
     <string name="humour_unhinged">はっちゃけ</string>
     <string name="humour_dark">ブラック</string>
     <string name="humour_english_only">生意気・はっちゃけ・ブラックは英語のみです。この言語ではホームは「おちゃめ」のままです。</string>
-    <string name="show_changelog">変更履歴を見る</string>
-    <string name="show_changelog_subtitle">Sonara %1$s の新機能と %2$s からのひとこと</string>
+    <string name="encore_subtitle">Sonara %1$s の新機能と %2$s からのひとこと</string>
     <string name="youtube_session_refused">YouTube Music がログインを受け付けなかったため、Sonara はログアウト状態で再生しています。ライブラリを戻すにはもう一度ログインしてください。</string>
 </resources>

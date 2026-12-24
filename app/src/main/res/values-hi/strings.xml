@@ -1757,7 +1757,7 @@
     <string name="theme_mono">मोनो</string>
     <string name="theme_mono_line">श्वेत-श्याम</string>
     <string name="theme_christmas">क्रिसमस</string>
-    <string name="theme_christmas_line">क्रिसमस की पूर्व संध्या, रोशनी जगमग</string>
+    <string name="theme_christmas_line">क्रिसमस की पूर्व संध्या</string>
     <string name="space_effects">स्पेस इफ़ेक्ट्स</string>
     <string name="space_effect_black_hole">ब्लैक होल एनिमेशन</string>
     <string name="space_effect_infall">गिरते तारे और टाइडल फ्लेयर</string>
@@ -2141,7 +2141,6 @@
     <string name="humour_unhinged">बेलगाम</string>
     <string name="humour_dark">डार्क</string>
     <string name="humour_english_only">शरारती, बेलगाम और डार्क सिर्फ़ अंग्रेज़ी में हैं। इस भाषा में होम चंचल ही रहेगा।</string>
-    <string name="show_changelog">बदलाव देखें</string>
-    <string name="show_changelog_subtitle">Sonara %1$s में नया क्या है, और %2$s का एक नोट</string>
+    <string name="encore_subtitle">Sonara %1$s में नया क्या है, और %2$s का एक नोट</string>
     <string name="youtube_session_refused">YouTube Music ने आपका साइन-इन स्वीकार नहीं किया, इसलिए Sonara बिना साइन-इन के चल रहा है। अपनी लाइब्रेरी वापस पाने के लिए फिर से साइन इन करें।</string>
 </resources>

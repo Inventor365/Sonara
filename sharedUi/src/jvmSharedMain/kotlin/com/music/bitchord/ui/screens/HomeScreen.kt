@@ -722,6 +722,8 @@ internal fun SectionHeader(
     subtitle: String = "",
     onShowAll: (() -> Unit)? = null,
     onPlayAll: (() -> Unit)? = null,
+    /** Behind the title when it stands on a look's scene rather than on the plain page. */
+    halo: androidx.compose.ui.graphics.Shadow? = null,
 ) {
     val displayTitle = localizeShelfTitle(title)
     val displaySubtitle = localizeShelfSubtitle(subtitle)
@@ -736,7 +738,7 @@ internal fun SectionHeader(
                 text = displayTitle,
                 // A step up from the cards' own titles, so a shelf's name reads as a heading
                 // rather than as one more label in the row beneath it.
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.titleLarge.copy(shadow = halo),
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 2,
