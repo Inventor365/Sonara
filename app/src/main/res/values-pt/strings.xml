@@ -358,6 +358,7 @@
     <string name="couldnt_load_tracks">Não foi possível carregar essas faixas</string>
     <string name="wifi_only_download_refusal">Os downloads são limitados ao Wi-Fi. Desligue isso nas Configurações para usar dados móveis.</string>
     <string name="pinned_playlist_limit">Apenas %1$d playlists podem ser fixadas</string>
+    <string name="pinned_playlist_incomplete">Não foi possível verificar todas as playlists fixadas. Atualize sua biblioteca e tente novamente.</string>
     <string name="downloaded_playlist">Playlist baixada</string>
     <string name="library_sign_in_description">Faça login em sua conta do Google para ver suas músicas curtidas, playlists e histórico do YouTube Music.</string>
     <string name="downloads_progress">Downloads · %1$d%%</string>

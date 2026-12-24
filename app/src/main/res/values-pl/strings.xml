@@ -354,6 +354,7 @@
     <string name="couldnt_load_tracks">Nie można załadować tych utworów</string>
     <string name="wifi_only_download_refusal">Pobieranie jest ograniczone do Wi-Fi. Wyłącz to w Ustawieniach, aby korzystać z danych komórkowych.</string>
     <string name="pinned_playlist_limit">Tylko %1$d playlist może być przypiętych</string>
+    <string name="pinned_playlist_incomplete">Nie udało się sprawdzić wszystkich przypiętych playlist. Odśwież bibliotekę i spróbuj ponownie.</string>
     <string name="downloaded_playlist">Pobrana playlista</string>
     <string name="library_sign_in_description">Zaloguj się na swoje konto Google, aby zobaczyć polubione piosenki, playlisty i historię YouTube Music.</string>
     <string name="downloads_progress">Pobieranie · %1$d%%</string>

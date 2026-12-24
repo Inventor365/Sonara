@@ -515,6 +515,7 @@
     <string name="couldnt_load_tracks">بارگذاری این قطعات ممکن نشد</string>
     <string name="wifi_only_download_refusal">دانلودها به وای‌فای محدود شده‌اند. برای استفاده از دادهٔ همراه، این گزینه را در تنظیمات خاموش کنید.</string>
     <string name="pinned_playlist_limit">حداکثر %1$d لیست پخش را می‌توان سنجاق کرد</string>
+    <string name="pinned_playlist_incomplete">بررسی همهٔ پلی‌لیست‌های سنجاق‌شده ممکن نشد. کتابخانه را تازه‌سازی کنید و دوباره امتحان کنید.</string>
     <string name="downloaded_playlist">لیست پخش دانلودشده</string>
     <string name="library_sign_in_description">برای مشاهدهٔ آهنگ‌های پسندیده، لیست‌های پخش و تاریخچهٔ یوتیوب موزیک وارد حساب گوگل خود شوید.</string>
     <string name="downloads_progress">دانلودها · %1$d%%</string>
