@@ -1927,6 +1927,9 @@
     <string name="reset_app_message">स्वागत फिर से दिखाने पर आपकी लाइब्रेरी, आंकड़े, सेटिंग्स और साइन-इन बने रहते हैं। मिटाने पर Sonara इस फ़ोन पर जो कुछ रखता है (सेटिंग्स, सुनने के आंकड़े, डाउनलोड और साइन-इन) सब हट जाता है, फिर ऐप नए सिरे से खुलता है।</string>
     <string name="reset_app_welcome">स्वागत स्क्रीन फिर से दिखाएँ</string>
     <string name="reset_app_erase">सब कुछ मिटाएँ और नए सिरे से शुरू करें</string>
+    <string name="reset_settings_only">सिर्फ़ सेटिंग रीसेट करें</string>
+    <string name="reset_settings_note">सेटिंग रीसेट करने पर हर विकल्प डिफ़ॉल्ट पर लौट आता है। आपके साइन-इन, लुक, डाउनलोड, इतिहास और प्लेलिस्ट बने रहते हैं।</string>
+    <string name="reset_settings_done">सेटिंग डिफ़ॉल्ट पर लौट आईं</string>
     <string name="native_sign_in">फ़ोन के Google खाते से साइन इन करें</string>
     <string name="native_sign_in_subtitle">Google की अपनी शीट, एक टैप, बिना पासवर्ड। इसके लिए Sonara का Google साइन-इन सेट होना ज़रूरी है; तब तक Sonara वेब साइन-इन इस्तेमाल करता है</string>
     <string name="native_sign_in_working">Google से साइन इन हो रहा है…</string>

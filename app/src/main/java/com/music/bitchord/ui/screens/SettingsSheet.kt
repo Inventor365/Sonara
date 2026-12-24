@@ -3211,7 +3211,7 @@ fun SettingsScreen(
             }
             // A way back to a fresh start: the welcome screen alone, or everything on this phone.
             val resetTitle = stringResource(R.string.reset_app)
-            row(resetTitle, "reset", "welcome", "onboarding", "start over", "erase", "clear data") {
+            row(resetTitle, "reset", "default", "restore", "welcome", "onboarding", "start over", "erase", "clear data") {
                 SettingsRow(
                     icon = SfIcons.Cached,
                     title = resetTitle,
@@ -3331,6 +3331,8 @@ fun SettingsScreen(
             text = {
                 Column {
                     Text(stringResource(R.string.reset_app_message))
+                    Spacer(Modifier.height(8.dp))
+                    Text(stringResource(R.string.reset_settings_note))
                     Spacer(Modifier.height(16.dp))
                     TextButton(
                         onClick = {
@@ -3339,6 +3341,14 @@ fun SettingsScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text(stringResource(R.string.reset_app_welcome)) }
+                    TextButton(
+                        onClick = {
+                            confirmResetApp = false
+                            com.music.bitchord.AppReset.resetSettings()
+                            Toast.makeText(context, context.getString(R.string.reset_settings_done), Toast.LENGTH_SHORT).show()
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(stringResource(R.string.reset_settings_only)) }
                     TextButton(
                         onClick = {
                             confirmResetApp = false

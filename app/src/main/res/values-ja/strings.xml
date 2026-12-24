@@ -1899,6 +1899,9 @@
     <string name="reset_app_message">ようこそ画面を再表示しても、ライブラリ、統計、設定、ログインはそのままです。消去すると、Sonara がこのスマートフォンに保存しているもの（設定、再生統計、ダウンロード、ログイン）をすべて削除して、最初から開きます。</string>
     <string name="reset_app_welcome">ようこそ画面をもう一度表示</string>
     <string name="reset_app_erase">すべて消去して最初から</string>
+    <string name="reset_settings_only">設定だけをリセット</string>
+    <string name="reset_settings_note">設定をリセットすると、すべての項目が初期値に戻ります。サインイン、外観、ダウンロード、履歴、プレイリストは残ります。</string>
+    <string name="reset_settings_done">設定を初期値に戻しました</string>
     <string name="native_sign_in">スマートフォンの Google アカウントでログイン</string>
     <string name="native_sign_in_subtitle">Google のシートでワンタップ、パスワード不要。Sonara の Google ログイン設定が必要です。それまではウェブでログインします</string>
     <string name="native_sign_in_working">Google でログインしています…</string>

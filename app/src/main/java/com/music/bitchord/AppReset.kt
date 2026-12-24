@@ -15,8 +15,8 @@ import java.io.File
 /**
  * Settings → Miscellaneous → Reset Sonara.
  *
- * Two depths. [showWelcomeAgain] only brings the welcome screen back: library, stats, settings and
- * sign-ins stay. [eraseEverything] leaves the app as a fresh install would be, then opens it on the
+ * Three depths. [showWelcomeAgain] only brings the welcome screen back: library, stats, settings and
+ * sign-ins stay. [resetSettings] puts the settings alone back to their defaults. [eraseEverything] leaves the app as a fresh install would be, then opens it on the
  * welcome screen.
  *
  * Erasing can't be done by the process being erased. Its SharedPreferences live in memory and
@@ -29,6 +29,8 @@ object AppReset {
     const val PROCESS_SUFFIX = ":reset"
 
     fun showWelcomeAgain() = AppSettings.resetOnboarding()
+
+    fun resetSettings() = AppSettings.resetToDefaults()
 
     fun eraseEverything(activity: Activity) {
         activity.startActivity(

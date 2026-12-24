@@ -1898,6 +1898,9 @@
     <string name="reset_app_message">Menampilkan sambutan lagi tetap menyimpan perpustakaan, statistik, pengaturan, dan akun masukmu. Menghapus menghilangkan semua yang disimpan Sonara di ponsel ini (pengaturan, statistik dengar, unduhan, dan akun masuk), lalu membukanya dari awal.</string>
     <string name="reset_app_welcome">Tampilkan layar sambutan lagi</string>
     <string name="reset_app_erase">Hapus semuanya dan mulai dari awal</string>
+    <string name="reset_settings_only">Atur ulang setelan saja</string>
+    <string name="reset_settings_note">Semua opsi kembali ke bawaan. Akun, tampilan, unduhan, riwayat, dan playlist Anda tetap ada.</string>
+    <string name="reset_settings_done">Setelan kembali ke bawaan</string>
     <string name="native_sign_in">Masuk dengan akun Google di ponsel</string>
     <string name="native_sign_in_subtitle">Lembar milik Google, sekali ketuk, tanpa sandi. Perlu login Google untuk Sonara disiapkan; sampai itu, Sonara memakai login web</string>
     <string name="native_sign_in_working">Masuk dengan Google…</string>

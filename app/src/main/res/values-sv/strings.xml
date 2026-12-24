@@ -1741,6 +1741,9 @@
     <string name="reset_app_message">Att visa välkomsten igen behåller ditt bibliotek, din statistik, dina inställningar och inloggningar. Att radera tar bort allt Sonara sparar på telefonen (inställningar, lyssningsstatistik, nedladdningar och inloggningar) och öppnar sedan appen på nytt.</string>
     <string name="reset_app_welcome">Visa välkomstskärmen igen</string>
     <string name="reset_app_erase">Radera allt och börja om</string>
+    <string name="reset_settings_only">Återställ bara inställningarna</string>
+    <string name="reset_settings_note">Alla val går tillbaka till standard. Dina inloggningar, utseendet, nedladdningar, historik och spellistor finns kvar.</string>
+    <string name="reset_settings_done">Inställningarna är återställda</string>
     <string name="native_sign_in">Logga in med telefonens Google-konto</string>
     <string name="native_sign_in_subtitle">Googles egen ruta, ett tryck, inget lösenord. Kräver att Sonaras Google-inloggning är konfigurerad; tills dess använder Sonara webbinloggningen</string>
     <string name="native_sign_in_working">Loggar in med Google…</string>

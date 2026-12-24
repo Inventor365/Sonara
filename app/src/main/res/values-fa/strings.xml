@@ -1741,6 +1741,9 @@
     <string name="reset_app_message">نمایش دوبارهٔ خوش‌آمد، کتابخانه، آمار، تنظیمات و ورودهای شما را نگه می‌دارد. پاک کردن، همهٔ آنچه Sonara روی این گوشی نگه می‌دارد (تنظیمات، آمار شنیدن، دانلودها و ورودها) را حذف می‌کند و سپس برنامه را از نو باز می‌کند.</string>
     <string name="reset_app_welcome">نمایش دوبارهٔ صفحهٔ خوش‌آمد</string>
     <string name="reset_app_erase">پاک کردن همه‌چیز و شروع از نو</string>
+    <string name="reset_settings_only">فقط بازنشانی تنظیمات</string>
+    <string name="reset_settings_note">بازنشانی تنظیمات همهٔ گزینه‌ها را به حالت پیش‌فرض برمی‌گرداند. حساب‌ها، ظاهر، دانلودها، تاریخچه و لیست‌های پخش شما می‌مانند.</string>
+    <string name="reset_settings_done">تنظیمات به حالت پیش‌فرض برگشت</string>
     <string name="native_sign_in">ورود با حساب Google گوشی</string>
     <string name="native_sign_in_subtitle">برگهٔ خود Google، یک ضربه، بدون گذرواژه. نیاز دارد ورود Google در Sonara راه‌اندازی شده باشد؛ تا آن زمان Sonara از ورود وب استفاده می‌کند</string>
     <string name="native_sign_in_working">در حال ورود با Google…</string>
