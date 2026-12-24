@@ -1,5 +1,6 @@
 package com.music.bitchord.data.sources.module
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -102,7 +103,16 @@ internal class SharedCalls<T>(
                 live
             } else {
                 if (entries.size >= MAX_ENTRIES) prune()
-                val work = scope.async { produce() }
+                val work = scope.async {
+                    // A thrown answer is a failure like any other to everyone waiting on it.
+                    try {
+                        produce()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Throwable) {
+                        Result.failure(e)
+                    }
+                }
                 Pending(work, now()).also { pending ->
                     entries[key] = pending
                     // Dropped where the *work* finishes rather than where a
