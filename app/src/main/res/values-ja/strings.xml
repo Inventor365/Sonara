@@ -1916,6 +1916,8 @@
     <string name="native_sign_in_fallback">Google ログインを使えないため、ウェブのログインを開きました</string>
     <string name="hide_trending">急上昇のおすすめを非表示</string>
     <string name="hide_trending_subtitle">ホームから急上昇の曲やコミュニティ再生リストを削除します</string>
+    <string name="speed_dial">スピードダイヤル</string>
+    <string name="speed_dial_subtitle">よく再生する音楽をホームの一番上にグリッドで表示します</string>
     <string name="zen_mode">禅モード</string>
     <string name="zen_mode_subtitle">動画、急上昇、新着、ムードのない落ち着いたホーム</string>
     <string name="hide_home_new_releases">新着を隠す</string>

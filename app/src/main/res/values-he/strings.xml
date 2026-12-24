@@ -1951,6 +1951,8 @@
     <string name="native_sign_in_fallback">הכניסה עם Google לא זמינה, לכן נפתחה הכניסה דרך האינטרנט</string>
     <string name="hide_trending">הסתר המלצות פופולריות</string>
     <string name="hide_trending_subtitle">מסיר שירים פופולריים ופלייליסטים קהילתיים מדף הבית</string>
+    <string name="speed_dial">חיוג מהיר</string>
+    <string name="speed_dial_subtitle">המוזיקה שהכי הרבה השמעתם, כרשת בראש דף הבית</string>
     <string name="zen_mode">מצב זן</string>
     <string name="zen_mode_subtitle">דף בית רגוע: בלי סרטונים, להיטים, חדשים ומצבי רוח</string>
     <string name="hide_home_new_releases">הסתרת חדשים</string>

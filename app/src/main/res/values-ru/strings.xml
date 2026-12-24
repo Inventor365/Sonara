@@ -1990,6 +1990,8 @@
     <string name="native_sign_in_fallback">Вход через Google недоступен, поэтому открыт вход через веб</string>
     <string name="hide_trending">Скрыть рекомендации в тренде</string>
     <string name="hide_trending_subtitle">Удаляет популярные треки и плейлисты сообщества с главной</string>
+    <string name="speed_dial">Быстрый набор</string>
+    <string name="speed_dial_subtitle">Музыка, которую вы слушаете чаще всего, сеткой вверху главной</string>
     <string name="zen_mode">Дзен-режим</string>
     <string name="zen_mode_subtitle">Спокойная главная: без клипов, трендов, новинок и настроений</string>
     <string name="hide_home_new_releases">Скрыть новинки</string>

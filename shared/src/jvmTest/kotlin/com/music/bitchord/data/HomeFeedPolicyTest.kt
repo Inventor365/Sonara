@@ -50,6 +50,21 @@ class HomeFeedPolicyTest {
     }
 
     @Test
+    fun `speed dial is listen again as a grid ahead of everything`() {
+        val withListenAgain = feed + HomeShelf("Listen again", listOf(card("10")), layout = ShelfLayout.LIST)
+        val shown = HomeFeedPolicy.withSpeedDial(withListenAgain, "Kurzwahl")
+        assertEquals(listOf("Kurzwahl", YtMusicRepository.RECENT_TITLE), titles(shown).take(2))
+        assertEquals(ShelfLayout.GRID, shown.first().layout)
+        assertTrue(shown[1].leading)
+        assertEquals(withListenAgain.size, shown.size)
+        assertEquals(feed, HomeFeedPolicy.withSpeedDial(feed, "Kurzwahl"))
+        // No Listen again from YouTube: the app's own count fills the grid, once there is enough of it.
+        val played = List(6) { card("2$it") }
+        assertEquals(played, HomeFeedPolicy.withSpeedDial(feed, "Kurzwahl", played).first().items)
+        assertEquals(feed, HomeFeedPolicy.withSpeedDial(feed, "Kurzwahl", played.take(5)))
+    }
+
+    @Test
     fun `languages survive being stored and songs are shared out without repeats`() {
         val parsed = MusicLanguage.parseCsv("hi, ta, invalid, hi, en")
         assertEquals(listOf(MusicLanguage.HINDI, MusicLanguage.TAMIL, MusicLanguage.ENGLISH), parsed)

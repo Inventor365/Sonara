@@ -1952,6 +1952,8 @@
     <string name="native_sign_in_fallback">O login do Google não está disponível, então o login pela web foi aberto</string>
     <string name="hide_trending">Ocultar recomendações em alta</string>
     <string name="hide_trending_subtitle">Remove músicas em alta e playlists da comunidade da página inicial</string>
+    <string name="speed_dial">Discagem rápida</string>
+    <string name="speed_dial_subtitle">As músicas que você mais ouve, em grade no topo do Início</string>
     <string name="zen_mode">Modo zen</string>
     <string name="zen_mode_subtitle">Um Início tranquilo: sem vídeos, tendências, lançamentos nem climas</string>
     <string name="hide_home_new_releases">Ocultar lançamentos</string>

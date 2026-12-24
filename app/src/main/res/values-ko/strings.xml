@@ -1792,6 +1792,8 @@
     <string name="native_sign_in_fallback">Google 로그인을 쓸 수 없어 웹 로그인을 열었어요</string>
     <string name="hide_trending">인기 급상승 추천 숨기기</string>
     <string name="hide_trending_subtitle">홈에서 인기 급상승 곡 및 커뮤니티 재생목록을 제거합니다</string>
+    <string name="speed_dial">스피드 다이얼</string>
+    <string name="speed_dial_subtitle">가장 많이 재생한 음악을 홈 맨 위에 그리드로 표시합니다</string>
     <string name="zen_mode">젠 모드</string>
     <string name="zen_mode_subtitle">동영상, 인기 급상승, 새 음악, 기분 없이 차분한 홈</string>
     <string name="hide_home_new_releases">새 음악 숨기기</string>

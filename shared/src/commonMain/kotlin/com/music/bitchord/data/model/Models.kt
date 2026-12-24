@@ -533,6 +533,9 @@ enum class ShelfLayout {
 
     /** Widescreen cards for music videos. */
     VIDEO,
+
+    /** Small covers in a grid three high: Speed dial, which only this app asks for. */
+    GRID,
 }
 
 /** The signed-in Google account, as YouTube Music reports it. */

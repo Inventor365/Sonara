@@ -1945,6 +1945,8 @@
     <string name="native_sign_in_fallback">La connexion Google n’est pas disponible : la connexion web s’est ouverte à la place</string>
     <string name="hide_trending">Masquer les tendances</string>
     <string name="hide_trending_subtitle">Supprime les titres tendances et les playlists communautaires de l’accueil</string>
+    <string name="speed_dial">Numérotation rapide</string>
+    <string name="speed_dial_subtitle">La musique que tu écoutes le plus, en grille en haut de l\'accueil</string>
     <string name="zen_mode">Mode zen</string>
     <string name="zen_mode_subtitle">Un accueil calme : sans vidéos, tendances, nouveautés ni ambiances</string>
     <string name="hide_home_new_releases">Masquer les nouveautés</string>

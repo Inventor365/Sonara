@@ -1857,6 +1857,8 @@
     <string name="native_sign_in_fallback">Không dùng được đăng nhập Google nên đã mở đăng nhập trên web</string>
     <string name="hide_trending">Ẩn đề xuất thịnh hành</string>
     <string name="hide_trending_subtitle">Xóa bài hát thịnh hành và danh sách phát cộng đồng khỏi Trang chủ</string>
+    <string name="speed_dial">Quay số nhanh</string>
+    <string name="speed_dial_subtitle">Nhạc bạn nghe nhiều nhất, dạng lưới ở đầu Trang chủ</string>
     <string name="zen_mode">Chế độ thiền</string>
     <string name="zen_mode_subtitle">Trang chủ yên tĩnh: không video, thịnh hành, nhạc mới hay tâm trạng</string>
     <string name="hide_home_new_releases">Ẩn nhạc mới phát hành</string>

@@ -1944,6 +1944,8 @@
     <string name="native_sign_in_fallback">Google साइन-इन उपलब्ध नहीं है, इसलिए वेब साइन-इन खुला</string>
     <string name="hide_trending">ट्रेंडिंग सुझाव छिपाएं</string>
     <string name="hide_trending_subtitle">होम से ट्रेंडिंग गाने और कम्युनिटी प्लेलिस्ट हटाता है</string>
+    <string name="speed_dial">स्पीड डायल</string>
+    <string name="speed_dial_subtitle">आप जो संगीत सबसे ज़्यादा चलाते हैं, होम के सबसे ऊपर ग्रिड में</string>
     <string name="zen_mode">ज़ेन मोड</string>
     <string name="zen_mode_subtitle">शांत होम: बिना वीडियो, ट्रेंडिंग, नई रिलीज़ और मूड के</string>
     <string name="hide_home_new_releases">नई रिलीज़ छिपाएँ</string>

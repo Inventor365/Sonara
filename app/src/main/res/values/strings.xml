@@ -1833,6 +1833,8 @@
     <string name="native_sign_in_fallback">Google sign-in isn\'t available, so the web sign-in opened instead</string>
     <string name="hide_trending">Hide Trending recommendations</string>
     <string name="hide_trending_subtitle">Removes trending songs and community shelves from Home</string>
+    <string name="speed_dial">Speed dial</string>
+    <string name="speed_dial_subtitle">The music you play most, as a grid at the top of Home</string>
     <string name="zen_mode">Zen Mode</string>
     <string name="zen_mode_subtitle">A calm Home: no videos, trending, new releases or moods</string>
     <string name="hide_home_new_releases">Hide new releases</string>

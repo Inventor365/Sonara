@@ -1916,6 +1916,8 @@
     <string name="native_sign_in_fallback">El inicio de sesión de Google no está disponible, así que se abrió el inicio de sesión web</string>
     <string name="hide_trending">Ocultar recomendaciones de tendencias</string>
     <string name="hide_trending_subtitle">Elimina canciones en tendencia y listas de la comunidad de Inicio</string>
+    <string name="speed_dial">Marcación rápida</string>
+    <string name="speed_dial_subtitle">La música que más escuchas, en una cuadrícula al principio de Inicio</string>
     <string name="zen_mode">Modo zen</string>
     <string name="zen_mode_subtitle">Un inicio tranquilo: sin vídeos, tendencias, novedades ni estados de ánimo</string>
     <string name="hide_home_new_releases">Ocultar novedades</string>

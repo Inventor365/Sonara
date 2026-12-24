@@ -1927,6 +1927,8 @@
     <string name="native_sign_in_fallback">Google girişi kullanılamıyor, bu yüzden web girişi açıldı</string>
     <string name="hide_trending">Trend önerilerini gizle</string>
     <string name="hide_trending_subtitle">Ana sayfadan trend şarkıları ve topluluk çalma listelerini kaldırır</string>
+    <string name="speed_dial">Hızlı arama</string>
+    <string name="speed_dial_subtitle">En çok çaldığın müzikler, Ana sayfanın en üstünde ızgara olarak</string>
     <string name="zen_mode">Zen modu</string>
     <string name="zen_mode_subtitle">Sakin bir Ana sayfa: video, trend, yeni çıkan ve ruh hali yok</string>
     <string name="hide_home_new_releases">Yeni çıkanları gizle</string>

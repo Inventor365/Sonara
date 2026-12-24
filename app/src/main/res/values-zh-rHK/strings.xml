@@ -1918,6 +1918,8 @@
     <string name="replay_summary_suffix"></string>
     <string name="hide_trending">隱藏熱門趨勢推薦</string>
     <string name="hide_trending_subtitle">從首頁移除熱門趨勢歌曲和社群播放清單</string>
+    <string name="speed_dial">快速撥號</string>
+    <string name="speed_dial_subtitle">在主頁頂部以格狀顯示你最常播放的音樂</string>
     <string name="zen_mode">禪模式</string>
     <string name="zen_mode_subtitle">安靜的首頁：沒有影片、熱門、新發行和心情</string>
     <string name="hide_home_new_releases">隱藏新發行</string>

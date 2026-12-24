@@ -1915,6 +1915,8 @@
     <string name="native_sign_in_fallback">Login Google tidak tersedia, jadi login web dibuka</string>
     <string name="hide_trending">Sembunyikan rekomendasi tren</string>
     <string name="hide_trending_subtitle">Menghapus lagu yang sedang tren dan playlist komunitas dari Beranda</string>
+    <string name="speed_dial">Panggilan cepat</string>
+    <string name="speed_dial_subtitle">Musik yang paling sering kamu putar, sebagai kisi di bagian atas Beranda</string>
     <string name="zen_mode">Mode zen</string>
     <string name="zen_mode_subtitle">Beranda yang tenang: tanpa video, tren, rilisan baru, atau suasana hati</string>
     <string name="hide_home_new_releases">Sembunyikan rilisan baru</string>

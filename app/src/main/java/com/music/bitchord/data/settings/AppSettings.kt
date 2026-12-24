@@ -807,6 +807,9 @@ object AppSettings {
     /** Home's rows of new albums and singles. */
     val hideHomeNewReleases = MutableStateFlow(false)
 
+    /** YouTube's Listen again as a grid of covers, first on Home. */
+    val homeSpeedDial = MutableStateFlow(false)
+
     /** A calm Home: no videos, trending, new releases or moods, whatever their own switches say. */
     val zenMode = MutableStateFlow(false)
 
@@ -1691,6 +1694,7 @@ object AppSettings {
         hideTrending.value = prefs.getBoolean(KEY_HIDE_TRENDING, false)
         hideHomeNewReleases.value = prefs.getBoolean(KEY_HIDE_HOME_NEW_RELEASES, false)
         zenMode.value = prefs.getBoolean(KEY_ZEN_MODE, false)
+        homeSpeedDial.value = prefs.getBoolean(KEY_HOME_SPEED_DIAL, false)
         preferredLanguages.value = MusicLanguage.parseCsv(prefs.getString(KEY_PREFERRED_LANGUAGES, "").orEmpty())
         squareVideoThumbnails.value = prefs.getBoolean(KEY_SQUARE_VIDEO_THUMBNAILS, false)
         VideoThumbnails.square = squareVideoThumbnails.value
@@ -2539,6 +2543,11 @@ object AppSettings {
     fun setHideHomeNewReleases(value: Boolean) {
         hideHomeNewReleases.value = value
         prefs.edit().putBoolean(KEY_HIDE_HOME_NEW_RELEASES, value).apply()
+    }
+
+    fun setHomeSpeedDial(value: Boolean) {
+        homeSpeedDial.value = value
+        prefs.edit().putBoolean(KEY_HOME_SPEED_DIAL, value).apply()
     }
 
     fun setZenMode(value: Boolean) {
@@ -3691,6 +3700,7 @@ object AppSettings {
         KEY_HIDE_TRENDING,
         KEY_HIDE_HOME_NEW_RELEASES,
         KEY_ZEN_MODE,
+        KEY_HOME_SPEED_DIAL,
         KEY_PREFERRED_LANGUAGES,
         KEY_SQUARE_VIDEO_THUMBNAILS,
         KEY_SMART_VERSION_ALIGNMENT,
@@ -3938,6 +3948,7 @@ object AppSettings {
     private const val KEY_HIDE_TOP_PICKS = "hide_top_picks"
     private const val KEY_HIDE_HOME_MOODS = "hide_home_moods"
     private const val KEY_HIDE_HOME_NEW_RELEASES = "content_hide_home_new_releases"
+    private const val KEY_HOME_SPEED_DIAL = "home_speed_dial"
     private const val KEY_ZEN_MODE = "content_zen_mode"
     private const val KEY_PREFERRED_LANGUAGES = "content_preferred_languages"
     private const val KEY_HIDE_TRENDING = "hide_trending"

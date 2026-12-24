@@ -149,9 +149,41 @@ object HomeFeedPolicy {
         return shown.take(at) + languageShelves + shown.drop(at)
     }
 
+    /**
+     * YouTube's Listen again as Speed dial: a grid under [title], first on the page. The web feed
+     * this app reads still sends the shelf its apps now call Speed dial under the old name. Not every
+     * account gets it, so without one the grid holds [mostPlayed], this app's own count.
+     */
+    fun withSpeedDial(
+        shelves: List<HomeShelf>,
+        title: String,
+        mostPlayed: List<ShelfItem> = emptyList(),
+    ): List<HomeShelf> {
+        val source = shelves.firstOrNull { it.title.trim().lowercase(Locale.ROOT) in LISTEN_AGAIN_TITLES }
+        val dial = source?.copy(title = title, subtitle = "", layout = ShelfLayout.GRID)
+            ?: HomeShelf(title, mostPlayed, layout = ShelfLayout.GRID).takeIf { mostPlayed.size >= SPEED_DIAL_MIN }
+            ?: return shelves
+        // Recently played is no longer the first row, but still comes ahead of Find Your Mood.
+        return listOf(dial) + shelves.filter { it !== source }.map {
+            if (it.title == YtMusicRepository.RECENT_TITLE) it.copy(leading = true) else it
+        }
+    }
+
     private fun isNewReleases(shelf: HomeShelf): Boolean =
         shelf.moreBrowseId?.startsWith("FEmusic_new_releases") == true ||
             shelf.title.trim().lowercase(Locale.ROOT) in NEW_RELEASE_TITLES
+
+    /** Fewer songs than a column's worth twice over make no grid. */
+    private const val SPEED_DIAL_MIN = 6
+
+    /** The shelf's name in the languages YouTube sends it in; nothing else marks it. */
+    private val LISTEN_AGAIN_TITLES = setOf(
+        "speed dial", "listen again", "nochmal anhören", "escuchar de nuevo", "volver a escuchar", "à réécouter",
+        "ascolta di nuovo", "ouvir novamente", "posłuchaj ponownie", "dengarkan lagi", "putar ulang",
+        "panggilan cepat", "lyssna igen", "tekrar dinle", "nghe lại", "quay số nhanh", "слушать снова",
+        "האזנה חוזרת", "دوباره گوش دهید", "फिर से सुनें", "ฟังอีกครั้ง", "もう一度聴く", "スピードダイヤル",
+        "다시 듣기", "스피드 다이얼", "再听一次", "再聽一次",
+    )
 
     private const val CHARTS = "FEmusic_charts"
     private val NEW_RELEASE_TITLES = setOf("albums & singles", "new albums & singles", "new releases")

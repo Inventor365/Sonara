@@ -1918,6 +1918,8 @@
     <string name="native_sign_in_fallback">Google 登录不可用，已改为打开网页登录</string>
     <string name="hide_trending">隐藏热门趋势推荐</string>
     <string name="hide_trending_subtitle">从主页移除热门趋势歌曲和社区播放列表</string>
+    <string name="speed_dial">快速拨号</string>
+    <string name="speed_dial_subtitle">在首页顶部以网格显示你最常播放的音乐</string>
     <string name="zen_mode">禅模式</string>
     <string name="zen_mode_subtitle">安静的首页：没有视频、热门、新发行和心情</string>
     <string name="hide_home_new_releases">隐藏新发行</string>

@@ -399,6 +399,7 @@ fun SettingsScreen(
     val hideTrending by AppSettings.hideTrending.collectAsStateWithLifecycle()
     val hideHomeNewReleases by AppSettings.hideHomeNewReleases.collectAsStateWithLifecycle()
     val zenMode by AppSettings.zenMode.collectAsStateWithLifecycle()
+    val homeSpeedDial by AppSettings.homeSpeedDial.collectAsStateWithLifecycle()
     val smartVersionAlignment by AppSettings.smartVersionAlignment.collectAsStateWithLifecycle()
     val filterNonMusicAudio by AppSettings.filterNonMusicAudio.collectAsStateWithLifecycle()
     val localMusicFolderUri by AppSettings.localMusicFolderUri.collectAsStateWithLifecycle()
@@ -1530,6 +1531,21 @@ fun SettingsScreen(
                         )
                     },
                     onClick = { AppSettings.setIncognitoMode(!incognitoMode) },
+                )
+            }
+            val homeSpeedDialTitle = stringResource(R.string.speed_dial)
+            row(homeSpeedDialTitle, "speed dial", "listen again", "most played", "grid", "home", "feed") {
+                SettingsRow(
+                    icon = SfIcons.Apps,
+                    title = homeSpeedDialTitle,
+                    subtitle = stringResource(R.string.speed_dial_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = homeSpeedDial,
+                            onCheckedChange = AppSettings::setHomeSpeedDial,
+                        )
+                    },
+                    onClick = { AppSettings.setHomeSpeedDial(!homeSpeedDial) },
                 )
             }
             val zenModeTitle = stringResource(R.string.zen_mode)

@@ -113,7 +113,7 @@ private val HOME_TITLE_LIFT = 28.dp
 private const val RECENTS_TITLE = "Recents"
 private const val RECENT_TRACKS_PER_COLUMN = 4
 
-private fun List<ShelfItem>.playingItemMatcher(song: Song?): (ShelfItem) -> Boolean {
+internal fun List<ShelfItem>.playingItemMatcher(song: Song?): (ShelfItem) -> Boolean {
     song ?: return { false }
     // The card that was played, when the shelf holds it, and only that one —
     // see [com.music.bitchord.data.model.playingRowMatcher], which rows use.
@@ -338,6 +338,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
     // Find Your Mood follows the lead shelf, as on Apple Music's Home, and the
     // rows this app leads with right after it (your daylist, your playlists).
     val moodAt = (1 until shelves.size).firstOrNull { !shelves[it].leading } ?: shelves.size
+    // Speed dial goes above the row that leads the page without changing it.
+    val firstRow = shelves.indexOfFirst { it.layout != ShelfLayout.GRID }
     shelves.forEachIndexed { index, shelf ->
         if (index == moodAt && onMoodClick != null) {
             item(key = "find-your-mood") { Box(Modifier.reveal(reveal, "find-your-mood")) { FindYourMoodShelf(onMoodClick, onMoodsShowAll) } }
@@ -358,8 +360,16 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
             // Listen again and Quick picks are lists on the web player, as
             // Recents is here: one pager for all three.
             Box(Modifier.reveal(reveal, "shelf:" + shelf.title)) {
-            if (shelf.layout == ShelfLayout.LIST ||
-                (index == 0 && shelf.title.equals(RECENTS_TITLE, ignoreCase = true))
+            if (shelf.layout == ShelfLayout.GRID) {
+                SpeedDialShelf(
+                    shelf = shelf,
+                    onItemClick = openItem,
+                    onItemLongPress = onItemLongPress,
+                    currentSong = currentSong,
+                    isPlaying = isPlaying,
+                )
+            } else if (shelf.layout == ShelfLayout.LIST ||
+                (index == firstRow && shelf.title.equals(RECENTS_TITLE, ignoreCase = true))
             ) {
                 RecentShelf(
                     shelf = shelf,

@@ -1944,6 +1944,8 @@
     <string name="native_sign_in_fallback">Die Google-Anmeldung ist nicht verfügbar, daher wurde die Web-Anmeldung geöffnet</string>
     <string name="hide_trending">Trends ausblenden</string>
     <string name="hide_trending_subtitle">Entfernt Trends und Community-Playlists von der Startseite</string>
+    <string name="speed_dial">Kurzwahl</string>
+    <string name="speed_dial_subtitle">Deine meistgespielte Musik als Raster oben auf der Startseite</string>
     <string name="zen_mode">Zen-Modus</string>
     <string name="zen_mode_subtitle">Eine ruhige Startseite: ohne Videos, Trends, Neuerscheinungen und Stimmungen</string>
     <string name="hide_home_new_releases">Neuerscheinungen ausblenden</string>

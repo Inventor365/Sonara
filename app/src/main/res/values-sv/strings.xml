@@ -1758,6 +1758,8 @@
     <string name="native_sign_in_fallback">Google-inloggning är inte tillgänglig, så webbinloggningen öppnades i stället</string>
     <string name="hide_trending">Dölj trendande rekommendationer</string>
     <string name="hide_trending_subtitle">Tar bort trendande låtar och gemenskapshyllor från Hem</string>
+    <string name="speed_dial">Snabbval</string>
+    <string name="speed_dial_subtitle">Musiken du spelar mest, som ett rutnät högst upp på Hem</string>
     <string name="zen_mode">Zen-läge</string>
     <string name="zen_mode_subtitle">Ett lugnt Hem: utan videor, trender, nyheter och stämningar</string>
     <string name="hide_home_new_releases">Dölj nyheter</string>

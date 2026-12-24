@@ -1758,6 +1758,8 @@
     <string name="native_sign_in_fallback">ورود با Google در دسترس نیست، پس ورود وب باز شد</string>
     <string name="hide_trending">پنهان کردن پیشنهادهای پرطرفدار</string>
     <string name="hide_trending_subtitle">آهنگ‌های پرطرفدار و قفسه‌های جامعه را از خانه حذف می‌کند</string>
+    <string name="speed_dial">شمارهٔ سریع</string>
+    <string name="speed_dial_subtitle">موسیقی‌هایی که بیشتر پخش می‌کنید، به‌صورت شبکه‌ای در بالای خانه</string>
     <string name="zen_mode">حالت ذن</string>
     <string name="zen_mode_subtitle">خانه‌ای آرام: بدون ویدیو، پرطرفدارها، تازه‌ها و حال‌وهوا</string>
     <string name="hide_home_new_releases">پنهان کردن تازه‌ها</string>
