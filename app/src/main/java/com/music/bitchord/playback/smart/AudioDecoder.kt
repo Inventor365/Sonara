@@ -23,6 +23,8 @@
 
 package com.music.bitchord.playback.smart
 
+import com.music.bitchord.playback.AudioDecoders
+import com.music.bitchord.playback.AudioOutputPolicy
 import android.media.MediaCodec
 import android.media.MediaDataSource
 import android.media.MediaExtractor
@@ -217,7 +219,7 @@ object AudioDecoder {
             val endUs = (endSeconds * 1_000_000).toLong()
             extractor.seekTo(startUs, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
 
-            codec = runCatching { MediaCodec.createDecoderByType(mime) }
+            codec = runCatching { decoderFor(mime) }
                 .onFailure { Log.w(TAG, "No decoder for $mime", it) }
                 .getOrNull() ?: return null
             codec.configure(format, null, null, 0)
@@ -303,6 +305,23 @@ object AudioDecoder {
             runCatching { codec?.release() }
             runCatching { extractor.release() }
         }
+    }
+
+    /**
+     * The system's decoder for [mime], but not one that runs inside the app
+     * while there is another: a fault there would end the music for the sake
+     * of an analysis. See [AudioOutputPolicy.inprocDecoderLast].
+     */
+    private fun decoderFor(mime: String): MediaCodec {
+        val chosen = MediaCodec.createDecoderByType(mime)
+        if (!AudioOutputPolicy.isInprocDecoder(chosen.name)) return chosen
+        val other = AudioDecoders.formatFor(mime)
+            ?.let { AudioDecoders.defaultOrder(it, AudioDecoders.deviceEntries(it)) }
+            ?.firstOrNull { it.kind != AudioDecoders.Kind.INPROC && it.kind != AudioDecoders.Kind.SAMSUNG }
+            ?: return chosen
+        val replacement = runCatching { MediaCodec.createByCodecName(other.name) }.getOrNull() ?: return chosen
+        chosen.release()
+        return replacement
     }
 
     /** Downmixes one 16-bit PCM output buffer to mono float in [-1, 1]. */

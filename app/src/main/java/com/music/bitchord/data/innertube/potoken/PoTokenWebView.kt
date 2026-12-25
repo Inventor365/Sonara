@@ -204,7 +204,8 @@ class PoTokenWebView private constructor(
      */
     @JavascriptInterface
     fun onRunBotguardResult(botguardResponse: String) {
-        TrackLog.d(TAG, "botguardResponse: $botguardResponse")
+        // Its length only: the response is this phone's attestation, and logs get pasted into chats.
+        TrackLog.d(TAG, "botguardResponse: ${botguardResponse.length} chars")
         makeBotguardServiceRequest(
             "https://www.youtube.com/api/jnn/v1/GenerateIT",
             "[ \"$REQUEST_KEY\", \"$botguardResponse\" ]",

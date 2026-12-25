@@ -1366,6 +1366,16 @@ class PlaybackService : MediaLibraryService() {
          * on the audio, which is what the media notification shows too.
          */
         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+            // Why it paused is the first question about a song that "just
+            // stopped": a USB DAC or headphones dropping out, another app taking
+            // the audio, or the listener.
+            player?.let {
+                TrackLog.i(
+                    "Sonara",
+                    "${if (playWhenReady) "play" else "pause"}: ${playWhenReadyReasonName(reason)} at ${it.currentPosition}ms",
+                    about = it.currentMediaItem?.mediaId,
+                )
+            }
             // The audio controller may use an end-of-item hold to hand off late.
             if (!playWhenReady && reason != Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) {
                 crossfade?.cancelAutoMixVisual()
@@ -1493,6 +1503,12 @@ class PlaybackService : MediaLibraryService() {
             // The player this fired on, which is by definition the one the
             // session is currently pointed at.
             val exoPlayer = player ?: return
+            TrackLog.d(
+                "Sonara",
+                "player ${playbackStateName(state)} at ${exoPlayer.currentPosition}ms " +
+                    "(buffered to ${exoPlayer.bufferedPosition}ms)",
+                about = exoPlayer.currentMediaItem?.mediaId,
+            )
             if (state == Player.STATE_ENDED) {
                 SleepTimer.cancel()
                 // The queue ran dry, so no transition will ever close the last
@@ -5406,6 +5422,24 @@ class PlaybackService : MediaLibraryService() {
             error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS ||
             AudioCache.isOffline()
 
+    private fun playWhenReadyReasonName(reason: Int): String = when (reason) {
+        Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST -> "asked for"
+        Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS -> "another app took the audio"
+        Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY -> "the audio output went away (headphones, USB DAC or Bluetooth)"
+        Player.PLAY_WHEN_READY_CHANGE_REASON_REMOTE -> "a remote or connected device"
+        Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM -> "end of the track"
+        Player.PLAY_WHEN_READY_CHANGE_REASON_SUPPRESSED_TOO_LONG -> "suppressed too long"
+        else -> "reason $reason"
+    }
+
+    private fun playbackStateName(state: Int): String = when (state) {
+        Player.STATE_IDLE -> "idle"
+        Player.STATE_BUFFERING -> "buffering"
+        Player.STATE_READY -> "ready"
+        Player.STATE_ENDED -> "ended"
+        else -> "state $state"
+    }
+
     /**
      * Puts a track that died mid-read back on its feet.
      *
@@ -8456,7 +8490,7 @@ class PlaybackService : MediaLibraryService() {
             // advance per decoded buffer when Media3 requests float PCM, so
             // the selector skips it automatically while float output is on —
             // even ticked on, it only decodes on the 16-bit path. The order
-            // in the audio decoder list — the in-process decoder first where
+            // in the audio decoder list — the in-process decoder last where
             // the system exposes it — is what decides here; the saved order
             // then only needs reading.
             setMediaCodecSelector { mimeType, requiresSecureDecoder, requiresTunnelingDecoder ->

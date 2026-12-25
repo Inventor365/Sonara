@@ -9,9 +9,9 @@
  */
 package com.music.bitchord.playback.audio.bitperfect
 
+import com.music.bitchord.data.TrackLog
 import android.media.AudioTrack
 import android.os.SystemClock
-import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.AuxEffectInfo
@@ -271,7 +271,7 @@ internal class BitPerfectAudioSink(
                         // to a silent hole in the audio [AUD-20].
                         if (converter != null) {
                             markInexact()
-                            Log.w(
+                            TrackLog.w(
                                 TAG,
                                 "Direct route failed after a resampled block was partly accepted; " +
                                     "replaying up to ${blockFrames} source frames on the fallback",
@@ -344,7 +344,7 @@ internal class BitPerfectAudioSink(
                         if (error is BitPerfectTransportException) {
                             pendingFailure = error
                         } else {
-                            Log.w(TAG, "end-of-stream drain failed", error)
+                            TrackLog.w(TAG, "end-of-stream drain failed", error)
                         }
                     }
             }
@@ -457,7 +457,7 @@ internal class BitPerfectAudioSink(
         }
         exact = true
         resetCounters()
-        Log.i(
+        TrackLog.i(
             TAG,
             "Opened ${opened.driver.label} on ${opened.deviceName}: ${opened.sampleRate} Hz, " +
                 "${input.sourceBits}-bit source as ${opened.outputBits}-bit" +
@@ -534,7 +534,7 @@ internal class BitPerfectAudioSink(
         resumeTail = tail.takeIf { it.hasRemaining() }
         suspendedWire = Wire(active)
         suspended = true
-        Log.i(TAG, "Released ${active.driver.label} after a long pause, keeping ${tail.remaining() / outputFrameBytes} frames")
+        TrackLog.i(TAG, "Released ${active.driver.label} after a long pause, keeping ${tail.remaining() / outputFrameBytes} frames")
         runCatching { active.release() }
         outputs.release(this)
         outputs.publishIdle()
@@ -570,7 +570,7 @@ internal class BitPerfectAudioSink(
         recent?.clear()
         // stop() went to the device just released; a stream already ended must be told again.
         stopped = false
-        Log.i(TAG, "Reopened ${opened.driver.label} on ${opened.deviceName} after a long pause")
+        TrackLog.i(TAG, "Reopened ${opened.driver.label} on ${opened.deviceName} after a long pause")
         publishStatus()
     }
 
@@ -691,7 +691,7 @@ internal class BitPerfectAudioSink(
     private fun markInexact() {
         if (!exact) return
         exact = false
-        Log.i(TAG, "Source is not integer PCM; samples are rounded to the DAC's depth")
+        TrackLog.i(TAG, "Source is not integer PCM; samples are rounded to the DAC's depth")
         publishStatus()
     }
 
@@ -733,7 +733,7 @@ internal class BitPerfectAudioSink(
     }
 
     private fun writeException(error: BitPerfectTransportException): AudioSink.WriteException {
-        Log.w(TAG, "Bit-perfect output stopped: ${error.message}")
+        TrackLog.w(TAG, "Bit-perfect output stopped: ${error.message}")
         return AudioSink.WriteException(
             AudioTrack.ERROR_DEAD_OBJECT,
             current?.format ?: configured?.format ?: Format.Builder().build(),

@@ -23,6 +23,44 @@ object WhatsNew {
 
     val releases: List<Release> = listOf(
         Release(
+            version = "2.3.0.1",
+            author = "Yuki",
+            title = "Android 17 phones stop dropping the music, and furakumar gets a statue",
+            note = """
+                Hi, it's Yuki. Pranav had the text box for one release and spent it on reindeer knees. I have taken it back.
+
+                Sit down. I need to tell you about furakumar. The myth. The legend. The audiophile. This man's earphones are plugged in for more hours a day than the sun is up. The sun has asked him to slow down. Doctors no longer look in his ears, they check the input. He was not born, he was plugged in. If he ever takes them out, a small voice says "Bluetooth disconnected" and a village loses power.
+
+                So when his music stopped, it was not a bug report. It was a medical emergency.
+
+                Here's what happened. Android 17 has a shiny new audio decoder that lives inside the app, rent-free. We gave it the good chair. On furakumar's phone it would play a few songs beautifully, then faint, and take the entire building down with it. No error. No goodbye. Just silence, and one man alone with his own thoughts for the first time since 2019.
+
+                He sent us a log. We said "lovely, one more". He sent another. We built him a special Sonara whose only job was to die more informatively. He installed it, on purpose, and listened to music AT it until it confessed. Three crash reports, one culprit, zero complaints. Scientists have won prizes for less, and they got to sit down.
+
+                The decoder now lives outside, in its own little house. If it faints there, Sonara steps over it and carries on.
+
+                furakumar, we can't pay you. We considered a statue, but we couldn't work out how to carve the cable. Please accept this update, and drink some water.
+
+                Everyone else: go play something loud. He already is. He never stopped. He can't hear us.
+            """.trimIndent(),
+            sections = listOf(
+                Section(
+                    "Fixed",
+                    listOf(
+                        "On some phones with Android 17, Sonara could close by itself in the middle of your music, often around a song change. Android's new in-app audio decoder was crashing and taking Sonara with it. Sonara now uses the decoder that runs outside the app.",
+                        "If you changed the order in Settings › Audio decoders before, In-process moves to the bottom once. You can still drag it back up.",
+                    ),
+                ),
+                Section(
+                    "Copy log",
+                    listOf(
+                        "It remembers what happened before Sonara closed, and includes Android's own crash report, so \"it just stopped\" is something we can now look up.",
+                        "It says why the music paused: you, another app, or headphones that went away.",
+                    ),
+                ),
+            ),
+        ),
+        Release(
             version = "2.3.0",
             title = "Christmas is here, every look got dressed up, and Pranav got the text box back",
             note = """

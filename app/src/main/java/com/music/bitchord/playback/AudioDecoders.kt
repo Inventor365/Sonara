@@ -13,10 +13,10 @@ import java.util.Locale
  *
  * The candidates come from the system: every device lists the AOSP software
  * decoder, newer ones add the in-process implementation, and Samsung devices
- * add their proprietary `c2.sec`/`OMX.SEC` one for FLAC. The default answers
- * preserve the behaviour that shipped before this screen existed — the
- * in-process decoder first where present, Samsung's never — and the
- * listener's own order and ticked set, once saved, replace them.
+ * add their proprietary `c2.sec`/`OMX.SEC` one for FLAC. By default the
+ * in-process decoder comes last (see [AudioOutputPolicy.inprocDecoderLast])
+ * and Samsung's is never used; the listener's own order and ticked set, once
+ * saved, replace that.
  *
  * Everything the UI and the selector need is derived from the codec list, so
  * a decoder that is not on the device is never offered and one that vanishes
@@ -29,9 +29,9 @@ object AudioDecoders {
     private const val TAG = "BitChord"
 
     /**
-     * The formats with an in-process decoder worth preferring: where the
-     * system exposes [inprocName], it runs inside the app instead of the
-     * codec process, so it avoids the IPC hop per buffer.
+     * The formats with a priority list. Where the system exposes
+     * [inprocName], that decoder runs inside the app instead of the codec
+     * process, so it is quicker to reach but takes the app down if it faults.
      */
     enum class Format(
         /** Settings-key suffix and section tag: `flac`, `aac`, `opus`, `mp3`, `vorbis`. */
@@ -42,7 +42,7 @@ object AudioDecoders {
         /**
          * The in-process decoder, or null where no system ships one: such a
          * format still gets a priority list — the device decoders in system
-         * order — but nothing to move first. `audio/mpeg` covers MP1 and MP2
+         * order — but nothing to move last. `audio/mpeg` covers MP1 and MP2
          * alongside MP3, and `audio/mp4a-latm` covers AAC-LC, for the same
          * reason no extra sections are needed for them.
          */
@@ -147,7 +147,7 @@ object AudioDecoders {
      * The order the settings list shows: the saved order for the decoders
      * that are still on the device, then anything newly seen in probe order.
      * A first run — nothing saved — is the probe with the in-process decoder
-     * moved first, which is also what the player did before this screen.
+     * moved last.
      */
     fun displayEntries(format: Format, savedOrder: List<String>): List<Entry> {
         val probed = deviceEntries(format)
@@ -168,10 +168,10 @@ object AudioDecoders {
     fun defaultEnabled(names: List<String>): Set<String> =
         names.filterNot { AudioOutputPolicy.isUnsafeFloatFlacDecoder(it) }.toSet()
 
-    /** [entries] with the in-process decoder first where one exists. */
+    /** [entries] with the in-process decoder last where one exists. */
     fun defaultOrder(format: Format, entries: List<Entry>): List<Entry> {
         val inprocName = format.inprocName ?: return entries
-        val names = AudioOutputPolicy.preferInprocDecoder(entries.map { it.name }, inprocName) { it }
+        val names = AudioOutputPolicy.inprocDecoderLast(entries.map { it.name }, inprocName) { it }
         val byName = entries.associateBy { it.name.lowercase(Locale.ROOT) }
         return names.mapNotNull { byName[it.lowercase(Locale.ROOT)] }
     }

@@ -70,35 +70,25 @@ internal object AudioOutputPolicy {
     const val INPROC_FLAC_DECODER_NAME = "c2.android.inproc.flac.decoder"
 
     /**
-     * Moves [INPROC_FLAC_DECODER_NAME] to the front of FLAC [candidates],
-     * leaving the order untouched when the system does not expose it.
+     * Moves [inprocName] behind every other of [candidates], leaving the
+     * order untouched when the system does not expose it.
      *
-     * Presence is the whole gate: older systems list only
-     * `c2.android.flac.decoder` (or a vendor decoder), and on those the
-     * returned list is the caller's own order, so playback falls back to the
-     * previous decoder exactly as before. Generic over the candidate type so
-     * the ordering stays unit-testable without a codec runtime; [nameOf]
-     * reads the decoder name Media3 reports for each entry.
-     */
-    fun <T> preferInprocFlacDecoder(candidates: List<T>, nameOf: (T) -> String): List<T> =
-        preferInprocDecoder(candidates, INPROC_FLAC_DECODER_NAME, nameOf)
-
-    /**
-     * Moves [inprocName] to the front of [candidates], leaving the order
-     * untouched when the system does not expose it.
+     * Sonara used to put it first, to save the hop to the codec process. But a
+     * fault in a decoder that runs inside the app ends the app: on a vivo with
+     * Android 17 the Opus one crashed three times in one evening
+     * (`libcom.android.media.swcodec.apexcodecs.so`, SIGSEGV on MediaCodec's
+     * thread), and the music stopped with it. The same fault in the codec
+     * process is a playback error, which the player recovers from.
      *
      * Generic over the candidate type so the ordering stays unit-testable
      * without a codec runtime; [nameOf] reads the decoder name Media3
      * reports for each entry.
      */
-    fun <T> preferInprocDecoder(candidates: List<T>, inprocName: String, nameOf: (T) -> String): List<T> {
-        val index = candidates.indexOfFirst {
-            nameOf(it).equals(inprocName, ignoreCase = true)
-        }
-        if (index <= 0) return candidates
-        return buildList(candidates.size) {
-            add(candidates[index])
-            candidates.forEachIndexed { i, candidate -> if (i != index) add(candidate) }
-        }
+    fun <T> inprocDecoderLast(candidates: List<T>, inprocName: String, nameOf: (T) -> String): List<T> {
+        val (inproc, others) = candidates.partition { nameOf(it).equals(inprocName, ignoreCase = true) }
+        return others + inproc
     }
+
+    /** Whether [name] is one of the platform's decoders that run inside the app. */
+    fun isInprocDecoder(name: String): Boolean = name.startsWith("c2.android.inproc.", ignoreCase = true)
 }

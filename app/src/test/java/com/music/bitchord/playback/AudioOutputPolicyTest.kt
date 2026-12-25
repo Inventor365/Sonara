@@ -164,23 +164,31 @@ class AudioOutputPolicyTest {
         )
     }
 
+    private fun ordered(vararg names: String) =
+        AudioOutputPolicy.inprocDecoderLast(names.toList(), AudioOutputPolicy.INPROC_FLAC_DECODER_NAME) { it }
+
     @Test
-    fun inprocFlacDecoderMovesFirstWhenPresent() {
-        val ordered = AudioOutputPolicy.preferInprocFlacDecoder(
-            listOf("c2.android.flac.decoder", "c2.android.inproc.flac.decoder", "OMX.google.flac.decoder"),
-        ) { it }
-        assertTrue(ordered == listOf("c2.android.inproc.flac.decoder", "c2.android.flac.decoder", "OMX.google.flac.decoder"))
+    fun inprocDecoderMovesLastWhenPresent() {
+        assertTrue(
+            ordered("c2.android.inproc.flac.decoder", "c2.android.flac.decoder", "OMX.google.flac.decoder") ==
+                listOf("c2.android.flac.decoder", "OMX.google.flac.decoder", "c2.android.inproc.flac.decoder"),
+        )
     }
 
     @Test
     fun decoderOrderIsUntouchedWhenInprocIsAbsent() {
         val candidates = listOf("c2.android.flac.decoder", "OMX.google.flac.decoder")
-        assertTrue(AudioOutputPolicy.preferInprocFlacDecoder(candidates) { it } == candidates)
+        assertTrue(ordered(*candidates.toTypedArray()) == candidates)
     }
 
     @Test
-    fun decoderOrderIsUntouchedWhenInprocIsAlreadyFirst() {
-        val candidates = listOf("c2.android.inproc.flac.decoder", "c2.android.flac.decoder")
-        assertTrue(AudioOutputPolicy.preferInprocFlacDecoder(candidates) { it } == candidates)
+    fun inprocDecoderStillPlaysWhenItIsAllThereIs() {
+        assertTrue(ordered("c2.android.inproc.flac.decoder") == listOf("c2.android.inproc.flac.decoder"))
+    }
+
+    @Test
+    fun knowsWhichDecodersRunInsideTheApp() {
+        assertTrue(AudioOutputPolicy.isInprocDecoder("c2.android.inproc.opus.decoder"))
+        assertFalse(AudioOutputPolicy.isInprocDecoder("c2.android.opus.decoder"))
     }
 }

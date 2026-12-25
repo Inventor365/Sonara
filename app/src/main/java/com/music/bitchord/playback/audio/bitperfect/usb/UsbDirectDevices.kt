@@ -9,6 +9,7 @@
  */
 package com.music.bitchord.playback.audio.bitperfect.usb
 
+import com.music.bitchord.data.TrackLog
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -19,7 +20,6 @@ import android.hardware.usb.UsbConstants
 import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbManager
 import android.os.Build
-import android.util.Log
 
 /**
  * The USB side of the direct driver that is not about streaming: which
@@ -66,7 +66,7 @@ internal object UsbDirectDevices {
                 permissionAction -> {
                     synchronized(this@UsbDirectDevices) { requested = null }
                     val granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)
-                    Log.i(TAG, "USB permission for ${device.productName}: $granted")
+                    TrackLog.i(TAG, "USB permission for ${device.productName}: $granted")
                     if (granted) onChanged?.invoke()
                 }
             }
@@ -119,7 +119,7 @@ internal object UsbDirectDevices {
             flags,
         )
         runCatching { manager.requestPermission(device, intent) }
-            .onFailure { requested = null; Log.w(TAG, "USB permission request failed", it) }
+            .onFailure { requested = null; TrackLog.w(TAG, "USB permission request failed", it) }
     }
 
     /** The DAC's descriptors, read once per attachment; null without permission. */

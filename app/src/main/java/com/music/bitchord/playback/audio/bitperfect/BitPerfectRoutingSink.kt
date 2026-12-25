@@ -9,8 +9,8 @@
  */
 package com.music.bitchord.playback.audio.bitperfect
 
+import com.music.bitchord.data.TrackLog
 import android.media.AudioDeviceInfo
-import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.AuxEffectInfo
@@ -71,7 +71,7 @@ internal class BitPerfectRoutingSink(
                 bitPerfect.configure(audioSinkConfig)
                 bitPerfect
             } catch (error: AudioSink.ConfigurationException) {
-                Log.i(TAG, "Using normal output: ${error.message}")
+                TrackLog.i(TAG, "Using normal output: ${error.message}")
                 normal.configure(audioSinkConfig)
                 normal
             }
@@ -231,7 +231,7 @@ internal class BitPerfectRoutingSink(
 
     /** The exclusive output failed; the stream carries on through [normal]. */
     private fun fallBack(error: Exception) {
-        Log.w(TAG, "Bit-perfect output failed; continuing on normal output", error)
+        TrackLog.w(TAG, "Bit-perfect output failed; continuing on normal output", error)
         bitPerfect.reset()
         active = normal
         lastConfig?.let(normal::configure)

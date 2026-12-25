@@ -9,10 +9,10 @@
  */
 package com.music.bitchord.playback.audio.bitperfect
 
+import com.music.bitchord.data.TrackLog
 import android.content.Context
 import android.media.AudioManager
 import android.os.Build
-import android.util.Log
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.BitPerfectMode
 import com.music.bitchord.playback.audio.bitperfect.usb.UsbDirectDevices
@@ -340,7 +340,7 @@ internal object BitPerfectOutput {
                     UsbDirectDevices.rememberVolume(transport.usbDeviceId, transport.usbVolumeKey, snapshot.currentDb)
                     if (pendingVolume.get() == null) publishVolume(snapshot) else _hardwareVolume.value = snapshot
                 }
-                .onFailure { Log.w(TAG, "USB volume change failed", it) }
+                .onFailure { TrackLog.w(TAG, "USB volume change failed", it) }
         }
     }
 
@@ -359,7 +359,7 @@ internal object BitPerfectOutput {
             failureScope(mode, deviceId),
             key(mode, deviceId, sampleRate, channels, sourceBits),
         )
-        Log.i(TAG, "Bit-perfect output unavailable ($reason) for $sampleRate Hz/$channels ch/$sourceBits-bit")
+        TrackLog.i(TAG, "Bit-perfect output unavailable ($reason) for $sampleRate Hz/$channels ch/$sourceBits-bit")
         _status.value = Status(fallbackReason = reason)
         recomputeReady()
     }

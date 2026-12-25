@@ -4,6 +4,22 @@ All notable changes to **Sonara** (`https://github.com/Inventor365/Sonara`), for
 
 ---
 
+## [2.3.0.1] - 2026-12-25
+
+A hotfix for music that stopped on Android 17. Build 64. Found with furakumar, who tested every build of it.
+
+### Fixed
+- **Sonara no longer closes mid-song on some Android 17 phones.** Android 17's in-process audio decoders (`c2.android.inproc.*`) run inside the app, and Sonara had preferred them since 2.2.2. On one phone the crash reports showed three native crashes in `libcom.android.media.swcodec.apexcodecs.so`, each of which ended Sonara and the music. They now come last for Opus, AAC, MP3 and FLAC, behind the decoders that run in Android's own codec process, where a fault is a playback error the player can recover from. Automix's song analysis avoids them too.
+- **Saved decoder orders are moved once.** Unticking any decoder used to save the whole list with *In-process* first, so it goes to the bottom of saved lists too. An order you set after this is kept.
+
+### Added
+- **Copy log survives a restart.** The log is also kept on the device (outside backups), so one copied within 15 minutes of Sonara opening again includes the end of the run before it. It adds why Android says that run ended, up to three of Android's native crash reports (the signal and the crashing thread's calls, nothing else), why playback paused, lost connections, USB output errors and battery limits.
+
+### Changed
+- Copy log no longer includes YouTube's attestation response, only its length.
+
+---
+
 ## [2.3.0] - 2026-12-24
 
 Christmas, every other look redone, and **Encore**, the screen that follows an update. Build 63.

@@ -1,3 +1,36 @@
+# Sonara `v2.3.0.1` (`versionCode = 64`)
+
+**A hotfix: the music no longer stops by itself on some Android 17 phones.**
+
+## What's fixed in 2.3.0.1
+
+- **Sonara closing in the middle of your music on Android 17.** Android 17 brought new audio decoders that run inside the app. On some phones they crash, and they took Sonara down with them, often around a song change. Sonara now uses the decoders that run outside the app, so a fault there no longer closes it.
+- **Your decoder settings are safe.** If you had changed the order in **Settings › Audio decoders**, *In-process* moves to the bottom once. You can drag it back up.
+
+## Better at explaining itself
+
+- **Copy log** now remembers what happened before Sonara closed, includes Android's own crash report, and says why the music paused. If songs still stop for you, reopen Sonara, tap **⋯ › Copy log** in the player within 15 minutes and paste it into an [issue](https://github.com/Inventor365/Sonara/issues).
+
+The decoder fix is for Android. The Windows, macOS and Linux apps are updated to the same version.
+
+## A note from Yuki
+
+> Hi, it's Yuki. Pranav had the text box for one release and spent it on reindeer knees. I have taken it back.
+>
+> Sit down. I need to tell you about furakumar. The myth. The legend. The audiophile. This man's earphones are plugged in for more hours a day than the sun is up. The sun has asked him to slow down. He was not born, he was plugged in.
+>
+> So when his music stopped, it was not a bug report. It was a medical emergency. We built him a special Sonara whose only job was to die more informatively. He installed it, on purpose, and listened to music AT it until it confessed.
+>
+> furakumar, we can't pay you. We considered a statue, but we couldn't work out how to carve the cable. Please accept this update, and drink some water.
+
+The whole note is in Encore, after you update.
+
+Everything from [2.3.0](https://github.com/Inventor365/Sonara/releases/tag/v2.3.0) is here too: Christmas, Encore, every look redone, Zen Mode, Speed dial and 8D audio.
+
+Installs over 2.3.0 and every earlier Sonara or BitChord PlusPC build in place: same app, same signature, same data.
+
+---
+
 # Sonara `v2.3.0` (`versionCode = 63`)
 
 **Christmas is here, every look got dressed up, and Pranav got the text box back.**

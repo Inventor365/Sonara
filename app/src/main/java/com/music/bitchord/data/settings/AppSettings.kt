@@ -1557,6 +1557,7 @@ object AppSettings {
             )
         }.getOrDefault(OutputPcmMode.PCM_16)
         preferUsbDac.value = prefs.getBoolean(KEY_PREFER_USB_DAC, false)
+        moveInprocDecodersLast()
         flacDecoderOrder.value = readDecoderOrder(KEY_FLAC_DECODER_ORDER)
         flacDecodersEnabled.value = readDecodersEnabled(KEY_FLAC_DECODERS_ENABLED)
         aacDecoderOrder.value = readDecoderOrder(KEY_AAC_DECODER_ORDER)
@@ -1900,12 +1901,14 @@ object AppSettings {
             val registered = runCatching {
                 manager.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
                     override fun onAvailable(network: Network) = synchronized(lock) {
+                        com.music.bitchord.data.TrackLog.i("Sonara", "network: connected")
                         current = network
                         networkTransport.value = NetworkTransport.UNKNOWN
                     }
 
                     override fun onLost(network: Network) = synchronized(lock) {
                         if (network == current) {
+                            com.music.bitchord.data.TrackLog.i("Sonara", "network: lost")
                             current = null
                             meteredConnection.value = null
                             networkTransport.value = NetworkTransport.OFFLINE
@@ -2987,6 +2990,24 @@ object AppSettings {
         prefs.edit().putString(key, value.joinToString(",")).apply()
     }
 
+    /**
+     * Once, for orders saved while the in-process decoder came first: ticking
+     * any decoder saved the whole list, so most of them hold that default
+     * rather than a choice, and it can crash the app (see
+     * [com.music.bitchord.playback.AudioOutputPolicy.inprocDecoderLast]). An
+     * order saved after this is left alone.
+     */
+    private fun moveInprocDecodersLast() {
+        if (prefs.getBoolean(KEY_INPROC_DECODERS_LAST, false)) return
+        val edit = prefs.edit().putBoolean(KEY_INPROC_DECODERS_LAST, true)
+        listOf(KEY_FLAC_DECODER_ORDER, KEY_AAC_DECODER_ORDER, KEY_OPUS_DECODER_ORDER, KEY_MP3_DECODER_ORDER).forEach { key ->
+            val saved = readDecoderOrder(key)
+            val (inproc, others) = saved.partition(com.music.bitchord.playback.AudioOutputPolicy::isInprocDecoder)
+            if (inproc.isNotEmpty() && others.isNotEmpty()) edit.putString(key, (others + inproc).joinToString(","))
+        }
+        edit.apply()
+    }
+
     private fun readDecoderOrder(key: String): List<String> =
         prefs.getString(key, null)
             ?.split(",")
@@ -3616,6 +3637,7 @@ object AppSettings {
         KEY_AUTOMIX_PERFORMANCE_MODE,
         KEY_SKIP_SILENCE,
         KEY_OUTPUT_PCM_MODE,
+        KEY_INPROC_DECODERS_LAST,
         KEY_FLAC_DECODER_ORDER,
         KEY_FLAC_DECODERS_ENABLED,
         KEY_AAC_DECODER_ORDER,
@@ -3853,6 +3875,7 @@ object AppSettings {
     private const val KEY_AUTOMIX_PERFORMANCE_MODE = "automix_performance_mode"
     private const val KEY_SKIP_SILENCE = "skip_silence"
     private const val KEY_OUTPUT_PCM_MODE = "output_pcm_mode"
+    private const val KEY_INPROC_DECODERS_LAST = "inproc_decoders_last"
     private const val KEY_FLAC_DECODER_ORDER = "flac_decoder_order"
     private const val KEY_FLAC_DECODERS_ENABLED = "flac_decoders_enabled"
     private const val KEY_AAC_DECODER_ORDER = "aac_decoder_order"

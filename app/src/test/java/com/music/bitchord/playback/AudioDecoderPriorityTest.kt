@@ -144,20 +144,32 @@ class AudioDecoderPriorityTest {
     }
 
     @Test
-    fun defaultOrderMovesInprocFirst() {
+    fun defaultOrderMovesInprocLast() {
         val entries = listOf(platform, samsung, google).map { AudioDecoders.Entry(it, AudioDecoders.kindOf(flac, it)) }
         // No in-process decoder on this list: order stands.
         assertEquals(listOf(platform, samsung, google), AudioDecoders.defaultOrder(flac, entries).map { it.name })
         val withInproc = (entries + AudioDecoders.Entry(inproc, AudioDecoders.Kind.INPROC)).shuffled()
-        assertEquals(inproc, AudioDecoders.defaultOrder(flac, withInproc).first().name)
+        assertEquals(inproc, AudioDecoders.defaultOrder(flac, withInproc).last().name)
+    }
+
+    /** The list a vivo with Android 17 reports, where the in-process one crashed the app. */
+    @Test
+    fun opusPlaysOutsideTheAppByDefault() {
+        val opus = AudioDecoders.Format.OPUS
+        val entries = listOf("c2.android.inproc.opus.decoder", "c2.android.opus.decoder", "OMX.google.opus.decoder")
+            .map { AudioDecoders.Entry(it, AudioDecoders.kindOf(opus, it)) }
+        assertEquals(
+            listOf("c2.android.opus.decoder", "OMX.google.opus.decoder", "c2.android.inproc.opus.decoder"),
+            AudioDecoders.defaultOrder(opus, entries).map { it.name },
+        )
     }
 
     @Test
     fun defaultOrderIsPerFormat() {
-        val entries = listOf("c2.android.aac.decoder", "c2.android.inproc.aac.decoder")
+        val entries = listOf("c2.android.inproc.aac.decoder", "c2.android.aac.decoder")
             .map { AudioDecoders.Entry(it, AudioDecoders.kindOf(aac, it)) }
         assertEquals(
-            "c2.android.inproc.aac.decoder",
+            "c2.android.aac.decoder",
             AudioDecoders.defaultOrder(aac, entries).first().name,
         )
     }

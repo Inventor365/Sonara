@@ -1,5 +1,6 @@
 package com.music.bitchord.playback
 
+import com.music.bitchord.data.TrackLog
 import android.os.SystemClock
 import android.util.Log
 import androidx.media3.common.C
@@ -1588,7 +1589,7 @@ class CrossfadeController(
             },
         )
 
-        Log.d(
+        TrackLog.d(
             TAG,
             "arm ${if (smart) "smart" else "standard"} fade=${fade}ms end=${endMs}ms " +
                 "cue=${incomingCueTimeMs}ms rate=$incomingPlaybackRate at=${out.currentPosition}ms " +
@@ -3167,7 +3168,7 @@ class CrossfadeController(
         clearAutoMixVisual()
         val wasTransitioning = phase != Phase.IDLE
         if (phase != Phase.IDLE) {
-            Log.d(TAG, "finish from $phase")
+            TrackLog.d(TAG, "finish from $phase")
             // Stamped under this guard rather than beside the assignment at the
             // bottom, because this function is idempotent and gets called with
             // nothing in flight: marking every one of those as a transition

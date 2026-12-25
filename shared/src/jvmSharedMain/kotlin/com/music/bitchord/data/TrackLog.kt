@@ -4,10 +4,13 @@ import com.music.bitchord.data.model.Song
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.asContextElement
 import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.Writer
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
 import kotlin.coroutines.CoroutineContext
 
 /**
@@ -169,7 +172,9 @@ object TrackLog {
      */
     fun about(id: String?): CoroutineContext = working.asContextElement(id)
 
-    private class Line(val at: Long, val level: Char, val text: String, val track: String?)
+    private class Line(val at: Long, val level: Char, val text: String, val track: String?, val seq: Long)
+
+    private var nextSeq = 0L
 
     private val lines = ArrayDeque<Line>()
 
@@ -189,13 +194,125 @@ object TrackLog {
             message
         }
         synchronized(lines) {
-            lines.addLast(Line(System.currentTimeMillis(), level, text, about))
+            val line = Line(System.currentTimeMillis(), level, text, about, nextSeq++)
+            lines.addLast(line)
             held += text.length
+            if (disk != null) disk?.execute { persist(line) }
             while (held > MAX_HELD_CHARS && lines.isNotEmpty()) {
                 held -= lines.removeFirst().text.length
             }
         }
     }
+
+    // ── Surviving a restart ─────────────────────────────────────────────────
+
+    /**
+     * When this process started. A log copied soon after is from a Sonara that
+     * the phone started again, and what happened to the one before is in
+     * [previousRun], not in [lines].
+     */
+    private val processStart = System.currentTimeMillis()
+
+    /**
+     * The last lines the previous process wrote, or null.
+     *
+     * The in-memory log dies with its process, which made Copy log useless for
+     * the one report that most needs it: "it stops playing after a while". A
+     * phone that ends Sonara mid-song (low memory, a battery manager, a crash)
+     * leaves a listener who opens it again and copies the log of a process a
+     * few seconds old, holding nothing about the song that stopped. Seen on a
+     * vivo, 2026-12-23: eleven lines, all from the restart.
+     */
+    @Volatile
+    var previousRun: String? = null
+        private set
+
+    /** Why Android says the previous process ended, set by the app at start-up. */
+    @Volatile
+    var previousExit: String? = null
+
+    /** The phone's own reports of Sonara's recent native crashes, newest first. */
+    @Volatile
+    var crashes: List<String> = emptyList()
+
+    /** One thread, so lines reach the file in the order they were logged. */
+    @Volatile
+    private var disk: java.util.concurrent.ExecutorService? = null
+    private var writer: Writer? = null
+    private var file: File? = null
+    private var written = 0L
+    private var lastWrittenSeq = -1L
+
+    /**
+     * Keeps the log in [dir] as well as in memory: the file the previous process
+     * wrote becomes [previousRun], and this one starts a new file.
+     *
+     * Every line is flushed as it is written, because the processes this is for
+     * are the ones killed without warning, and a buffer that never reached the
+     * disk is no help to them.
+     */
+    fun persistTo(dir: File) {
+        synchronized(lines) {
+            if (disk != null) return
+            disk = Executors.newSingleThreadExecutor { Thread(it, "TrackLog-disk").apply { isDaemon = true } }
+        }
+        disk?.execute {
+            runCatching {
+                dir.mkdirs()
+                val current = File(dir, CURRENT_FILE)
+                val previous = File(dir, PREVIOUS_FILE)
+                if (current.length() > 0) {
+                    previous.delete()
+                    current.renameTo(previous)
+                }
+                previousRun = previous.takeIf { it.isFile }?.let { tailOf(it, PREVIOUS_TAIL_CHARS) }
+                file = current
+                rewrite()
+            }
+        }
+    }
+
+    /** Waits up to [timeout] for every line logged so far to reach the disk. */
+    fun drain(timeout: Long, unit: java.util.concurrent.TimeUnit) {
+        runCatching { disk?.submit { }?.get(timeout, unit) }
+    }
+
+    /** Starts the file again from what memory holds, which is already bounded. */
+    private fun rewrite() {
+        val target = file ?: return
+        runCatching { writer?.close() }
+        val held = synchronized(lines) { lines.toList() }
+        writer = target.bufferedWriter()
+        written = 0
+        lastWrittenSeq = -1
+        held.forEach { write(it) }
+        writer?.flush()
+    }
+
+    private fun persist(line: Line) {
+        if (writer == null || line.seq <= lastWrittenSeq) return
+        runCatching {
+            write(line)
+            writer?.flush()
+            if (written > MAX_FILE_CHARS) rewrite()
+        }
+    }
+
+    private fun write(line: Line) {
+        val out = writer ?: return
+        val text = "${STAMP.format(Date(line.at))} ${line.level} ${line.text}\n"
+        out.write(text)
+        written += text.length
+        lastWrittenSeq = line.seq
+    }
+
+    /** The end of [file], from the first whole line. */
+    private fun tailOf(file: File, chars: Int): String? = runCatching {
+        val text = file.readText()
+        if (text.length <= chars) return@runCatching text.trimEnd()
+        val cut = text.substring(text.length - chars)
+        cut.substring(cut.indexOf('\n') + 1).trimEnd()
+    }.getOrNull()?.takeIf { it.isNotBlank() }
 
     // ── Reading ─────────────────────────────────────────────────────────────
 
@@ -243,9 +360,12 @@ object TrackLog {
         ).minOrNull()
         val since = held.filter { from == null || it.at >= from }
         val window = since.filter { it.track == null || it.track == song.videoId }
+        val restarted = previousRun?.takeIf { System.currentTimeMillis() - processStart < PREVIOUS_RELEVANT_MS }
         header(song, stats, from, window.size, since.size - window.size) + "\n" +
             window.joinToString("\n") { "${CLOCK.format(Date(it.at))} ${it.level} ${it.text}" } +
-            "\n"
+            "\n" +
+            crashes.joinToString("") { "\n── crash report ──\n${redactSensitive(it)}\n" } +
+            (restarted?.let { "\n── before Sonara started again: the previous run's last lines ──\n$it\n" } ?: "")
     }
 
     // ── The part that isn't the log ─────────────────────────────────────────
@@ -276,6 +396,8 @@ object TrackLog {
                 (if (elsewhere > 0) ", $elsewhere for other tracks left out)" else ")"),
         )
         headerLines().forEach(::appendLine)
+        appendLine("process: started ${CLOCK.format(Date(processStart))}")
+        previousExit?.let { appendLine("previous run ended: $it") }
     }
 
     private fun NerdStats.Snapshot?.describe(): String {
@@ -318,4 +440,19 @@ object TrackLog {
     private const val MAX_LINE_CHARS = 2_000
 
     private const val MAX_REMEMBERED = 32
+
+    private const val CURRENT_FILE = "tracklog-current.txt"
+    private const val PREVIOUS_FILE = "tracklog-previous.txt"
+
+    /** About twice what memory holds before the file starts again from memory. */
+    private const val MAX_FILE_CHARS = 1_000_000L
+
+    /** Enough to show a song stop and what led up to it, and still paste into a chat. */
+    private const val PREVIOUS_TAIL_CHARS = 24_000
+
+    /** A log copied later than this is about the run it is from, not the one before. */
+    private const val PREVIOUS_RELEVANT_MS = 15 * 60_000L
+
+    /** The previous run can be another day, so the file keeps the date. */
+    private val STAMP = SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US)
 }

@@ -78,6 +78,13 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         // The player is drawn by the shared UI module; this is what it reads
         // underneath — settings, the Canvas decoder, outputs, the party.
         AndroidStreamHooks.installEarly()
+        // Copy log keeps the previous run's last lines and Android's reason for
+        // ending it: "it stops after a while" is copied from the run after it.
+        com.music.bitchord.data.TrackLog.persistTo(java.io.File(noBackupFilesDir, "logs"))
+        com.music.bitchord.data.ProcessExits.catchCrashes()
+        com.music.bitchord.data.ProcessExits.record(this)
+        val buildLines = com.music.bitchord.data.TrackLog.headerLines
+        com.music.bitchord.data.TrackLog.headerLines = { buildLines() + com.music.bitchord.data.ProcessExits.limits(this) }
         PlayerPlatform.install(AndroidPlayerHost(this))
         com.music.bitchord.ui.AppUi.install(com.music.bitchord.ui.AndroidAppUiHost)
         // The shared data layer (lyrics, the YouTube Music client) logs to
