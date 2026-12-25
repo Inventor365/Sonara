@@ -25,7 +25,9 @@
 > **Sonara is the new name of BitChord PlusPC.** It updates over an existing BitChord PlusPC install without losing anything. See [From BitChord to Sonara](#2-from-bitchord-to-sonara).
 
 > [!TIP]
-> **New in 2.3.0: Christmas.** A seventh look with fairy lights, snow and a sleigh on patrol, every other look redone, all of them on the desktop, and **Encore**, the show after an update. [Get 2.3.0](https://github.com/Inventor365/Sonara/releases/tag/v2.3.0) or read the [changelog](CHANGELOG.md).
+> **2.3.0.1 is a hotfix** for music that stops by itself on some Android 17 phones. [Get 2.3.0.1](https://github.com/Inventor365/Sonara/releases/tag/v2.3.0.1).
+>
+> **New in 2.3.0: Christmas.** A seventh look with fairy lights, snow and a sleigh on patrol, every other look redone, all of them on the desktop, and **Encore**, the show after an update. It's all in the [changelog](CHANGELOG.md).
 
 > [!IMPORTANT]
 > Sonara is an independent, GPLv3-licensed open-source audio client. It is not affiliated with, endorsed by, or connected to YouTube, Google, Apple, or Spotify.
@@ -72,14 +74,14 @@ What that means in practice:
 
 ## 3. Supported Platforms
 
-| Platform | Architectures | Artifacts on [GitHub Releases (latest: `v2.3.0`)](https://github.com/Inventor365/Sonara/releases/latest) |
+| Platform | Architectures | Artifacts on [GitHub Releases (latest: `v2.3.0.1`)](https://github.com/Inventor365/Sonara/releases/latest) |
 | :--- | :--- | :--- |
-| **Android Phone, Tablet & Auto** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `Sonara-v2.3.0.apk`, `Sonara-v2.3.0_<abi>.apk` |
-| **Android TV / Fire TV** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `SonaraTV-v2.3.0.apk`, `SonaraTV-v2.3.0_<abi>.apk` |
-| **Wear OS 3+** | Universal (`arm64-v8a`, `armeabi-v7a`) | `SonaraWear-v2.3.0.apk` *(also embedded inside the Phone APK)* |
-| **macOS 12+** | Apple Silicon (`arm64`) & Intel (`x64`) | `Sonara-2.3.0-macos-{arm64,x64}.{dmg,pkg,zip}` |
-| **Windows 10 / 11** | `x64` | `Sonara-2.3.0-windows-x64-setup.exe`, `.msi`, `-portable.zip` |
-| **Linux** | `x86_64` / `amd64` | `Sonara-2.3.0-linux-x86_64.AppImage`, `-linux-amd64.deb`, `-linux-x86_64.rpm` |
+| **Android Phone, Tablet & Auto** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `Sonara-v2.3.0.1.apk`, `Sonara-v2.3.0.1_<abi>.apk` |
+| **Android TV / Fire TV** | Universal, `arm64-v8a`, `armeabi-v7a`, `x86_64` | `SonaraTV-v2.3.0.1.apk`, `SonaraTV-v2.3.0.1_<abi>.apk` |
+| **Wear OS 3+** | Universal (`arm64-v8a`, `armeabi-v7a`) | `SonaraWear-v2.3.0.1.apk` *(also embedded inside the Phone APK)* |
+| **macOS 12+** | Apple Silicon (`arm64`) & Intel (`x64`) | `Sonara-2.3.0.1-macos-{arm64,x64}.{dmg,pkg,zip}` |
+| **Windows 10 / 11** | `x64` | `Sonara-2.3.0.1-windows-x64-setup.exe`, `.msi`, `-portable.zip` |
+| **Linux** | `x86_64` / `amd64` | `Sonara-2.3.0.1-linux-x86_64.AppImage`, `-linux-amd64.deb`, `-linux-x86_64.rpm` |
 | **Web & Extension** | Chrome / Chromium (MV3) & Firefox | `web/app/` SPA + `web/extension/` companion extension |
 | **Backend Server** | Go 1.27+ (`linux/amd64`, `linux/arm64`, Docker) | `backend/` (Listen Together + Presence + Collaborative Playlists) |
 
@@ -88,32 +90,32 @@ What that means in practice:
 ## 4. Installation Instructions
 
 ### Android (Phone, Android Auto, Android TV & Wear OS)
-1. Download `Sonara-v2.3.0.apk` (universal) or the matching ABI split (`arm64-v8a` for modern phones) from [Releases](https://github.com/Inventor365/Sonara/releases/latest).
+1. Download `Sonara-v2.3.0.1.apk` (universal) or the matching ABI split (`arm64-v8a` for modern phones) from [Releases](https://github.com/Inventor365/Sonara/releases/latest).
 2. Open the APK and allow installation from your browser/file manager if prompted.
-3. **Android TV**: Install `SonaraTV-v2.3.0.apk` via Downloader, LocalSend, or `adb install -r SonaraTV-v2.3.0.apk`.
-4. **Wear OS**: Open **Settings → Wear OS** in the Sonara phone app to push the bundled watch app over Wi-Fi debugging, or run `adb -s <watch-ip>:<port> install -r SonaraWear-v2.3.0.apk`.
+3. **Android TV**: Install `SonaraTV-v2.3.0.1.apk` via Downloader, LocalSend, or `adb install -r SonaraTV-v2.3.0.1.apk`.
+4. **Wear OS**: Open **Settings → Wear OS** in the Sonara phone app to push the bundled watch app over Wi-Fi debugging, or run `adb -s <watch-ip>:<port> install -r SonaraWear-v2.3.0.1.apk`.
 
 ### macOS (`.dmg`, `.pkg`, and `.zip`)
 1. Pick **`arm64`** for Apple Silicon (`M1`/`M2`/`M3`/`M4`) or **`x64`** for Intel Macs:
-   - **`.dmg` (Recommended)**: Open `Sonara-2.3.0-macos-<arch>.dmg` and drag **Sonara** to **Applications**.
-   - **`.pkg` (Installer)**: Open `Sonara-2.3.0-macos-<arch>.pkg` and follow the macOS Installer wizard to install `/Applications/Sonara.app`.
-   - **`.zip` (Portable)**: Extract `Sonara-2.3.0-macos-<arch>.zip` and move `Sonara.app` to `/Applications`.
+   - **`.dmg` (Recommended)**: Open `Sonara-2.3.0.1-macos-<arch>.dmg` and drag **Sonara** to **Applications**.
+   - **`.pkg` (Installer)**: Open `Sonara-2.3.0.1-macos-<arch>.pkg` and follow the macOS Installer wizard to install `/Applications/Sonara.app`.
+   - **`.zip` (Portable)**: Extract `Sonara-2.3.0.1-macos-<arch>.zip` and move `Sonara.app` to `/Applications`.
 2. **The first time you open it**, macOS says it can't check Sonara for malicious software, because Sonara isn't notarized by Apple (that needs a paid Apple Developer membership). Open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to Sonara, then confirm. You only do this once. (On macOS 14 and earlier, right-click `Sonara.app` › **Open** also works.)
    - If macOS ever says Sonara "is damaged", the download was changed on the way; download it again. As a last resort, `xattr -cr /Applications/Sonara.app` in Terminal clears the quarantine flag.
 3. An Apple Silicon Mac can run the `x64` build only through Rosetta, slower; pick `arm64`.
 
 ### Windows
-- **Installer (`.exe` / `.msi`)**: Run `Sonara-2.3.0-windows-x64-setup.exe` or `Sonara-2.3.0-windows-x64.msi`.
-- **Portable (`.zip`)**: Extract `Sonara-2.3.0-windows-x64-portable.zip` anywhere and launch `Sonara\Sonara.exe`.
+- **Installer (`.exe` / `.msi`)**: Run `Sonara-2.3.0.1-windows-x64-setup.exe` or `Sonara-2.3.0.1-windows-x64.msi`.
+- **Portable (`.zip`)**: Extract `Sonara-2.3.0.1-windows-x64-portable.zip` anywhere and launch `Sonara\Sonara.exe`.
 
 ### Linux
 - **AppImage (Universal)**:
   ```bash
-  chmod +x Sonara-2.3.0-linux-x86_64.AppImage
-  ./Sonara-2.3.0-linux-x86_64.AppImage
+  chmod +x Sonara-2.3.0.1-linux-x86_64.AppImage
+  ./Sonara-2.3.0.1-linux-x86_64.AppImage
   ```
-- **Debian / Ubuntu (`.deb`)**: `sudo apt install ./Sonara-2.3.0-linux-amd64.deb`
-- **Fedora / RHEL / openSUSE (`.rpm`)**: `sudo dnf install ./Sonara-2.3.0-linux-x86_64.rpm`
+- **Debian / Ubuntu (`.deb`)**: `sudo apt install ./Sonara-2.3.0.1-linux-amd64.deb`
+- **Fedora / RHEL / openSUSE (`.rpm`)**: `sudo dnf install ./Sonara-2.3.0.1-linux-x86_64.rpm`
 
 ### Web App & Companion Browser Extension
 ```bash

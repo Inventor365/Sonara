@@ -378,7 +378,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear
         <a class="btn solid" id="heroGet" href="#get"><svg class="i"><use href="#i-dl"/></svg><span id="heroGetLabel">Get Sonara</span></a>
         <a class="btn ghost" href="#looks">See the looks</a>
       </div>
-      <p class="fine"><span id="heroVer">v2.3.0</span>, <span id="heroFine">no ads, no tracking, no account needed.</span></p>
+      <p class="fine"><span id="heroVer">v2.3.0.1</span>, <span id="heroFine">no ads, no tracking, no account needed.</span></p>
     </div>
     <div class="herophone"><div class="phone" id="heroPhone"><img class="on" src="screenshots/site/home-sonara.jpg" alt="Sonara’s Home screen" width="720" height="1487"></div></div>
   </div>
@@ -401,24 +401,25 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear
       <h3 class="big3">The update landed. The band comes back out.</h3>
       <p class="lede">Encore opens after every update, with what’s new and a note from Pranav or Yuki.</p>
       <div class="ctas"><button class="btn ghost" id="again" type="button"><svg class="i"><use href="#i-replay"/></svg>Play it again</button></div>
-      <p class="state" id="state">Part of Sonara 2.3.0.</p>
+      <p class="state" id="state">Part of Sonara 2.3.0.1.</p>
     </div>
-    <article class="letter" aria-label="A note from Pranav">
-      <p>Hi, it’s Pranav. My ban on writing these has been lifted. I appealed, the judge was also me, and I was very moved by my own testimony.</p>
+    <article class="letter" aria-label="A note from Yuki">
+      <p>Hi, it’s Yuki. Pranav had the text box for one release and spent it on reindeer knees. I have taken it back.</p>
+      <p>Sit down. I need to tell you about furakumar. The myth. The legend. The audiophile.</p>
       <details>
-        <summary>Let Pranav continue</summary>
-        <p>There is a Christmas look. There are fairy lights, there is snow, and Santa flies over your Home screen every twenty seconds like he’s stuck in a holding pattern. To draw the reindeer I had to learn which way a reindeer’s knees bend. I know now. I can’t un-know it. My search history is 40% knees and the ads have started asking if I’m okay.</p>
-        <p>Vice got an actual Miami evening, with traffic and pelicans. The pelicans pay no rent either. Doom has lightning, ravens and things on fire, so it’s basically my inbox. Space got a black hole, and that is where November went.</p>
-        <p>No reindeer were harmed in the making of this update. One was refactored. Now play something loud.</p>
+        <summary>Let Yuki continue</summary>
+        <p>This man’s earphones are plugged in for more hours a day than the sun is up. The sun has asked him to slow down. He was not born, he was plugged in.</p>
+        <p>So when his music stopped, it was not a bug report. It was a medical emergency. We built him a special Sonara whose only job was to die more informatively. He installed it, on purpose, and listened to music AT it until it confessed.</p>
+        <p>furakumar, we can’t pay you. We considered a statue, but we couldn’t work out how to carve the cable. Please accept this update, and drink some water.</p>
       </details>
-      <p class="sig">Pranav</p>
+      <p class="sig">Yuki</p>
     </article>
   </div>
   <div class="wrap">
-    <ul class="changes" aria-label="New in 2.3.0">
+    <ul class="changes" aria-label="New in 2.3.0 and 2.3.0.1">
       <li><h3>Christmas, the seventh look</h3><p>A cabin under fairy lights, falling snow and a sleigh that keeps coming back.</p></li>
       <li><h3>Every look, redone</h3><p>Vice, Doom, Winter and Space have new skies, and they’re on Windows, macOS and Linux too.</p></li>
-      <li><h3>Songs that stop at random</h3><p>Turning off the Discord status could cut Sonara’s connection. It can’t any more.</p></li>
+      <li><h3>Music that stops by itself</h3><p>A new Android 17 audio decoder could crash and close Sonara. 2.3.0.1 stops using it first.</p></li>
       <li><h3>Zen Mode and 8D audio</h3><p>A Home with only your own rows, and sound that walks around your head.</p></li>
     </ul>
   </div>
@@ -1190,8 +1191,8 @@ var SONARA = (function () {
   function drawMain(rel, info) {
     var rec = S.recommend(info, rel.catalog), e = rec.entries[0];
     $("heroVer").textContent = rel.tag;
-    /* Until 2.3.0 is on GitHub, say so: what downloads today is the release before it. */
-    $("state").textContent = older(rel.tag, "2.3.0") ? "Lands with the next update, 2.3.0. Today’s download is " + rel.tag + "." : "Out now, in " + rel.tag + ".";
+    /* Until 2.3.0.1 is on GitHub, say so: what downloads today is the release before it. */
+    $("state").textContent = older(rel.tag, "2.3.0.1") ? "Lands with the next update, 2.3.0.1. Today’s download is " + rel.tag + "." : "Out now, in " + rel.tag + ".";
     $("devname").textContent = "Detected: " + NAMES[info.os] + (info.os === "macos" && info.arch ? (info.arch === "arm64" ? " with Apple silicon" : " with Intel") : "");
     drawDevices(rel.catalog);
     if (!e) {
