@@ -1,46 +1,44 @@
 {
-  "version": "2.3.0",
-  "versionCode": 63,
-  "tvVersionCode": 63,
-  "releaseUrl": "https://github.com/Inventor365/Sonara/releases/tag/v2.3.0",
+  "version": "2.3.0.1",
+  "versionCode": 64,
+  "tvVersionCode": 64,
+  "releaseUrl": "https://github.com/Inventor365/Sonara/releases/tag/v2.3.0.1",
   "changelogUrl": "https://raw.githubusercontent.com/Inventor365/Bitchord-OTA/refs/heads/main/changelogs.txt",
   "changelog": [
-    "## Sonara v2.3.0",
-    "Christmas is here, every look got dressed up, and Pranav got the text box back.",
-    "- **Christmas, a seventh look:** fairy lights, snow, and a sleigh that flies over your Home screen. It has its own app icon and its own greetings.",
-    "- **Encore, the show after an update:** lights, confetti, what's new, and a note from Pranav. Bring it back from Settings › Miscellaneous › Encore.",
-    "- **Vice, Doom, Winter and Space redone,** and every look now on Windows, macOS and Linux.",
-    "- **Songs that stopped at random:** one cause found and fixed, and Sonara tries more ways to play a song YouTube refuses.",
-    "- **Also new:** Zen Mode, Speed dial, 8D audio, your own playlist covers, and search in the Library."
+    "## Sonara v2.3.0.1",
+    "A hotfix for music that stops on Android 17, and Yuki got the text box back.",
+    "- **Music that stops by itself on some Android 17 phones:** Android's new in-app audio decoder was crashing and taking Sonara with it. Sonara uses the one outside the app now.",
+    "- **Copy log remembers:** it shows what happened before Sonara closed, with Android's own crash report.",
+    "- **A note from Yuki about furakumar,** the myth, the legend, whose earphones have not been unplugged since records began."
   ],
-  "downloadUrl": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-v2.3.0.apk",
+  "downloadUrl": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-v2.3.0.1.apk",
   "downloads": {
     "android": {
-      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-v2.3.0.apk",
-      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-v2.3.0_arm64-v8a.apk",
-      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-v2.3.0_armeabi-v7a.apk",
-      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-v2.3.0_x86_64.apk"
+      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-v2.3.0.1.apk",
+      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-v2.3.0.1_arm64-v8a.apk",
+      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-v2.3.0.1_armeabi-v7a.apk",
+      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-v2.3.0.1_x86_64.apk"
     },
     "tv": {
-      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/SonaraTV-v2.3.0.apk",
-      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/SonaraTV-v2.3.0_arm64-v8a.apk",
-      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/SonaraTV-v2.3.0_armeabi-v7a.apk",
-      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/SonaraTV-v2.3.0_x86_64.apk"
+      "universal": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/SonaraTV-v2.3.0.1.apk",
+      "arm64-v8a": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/SonaraTV-v2.3.0.1_arm64-v8a.apk",
+      "armeabi-v7a": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/SonaraTV-v2.3.0.1_armeabi-v7a.apk",
+      "x86_64": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/SonaraTV-v2.3.0.1_x86_64.apk"
     },
-    "wear": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/SonaraWear-v2.3.0.apk",
+    "wear": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/SonaraWear-v2.3.0.1.apk",
     "windows": {
-      "exe": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-2.3.0-windows-x64-setup.exe",
-      "msi": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-2.3.0-windows-x64.msi",
-      "portable": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-2.3.0-windows-x64-portable.zip"
+      "exe": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-2.3.0.1-windows-x64-setup.exe",
+      "msi": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-2.3.0.1-windows-x64.msi",
+      "portable": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-2.3.0.1-windows-x64-portable.zip"
     },
     "macos": {
-      "arm64": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-2.3.0-macos-arm64.dmg",
-      "x64": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-2.3.0-macos-x64.dmg"
+      "arm64": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-2.3.0.1-macos-arm64.dmg",
+      "x64": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-2.3.0.1-macos-x64.dmg"
     },
     "linux": {
-      "appimage": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-2.3.0-linux-x86_64.AppImage",
-      "deb": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-2.3.0-linux-amd64.deb",
-      "rpm": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0/Sonara-2.3.0-linux-x86_64.rpm"
+      "appimage": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-2.3.0.1-linux-x86_64.AppImage",
+      "deb": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-2.3.0.1-linux-amd64.deb",
+      "rpm": "https://github.com/Inventor365/Sonara/releases/download/v2.3.0.1/Sonara-2.3.0.1-linux-x86_64.rpm"
     }
   }
 }
