@@ -68,6 +68,7 @@ internal class SonaraCar(val carContext: CarContext, val scope: CoroutineScope) 
 
     /** Android Auto's player draws from our session, so it opens only once the car has the token. */
     private val tokenHandedOver = MutableStateFlow(false)
+    val playerReady: Boolean get() = tokenHandedOver.value
 
     private val screens: ScreenManager get() = carContext.getCarService(ScreenManager::class.java)
 

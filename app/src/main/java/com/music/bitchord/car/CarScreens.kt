@@ -195,7 +195,7 @@ internal class CarHomeScreen(private val app: SonaraCar) : Screen(app.carContext
         CarTabPage("recents", app.string(R.string.shelf_recents), R.drawable.ic_auto_tab_recent, app) {
             app.folderSections(PlaybackService.MEDIA_RECENTS_ID)
         },
-        CarTabPage("explore", app.string(R.string.explore), R.drawable.ic_auto_row_explore, app) {
+        CarTabPage("explore", app.string(R.string.explore), R.drawable.ic_auto_tab_explore, app) {
             app.folderSections(PlaybackService.MEDIA_EXPLORE_ID)
         },
         CarTabPage("library", app.string(R.string.library), R.drawable.ic_auto_tab_library, app) {

@@ -163,6 +163,10 @@
                 <action android:name="androidx.car.app.CarAppService" />
                 <category android:name="androidx.car.app.category.MEDIA" />
             </intent-filter>
+            <!-- A tap on the car's media card opens the player, not Home. -->
+            <intent-filter>
+                <action android:name="androidx.car.app.media.action.SHOW_MEDIA_PLAYBACK" />
+            </intent-filter>
         </service>
         <!-- The media player and sectioned templates need car API 8; older cars get the media browser. -->
         <meta-data

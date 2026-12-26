@@ -4,6 +4,7 @@ import android.content.Intent
 import android.content.pm.ApplicationInfo
 import androidx.car.app.CarAppService
 import androidx.car.app.Screen
+import androidx.car.app.ScreenManager
 import androidx.car.app.Session
 import androidx.car.app.SessionInfo
 import androidx.car.app.media.MediaConstants
@@ -16,8 +17,11 @@ import androidx.media3.common.util.UnstableApi
 /**
  * Sonara's own Android Auto screens: Home with the greeting, Recents, Explore and Library as the
  * car's tab bar, collections, search, Android Auto's full-screen player and the lyrics. Drawn by
- * the car from Google's templates, so they fit every screen. A car too old for these templates
- * (car API below 8) shows the classic media browser instead, which PlaybackService still serves.
+ * the car from Google's templates, so they fit every screen. Two kinds of car show the classic media
+ * browser instead, which PlaybackService still serves: one too old for these templates (car API
+ * below 8), and any real car when Sonara wasn't installed by the Play Store. "Unknown sources" lets
+ * Android Auto run a sideloaded media browser but never a sideloaded template app; only the desktop
+ * head unit (and stand-ins that name themselves after it) skips that check.
  */
 @UnstableApi
 class SonaraCarAppService : CarAppService() {
@@ -50,14 +54,32 @@ internal class SonaraCarSession : Session() {
                 }
             },
         )
-        if (wantsPlayer(intent)) app.showNowPlaying()
-        return CarHomeScreen(app)
+        val home = CarHomeScreen(app)
+        if (!asksForPlayer(intent.action)) return home
+        // The car puts the screen returned here on top of any pushed before it. With music already
+        // playing the player would open at once and end up under Home, so Home goes in first.
+        if (app.playerReady) {
+            carContext.getCarService(ScreenManager::class.java).push(home)
+            return CarNowPlayingScreen(app)
+        }
+        app.showNowPlaying()
+        return home
     }
 
     /** Android Auto asks for the player from its own now-playing card and mini bar. */
     override fun onNewIntent(intent: Intent) {
-        if (wantsPlayer(intent)) car?.showNowPlaying()
+        if (asksForPlayer(intent.action)) car?.showNowPlaying()
     }
-
-    private fun wantsPlayer(intent: Intent) = intent.action == MediaConstants.ACTION_SHOW_MEDIA_PLAYBACK
 }
+
+/**
+ * Whether Android Auto wants the player rather than Home. It sends the first action to a service
+ * that declares it in the manifest, and one of the older two otherwise.
+ */
+internal fun asksForPlayer(action: String?): Boolean = action in PLAYER_ACTIONS
+
+private val PLAYER_ACTIONS = setOf(
+    MediaConstants.ACTION_SHOW_MEDIA_PLAYBACK,
+    "MEDIA_SHOW_PLAYBACK_VIEW",
+    "androidx.car.app.media.MEDIA_SHOW_PLAYBACK_VIEW",
+)
