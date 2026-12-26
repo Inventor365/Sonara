@@ -9,7 +9,9 @@ import com.my.kizzy.rpc.UserInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -52,15 +54,17 @@ internal object DesktopDiscordRpc {
      * they were asked for. Concurrent pushes could leave an older track up
      * after a newer one, or open two sockets at once and leak one; and none of
      * it may run on the UI thread, where a Discord that has stopped reading its
-     * pipe would stall a frame. [ipc], [rpc], [lastKey] and [lastProbeAt] are
-     * only touched from here.
+     * pipe would stall a frame. [local], [rpc], [lastKey] and [watch] are only
+     * touched from here.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(1))
     private var rpc: KizzyRPC? = null
-    private var ipc: DesktopDiscordIpc? = null
     private var lastKey: String? = null
-    private var lastProbeAt = 0L
+    private var watch: Job? = null
+    private val local = DesktopDiscordLocal(log = DesktopTrackLog::log) {
+        DesktopDiscordIpc.connect(DiscordApplication.ID)
+    }
 
     private val _localClient = MutableStateFlow(false)
 
@@ -69,49 +73,34 @@ internal object DesktopDiscordRpc {
 
     /** Looks for a local Discord. Cheap, and the answer changes when one starts. */
     fun refreshLocalClient() {
-        scope.launch {
-            lastProbeAt = System.currentTimeMillis()
-            val found = DesktopDiscordIpc.connect(DiscordApplication.ID)
-            if (found != null) {
-                ipc?.close()
-                ipc = found
-                _localClient.value = true
-                DesktopTrackLog.log("discord: local client on ${found.label}")
-            } else {
-                _localClient.value = ipc != null
-                DesktopTrackLog.log("discord: no local client answering")
+        scope.launch { checkLocal("settings") }
+    }
+
+    /** Finds, or keeps, the local Discord, and has it show what is playing. */
+    private fun checkLocal(reason: String) {
+        val shown = local.check(reason)
+        _localClient.value = local.connected
+        // Both at once would put the same presence up twice.
+        if (shown) closeGateway()
+    }
+
+    /**
+     * While something is playing, notices a Discord that quit, restarted or started mid-song, and
+     * gives it the presence. Nothing else would until the next track.
+     */
+    private fun watchLocal() {
+        if (watch?.isActive == true) return
+        watch = scope.launch {
+            while (true) {
+                delay(WATCH_MS)
+                checkLocal("watch")
             }
         }
     }
 
-    /**
-     * Looks for a local Discord from the push path, so a client started or
-     * restarted mid-session is picked up without reopening settings.
-     *
-     * A miss holds off the next look for [PROBE_BACKOFF_MS] unless [force]d:
-     * with presence on and no Discord running, every play, pause and track
-     * change would otherwise scan every pipe again.
-     */
-    private fun reconnect(reason: String, force: Boolean = false): DesktopDiscordIpc? {
-        val now = System.currentTimeMillis()
-        if (!force && now - lastProbeAt < PROBE_BACKOFF_MS) return null
-        lastProbeAt = now
-        val found = DesktopDiscordIpc.connect(DiscordApplication.ID) ?: return null
-        ipc = found
-        _localClient.value = true
-        DesktopTrackLog.log("discord: reconnect ($reason) on ${found.label}")
-        return found
-    }
-
-    /** Sends over [local]; on failure closes and forgets it, so the next push looks again. */
-    private fun pushLocal(local: DesktopDiscordIpc, activity: JsonObject): Boolean {
-        val failure = runCatching { local.setActivity(activity) }.exceptionOrNull() ?: return true
-        DesktopTrackLog.log("discord: local push failed: ${failure.message}")
-        // A client that has quit takes its socket with it.
-        runCatching { local.close() }
-        if (ipc === local) ipc = null
-        _localClient.value = false
-        return false
+    private fun closeGateway() {
+        rpc?.closeRPC()
+        rpc = null
     }
 
     private val _username = MutableStateFlow(DesktopPersistence().string(KEY_USERNAME, ""))
@@ -159,25 +148,36 @@ internal object DesktopDiscordRpc {
      * decides. Playback speed is divided out of both instants: at 1.5x the
      * wall-clock time left is not the media time left, and a presence that
      * ignored that would finish its countdown mid-song.
+     *
+     * A pause keeps the card up, marked as paused and with no clock running.
      */
     fun onPlaybackStateChanged(state: DesktopPlaybackState, speed: Float) {
         if (!_enabled.value) return
         val song = state.song
-        if (song == null || !state.isPlaying) {
+        val moment = discordMoment(state)
+        if (moment == DiscordMoment.KEEP) return
+        if (song == null || moment == DiscordMoment.CLEAR) {
             clear()
             return
         }
+        val paused = moment == DiscordMoment.PAUSED
         // Read off the state handed in rather than NerdStats.current: the effect
         // that fills that in runs after this one in the same frame, so it would
         // still hold the previous track's format.
-        val quality = qualityLine(state)
-        val key = "${song.videoId}|${state.durationMs}|$speed|$quality"
+        val quality = if (paused) PAUSED else qualityLine(state)
+        val key = "${song.videoId}|${state.durationMs}|$speed|$quality|$paused"
         val position = state.positionMs
         val duration = state.durationMs.takeIf { it > 0 } ?: 0L
         scope.launch {
             // Only marked sent once a push lands, so a failed one is tried again
             // on the next change instead of being skipped as a duplicate.
             if (key == lastKey) return@launch
+            // Paused with nothing up: the last song, restored when the app opens, or one no Discord
+            // was there to see. Neither is worth announcing.
+            if (paused && lastKey == null) {
+                takeDown()
+                return@launch
+            }
             val now = System.currentTimeMillis()
             val elapsed = (position / speed).toLong()
             val remaining = ((duration - position).coerceAtLeast(0L) / speed).toLong()
@@ -188,23 +188,20 @@ internal object DesktopDiscordRpc {
             }
             // The socket first, and the gateway only if there is no socket:
             // publishing through both would put the same presence up twice.
-            val activity = ipcActivity(song, title, now - elapsed, now + remaining, quality)
-            val held = ipc
-            val local = held ?: reconnect("track")
-            if (local != null) {
-                if (pushLocal(local, activity)) {
-                    lastKey = key
-                    return@launch
-                }
-                // A socket that had been working died under us: Discord may
-                // have restarted, so look once more straight away.
-                if (held != null) {
-                    val retry = reconnect("retry", force = true)
-                    if (retry != null && pushLocal(retry, activity)) {
-                        lastKey = key
-                        return@launch
-                    }
-                }
+            val activity = ipcActivity(
+                song,
+                title,
+                startMs = (now - elapsed).takeIf { !paused },
+                endMs = (now + remaining).takeIf { !paused && duration > 0L },
+                quality = quality,
+            )
+            watchLocal()
+            val shown = local.show(activity)
+            _localClient.value = local.connected
+            if (shown) {
+                closeGateway()
+                lastKey = key
+                return@launch
             }
             if (_token.value.isBlank()) return@launch
             val gatewayFailure = runCatching {
@@ -243,8 +240,8 @@ internal object DesktopDiscordRpc {
                         KizzyRPC.StatusDisplayType.STATE
                     },
                     since = now,
-                    startTime = now - elapsed,
-                    endTime = now + remaining,
+                    startTime = (now - elapsed).takeIf { !paused },
+                    endTime = (now + remaining).takeIf { !paused && duration > 0L },
                     applicationId = DiscordApplication.ID,
                     status = DesktopDiscordSettings.status.value,
                 )
@@ -254,12 +251,16 @@ internal object DesktopDiscordRpc {
     }
 
     fun clear() {
-        scope.launch {
-            lastKey = null
-            runCatching { ipc?.setActivity(null) }
-            rpc?.closeRPC()
-            rpc = null
-        }
+        scope.launch { takeDown() }
+    }
+
+    private fun takeDown() {
+        lastKey = null
+        watch?.cancel()
+        watch = null
+        local.clear()
+        _localClient.value = local.connected
+        closeGateway()
     }
 
     /**
@@ -273,26 +274,30 @@ internal object DesktopDiscordRpc {
     private fun ipcActivity(
         song: Song,
         title: String,
-        startMs: Long,
-        endMs: Long,
+        startMs: Long?,
+        endMs: Long?,
         quality: String?,
     ): JsonObject = buildJsonObject {
         put("type", DesktopDiscordSettings.activityNumber(DesktopDiscordSettings.activityType.value))
-        DesktopDiscordSettings.activityName.value.takeIf(String::isNotBlank)?.let { put("name", it) }
-        put("details", title)
-        put("state", song.artist)
+        // Always named: left out, Discord uses the application's own name, which is still BitChord.
+        put("name", discordText(DesktopDiscordSettings.activityName.value) ?: DesktopDiscordSettings.APP_NAME)
+        discordText(title)?.let { put("details", it) }
+        discordText(song.artist)?.let { put("state", it) }
         // Which line Discord bolds, and repeats beside the name in a member
         // list — the whole point of "Lead with the song".
         put("status_display_type", if (DesktopDiscordSettings.useDetails.value) 1 else 2)
-        putJsonObject("timestamps") {
-            put("start", startMs)
-            put("end", endMs)
+        if (startMs != null) {
+            putJsonObject("timestamps") {
+                put("start", startMs)
+                // None for an unknown length: any other end would read as a song already over.
+                endMs?.let { put("end", it) }
+            }
         }
         putJsonObject("assets") {
             song.artworkAt(ART_PX)?.takeIf { it.startsWith("http") }?.let { put("large_image", it) }
-            quality?.let { put("large_text", it) }
+            discordText(quality)?.let { put("large_text", it) }
         }
-        val labels = buttonLabels(song)
+        val labels = buttonLabels(song).mapNotNull { (label, url) -> discordLabel(label)?.let { it to url } }
         if (labels.isNotEmpty()) {
             putJsonArray("buttons") {
                 labels.forEach { (label, url) ->
@@ -359,8 +364,10 @@ internal object DesktopDiscordRpc {
     private const val KEY_USERNAME = "discord_username"
     private const val KEY_ENABLED = "discord_rpc_enabled"
 
-    /** How long a scan that found no local Discord holds off the next one. */
-    private const val PROBE_BACKOFF_MS = 10_000L
+    /** How often a playing song checks that Discord is still there. */
+    private const val WATCH_MS = 15_000L
+    /** The card's third line while paused, where the audio quality otherwise goes. */
+    private const val PAUSED = "Paused"
     private const val PROJECT_URL = "https://github.com/Inventor365/Sonara"
     private const val ART_PX = 480
     private const val CLIENT_VERSION = "0.0.83"

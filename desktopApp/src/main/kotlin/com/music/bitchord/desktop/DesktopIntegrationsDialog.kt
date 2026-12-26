@@ -196,7 +196,7 @@ private fun DiscordSection(
     PanelGroup(
         header = "Rich presence",
         footer = "The card updates when the track, position or playback state changes. " +
-            "It clears when playback stops.",
+            "It says Paused while the music is paused, and clears when Sonara closes.",
     ) {
         PanelSwitchRow(
             title = DesktopStrings["show_what_playing", "Show what I am playing"],

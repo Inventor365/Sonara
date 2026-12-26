@@ -2,8 +2,9 @@ package com.music.bitchord.desktop
 
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.Json
-import java.io.Closeable
 import java.io.File
+import java.io.FileInputStream
+import java.io.IOException
 import java.io.RandomAccessFile
 import java.net.StandardProtocolFamily
 import java.net.UnixDomainSocketAddress
@@ -25,16 +26,30 @@ import java.util.UUID
  * Framing is a 32-bit little-endian opcode, a 32-bit little-endian length, and
  * that many bytes of JSON.
  */
-internal class DesktopDiscordIpc private constructor(
+internal class DesktopDiscordIpc internal constructor(
     private val channel: SocketChannel?,
     private val pipe: RandomAccessFile?,
-    val label: String,
-) : Closeable {
+    override val label: String,
+    private val answerTimeoutMs: Long = ANSWER_TIMEOUT_MS,
+) : DiscordConnection {
+
+    /** Only asked how much is waiting: a read on a Windows pipe can be neither timed nor cancelled. */
+    private val waiting: FileInputStream? = pipe?.let { FileInputStream(it.fd) }
+
+    init {
+        channel?.configureBlocking(false)
+    }
 
     companion object {
         private const val OP_HANDSHAKE = 0
         private const val OP_FRAME = 1
         private const val OP_CLOSE = 2
+        private const val OP_PING = 3
+        private const val OP_PONG = 4
+
+        /** How long Discord gets to answer. A card's first cover art takes it a second or two. */
+        private const val ANSWER_TIMEOUT_MS = 5_000L
+        private const val POLL_MS = 10L
 
         /**
          * Connects to the first Discord that answers.
@@ -47,8 +62,7 @@ internal class DesktopDiscordIpc private constructor(
             for (candidate in candidates()) {
                 val ipc = runCatching { open(candidate) }.getOrNull() ?: continue
                 val ready = runCatching {
-                    ipc.send(OP_HANDSHAKE, """{"v":1,"client_id":"$applicationId"}""")
-                    ipc.read() != null
+                    ipc.handshake(applicationId)
                 }.getOrDefault(false)
                 if (ready) return ipc
                 ipc.close()
@@ -85,18 +99,59 @@ internal class DesktopDiscordIpc private constructor(
         }
     }
 
+    internal fun handshake(applicationId: String): Boolean {
+        send(OP_HANDSHAKE, """{"v":1,"client_id":"$applicationId"}""")
+        return read(deadline())?.opcode == OP_FRAME
+    }
+
     /** The SET_ACTIVITY payload, as its own function so a test can read it. */
-    internal fun activityPayload(activity: JsonObject?): String = buildString {
+    internal fun activityPayload(activity: JsonObject?, nonce: String = UUID.randomUUID().toString()): String = buildString {
         append("""{"cmd":"SET_ACTIVITY","args":{"pid":""")
         append(ProcessHandle.current().pid())
         append(""","activity":""")
         append(activity?.let { Json.encodeToString(JsonObject.serializer(), it) } ?: "null")
-        append("""},"nonce":"${UUID.randomUUID()}"}""")
+        append("""},"nonce":"$nonce"}""")
     }
 
-    /** Publishes an activity, or takes the presence down when given null. */
-    fun setActivity(activity: JsonObject?) {
-        send(OP_FRAME, activityPayload(activity))
+    /**
+     * Publishes an activity, or takes the presence down when given null.
+     *
+     * The answer is read because a refused card is otherwise indistinguishable from a shown one.
+     * A refusal is logged rather than thrown: the connection is fine, and sending it again would
+     * only be refused again.
+     */
+    override fun setActivity(activity: JsonObject?) {
+        val nonce = UUID.randomUUID().toString()
+        send(OP_FRAME, activityPayload(activity, nonce))
+        val answer = await { it.opcode == OP_FRAME && nonce in it.body }
+        if (answer == null) {
+            DesktopTrackLog.log("discord: no answer to the presence yet")
+        } else if ("\"evt\":\"ERROR\"" in answer.body) {
+            DesktopTrackLog.log("discord: presence refused: ${answer.body.take(300)}")
+        }
+    }
+
+    override fun ping(): Boolean {
+        val nonce = UUID.randomUUID().toString()
+        send(OP_PING, """{"nonce":"$nonce"}""")
+        return await { it.opcode == OP_PONG && nonce in it.body } != null
+    }
+
+    private class Frame(val opcode: Int, val body: String)
+
+    private fun deadline() = System.nanoTime() + answerTimeoutMs * 1_000_000
+
+    /** Reads until [wanted] turns up, answering pings on the way; null when it did not in time. */
+    private fun await(wanted: (Frame) -> Boolean): Frame? {
+        val deadline = deadline()
+        while (true) {
+            val frame = read(deadline) ?: return null
+            when {
+                wanted(frame) -> return frame
+                frame.opcode == OP_PING -> send(OP_PONG, frame.body)
+                frame.opcode == OP_CLOSE -> throw IOException("Discord closed it: ${frame.body.take(200)}")
+            }
+        }
     }
 
     private fun send(opcode: Int, payload: String) {
@@ -110,29 +165,41 @@ internal class DesktopDiscordIpc private constructor(
         }
     }
 
-    private fun read(): String? {
+    /** The next frame, or null when none has started by [deadline]. */
+    private fun read(deadline: Long): Frame? {
         val header = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN)
-        if (!fill(header)) return null
+        if (!fill(header, deadline)) return null
         header.flip()
-        header.int
+        val opcode = header.int
         val length = header.int
-        if (length <= 0 || length > 1 shl 20) return null
+        if (length < 0 || length > 1 shl 20) throw IOException("bad frame length $length")
         val body = ByteBuffer.allocate(length)
-        if (!fill(body)) return null
-        return String(body.array(), Charsets.UTF_8)
+        if (length > 0 && !fill(body, deadline())) throw IOException("cut off mid-frame")
+        return Frame(opcode, String(body.array(), Charsets.UTF_8))
     }
 
-    private fun fill(buffer: ByteBuffer): Boolean {
-        if (channel != null) {
-            while (buffer.hasRemaining()) {
-                if (channel.read(buffer) < 0) return false
+    /** Fills [buffer]; false when nothing at all came by [deadline]. */
+    private fun fill(buffer: ByteBuffer, deadline: Long): Boolean {
+        while (buffer.hasRemaining()) {
+            val got = if (channel != null) channel.read(buffer) else readWaiting(buffer)
+            if (got < 0) throw IOException("closed by Discord")
+            if (got > 0) continue
+            if (System.nanoTime() >= deadline) {
+                if (buffer.position() == 0) return false
+                throw IOException("cut off mid-frame")
             }
-            return true
+            Thread.sleep(POLL_MS)
         }
-        val bytes = ByteArray(buffer.remaining())
-        pipe!!.readFully(bytes)
-        buffer.put(bytes)
         return true
+    }
+
+    private fun readWaiting(buffer: ByteBuffer): Int {
+        val ready = minOf(waiting!!.available(), buffer.remaining())
+        if (ready <= 0) return 0
+        val bytes = ByteArray(ready)
+        val got = pipe!!.read(bytes)
+        if (got > 0) buffer.put(bytes, 0, got)
+        return got
     }
 
     override fun close() {
