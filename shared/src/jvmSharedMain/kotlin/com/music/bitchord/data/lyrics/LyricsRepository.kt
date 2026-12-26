@@ -4,8 +4,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
@@ -103,7 +104,7 @@ object LyricsRepository {
         onSourceResult: ((LyricsSource, Result?) -> Unit)? = null,
         /** Lets callers turn a cancelled race loser back into "not fetched". */
         onSourceCancelled: ((LyricsSource) -> Unit)? = null,
-    ): Result? = coroutineScope {
+    ): Result? = race { racers ->
         val sequence = (order + LyricsSource.offered)
             .distinct()
             .filter { it in sources && !it.hidden }
@@ -112,7 +113,7 @@ object LyricsRepository {
         // so again without asking every source. A single source picked by
         // hand always asks.
         val missKey = LyricsMisses.key(videoId, sequence).takeIf { sequence.size > 1 }
-        if (missKey != null && LyricsMisses.isKnownMiss(missKey)) return@coroutineScope null
+        if (missKey != null && LyricsMisses.isKnownMiss(missKey)) return@race null
         val answersBefore = lyricsAnswers.get()
 
         // Every source but [SimpMusicLyrics] is asked for a name, and
@@ -126,18 +127,18 @@ object LyricsRepository {
         // out last time, and both beat asking again.
         val known = isrc?.takeIf { it.isNotBlank() } ?: isrcs[videoId]
         val hit = if (known == null) {
-            identify(videoId, searchTitle, searchArtist, durationMs, album, sequence)
+            identify(racers, videoId, searchTitle, searchArtist, durationMs, album, sequence)
         } else {
             null
         }
         val recording = known ?: hit?.isrc?.takeIf { it.isNotBlank() }
-        val documents = SharedDocuments(this)
+        val documents = SharedDocuments(racers)
 
         // Genius is a plain text web scraper. To preserve bandwidth and avoid rate-limiting,
         // it starts lazily and is only contacted if all higher-priority synced sources miss.
         val racing: List<Pair<LyricsSource, Deferred<Result?>>> = sequence.map { source ->
             val startMode = if (source == LyricsSource.GENIUS) kotlinx.coroutines.CoroutineStart.LAZY else kotlinx.coroutines.CoroutineStart.DEFAULT
-            source to async(Dispatchers.IO, start = startMode) {
+            source to racers.async(start = startMode) {
                 onSourceStarted?.invoke(source)
                 try {
                     val found = fetch(
@@ -163,20 +164,31 @@ object LyricsRepository {
             }
         }
 
-        try {
-            pick(racing.map { (source, job) -> source to suspend { job.await() } }, prioritizeSyllableSync)
-                .also { found ->
-                    // Only a miss some server actually answered: offline, nothing was asked.
-                    if (missKey != null) {
-                        if (found != null) LyricsMisses.forget(videoId)
-                        else if (lyricsAnswers.get() > answersBefore) LyricsMisses.recordMiss(missKey)
-                    }
+        pick(racing.map { (source, job) -> source to suspend { job.await() } }, prioritizeSyllableSync)
+            .also { found ->
+                // Only a miss some server actually answered: offline, nothing was asked.
+                if (missKey != null) {
+                    if (found != null) LyricsMisses.forget(videoId)
+                    else if (lyricsAnswers.get() > answersBefore) LyricsMisses.recordMiss(missKey)
                 }
+            }
+    }
+
+    /**
+     * Runs [block], then calls off whatever it left running in the scope it was given, without
+     * waiting for it to stop.
+     *
+     * The waiting is the point. A source in the middle of a blocking call does not hear a
+     * cancellation until that call returns, and a `coroutineScope` stays open until it does: on the
+     * first song after a start one source took 18 seconds to stop, and lyrics that had been found
+     * in two were held back for all of it.
+     */
+    internal suspend fun <T> race(block: suspend (CoroutineScope) -> T): T {
+        val racers = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            return block(racers)
         } finally {
-            // Whoever lost the race is no longer worth waiting on, and
-            // coroutineScope will not return while they are still running.
-            racing.forEach { it.second.cancel() }
-            documents.cancel()
+            racers.cancel()
         }
     }
 
@@ -275,6 +287,7 @@ object LyricsRepository {
      * lookup, and the hit is handed back so [BiniLyrics] need not search twice.
      */
     private suspend fun identify(
+        racers: CoroutineScope,
         videoId: String,
         title: String,
         artist: String,
@@ -283,9 +296,9 @@ object LyricsRepository {
         sequence: List<LyricsSource>,
     ): BiniLyrics.Hit? {
         if (LyricsSource.BINI_LYRICS !in sequence) return null
-        val hit = withTimeoutOrNull(IDENTIFY_TIMEOUT_MS) {
-            runCatching { BiniLyrics.identify(title, artist, durationMs, album) }.getOrNull()
-        }
+        // In [racers], so giving up on it does not mean waiting for it to notice.
+        val asking = racers.async { runCatching { BiniLyrics.identify(title, artist, durationMs, album) }.getOrNull() }
+        val hit = withTimeoutOrNull(IDENTIFY_TIMEOUT_MS) { asking.await() }
         if (hit == null) return null
         remember(videoId, hit.isrc)
         return hit
@@ -321,14 +334,12 @@ object LyricsRepository {
      *
      * Each download runs in the lookup's own scope rather than the asking
      * source's, so the source that started it losing the race doesn't take
-     * the other one's copy down with it; [cancel] ends whatever is left.
+     * the other one's copy down with it; [race] ends whatever is left.
      */
     private class SharedDocuments(private val scope: CoroutineScope) {
         private val inFlight = ConcurrentHashMap<String, Deferred<String?>>()
 
         suspend fun get(url: String): String? =
             inFlight.computeIfAbsent(url) { scope.async(Dispatchers.IO) { lyricsGet(url) } }.await()
-
-        fun cancel() = inFlight.values.forEach { it.cancel() }
     }
 }

@@ -1,5 +1,6 @@
 package com.music.bitchord.data.lyrics
 
+import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import kotlin.test.assertEquals
 import kotlin.test.Test
@@ -30,5 +31,24 @@ class LyricsPickTest {
         )
 
         assertEquals(LyricsSource.YOUTUBE_MUSIC, picked?.source)
+    }
+
+    @Test
+    fun `an answer is not held back by a source stuck in a blocking call`() = runBlocking {
+        val release = java.util.concurrent.CountDownLatch(1)
+        val stuck = java.util.concurrent.CountDownLatch(1)
+        try {
+            val picked = kotlinx.coroutines.withTimeout(5_000) {
+                LyricsRepository.race { racers ->
+                    racers.async { stuck.countDown(); release.await() }
+                    stuck.await()
+                    racers.async { "words" }.await()
+                }
+            }
+            assertEquals("words", picked)
+            assertEquals(1L, release.count)
+        } finally {
+            release.countDown()
+        }
     }
 }

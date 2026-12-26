@@ -30,4 +30,21 @@ class DesktopLyricsRematchTest {
     fun `nothing happens before the stream reports a length`() {
         assertFalse(desktopLyricsNeedRematch(streamLengthMs = 0, matchedOnMs = 245_000, matchedOnEngine = false, manual = false))
     }
+
+    @Test
+    fun `a lookup that had no length at all is redone once there is one`() {
+        assertTrue(desktopLyricsNeedRematch(streamLengthMs = 171_000, matchedOnMs = 0, matchedOnEngine = false, manual = false))
+        assertTrue(desktopLyricsNeedRematch(streamLengthMs = 171_000, matchedOnMs = 0, matchedOnEngine = false, manual = true))
+    }
+
+    @Test
+    fun `a lookup still waiting for the length is not restarted`() {
+        assertFalse(desktopLyricsNeedRematch(streamLengthMs = 171_000, matchedOnMs = LYRICS_NOT_MATCHED, matchedOnEngine = false, manual = false))
+    }
+
+    @Test
+    fun `a song without a catalogue length waits out a slow first start`() {
+        assertTrue(desktopLyricsLengthWaitMs(0) >= 15_000)
+        assertTrue(desktopLyricsLengthWaitMs(171_000) <= 3_000)
+    }
 }

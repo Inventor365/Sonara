@@ -1948,7 +1948,8 @@ fun BitChordDesktopApp() {
     // that takes longer than the wait to open (an addon routinely takes 10-15 s) left the match to
     // the catalogue's length, often another recording's: the lyrics ran seconds off the song, and
     // only switching lyrics off and on (a new lookup, by then with the real length) put them right.
-    var lyricsMatchedOnMs by remember(selectedSong?.videoId) { mutableStateOf(0L) }
+    // Zero is a lookup that gave up for want of any length; [LYRICS_NOT_MATCHED] is none yet.
+    var lyricsMatchedOnMs by remember(selectedSong?.videoId) { mutableStateOf(LYRICS_NOT_MATCHED) }
     var lyricsMatchedOnEngine by remember(selectedSong?.videoId) { mutableStateOf(false) }
     LaunchedEffect(selectedSong?.videoId, lyricsLengthMs) {
         if (desktopLyricsNeedRematch(lyricsLengthMs, lyricsMatchedOnMs, lyricsMatchedOnEngine, manual = lyricsOnly != null || lyricsQuery != null)) {
@@ -1987,10 +1988,11 @@ fun BitChordDesktopApp() {
         // showed that recording's lyrics, and was then replaced when the real length arrived. The
         // catalogue's length is the fallback for a stream that never reports one.
         lyricsLoading = true
-        val engineLength = kotlinx.coroutines.withTimeoutOrNull(LYRICS_LENGTH_WAIT_MS) {
+        val catalogueLength = current.durationMillis()
+        val engineLength = kotlinx.coroutines.withTimeoutOrNull(desktopLyricsLengthWaitMs(catalogueLength)) {
             snapshotFlow { lyricsLengthMs }.first { it > 0L }
         }
-        val length = engineLength ?: current.durationMillis()
+        val length = engineLength ?: catalogueLength
         lyricsMatchedOnMs = length
         lyricsMatchedOnEngine = engineLength != null
         if (length <= 0L) {
@@ -8833,6 +8835,21 @@ private fun formatSleepTimer(ms: Long): String = formatTime(ms)
 
 /** How long a lyrics lookup waits for the engine's real track length before using the catalogue's. */
 private const val LYRICS_LENGTH_WAIT_MS = 2_500L
+
+/** And how long when there is no catalogue length to fall back on. */
+private const val LYRICS_ONLY_LENGTH_WAIT_MS = 30_000L
+
+/** No lyrics lookup has settled on a length for this track yet. */
+internal const val LYRICS_NOT_MATCHED = -1L
+
+/**
+ * How long a lyrics lookup waits for the stream's own length. A song picked from Home often comes
+ * without one, and the first song after a start takes longer than the short wait to open: giving up
+ * then left that song without lyrics for good, while the next, opened ahead of time, had them.
+ */
+internal fun desktopLyricsLengthWaitMs(catalogueLengthMs: Long): Long =
+    if (catalogueLengthMs > 0L) LYRICS_LENGTH_WAIT_MS else LYRICS_ONLY_LENGTH_WAIT_MS
+
 /** How long the screen waits for a track change's own callback before following the audio. */
 private const val SHOWN_SONG_SETTLE_MS = 1_500L
 
@@ -8842,7 +8859,8 @@ private const val LISTEN_TOGETHER_LINK_ID = "app:listen_together"
 /**
  * Whether lyrics matched on the catalogue's length should be looked up again now that the stream
  * has reported its own: only when they were matched on a fallback, and the two lengths are far
- * enough apart to be different recordings. A manual provider pick or search is left alone.
+ * enough apart to be different recordings — or when there was no length to match on at all. A
+ * manual provider pick or search is left alone, unless it too had no length to go on.
  */
 internal fun desktopLyricsNeedRematch(
     streamLengthMs: Long,
@@ -8850,8 +8868,11 @@ internal fun desktopLyricsNeedRematch(
     matchedOnEngine: Boolean,
     manual: Boolean,
 ): Boolean =
-    !manual && !matchedOnEngine && streamLengthMs > 0L && matchedOnMs > 0L &&
-        kotlin.math.abs(streamLengthMs - matchedOnMs) > LYRICS_REMATCH_DIFF_MS
+    streamLengthMs > 0L && !matchedOnEngine && when {
+        matchedOnMs < 0L -> false
+        matchedOnMs == 0L -> true
+        else -> !manual && kotlin.math.abs(streamLengthMs - matchedOnMs) > LYRICS_REMATCH_DIFF_MS
+    }
 
 /** Lengths further apart than this are treated as different recordings of a song. */
 internal const val LYRICS_REMATCH_DIFF_MS = 2_000L
